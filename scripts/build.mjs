@@ -69,6 +69,8 @@ liquid.registerFilter('relative_url', value => value);
 liquid.registerFilter('absolute_url', absolute);
 liquid.registerFilter('jsonify', json);
 liquid.registerFilter('date_to_xmlschema', iso);
+liquid.registerFilter('xml_escape', escape);
+liquid.registerFilter('date_to_rfc822', value => new Date(value).toUTCString());
 site.time = new Date();
 site.production = !process.argv.includes('--development');
 site.data = {};
@@ -224,10 +226,11 @@ await cp('assets', `${output}/assets`, {recursive:true});
 const lightSyntax = await readFile('node_modules/highlight.js/styles/github.css', 'utf8');
 const darkSyntax = await readFile('node_modules/highlight.js/styles/github-dark.css', 'utf8');
 await writeFile(`${output}/assets/syntax.css`, `${lightSyntax}\n@media (prefers-color-scheme: dark) {\n${darkSyntax}\n}\n.prose pre code.hljs { background: transparent; padding: 0; }\n`);
+for (const file of ['favicon.ico', 'facicon.ico']) await cp(file, `${output}/${file}`);
 await cp('CNAME', `${output}/CNAME`);
 await writeFile(`${output}/.nojekyll`, '');
 const pages = [...site.posts];
-for (const [file, url] of Object.entries({'index.html':'/', 'about.md':'/about/', 'products.html':'/products/', 'blog/index.html':'/blog/', 'research/index.html':'/research/', '404.md':'/404.html', 'robots.txt':'/robots.txt', 'llms.txt':'/llms.txt'})) {
+for (const [file, url] of Object.entries({'index.html':'/', 'about.md':'/about/', 'products.html':'/products/', 'blog/index.html':'/blog/', 'research/index.html':'/research/', '404.md':'/404.html', 'robots.txt':'/robots.txt', 'llms.txt':'/llms.txt', 'blog/rss.html':'/blog/rss/', 'rss.html':'/rss/', 'blog/robots.txt':'/blog/robots.txt'})) {
   const page = await source(file);
   pages.push({...page, url:page.permalink || url});
 }

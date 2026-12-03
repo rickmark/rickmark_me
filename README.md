@@ -31,8 +31,13 @@ without Google Analytics, run `npm run build:dev` and serve `_site` with a stati
 Posts retain `/blog/<slug>/` URLs. Imported articles set `render_with_liquid: false`
 so code samples remain literal. Templates use the familiar Liquid include syntax;
 Liquid is rendered by JavaScript, not Jekyll. To add a standalone page, register its
-source and URL in the build script's page list. Assets are copied only from `assets/`;
+source and URL in the build script's page list. Assets are copied from `assets/` and the two root favicon files;
 source files, dependencies, scratch files and design documents are not published.
+
+The RSS 2.0 feed is available at `/blog/rss/` and `/rss/` (with slashless URLs
+redirecting to these paths). The Atom feed remains at `/blog/feed.xml`.
+Both `/robots.txt` and `/blog/robots.txt` permit crawling. The favicon is
+available at `/favicon.ico` and the legacy alias `/facicon.ico`.
 
 ## SEO, AI discovery and legacy URLs
 

@@ -9,6 +9,8 @@
   <link rel="sitemap" type="application/xml" href="{{ '/sitemap.xml' | absolute_url }}">
   <link rel="describedby" type="text/plain" href="{{ '/llms.txt' | absolute_url }}">
   {% include structured-data.html %}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} RSS" href="{{ "/blog/rss/" | absolute_url }}">
+  <link rel="icon" type="image/x-icon" href="{{ "/favicon.ico" | relative_url }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +46,7 @@
     {% include footer-directory.html %}
     <div class="wide footer-row footer-bottom">
       <span class="footer-brand">{% include mark.html %}© {{ site.time | date: '%Y' }} {{ site.author.name }}</span>
+      <a href="{{ "/blog/rss/" | relative_url }}">RSS</a>
       <a class="footer-top" href="#top">Back to top ↑</a>
     </div>
   </footer>

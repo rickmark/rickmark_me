@@ -98,3 +98,16 @@ for (const file of ['Gemfile', 'package.json', 'site.yml', 'scripts/build.mjs', 
   await assert.rejects(access(`_site/${file}`), `Build source exposed: ${file}`);
 }
 console.log(`Validated ${urls.length} pages, ${Object.keys(redirects).length} redirects, SEO, feed, analytics, images, code samples and legacy anchors.`);
+
+for (const pathname of ['/blog/rss/', '/rss/']) {
+  const rss = (await xml(pathname)).rss.channel;
+  assert.equal(rss.item.length, feed.feed.entry.length);
+  for (const item of rss.item) {
+    assert(urls.includes(item.link), `Invalid RSS URL: ${item.link}`);
+    assert(Number.isFinite(Date.parse(item.pubDate)), `Invalid RSS date: ${item.pubDate}`);
+    assert(item['content:encoded'], `Missing RSS content: ${item.link}`);
+  }
+  assert(!urls.includes(`${site.url}${pathname}`));
+}
+assert((await read('/blog/robots.txt')).includes(`Sitemap: ${site.url}/sitemap.xml`));
+for (const pathname of ['/favicon.ico', '/facicon.ico']) await access(filename(pathname));
