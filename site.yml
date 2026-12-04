@@ -7,7 +7,7 @@ lang: en_US
 
 # GA4 measurement ID (G-XXXXXXXXXX). Tracking loads in production builds (npm run build).
 # Stream: rickmark.me | https://rickmark.me | ID: 16184468081
-google_analytics: "G-DFGK7V9LQS"
+google_analytics: "G-7K3BL55GD5"
 
 timezone: UTC
 
