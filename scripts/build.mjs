@@ -169,7 +169,7 @@ function seo(page) {
     node.mainEntity = {'@id': person['@id']};
   } else if (page.url === '/blog/' || page.url === '/research/') {
     node['@type'] = 'CollectionPage';
-    node.mainEntity = itemList(page.url === '/research/' ? site.posts.filter(p => p.tags.includes(draftTag)) : site.posts);
+    node.mainEntity = itemList(page.url === '/research/' ? site.posts.filter(p => p.tags.includes(draftTag) || p.tags.includes('research archive')) : site.posts);
   } else if (page.url === '/') {
     node.about = {'@id': person['@id']};
   }

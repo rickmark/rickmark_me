@@ -22,6 +22,7 @@ for (const url of baseline.urls) assert(urls.includes(url), `Lost canonical URL:
 const guide = await read('/llms.txt');
 const llmsFull = await read('/llms-full.txt');
 assert(!guide.includes('{{') && !guide.includes('{%'), 'Unrendered AI guide');
+const articleUrls = [];
 for (const url of urls) {
   const parsed = new URL(url);
   assert.equal(parsed.origin, site.url);
@@ -52,8 +53,10 @@ for (const url of urls) {
   }
   assert.equal($('script[src*="googletagmanager.com/gtag/js"]').length, 1, `Analytics: ${url}`);
   assert(content.includes(`gtag('config', '${site.google_analytics}')`));
-  if (pathname.startsWith('/blog/') && pathname !== '/blog/') {
-    const article = schemas.find(s => ['BlogPosting', 'ScholarlyArticle'].includes(s['@type']));
+  const article = schemas.find(s => ['BlogPosting', 'ScholarlyArticle'].includes(s['@type']));
+  if (article) {
+    articleUrls.push(url);
+    assert(llmsFull.includes(`URL: ${url}`), `Missing article from llms-full.txt: ${url}`);
     assert(article, url);
     assert(article.datePublished && article.author?.['@id'], `Incomplete article schema: ${url}`);
     if ($('.post-meta .tag').map((_,el) => $(el).text()).get().includes('working draft')) assert.equal(article['@type'], 'ScholarlyArticle', url);
@@ -68,7 +71,7 @@ for (const url of urls) {
 assert(load(await read('/404.html'))('meta[name="robots"]').attr('content').includes('noindex'));
 assert((await read('/robots.txt')).includes(`Sitemap: ${site.url}/sitemap.xml`));
 const feed = await xml('/blog/feed.xml');
-assert.equal(feed.feed.entry.length, Math.min(100, urls.filter(url => new URL(url).pathname.startsWith('/blog/') && new URL(url).pathname !== '/blog/').length));
+assert.equal(feed.feed.entry.length, Math.min(100, articleUrls.length));
 for (const entry of feed.feed.entry) assert(urls.includes(entry.id), `Invalid feed URL: ${entry.id}`);
 const redirects = JSON.parse(await read('/redirects.json'));
 for (const [from,to] of Object.entries(baseline.redirects)) assert.equal(redirects[from], to, `Lost redirect: ${from}`);

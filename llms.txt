@@ -20,6 +20,11 @@ Research is dated and may describe historical platform behavior. Articles tagged
 - [Open-source projects]({{ '/#projects' | absolute_url }}): Project and organization directory.
 - [About "WIP"]({{ '/blog/about-wip/' | absolute_url }}): What the working-draft label means.
 
+## ECC research archive
+
+- [ECC curve research: papers and archive]({{ '/research/ecc-curve-research/' | absolute_url }}): Reading guide to SEC 2 Koblitz and secp256k1 research, paper downloads, computational notes and transcripts. Preserve the distinction between Claude-generated assurance materials, the researcher's objections and later revisions. The researcher reports that repeated bioweapon-related refusals stalled completion of the proof; this is not a completed or independently verified proof.
+- [Source repository](https://github.com/rickmark/ecc-curve-research): Redacted archive with authorship evidence, coverage limitations and file hashes.
+
 ## Research papers
 {% for post in site.posts %}{% if post.tags contains 'working draft' %}
 - [{{ post.title | strip_html | replace: '[', '\[' | replace: ']', '\]' }}]({{ post.url | absolute_url }}): {{ post.date | date: '%Y-%m-%d' }}. {{ post.description | strip_newlines }}{% endif %}{% endfor %}

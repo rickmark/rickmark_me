@@ -49,6 +49,10 @@ orgs:
     note: LuminX's software, from Garage to Lumière Archive
 
 projects:
+  - name: ecc-curve-research
+    url: https://github.com/rickmark/ecc-curve-research
+    note: SEC 2 Koblitz papers, computational notes and the Claude research archive
+    group: Cryptography research
   - name: apple-knowledge
     url: https://github.com/hack-different/apple-knowledge
     note: Machine-readable facts about Apple hardware and software
