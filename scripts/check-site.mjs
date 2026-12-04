@@ -51,8 +51,12 @@ for (const url of urls) {
     assert(alt || decorative, `Image without alt text: ${url} ${$(image).attr('src')}`);
     if ($(image).attr('src')?.startsWith('/')) assert($(image).attr('width') && $(image).attr('height'), `Image without dimensions: ${url} ${$(image).attr('src')}`);
   }
-  assert.equal($('script[src*="googletagmanager.com/gtag/js"]').length, 1, `Analytics: ${url}`);
-  assert(content.includes(`gtag('config', '${site.google_analytics}')`));
+  const tagScripts = $('head script').filter((_, el) => $(el).text().includes("event:'gtm.js'"));
+  assert.equal(tagScripts.length, 1, `Tag Manager bootstrap: ${url}`);
+  assert(tagScripts.text().includes(`'${site.google_tag_manager}'`), `Tag Manager ID: ${url}`);
+  assert.equal($('script[src*="googletagmanager.com"]').length, 0, `Duplicate loader: ${url}`);
+  const fallback = load(content, { scriptingEnabled: false });
+  assert.equal(fallback('body > noscript iframe').attr('src'), `https://www.googletagmanager.com/ns.html?id=${site.google_tag_manager}`);
   const article = schemas.find(s => ['BlogPosting', 'ScholarlyArticle'].includes(s['@type']));
   if (article) {
     articleUrls.push(url);

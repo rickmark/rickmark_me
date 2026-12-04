@@ -21,7 +21,7 @@ without Google Analytics, run `npm run build:dev` and serve `_site` with a stati
 
 ## Content and templates
 
-- `site.yml`: site URL, author, profiles and GA4 measurement ID.
+- `site.yml`: site URL, author, profiles and Google Tag Manager container ID.
 - `_posts/YYYY-MM-DD-slug.md`: articles with YAML front matter (`title`, `date`,
   `description`, optional `tags`, `image`, `last_modified_at`, `redirect_from`).
 - `_includes` and `_layouts`: Liquid components and page layouts.
