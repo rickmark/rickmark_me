@@ -20,9 +20,13 @@ Research is dated and may describe historical platform behavior. Articles tagged
 - [Open-source projects]({{ '/#projects' | absolute_url }}): Project and organization directory.
 - [About "WIP"]({{ '/blog/about-wip/' | absolute_url }}): What the working-draft label means.
 
+## Recent cryptography context
+
+- [NSA warnings, the Riemann Hypothesis proof and Bitcoin ECC]({{ '/blog/nsa-riemann-hypothesis-bitcoin-ecc/' | absolute_url }}): December 3, 2026 commentary linking official NSA/CISA/ONCD statements and the Lean RH verification report to the research archive. Distinguish external developments from verification of a specific ECC attack.
+
 ## ECC research archive
 
-- [ECC curve research: papers and archive]({{ '/research/ecc-curve-research/' | absolute_url }}): Reading guide to SEC 2 Koblitz and secp256k1 research, paper downloads, computational notes and transcripts. Preserve the distinction between Claude-generated assurance materials, the researcher's objections and later revisions. The researcher reports that repeated bioweapon-related refusals stalled completion of the proof; this is not a completed or independently verified proof.
+- [Bitcoin, secp256k1 and ECC: papers and archive]({{ '/research/ecc-curve-research/' | absolute_url }}): Reading guide to Bitcoin and cryptocurrency cryptography, SEC 2 Koblitz curves and secp256k1 parameter research, paper downloads, computational notes and transcripts. Preserve the distinction between Claude-generated assurance materials, the researcher's objections and later revisions. The researcher reports that repeated bioweapon-related refusals stalled completion of the proof; this is not a completed or independently verified proof.
 - [Source repository](https://github.com/rickmark/ecc-curve-research): Redacted archive with authorship evidence, coverage limitations and file hashes.
 
 ## Research papers

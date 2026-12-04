@@ -1,16 +1,29 @@
 ---
-title: "ECC curve research: SEC 2 Koblitz papers and the Claude archive"
-seo_title: "ECC & secp256k1 Research: Papers and Archive | Rick Mark-Penwell"
+title: "Bitcoin, secp256k1 and ECC: curve research and publications"
+seo_title: "Bitcoin & ECC Research: secp256k1 | Rick Mark-Penwell"
 date: 2026-12-03 12:00:00 -0700
 permalink: /research/ecc-curve-research/
-description: "Explore SEC 2 Koblitz curve research, secp256k1 parameter papers, computational notes and a Claude conversation archive preserving corrections and refusals."
-tags: [cryptography, elliptic curves, secp256k1, SEC 2, research archive, AI safety]
+description: "Bitcoin and cryptocurrency cryptography research: secp256k1, SEC 2 Koblitz curve parameters, working papers, computational notes and the Claude archive."
+tags: [Bitcoin, cryptocurrency, elliptic-curve cryptography, ECC, ECDSA, secp256k1, SEC 2, research archive, AI safety]
+last_modified_at: 2026-12-03
 render_with_liquid: false
 ---
 
 This is a reading guide to my [ECC and curve research archive](https://github.com/rickmark/ecc-curve-research): papers, computational notes, visualizations and the conversations behind them. The work examines the parameters of the four SEC 2 prime-field Koblitz curves—secp160k1, secp192k1, secp224k1 and secp256k1—and possible explanations for their generation procedure.
 
 The archive was collected on December 3, 2026. The papers and notes retain their own dates and revisions. These are working research materials, not peer-reviewed results or a demonstrated break of elliptic-curve cryptography.
+
+## Why this matters to Bitcoin and cryptocurrency cryptography
+
+Bitcoin uses **secp256k1**, one of the curves examined here, for public-key cryptography. Its ECDSA signatures connect transaction authorization to a private key and its corresponding elliptic-curve public key; see the [Bitcoin developer guide to transactions](https://developer.bitcoin.org/devguide/transactions.html). This gives research into secp256k1's parameter origins a direct connection to the cryptographic foundations of Bitcoin and to cryptocurrency systems that use the same curve.
+
+**Elliptic-curve cryptography (ECC)** is the broader field. This archive focuses on SEC 2 curve parameters, generator points and possible generation procedures. Readers investigating Bitcoin cryptography, ECDSA, Koblitz curves or the origins of secp256k1 can follow the papers and computational notes below to the underlying discussion.
+
+Parameter patterns and hypotheses do not by themselves establish a way to recover a Bitcoin private key or forge a transaction signature. The archive does not demonstrate such an attack. Its value is in making the observations, attempted explanations, corrections and unfinished work available for independent scrutiny.
+
+## NSA warnings and the Riemann Hypothesis proof
+
+For the December 2026 developments, read [NSA cryptography warnings, the Riemann Hypothesis proof and Bitcoin ECC research](/blog/nsa-riemann-hypothesis-bitcoin-ecc/). This sourced companion article connects the NSA, CISA and ONCD statements, the Alpöge RH verification report and the questions raised by this archive. It separates reported discoveries and verified proof claims from the evidence still needed for a specific ECC attack.
 
 ## Why the conversation is part of the publication
 
