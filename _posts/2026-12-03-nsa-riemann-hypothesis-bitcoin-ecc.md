@@ -34,6 +34,16 @@ The reading that preceded it was an inference from the advisory's own inventory.
 
 The connection to this research is therefore by family, not identity: the advisory's exclusion of "elliptic curves other than P-384 or P-521" would also cover secp256k1, and a weakness in 256-bit prime-field ECC is the context in which this archive's parameter questions matter—but nothing published names the Koblitz curves, states a mechanism, or shows a practical attack. The evidence standard in the sections below applies here too: a specified map, its inputs and assumptions, a reproducible step, and a runtime accounting.
 
+### "Verifiably random" verifies less than it sounds
+
+It is worth being precise about what the P-256 family's "verifiably random" generation actually guarantees, because the answer bears directly on how much comfort the r1 curves should give. Two gaps turn the procedure into an audit trail rather than a guarantee that the curve was not chosen.
+
+First, the procedure pins the coefficient **b** to an output of a hash—`b` must satisfy `r · b² ≡ a³ (mod p)` where `r` comes from `SHA-1(SEED)`—but it says nothing about where the seed came from. A designer who knew a class of weak curves could grind seeds, trying one 160-bit SEED after another, each producing a fresh SHA-1 output and hence a fresh `b`, until the derived curve landed in that class, and then publish the winning seed as an innocent "nothing-up-my-sleeve" constant. The hash makes `b` *checkable* against the seed; it does not make the seed *trustworthy*, and an unexplained 160-bit seed with no stated derivation is exactly what such a search produces. This is the standard rigidity critique of the NIST curves (Bernstein and Lange, [SafeCurves](https://safecurves.cr.yp.to/rigid.html)).
+
+Second, the seed pins **only `b`**. The base point **G** is outside the procedure entirely—selected at will, with no published derivation from the seed or from anything else. So even taking the seed at face value, the "verifiable" story covers the curve coefficient and then stops; the generator, the very object this archive reconstructs for the k1 curves, is left undocumented on the r1 curves too. (In a prime-order group the choice of `G` is not itself a discrete-log trapdoor—a point this archive makes directly—so this is a provenance gap, not a demonstrated break.)
+
+Put together, an output of a hash whose input is unjustified, plus a generator chosen freely, leaves "verifiably random" verifying very little: it demonstrates that `b` follows from a seed, not that the seed, or the generator, was honest. That is the same question this archive raises for the k1 curves—what chose these exact values—arriving on the family that was supposed to already have an answer.
+
 ## The Riemann Hypothesis proof and independent verification
 
 The Lean FRO and Mathlib Initiative's November 21 statement reports verification of Levent Alpöge's Riemann Hypothesis proof, released November 20. The report describes checking the theorem statement, compiling the library, matching the proved statement against Mathlib and checking the exported proof with independent checkers. [Read the Lean verification statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/).
