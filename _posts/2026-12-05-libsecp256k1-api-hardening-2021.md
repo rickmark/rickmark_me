@@ -10,6 +10,7 @@ tags:
   - cryptography
   - key security
 render_with_liquid: false
+curve_figure: true
 ---
 In March 2021 I was a Security Architect at Coinbase, working on wallet and key security: how the keys that protect customer funds are held and handled in code. That meant spending a lot of time with [libsecp256k1](https://github.com/bitcoin-core/secp256k1), the elliptic-curve library that Bitcoin Core uses for secp256k1 signatures and keys. Out of that work I opened two pull requests and four issues proposing changes to the library's API. None of the pull requests were merged, and all of the issues are closed. They were proposals, and this is a record of what I proposed and why.
 

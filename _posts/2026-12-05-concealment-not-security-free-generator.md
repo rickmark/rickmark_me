@@ -7,6 +7,7 @@ tags:
   - working draft
   - cryptography
 render_with_liquid: false
+curve_figure: true
 ---
 *Working draft.* See [About 'WIP'](/blog/about-wip/).
 

@@ -7,6 +7,7 @@ import MarkdownIt from 'markdown-it';
 import anchor from 'markdown-it-anchor';
 import hljs from 'highlight.js';
 import { LANGUAGES, ENGLISH } from '../workers/site/languages.js';
+import { heroFigure, thumbnails } from './curves.mjs';
 
 const output = '_site';
 const site = parse(await readFile('site.yml', 'utf8'));
@@ -78,6 +79,7 @@ site.data = {};
 for (const file of await readdir('_data')) {
   if (file.endsWith('.yml')) site.data[path.basename(file, '.yml')] = parse(await readFile(`_data/${file}`, 'utf8'));
 }
+site.curves = { hero: heroFigure(), thumbs: thumbnails() };
 async function source(file) {
   const text = await readFile(file, 'utf8');
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
@@ -256,6 +258,18 @@ for (const page of pages) {
 }
 for (const [from,to] of Object.entries(redirects)) {
   await emit(from, `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Redirecting</title><link rel="canonical" href="${escape(to)}"><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0; url=${escape(to)}"></head><body><p>This page moved to <a href="${escape(to)}">${escape(to)}</a>.</p></body></html>`);
+}
+// Interactive figures from the ECC research archive: vendored unchanged, served as
+// standalone pages with a bar linking back to the site (see _data/interactives.yml).
+for (const item of site.data.interactives.items) {
+  const url = `/research/interactives/${item.slug}/`;
+  const bar = `<nav style="position:sticky;top:0;z-index:1000;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:8px 16px;background:#1b1c1e;color:#ecebe6;font:500 14px/20px 'IBM Plex Sans',system-ui,sans-serif;border-bottom:2px solid #f0a53a"><a href="/research/#interactives" style="color:#f0a53a;text-decoration:none">← rickmark.me research</a><a href="/research/ecc-curve-research/" style="color:#ecebe6;text-decoration:none">ECC reading guide</a><a href="${escape(`${site.data.interactives.source}/${encodeURIComponent(item.source_file)}`.replace('/tree/', '/blob/'))}" rel="noopener" style="color:#9b9ea4;text-decoration:none">Source on GitHub ↗</a></nav>`;
+  let html = await readFile(`research/interactives/${item.slug}.html`, 'utf8');
+  if (!html.includes('<body>')) throw new Error(`Interactive without <body>: ${item.slug}`);
+  // Relative links point into the archive's artifacts folder; send them to GitHub.
+  html = html.replace(/href="(?![a-z]+:|[#/])([^"]+)"/g, (_, rel) => `href="${site.data.interactives.source.replace('/tree/', '/blob/')}/${rel}"`);
+  html = html.replace('</head>', `<link rel="canonical" href="${escape(absolute(url))}">\n<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">\n</head>`).replace('<body>', `<body>\n${bar}`);
+  await emit(url, html);
 }
 await emit('/redirects.json', JSON.stringify(redirects, null, 2));
 const indexable = pages.filter(p => p.sitemap !== false && !p.redirect_to);

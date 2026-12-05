@@ -7,6 +7,8 @@ description: "Bitcoin and cryptocurrency cryptography research: secp256k1, SEC 2
 tags: [Bitcoin, cryptocurrency, elliptic-curve cryptography, ECC, ECDSA, secp256k1, SEC 2, research archive, AI safety]
 last_modified_at: 2026-12-03
 render_with_liquid: false
+curve_figure: true
+interactives: all
 ---
 
 This is a reading guide to my [ECC and curve research archive](https://github.com/rickmark/ecc-curve-research): papers, computational notes, visualizations and the conversations behind them. The work examines the parameters of the four SEC 2 prime-field Koblitz curves—secp160k1, secp192k1, secp224k1 and secp256k1—and possible explanations for their generation procedure.
@@ -20,6 +22,17 @@ Bitcoin uses **secp256k1**, one of the curves examined here, for public-key cryp
 **Elliptic-curve cryptography (ECC)** is the broader field. This archive focuses on SEC 2 curve parameters, generator points and possible generation procedures. Readers investigating Bitcoin cryptography, ECDSA, Koblitz curves or the origins of secp256k1 can follow the papers and computational notes below to the underlying discussion.
 
 Parameter patterns and hypotheses do not by themselves establish a way to recover a Bitcoin private key or forge a transaction signature. The archive does not demonstrate such an attack. Its value is in making the observations, attempted explanations, corrections and unfinished work available for independent scrutiny.
+
+## Interactive figures
+
+The archive's visualizations run here in the browser; the band at the top of this page links all six. The first is the curve itself: secp256k1's equation y² = x³ + 7 as a torus over the complex numbers and as the point clouds it becomes over small prime fields. Drag a plot to rotate it.
+
+<figure class="interactive-embed">
+<iframe src="/research/interactives/shapes-of-secp256k1/" title="Interactive: Shapes of y² = x³ + 7" loading="lazy"></iframe>
+<figcaption>Shapes of y² = x³ + 7. <a href="/research/interactives/shapes-of-secp256k1/">Open full screen</a>. Some figures load Plotly from a public CDN.</figcaption>
+</figure>
+
+The [polynomial collapse](/research/interactives/polynomial-collapse/) renders each Koblitz half-generator constant, and the shared constant B, as a polynomial ∏(1 + (pᵢ − 1)·x) that equals 1 at x = 0 and its exact prime factorization at x = 1. [Three ways a key falls](/research/interactives/three-ways-a-key-falls/) recovers a real key on a prime-order, a smooth-order and an anomalous curve, which is why the order n matters more than the generator. The [supersingular escape](/research/interactives/supersingular-escape/), [clean tori](/research/interactives/clean-tori-chaotic-curve/) and [two curves, one key](/research/interactives/two-curves-one-key/) figures show the small-field group structure behind those arguments.
 
 ## NSA warnings and the Riemann Hypothesis proof
 
@@ -60,7 +73,7 @@ The [nested cyclic structure draft](https://github.com/rickmark/ecc-curve-resear
 - [Main ECC conversation](https://github.com/rickmark/ecc-curve-research/blob/main/transcripts/ecc-private-key-recovery.txt): the captured research discussion, including corrections and objections.
 - [Hexadecimal and IEEE-float follow-up](https://github.com/rickmark/ecc-curve-research/blob/main/transcripts/hex-values-ieee-floats.txt): follow-up interpretations and checks.
 - [Publication thread](https://github.com/rickmark/ecc-curve-research/blob/main/transcripts/koblitz-publication.txt): the captured publication conversation.
-- [Interactive visualization exports](https://github.com/rickmark/ecc-curve-research/tree/main/artifacts): curve shapes, tori and related explorations. Download the HTML files to use their controls; some depend on public CDNs.
+- [Interactive figures](#interactive-figures): curve shapes, tori, the polynomial collapse and related explorations, now running on this site. The [original HTML exports](https://github.com/rickmark/ecc-curve-research/tree/main/artifacts) stay in the archive.
 - [Static screenshots and provenance](https://github.com/rickmark/ecc-curve-research/blob/main/screenshots/README.md): views of the artifacts and rendered PDF pages.
 - [RH and cryptography comparison](https://github.com/rickmark/ecc-curve-research/blob/main/context/rh-and-cryptography-comparison.md): a later sourced discussion of assurance claims and the evidence needed for an ECC attack.
 

@@ -6,6 +6,7 @@ description: "Connect the December 2026 NSA cryptography warning and Riemann Hyp
 tags: [Bitcoin, cryptocurrency, ECC, secp256k1, P-256, NSA, CISA, Riemann Hypothesis, post-quantum cryptography, AI-assisted mathematics, research commentary]
 last_modified_at: 2026-12-05
 render_with_liquid: false
+curve_figure: true
 ---
 
 The December 2026 cryptography warnings and the recent Riemann Hypothesis (RH) proof put AI-assisted mathematics, cryptographic assurance and independent verification in the same conversation. For readers following those developments, my [Bitcoin, secp256k1 and ECC research archive](/research/ecc-curve-research/) makes a related investigation available: SEC 2 Koblitz parameter papers, computational notes and the exchanges in which I challenged Claude's conclusions.

@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Supersingular Escape</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+:root{--bg:#f4f5f9;--surface:#fff;--fg:#191b26;--muted:#5a5f73;--line:#dce0ea;--accent:#3538b8;--warm:#c7791a;--danger:#c43c5a;--soft:#e9eafb;
+--fd:"Space Grotesk",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif;--fm:"JetBrains Mono",monospace;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1017;--surface:#191b25;--fg:#e8e9f2;--muted:#9aa0b6;--line:#2a2d3d;--accent:#8f92ff;--warm:#f0a657;--danger:#ff7593;--soft:#242749;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1017;--surface:#191b25;--fg:#e8e9f2;--muted:#9aa0b6;--line:#2a2d3d;--accent:#8f92ff;--warm:#f0a657;--danger:#ff7593;--soft:#242749;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--fb);line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-block:26px 46px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+h1{font-family:var(--fd);font-weight:700;font-size:clamp(1.5rem,3.2vw,2.1rem);margin:0;letter-spacing:-.01em}
+.lede{color:var(--muted);max-width:72ch;margin:0}
+.mono{font-family:var(--fm)}
+.row{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+@media (max-width:760px){.row{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel h2{font-family:var(--fd);font-size:1rem;margin:0}
+.panel .sub{color:var(--muted);font-size:.85rem;margin:0}
+.plot{width:100%;aspect-ratio:1/1;min-width:0}
+.arrow{text-align:center;color:var(--warm);font-family:var(--fd);font-weight:700;font-size:.9rem}
+.arrow .big{font-size:1.6rem}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=range]{accent-color:var(--accent)}
+.note{font-size:.9rem;color:var(--muted);border-left:2px solid var(--line);padding-left:12px;max-width:74ch}
+.tag{font-family:var(--fm);font-size:.7rem;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--danger) 20%,transparent);color:var(--danger)}
+.ok{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.84rem;margin:0}
+dt{color:var(--muted)} dd{margin:0;font-family:var(--fm)}
+</style>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:7px">
+<h1>Supersingular escape <span class="tag">weak curve</span></h1>
+<p class="lede">A supersingular curve — y² = x³ + 1 over F₁₉₇ (197 ≡ 2 mod 3) — has order exactly p+1 = 198 and a tiny <em>embedding degree</em>. That lets a pairing carry its points off the curve and into a finite field, where the discrete log is trivial. This is the MOV attack, and it's why supersingular curves are not used.</p>
+</header>
+<div class="row">
+  <div class="panel"><h2>Torus A — the curve E(F₁₉₇)</h2><p class="sub">198 points; the order-11 subgroup winds, the full point set scatters. Coordinates look chaotic — the discrete log here <em>looks</em> hard.</p><div class="plot" id="pA"></div></div>
+  <div class="arrow"><div class="big">→</div><div>pairing<br>e(P,·)</div><div style="font-size:.72rem;color:var(--muted);margin-top:4px">into F₁₉₇²*</div></div>
+  <div class="panel"><h2>Torus B — μ₁₁ ⊂ F₁₉₇²*</h2><p class="sub">The pairing sends k·G to ζᵏ — the 11th roots of unity, evenly spaced. The discrete log is now just reading the exponent off the circle. Solved.</p><div class="plot" id="pB"></div></div>
+</div>
+<div class="ctl"><label>step k <output id="ko">1</output></label><input id="k" type="range" min="1" max="11" value="1"><button id="play" style="font:inherit;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer">Play</button></div>
+<div class="panel" style="gap:10px">
+<dl><dt>#E</dt><dd>198 = 2 · 3² · 11 (p+1, trace 0)</dd><dt>embedding degree</dt><dd>k = 2 → MOV lands in F₁₉₇² = F₃₈₈₀₉</dd><dt>DLP on curve</dt><dd>maps to DLP in μ₁₁ (trivial)</dd></dl>
+<p class="note"><strong>The honest part of the map.</strong> The bridge is a <em>pairing into a finite field's multiplicative group</em> (the circle of roots of unity on the right) — not a non-isogenous elliptic curve. Non-isogenous curves have no group map between them at all. The finite-field unit group is the "other torus," and reaching it is what breaks a supersingular curve.</p>
+<p class="note ok-note"><span class="tag ok">secp256k1</span> is <strong>ordinary, not supersingular</strong>: its trace is nonzero and its embedding degree is astronomically large (no k ≤ 10,000). There is no low-degree pairing off it, so this escape route doesn't exist for it. The weakness shown here is a property of supersingular curves — a class secp256k1 is deliberately not in.</p>
+</div>
+</div>
+<script>
+const D={"p":197,"r":11,"allpts":[[0,1],[0,196],[2,3],[2,194],[3,15],[3,182],[4,38],[4,159],[10,4],[10,193],[11,97],[11,100],[16,74],[16,123],[20,11],[20,186],[25,76],[25,121],[27,56],[27,141],[35,18],[35,179],[37,5],[37,192],[38,86],[38,111],[39,90],[39,107],[40,31],[40,166],[41,13],[41,184],[44,9],[44,188],[45,30],[45,167],[46,77],[46,120],[48,43],[48,154],[49,89],[49,108],[52,98],[52,99],[53,52],[53,145],[54,72],[54,125],[56,22],[56,175],[58,87],[58,110],[62,64],[62,133],[63,45],[63,152],[64,23],[64,174],[67,39],[67,158],[70,40],[70,157],[71,95],[71,102],[74,28],[74,169],[76,88],[76,109],[77,26],[77,171],[79,46],[79,151],[81,85],[81,112],[82,44],[82,153],[89,33],[89,164],[90,62],[90,135],[91,21],[91,176],[93,91],[93,106],[94,69],[94,128],[96,73],[96,124],[100,63],[100,134],[105,60],[105,137],[113,55],[113,142],[114,41],[114,156],[115,6],[115,191],[117,2],[117,195],[118,29],[118,168],[119,66],[119,131],[120,36],[120,161],[121,27],[121,170],[122,10],[122,187],[123,20],[123,177],[124,16],[124,181],[126,32],[126,165],[127,61],[127,136],[128,65],[128,132],[129,93],[129,104],[132,83],[132,114],[133,8],[133,189],[134,12],[134,185],[135,35],[135,162],[136,84],[136,113],[138,68],[138,129],[139,71],[139,126],[141,75],[141,122],[143,48],[143,149],[145,53],[145,144],[147,80],[147,117],[148,54],[148,143],[155,24],[155,173],[157,82],[157,115],[159,17],[159,180],[160,78],[160,119],[161,25],[161,172],[163,57],[163,140],[165,59],[165,138],[166,96],[166,101],[167,37],[167,160],[168,51],[168,146],[171,67],[171,130],[172,50],[172,147],[173,19],[173,178],[175,42],[175,155],[176,14],[176,183],[178,49],[178,148],[181,47],[181,150],[182,70],[182,127],[183,58],[183,139],[184,94],[184,103],[186,7],[186,190],[188,81],[188,116],[193,79],[193,118],[194,34],[194,163],[195,92],[195,105],[196,0]],"orbit":[[135,35],[171,130],[3,182],[168,51],[48,43],[48,154],[168,146],[3,15],[171,67],[135,162],null],"roots":[[1.0,0.0],[0.84125,0.54064],[0.41542,0.90963],[-0.14231,0.98982],[-0.65486,0.75575],[-0.95949,0.28173],[-0.95949,-0.28173],[-0.65486,-0.75575],[-0.14231,-0.98982],[0.41542,-0.90963],[0.84125,-0.54064]]};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id);
+const cfg={displaylogo:false,responsive:true,displayModeBar:false};
+function layA(){const fg=css('--fg'),line=css('--line'),mut=css('--muted');return{paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',margin:{l:30,r:10,t:10,b:30},font:{color:mut,size:10},showlegend:false,xaxis:{range:[-8,205],gridcolor:line,zeroline:false,title:'x'},yaxis:{range:[-8,205],gridcolor:line,zeroline:false,title:'y',scaleanchor:'x'}};}
+function drawA(k){
+  const acc=css('--accent'),warm=css('--warm'),mut=css('--muted');
+  const all=D.allpts, orb=D.orbit.filter(o=>o);
+  const t=[{x:all.map(p=>p[0]),y:all.map(p=>p[1]),mode:'markers',type:'scatter',marker:{size:4,color:mut,opacity:.45},hoverinfo:'skip'},
+    {x:orb.map(p=>p[0]),y:orb.map(p=>p[1]),mode:'markers',type:'scatter',marker:{size:8,color:acc},hoverinfo:'skip'}];
+  const pt=D.orbit[(k-1)%D.r];
+  if(pt) t.push({x:[pt[0]],y:[pt[1]],mode:'markers+text',type:'scatter',text:['k·G'],textposition:'top center',textfont:{color:css('--fg')},marker:{size:13,color:warm,line:{color:css('--fg'),width:1}},hoverinfo:'skip'});
+  Plotly.react('pA',t,layA(),cfg);
+}
+function layB(){const line=css('--line');return{paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',margin:{l:10,r:10,t:10,b:10},font:{color:css('--muted'),size:10},showlegend:false,xaxis:{range:[-1.3,1.3],visible:false},yaxis:{range:[-1.3,1.3],visible:false,scaleanchor:'x'}};}
+function drawB(k){
+  const acc=css('--accent'),warm=css('--warm'),line=css('--line');
+  const R=D.roots;
+  const cx=[],cy=[];for(let i=0;i<=60;i++){cx.push(Math.cos(2*Math.PI*i/60));cy.push(Math.sin(2*Math.PI*i/60));}
+  const t=[{x:cx,y:cy,mode:'lines',type:'scatter',line:{color:line,width:2},hoverinfo:'skip'},
+    {x:R.map(p=>p[0]),y:R.map(p=>p[1]),mode:'markers',type:'scatter',marker:{size:9,color:acc},hoverinfo:'skip'}];
+  const idx=(k-1)%D.r, z=R[idx];
+  t.push({x:[0,z[0]],y:[0,z[1]],mode:'lines',type:'scatter',line:{color:warm,width:2,dash:'dot'},hoverinfo:'skip'});
+  t.push({x:[z[0]],y:[z[1]],mode:'markers+text',type:'scatter',text:['ζ^'+idx],textposition:'top center',textfont:{color:css('--fg')},marker:{size:13,color:warm,line:{color:css('--fg'),width:1}},hoverinfo:'skip'});
+  Plotly.react('pB',t,layB(),cfg);
+}
+let playing=null;
+function render(){const k=+$('k').value;$('ko').textContent=k;drawA(k);drawB(k);}
+$('k').addEventListener('input',render);
+$('play').onclick=()=>{ if(playing){clearInterval(playing);playing=null;$('play').textContent='Play';return;} $('play').textContent='Stop'; playing=setInterval(()=>{let k=+$('k').value%11+1;$('k').value=k;render();},700);};
+const redraw=()=>render();
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',redraw)}catch(e){}
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+window.addEventListener('resize',()=>{clearTimeout(window._t);window._t=setTimeout(render,150)});
+render();
+</script>
+</body></html>

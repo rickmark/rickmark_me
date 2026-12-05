@@ -1,0 +1,62 @@
+# Interactive figures from the ECC research archive (rickmark/ecc-curve-research,
+# artifacts/*.html). The HTML files are vendored unchanged in research/interactives/
+# and served at /research/interactives/<slug>/; the build adds a back-link bar.
+# `thumb` names the inline SVG preview drawn by scripts/curves.mjs.
+# `posts` lists the article URLs that show this figure in their "Interactive figures" strip.
+source: https://github.com/rickmark/ecc-curve-research/tree/main/artifacts
+items:
+  - slug: shapes-of-secp256k1
+    title: "Shapes of y² = x³ + 7"
+    kicker: Curve shape
+    summary: "The secp256k1 equation as a complex torus, as two sheets over ℂ, and as the point clouds it becomes mod small primes. Drag to rotate."
+    source_file: "Shapes of y² = x³ + 7.html"
+    posts:
+      - /blog/libsecp256k1-api-hardening-2021/
+      - /research/ecc-curve-research/
+      - /blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/
+      - /blog/nsa-riemann-hypothesis-bitcoin-ecc/
+      - /blog/concealment-not-security-free-generator/
+  - slug: polynomial-collapse
+    title: Polynomial collapse
+    kicker: Factorization
+    summary: "Each Koblitz half-generator constant as ∏(1 + (pᵢ − 1)·x): one at x = 0, its exact prime factorization at x = 1. All five overlaid, with a log-x view."
+    source_file: "Polynomial Collapse - Each Constant as a Product of Prime-Factor Terms.html"
+    posts:
+      - /research/ecc-curve-research/
+      - /blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/
+      - /blog/concealment-not-security-free-generator/
+  - slug: three-ways-a-key-falls
+    title: Three ways a key falls
+    kicker: Discrete log
+    summary: "One discrete-log problem on a prime-order, a smooth-order and an anomalous curve. Each panel recovers a real key live, so the shortcut is visible."
+    source_file: "Three Ways a Key Falls.html"
+    posts:
+      - /blog/libsecp256k1-api-hardening-2021/
+      - /research/ecc-curve-research/
+      - /blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/
+      - /blog/nsa-riemann-hypothesis-bitcoin-ecc/
+      - /blog/concealment-not-security-free-generator/
+  - slug: clean-tori-chaotic-curve
+    title: "Clean tori, chaotic curve"
+    kicker: Group structure
+    summary: "Two clean cyclic tori, orders 18 and 11, are the CRT factors of one chaotic-looking supersingular curve over F₁₉₇. Play it like an odometer."
+    source_file: "Clean Tori, Chaotic Curve.html"
+    posts:
+      - /research/ecc-curve-research/
+      - /blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/
+  - slug: supersingular-escape
+    title: Supersingular escape
+    kicker: Weak curve
+    summary: "A pairing carries points of y² = x³ + 1 over F₁₉₇ onto the 11th roots of unity, where the discrete log is read off a circle. The MOV attack, animated."
+    source_file: "Supersingular Escape.html"
+    posts:
+      - /research/ecc-curve-research/
+      - /blog/concealment-not-security-free-generator/
+  - slug: two-curves-one-key
+    title: "Two curves, one key"
+    kicker: Scalar multiplication
+    summary: "One private key k drives points on two unrelated curves over F₁₉₇ in lockstep. What the curves share is only the index."
+    source_file: "Two Curves, One Key.html"
+    posts:
+      - /research/ecc-curve-research/
+      - /blog/concealment-not-security-free-generator/

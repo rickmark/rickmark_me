@@ -1,0 +1,480 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Shapes of y² = x³ + 7</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+/* Layout: one column, tab bar of three views; each view = plot canvas + side panel of controls and facts that stacks under the plot on phones */
+:root{
+  --bg:#f5f6fa; --surface:#ffffff; --fg:#1b1d2a; --muted:#5c6178; --line:#dde0ea;
+  --accent:#3b3fbf; --accent-soft:#e6e7fb; --warm:#c96a12;
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11121a; --surface:#1a1c27; --fg:#e7e8f2; --muted:#9a9fb8; --line:#2c2f40;
+  --accent:#8f93ff; --accent-soft:#272a4a; --warm:#f0a35a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11121a; --surface:#1a1c27; --fg:#e7e8f2; --muted:#9a9fb8; --line:#2c2f40;
+  --accent:#8f93ff; --accent-soft:#272a4a; --warm:#f0a35a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:6px}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,3.2vw,2.3rem);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.lede{color:var(--muted);max-width:68ch;margin:0}
+.eq{font-family:var(--font-mono);color:var(--accent)}
+nav{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+nav a{font-family:var(--font-display);font-weight:500;text-decoration:none;color:var(--muted);
+  padding:10px 14px;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav a[aria-current="page"]{color:var(--fg);border-color:var(--accent)}
+nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.view{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+@media (max-width:860px){.view{grid-template-columns:minmax(0,1fr)}}
+.plot{background:var(--surface);border:1px solid var(--line);border-radius:10px;height:560px;min-width:0}
+@media (max-width:860px){.plot{height:440px}}
+.panel{display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel h2{font-family:var(--font-display);font-size:1.1rem;margin:0}
+.panel p{margin:0;color:var(--muted);font-size:.93rem}
+.ctl{display:flex;flex-direction:column;gap:6px}
+.ctl label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:flex;justify-content:space-between}
+.ctl label output{font-family:var(--font-mono);color:var(--fg);text-transform:none;letter-spacing:0}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select{font:inherit;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.check{display:flex;gap:8px;align-items:center;font-size:.9rem}
+.check input{accent-color:var(--accent)}
+.seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{flex:1;font:inherit;font-size:.85rem;padding:7px 8px;border:0;background:var(--surface);color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--fg);font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+dl.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.88rem;
+  border-top:1px solid var(--line);padding-top:12px}
+dl.facts dt{color:var(--muted)}
+dl.facts dd{margin:0;font-family:var(--font-mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:.75rem;padding:1px 7px;border-radius:99px;background:var(--accent-soft);color:var(--fg)}
+.tag.warn{background:color-mix(in srgb,var(--warm) 22%,transparent)}
+.note{font-size:.85rem;color:var(--muted);border-left:2px solid var(--line);padding-left:10px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Shapes of <span class="eq">y² = x³ + 7</span></h1>
+    <p class="lede">The secp256k1 equation seen three ways: as a complex torus, as a two-sheeted surface over the complex plane, and as the scattered point sets you get when you reduce it mod small primes. Drag any plot to rotate it.</p>
+  </header>
+
+  <nav aria-label="Views">
+    <a href="#torus" data-view="torus">Complex torus</a>
+    <a href="#riemann" data-view="riemann">Two sheets over ℂ</a>
+    <a href="#fourd" data-view="fourd">In 4D</a>
+    <a href="#chain" data-view="chain">Double torus</a>
+    <a href="#cofactor" data-view="cofactor">Cofactor nesting</a>
+    <a href="#finite" data-view="finite">Finite fields</a>
+  </nav>
+
+  <section class="view" id="v-cofactor" hidden>
+    <div class="plot" id="p-cofactor" role="img" aria-label="Cofactor nesting: a small fiber torus projects onto the prime-order torus under multiplication by h"></div>
+    <div class="panel">
+      <h2>The skin is a smaller torus</h2>
+      <p>When a curve's order is h·n (n prime, h the cofactor), the full group is a <strong>bundle</strong>: the big torus is the prime-order subgroup, and over each point sits a small fiber of h points. Multiplying a point by h collapses its fiber and lands it on the big torus — that's <em>cofactor clearing</em>.</p>
+      <div class="ctl"><label for="cf-h">Cofactor h <output id="cf-h-o"></output></label><input id="cf-h" type="range" min="1" max="12" value="8"></div>
+      <label class="check"><input id="cf-proj" type="checkbox" checked> Animate a point projecting by ×h onto the outer torus</label>
+      <dl class="facts" id="cf-facts"></dl>
+      <p class="note" id="cf-note"></p>
+    </div>
+  </section>
+
+  <section class="view" id="v-chain" hidden>
+    <div class="plot" id="p-chain" role="img" aria-label="An isogeny chain: one torus mapped to a second, mapped again"></div>
+    <div class="panel">
+      <h2>One torus mapped to the next</h2>
+      <p>Each curve is a torus. A map from one torus to another that respects addition is an <strong>isogeny</strong>, and its degree &#8467; says how many times the first wraps onto the second. Here the orbit of a point is carried E &rarr; E&prime; &rarr; E&Prime;, winding &#8467; times faster at each hop. Below each torus sits that curve's real point set over F<sub>2003</sub> &mdash; the discrete <em>elliptic swerve</em>, same size at every hop.</p>
+      <div class="ctl"><label for="ch-l1">First map degree &#8467;₁ <output id="ch-l1-o"></output></label><input id="ch-l1" type="range" min="2" max="5" value="2"></div>
+      <div class="ctl"><label for="ch-l2">Second map degree &#8467;₂ <output id="ch-l2-o"></output></label><input id="ch-l2" type="range" min="2" max="5" value="3"></div>
+      <label class="check"><input id="ch-sync" type="checkbox" checked> Animate a point moving along the chain</label>
+      <div class="ctl"><label for="ch-speed">Animation speed <output id="ch-speed-o">slow</output></label><input id="ch-speed" type="range" min="1" max="12" value="2"></div>
+      <div class="ctl"><label for="ch-zoom">Zoom <output id="ch-zoom-o"></output></label><input id="ch-zoom" type="range" min="60" max="320" value="150"></div>
+      <dl class="facts">
+        <dt>Same order</dt><dd>#E = #E&prime; = #E&Prime;</dd>
+        <dt>Same trace t</dt><dd>preserved by every isogeny</dd>
+        <dt>So: same security</dt><dd>no hop is secretly weaker</dd>
+      </dl>
+      <p class="note">Tate's theorem: over F_p, isogenous curves have identical point counts. Every security invariant (order, trace, embedding degree) is shared across the whole chain. That is why a <em>secret</em> isogeny to a weak curve — Teske's trapdoor — cannot create a prime-field weakness the public can't already see: the weakness would show up in E's own order.</p>
+    </div>
+  </section>
+
+  <section class="view" id="v-fourd" hidden>
+    <div class="plot" id="p-fourd" role="img" aria-label="The complex curve in four dimensions, rotated and projected to 3D"></div>
+    <div class="panel">
+      <h2>The whole curve lives in ℂ² = ℝ⁴</h2>
+      <p>A point of the complex curve has four real coordinates: Re x, Im x, Re y, Im y. Here the surface is rotated in 4D, then the fourth axis is dropped and shown as color. Every 3D picture of the curve is one of these shadows.</p>
+      <div class="ctl"><label for="q-a">Rotate Re y ↔ Im y <output id="q-a-o"></output></label><input id="q-a" type="range" min="0" max="360" value="0"></div>
+      <div class="ctl"><label for="q-b">Rotate Im x ↔ hidden axis <output id="q-b-o"></output></label><input id="q-b" type="range" min="0" max="360" value="0"></div>
+      <div class="seg" role="group" aria-label="Animation"><button id="q-play" aria-pressed="false">Spin through 4D</button></div>
+      <dl class="facts">
+        <dt>Shown as height</dt><dd id="q-h">Re y</dd>
+        <dt>Shown as color</dt><dd id="q-c">Im y</dd>
+        <dt>At 0° / 90°</dt><dd>the Re(y) and Im(y) views from “Two sheets”</dd>
+      </dl>
+      <p class="note">The surface itself never changes; only the direction you view it from does. That is why moving the same curve into a higher-dimensional picture changes nothing about its group.</p>
+    </div>
+  </section>
+
+  <section class="view" id="v-torus">
+    <div class="plot" id="p-torus" role="img" aria-label="Torus with the orbit of a torsion point"></div>
+    <div class="panel">
+      <h2>The group is a torus</h2>
+      <p>Over ℂ the curve is ℂ/Λ, with Λ the hexagonal lattice ℤ + ℤω. Adding points is adding vectors mod Λ, so the multiples k·P of one point trace a straight line that winds around the surface.</p>
+      <div class="ctl"><label for="t-m">Torsion level m <output id="t-m-o"></output></label><input id="t-m" type="range" min="3" max="97" value="23"></div>
+      <div class="ctl"><label for="t-a">P = (a, b)/m — a <output id="t-a-o"></output></label><input id="t-a" type="range" min="0" max="96" value="1"></div>
+      <div class="ctl"><label for="t-b">b <output id="t-b-o"></output></label><input id="t-b" type="range" min="0" max="96" value="7"></div>
+      <label class="check"><input id="t-sym" type="checkbox" checked> Show the six images of P under ±1, ±ω, ±ω²</label>
+      <dl class="facts" id="t-facts"></dl>
+      <p class="note">Drawn on a round doughnut for readability. The true flat torus has a hexagonal fundamental domain, which is where the six-fold symmetry (β and λ on secp256k1) comes from.</p>
+    </div>
+  </section>
+
+  <section class="view" id="v-riemann" hidden>
+    <div class="plot" id="p-riemann" role="img" aria-label="Two sheets of y over the complex x plane"></div>
+    <div class="panel">
+      <h2>Two sheets glued at three points</h2>
+      <p>For each complex x there are two values y = ±√(x³ + 7). Plotting both gives two sheets. They meet at the three branch points where x³ = −7, and gluing the sheets along cuts between them closes the surface into the torus.</p>
+      <div class="ctl"><span class="ctl-l" style="font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)">Height shows</span>
+        <div class="seg" role="group" aria-label="Height shows">
+          <button id="r-re" aria-pressed="true">Re(y)</button><button id="r-im" aria-pressed="false">Im(y)</button>
+        </div></div>
+      <label class="check"><input id="r-real" type="checkbox" checked> Highlight the real curve (Im x = 0)</label>
+      <dl class="facts">
+        <dt>Branch points</dt><dd>x = −7^(1/3)·{1, ω, ω²}</dd>
+        <dt>|x|</dt><dd>7^(1/3) ≈ 1.913</dd>
+        <dt>Real curve</dt><dd>starts at x ≈ −1.913</dd>
+      </dl>
+      <p class="note">The jumps you see are branch cuts of the principal square root, not tears in the surface. The familiar 2D picture of the curve is the orange line: a single slice through this 4-dimensional object.</p>
+    </div>
+  </section>
+
+  <section class="view" id="v-finite" hidden>
+    <div class="plot" id="p-finite" role="img" aria-label="Points of the curve over a small prime field"></div>
+    <div class="panel">
+      <h2>Reductions mod small primes</h2>
+      <p>The same equation over F_p. The group is still cyclic, like the winding line on the torus, but the coordinates of k·G jump around. Each prime gives its own unrelated shadow of the one curve over ℚ(ω).</p>
+      <div class="seg" role="group" aria-label="Display">
+        <button id="f-mtorus" aria-pressed="true">One prime on a torus</button><button id="f-mstack" aria-pressed="false">Stack of primes</button>
+      </div>
+      <div class="ctl" id="f-pctl"><label for="f-p">Prime p</label><select id="f-p"></select></div>
+      <label class="check" id="f-linectl"><input id="f-lines" type="checkbox" checked> Connect G, 2G, 3G, …</label>
+      <label class="check" id="f-linctl"><input id="f-lin" type="checkbox"> Place each point by its k (requires knowing the discrete log)</label>
+      <dl class="facts" id="f-facts"></dl>
+      <p class="note">Primes with p ≡ 2 mod 3 give supersingular curves with #E = p + 1. For p ≡ 1 mod 3 every order satisfies 4p = t² + 3v², the complex-multiplication rule shared by secp256k1, secp160k1 and the toy field.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $ = id => document.getElementById(id);
+const TAU = Math.PI*2, R = 2.2, r = 0.85;
+const cfg = {displaylogo:false, responsive:true, modeBarButtonsToRemove:['toImage','resetCameraLastSave3d']};
+
+function baseLayout(showAxes, titles){
+  const fg = css('--fg'), muted = css('--muted'), line = css('--line');
+  const ax = (t)=>({visible:showAxes, title:{text:t||'', font:{color:muted}}, color:muted, gridcolor:line, zerolinecolor:line, showbackground:false});
+  return {paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', margin:{l:0,r:0,t:0,b:0},
+    font:{family:'Inter, system-ui, sans-serif', color:fg}, showlegend:false,
+    scene:{xaxis:ax(titles&&titles[0]), yaxis:ax(titles&&titles[1]), zaxis:ax(titles&&titles[2]), aspectmode: showAxes?'cube':'data',
+      camera:{eye:{x:1.35,y:1.35,z:0.9}}}};
+}
+function torusXYZ(u,v){ const c = R + r*Math.cos(TAU*v); return [c*Math.cos(TAU*u), c*Math.sin(TAU*u), r*Math.sin(TAU*v)]; }
+function torusSurface(opacity){
+  const N=60, X=[],Y=[],Z=[];
+  for(let i=0;i<=N;i++){const xr=[],yr=[],zr=[];for(let j=0;j<=N;j++){const p=torusXYZ(i/N,j/N);xr.push(p[0]);yr.push(p[1]);zr.push(p[2]);}X.push(xr);Y.push(yr);Z.push(zr);}
+  const s = css('--accent-soft'), l = css('--line');
+  return {type:'surface',x:X,y:Y,z:Z,opacity:opacity,showscale:false,colorscale:[[0,s],[1,l]],hoverinfo:'skip',
+    contours:{x:{show:false},y:{show:false},z:{show:false}}, lighting:{ambient:.9,diffuse:.3,specular:.05}};
+}
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const mod=(a,m)=>((a%m)+m)%m;
+
+/* ---------- Torus view ---------- */
+function drawTorus(){
+  const m=+$('t-m').value; $('t-a').max=m-1; $('t-b').max=m-1;
+  const a=Math.min(+$('t-a').value,m-1), b=Math.min(+$('t-b').value,m-1);
+  $('t-m-o').textContent=m; $('t-a-o').textContent=a; $('t-b-o').textContent=b;
+  const g=gcd(gcd(a,b),m), ord = (a===0&&b===0)?1:m/g;
+  const steps=Math.min(8000, ord*80), lx=[],ly=[],lz=[];
+  for(let i=0;i<=steps;i++){const t=i/steps*ord;const p=torusXYZ(t*a/m,t*b/m);lx.push(p[0]);ly.push(p[1]);lz.push(p[2]);}
+  const mx=[],my=[],mz=[],mc=[],txt=[];
+  for(let k=0;k<ord;k++){const p=torusXYZ(mod(k*a,m)/m,mod(k*b,m)/m);mx.push(p[0]);my.push(p[1]);mz.push(p[2]);mc.push(k);txt.push(k===0?'O (identity)':k+'·P');}
+  const acc=css('--accent'), warm=css('--warm'), fg=css('--fg');
+  const traces=[torusSurface(.55),
+    {type:'scatter3d',mode:'lines',x:lx,y:ly,z:lz,line:{color:acc,width:4},hoverinfo:'skip'},
+    {type:'scatter3d',mode:'markers',x:mx,y:my,z:mz,text:txt,hovertemplate:'%{text}<extra></extra>',
+      marker:{size:4,color:mc,colorscale:[[0,acc],[1,warm]],line:{width:0}}}];
+  if($('t-sym').checked && ord>1){
+    // ω acts on lattice coords (a,b) in basis {1, ω} as (a,b) -> (-b, a-b)
+    const imgs=[[a,b]]; let c=[a,b]; for(let i=0;i<2;i++){c=[-c[1],c[0]-c[1]];imgs.push(c);}
+    const all=[]; imgs.forEach(([p,q])=>{all.push([p,q]);all.push([-p,-q]);});
+    const names=['P','−P','ωP','−ωP','ω²P','−ω²P'], order=[0,1,2,3,4,5];
+    const sx=[],sy=[],sz=[],st=[]; all.forEach(([p,q],i)=>{const pt=torusXYZ(mod(p,m)/m,mod(q,m)/m);sx.push(pt[0]);sy.push(pt[1]);sz.push(pt[2]);st.push(names[order[i]]);});
+    traces.push({type:'scatter3d',mode:'markers+text',x:sx,y:sy,z:sz,text:st,textposition:'top center',textfont:{color:fg,size:12},
+      hovertemplate:'%{text}<extra></extra>',marker:{size:7,symbol:'diamond',color:warm,line:{color:fg,width:1}}});
+  }
+  Plotly.react('p-torus',traces,baseLayout(false),cfg);
+  $('t-facts').innerHTML=`<dt>Point</dt><dd>P = (${a}, ${b}) / ${m}</dd><dt>Order of P</dt><dd>${ord}</dd>
+   <dt>Loop closes after</dt><dd>${ord} steps</dd><dt>Windings</dt><dd>${a/g|0} around, ${b/g|0} through</dd>`;
+}
+
+/* ---------- Riemann view ---------- */
+let rMode='re';
+function csqrt(re,im){const mag=Math.hypot(re,im);const sr=Math.sqrt((mag+re)/2), si=Math.sign(im||1)*Math.sqrt(Math.max(0,(mag-re)/2));return [sr,si];}
+function drawRiemann(){
+  const N=110, L=3, xs=[], ys=[], Z1=[], Z2=[];
+  for(let i=0;i<N;i++) xs.push(-L+2*L*i/(N-1));
+  for(let j=0;j<N;j++) ys.push(-L+2*L*j/(N-1));
+  for(let j=0;j<N;j++){const r1=[],r2=[];for(let i=0;i<N;i++){
+    const a=xs[i], b=ys[j];
+    const re=a*a*a-3*a*b*b+7, im=3*a*a*b-b*b*b;
+    const [sr,si]=csqrt(re,im); const h = rMode==='re'?sr:si;
+    r1.push(h); r2.push(-h);} Z1.push(r1); Z2.push(r2);}
+  const acc=css('--accent'), soft=css('--accent-soft'), warm=css('--warm'), fg=css('--fg'), muted=css('--muted');
+  const traces=[
+    {type:'surface',x:xs,y:ys,z:Z1,showscale:false,opacity:.88,colorscale:[[0,soft],[1,acc]],hovertemplate:'x = %{x:.2f} + %{y:.2f}i<br>'+(rMode==='re'?'Re':'Im')+'(y) = %{z:.2f}<extra>sheet +</extra>'},
+    {type:'surface',x:xs,y:ys,z:Z2,showscale:false,opacity:.88,colorscale:[[0,acc],[1,soft]],hovertemplate:'x = %{x:.2f} + %{y:.2f}i<br>'+(rMode==='re'?'Re':'Im')+'(y) = %{z:.2f}<extra>sheet −</extra>'}];
+  const c=Math.cbrt(7), bp=[[-c,0],[c/2,c*Math.sqrt(3)/2],[c/2,-c*Math.sqrt(3)/2]];
+  traces.push({type:'scatter3d',mode:'markers+text',x:bp.map(p=>p[0]),y:bp.map(p=>p[1]),z:[0,0,0],text:['branch','branch','branch'],
+    textposition:'top center',textfont:{color:fg,size:11},marker:{size:6,color:fg,symbol:'circle'},hovertemplate:'x³ = −7<extra></extra>'});
+  if($('r-real').checked && rMode==='re'){
+    const rx=[],rz1=[],rz2=[];for(let i=0;i<=300;i++){const x=-c+(L+c)*i/300;const y=Math.sqrt(Math.max(0,x*x*x+7));rx.push(x);rz1.push(y);rz2.push(-y);}
+    const xr=rx.concat(rx.slice().reverse()), zr=rz1.concat(rz2.slice().reverse());
+    traces.push({type:'scatter3d',mode:'lines',x:xr,y:xr.map(()=>0),z:zr,line:{color:warm,width:7},hovertemplate:'real curve<br>x = %{x:.2f}, y = %{z:.2f}<extra></extra>'});
+  }
+  const lay=baseLayout(true,['Re x','Im x',(rMode==='re'?'Re y':'Im y')]);
+  lay.scene.zaxis.range=[-6,6]; lay.scene.aspectmode='manual'; lay.scene.aspectratio={x:1,y:1,z:.8};
+  Plotly.react('p-riemann',traces,lay,cfg);
+}
+
+const CHAIN_DATA={"p":2003,"chain":[{"A":0,"B":7,"N":2004,"ord":2003,"pts":[[0.0035,0.033],[0.1787,0.2257],[0.2531,0.3754],[0.4363,0.3525],[0.8238,0.027],[0.8727,0.1623],[0.635,0.6056],[0.9501,0.4348],[0.967,0.2172],[0.8902,0.7788],[0.7743,0.7863],[0.4284,0.8153],[0.7479,0.3874],[0.3315,0.8792],[0.329,0.4968],[0.639,0.4488],[0.5961,0.2322],[0.7024,0.0979],[0.6675,0.6241],[0.8158,0.6016],[0.4498,0.9521],[0.9461,0.9161],[0.011,0.7519],[0.327,0.975],[0.6535,0.5137],[0.2122,0.5062],[0.022,0.69],[0.1717,0.683],[0.1198,0.3919],[0.3455,0.7054],[0.0779,0.8352],[0.0554,0.0489],[0.5716,0.642],[0.7484,0.3275],[0.9156,0.3405],[0.2501,0.2696],[0.005,0.5112],[0.8048,0.66],[0.3749,0.8857],[0.7833,0.7044],[0.8153,0.2421],[0.4019,0.7569],[0.7978,0.4314],[0.968,0.992],[0.5916,0.9905],[0.7434,0.4608],[0.2956,0.3665],[0.5267,0.7529],[0.6326,0.3075],[0.9431,0.5067],[0.4728,0.0055],[0.6121,0.325],[0.7254,0.007],[0.8597,0.8442],[0.6805,0.3859],[0.8308,0.4798],[0.1643,0.4114],[0.9311,0.9261],[0.1573,0.7014],[0.0834,0.7189],[0.0989,0.1927],[0.4453,0.9061],[0.6395,0.2531],[0.322,0.0869],[0.4503,0.3744],[0.5397,0.1288],[0.7269,0.2107],[0.4638,0.2801],[0.3744,0.1173],[0.6206,0.8522],[0.1168,0.1463],[0.025,0.1438],[0.9021,0.5362],[0.6276,0.4903],[0.7279,0.8228],[0.6445,0.634],[0.5457,0.7534],[0.332,0.3729],[0.3824,0.5731],[0.018,0.9486],[0.3385,0.1213],[0.9511,0.9925],[0.5926,0.7908],[0.5686,0.8288],[0.7843,0.3635],[0.2506,0.687],[0.2666,0.0794],[0.2491,0.6171],[0.7778,0.2676],[0.7913,0.2441],[0.7753,0.7943],[0.668,0.7783],[0.0045,0.3794],[0.1638,0.3714],[0.6241,0.3395],[0.0944,0.8123],[0.7304,0.5826],[0.692,0.2856],[0.5107,0.9231],[0.2182,0.3255],[0.8073,0.6525],[0.5017,0.9481],[0.8922,0.8592],[0.1248,0.4643],[0.302,0.4583],[0.8812,0.0789],[0.5671,0.7444],[0.8228,0.9406],[0.0699,0.303],[0.4778,0.1103],[0.7209,0.0984],[0.0225,0.3385],[0.0389,0.7953],[0.4978,0.3734],[0.2042,0.4648],[0.9396,0.4878],[0.321,0.0859],[0.3964,0.0749],[0.6425,0.8357],[0.301,0.7574],[0.1048,0.1458],[0.1872,0.8318],[0.8637,0.004],[0.1178,0.1553],[0.9176,0.4948],[0.2297,0.4199],[0.1108,0.2052],[0.9611,0.7988],[0.5467,0.022],[0.4818,0.2302],[0.7903,0.8412],[0.8442,0.0744],[0.2137,0.1353],[0.3155,0.6425],[0.5472,0.7738],[0.8103,0.4623],[0.0514,0.2391],[0.0609,0.9346],[0.4768,0.5567],[0.6096,0.0334],[0.8337,0.7159],[0.4473,0.6196],[0.5507,0.349],[0.2711,0.9471],[0.985,0.6101],[0.5796,0.99],[0.2821,0.8797],[0.4793,0.334],[0.6715,0.0399],[0.4004,0.1128],[0.5906,0.4423],[0.9091,0.0679],[0.8133,0.4049],[0.4593,0.8607],[0.4993,0.3799],[0.2941,0.2881],[0.7069,0.337],[0.0015,0.1048],[0.0829,0.1133],[0.6355,0.307],[0.0919,0.5831],[0.2232,0.4074],[0.4723,0.8812],[0.1603,0.2491],[0.9391,0.0414],[0.364,0.6685],[0.1732,0.7239],[0.2736,0.692],[0.7054,0.8617],[0.67,0.7219],[0.5846,0.4004],[0.2092,0.3425],[0.5572,0.4593],[0.9775,0.1083],[0.9531,0.6026],[0.7524,0.4324],[0.3,0.2776],[0.1158,0.4453],[0.5212,0.6645],[0.5696,0.8557],[0.5282,0.5721],[0.0724,0.3505],[0.6106,0.1633],[0.9166,0.4179],[0.6905,0.8632],[0.5147,0.3615],[0.6186,0.8143],[0.0984,0.9331],[0.5701,0.6096],[0.1128,0.4633],[0.8143,0.7374],[0.1927,0.991],[0.0125,0.1593],[0.2741,0.7294],[0.0369,0.0125],[0.7838,0.9391],[0.6785,0.4803],[0.4124,0.9556],[0.6091,0.4109],[0.1653,0.673],[0.4923,0.2651],[0.7938,0.5741],[0.0429,0.6965],[0.8652,0.8168],[0.6071,0.8832],[0.5881,0.2361],[0.8422,0.4918],[0.9001,0.9226],[0.345,0.8892],[0.1098,0.8342],[0.0165,0.3175],[0.4718,0.35],[0.4808,0.5711],[0.6655,0.0295],[0.5801,0.4209],[0.7414,0.339],[0.2242,0.1153],[0.1298,0.6276],[0.7813,0.5492],[0.8562,0.8737],[0.2626,0.8822],[0.307,0.4513],[0.3125,0.1992],[0.1343,0.8977],[0.1188,0.0165],[0.3135,0.0235],[0.0979,0.68],[0.8572,0.1667],[0.0999,0.9975],[0.8288,0.0145],[0.1837,0.1653],[0.0459,0.1608],[0.4408,0.7299],[0.1747,0.1348],[0.4463,0.1148],[0.1608,0.336],[0.2302,0.7713],[0.3395,0.8687],[0.7973,0.6845],[0.1023,0.8268],[0.5127,0.2062],[0.683,0.7918],[0.7059,0.7114],[0.2996,0.5706],[0.9965,0.3764],[0.8522,0.5836],[0.8253,0.9825],[0.6291,0.7319],[0.971,0.5846],[0.1977,0.0709],[0.3265,0.2197],[0.9855,0.8887],[0.4573,0.8013],[0.0095,0.0819],[0.3235,0.7009],[0.8912,0.0694],[0.5607,0.7024],[0.8717,0.362],[0.4304,0.2227],[0.6485,0.0879],[0.8328,0.6166],[0.1283,0.9641],[0.0145,0.0639],[0.1433,0.3605],[0.357,0.8128],[0.9346,0.7703],[0.9715,0.6146],[0.4114,0.4029],[0.6565,0.8058],[0.01,0.7404],[0.68,0.5911],[0.979,0.4338],[0.8972,0.9271],[0.2097,0.3994],[0.5976,0.7723],[0.1862,0.9341],[0.0444,0.0384],[0.9471,0.7439],[0.326,0.5372],[0.314,0.9631],[0.8747,0.0105],[0.8917,0.5602],[0.3799,0.0474],[0.7918,0.015],[0.5007,0.1997],[0.3874,0.974],[0.6036,0.311],[0.5627,0.8912],[0.644,0.2671],[0.0479,0.4244],[0.6465,0.3999],[0.9646,0.5057],[0.4743,0.6076],[0.3475,0.676],[0.7169,0.7269],[0.4563,0.1583],[0.3869,0.4868],[0.4353,0.7668],[0.334,0.6995],[0.8323,0.7858],[0.4583,0.361],[0.1133,0.9301],[0.1757,0.3325],[0.2007,0.1198],[0.365,0.4758],[0.691,0.2721],[0.0564,0.8992],[0.665,0.1033],[0.3954,0.6345],[0.4553,0.2846],[0.309,0.1957],[0.9076,0.1498],[0.0819,0.7843],[0.1463,0.032],[0.2751,0.644],[0.9546,0.315],[0.9825,0.5517],[0.9661,0.9051],[0.1812,0.6465],[0.8872,0.8677],[0.1448,0.5632],[0.7314,0.7364],[0.5711,0.7229],[0.0774,0.6895],[0.7224,0.3095],[0.8283,0.5906],[0.7274,0.7913],[0.9366,0.4448],[0.1088,0.1538],[0.7793,0.0459],[0.7009,0.8467],[0.2731,0.7753],[0.362,0.7194],[0.9096,0.8987]]},{"A":1257,"B":154,"N":2004,"ord":1001,"pts":[[0.0035,0.0884],[0.5217,0.6775],[0.0914,0.4743],[0.661,0.8158],[0.0809,0.7479],[0.4843,0.307],[0.3535,0.994],[0.5886,0.2466],[0.3295,0.022],[0.3505,0.7649],[0.699,0.7848],[0.9845,0.1298],[0.0714,0.4648],[0.2182,0.353],[0.352,0.8562],[0.3415,0.0849],[0.2012,0.645],[0.4698,0.9181],[0.7164,0.2876],[0.1742,0.2207],[0.5557,0.1413],[0.672,0.7738],[0.9955,0.2871],[0.5751,0.7868],[0.9581,0.3355],[0.5711,0.315],[0.4214,0.4953],[0.9815,0.5562],[0.4768,0.6545],[0.3984,0.7094],[0.8313,0.7629],[0.5966,0.9106],[0.1318,0.6525],[0.8013,0.664],[0.7998,0.3345],[0.8402,0.97],[0.4853,0.6051],[0.2556,0.302],[0.0974,0.8512],[0.5866,0.4209],[0.6655,0.2856],[0.5177,0.4593],[0.8712,0.5806],[0.8263,0.9446],[0.1103,0.5467],[0.8957,0.3864],[0.2431,0.1578],[0.667,0.5547],[0.2756,0.7274],[0.0559,0.6151],[0.7838,0.3045],[0.656,0.4553],[0.4259,0.3764],[0.2481,0.6151],[0.9236,0.1243],[0.4933,0.1922],[0.1792,0.5761],[0.7554,0.6321],[0.4788,0.669],[0.1343,0.6086],[0.0315,0.985],[0.1677,0.3215],[0.9281,0.2416],[0.4873,0.5092],[0.8058,0.8837],[0.8817,0.1553],[0.5991,0.8143],[0.2731,0.0349],[0.3974,0.1717],[0.6056,0.8622],[0.9476,0.6161],[0.2456,0.4673],[0.4403,0.989],[0.6076,0.3495],[0.0654,0.2092],[0.4793,0.1283],[0.5796,0.637],[0.1907,0.0165],[0.671,0.975],[0.0624,0.9206],[0.3595,0.9735],[0.6071,0.4538],[0.2396,0.5402],[0.339,0.661],[0.7154,0.3035],[0.5607,0.1098],[0.8947,0.4648],[0.6835,0.0894],[0.2991,0.5856],[0.4219,0.9161],[0.312,0.685],[0.0949,0.0619],[0.986,0.3854],[0.3,0.0989],[0.688,0.8992],[0.1508,0.1018],[0.4863,0.2961],[0.9026,0.9111],[0.8158,0.4074],[0.1762,0.6855],[0.9256,0.6545],[0.9006,0.0489],[0.4723,0.7254],[0.2591,0.1418],[0.9381,0.9016],[0.3754,0.8517],[0.2846,0.0854],[0.9775,0.7539],[0.4204,0.676],[0.0065,0.7469],[0.6051,0.1902],[0.8293,0.1767],[0.6036,0.972],[0.6575,0.0919],[0.8682,0.0339],[0.8447,0.6141],[0.9036,0.2506],[0.3834,0.2766],[0.4798,0.9316],[0.7384,0.7614],[0.9071,0.4388],[0.1787,0.698],[0.4453,0.672],[0.6415,0.9346],[0.8098,0.8432],[0.1613,0.3085],[0.2426,0.9631],[0.2916,0.8392],[0.8268,0.0729],[0.652,0.0374],[0.987,0.4568],[0.1797,0.8372],[0.4184,0.0689],[0.4094,0.8273],[0.4064,0.9011],[0.5736,0.6126],[0.4363,0.9041],[0.7019,0.7993],[0.5382,0.8782],[0.3774,0.9835],[0.5427,0.1468],[0.8917,0.8967],[0.4868,0.5716],[0.5437,0.636],[0.7873,0.1832],[0.5137,0.4658],[0.2007,0.8038],[0.673,0.332],[0.4973,0.4229],[0.6555,0.4743],[0.3395,0.4448],[0.5292,0.2551],[0.301,0.6121],[0.6101,0.1498],[0.2906,0.8352],[0.7214,0.6645],[0.3655,0.1383],[0.5741,0.7479],[0.4573,0.9995],[0.4338,0.2926],[0.658,0.3774],[0.4503,0.9616],[0.322,0.354],[0.4408,0.7529],[0.4703,0.9516],[0.6615,0.9131],[0.2791,0.9725],[0.2451,0.697],[0.8522,0.2751],[0.8637,0.7229],[0.4828,0.7344],[0.0844,0.7953],[0.345,0.7479],[0.0689,0.8472],[0.0334,0.1188],[0.7189,0.5137],[0.4593,0.9126],[0.1388,0.4174],[0.5597,0.6905],[0.5931,0.3754],[0.2831,0.5117],[0.2172,0.8537],[0.2531,0.4743],[0.683,0.4289],[0.4983,0.9026],[0.6136,0.7878],[0.6385,0.6595],[0.5652,0.3285],[0.8512,0.8387],[0.4803,0.6875],[0.5781,0.8198],[0.5102,0.5951],[0.5961,0.2471],[0.5147,0.2771],[0.7993,0.968],[0.2821,0.9116],[0.1478,0.682],[0.7179,0.1822],[0.4438,0.2831],[0.5142,0.6875],[0.6081,0.6306],[0.1018,0.2751],[0.5362,0.6041],[0.8542,0.6995],[0.2441,0.663],[0.5976,0.6545],[0.8008,0.3919],[0.979,0.5417],[0.005,0.3784],[0.3759,0.7813],[0.682,0.8263],[0.1523,0.8058],[0.9271,0.0534],[0.8492,0.9656],[0.7534,0.2262],[0.5077,0.8427],[0.1877,0.2861],[0.7973,0.0484],[0.9491,0.3535],[0.4433,0.328],[0.2222,0.8437],[0.989,0.9556],[0.6211,0.0789],[0.7329,0.338],[0.4783,0.9626],[0.668,0.5771],[0.7424,0.3779],[0.8392,0.7668],[0.6735,0.999],[0.3635,0.3679],[0.349,0.9965],[0.696,0.6151],[0.2946,0.3505],[0.3709,0.5711],[0.1777,0.3669],[0.0339,0.4648],[0.2282,0.5327],[0.5667,0.9935],[0.2356,0.2961],[0.5222,0.8567],[0.7654,0.9436],[0.1548,0.5167],[0.9685,0.1258],[0.2886,0.5247],[0.5716,0.012],[0.9226,0.2631],[0.5612,0.2052],[0.8832,0.1008],[0.4653,0.7683],[0.4963,0.7654],[0.1568,0.1193],[0.0849,0.6056],[0.3275,0.6965],[0.7963,0.4778],[0.8273,0.641],[0.1068,0.8128],[0.5247,0.5202],[0.4563,0.0664],[0.6975,0.2736],[0.028,0.3135],[0.684,0.1238],[0.015,0.9246],[0.001,0.5896],[0.0504,0.0205],[0.8927,0.7569],[0.5532,0.9576],[0.5627,0.1628],[0.3844,0.5577],[0.4488,0.0569],[0.3005,0.9161],[0.7429,0.1712],[0.2716,0.1128],[0.4348,0.5487],[0.1163,0.5642],[0.7184,0.321],[0.307,0.997],[0.6241,0.9016],[0.5706,0.6171],[0.2411,0.0674],[0.0055,0.6875],[0.9765,0.1528],[0.7229,0.6086],[0.8737,0.691],[0.0439,0.7099],[0.0205,0.3065],[0.8982,0.318],[0.0739,0.1807],[0.4378,0.9016],[0.8248,0.3879],[0.2461,0.2227],[0.6251,0.0574],[0.4034,0.5891],[0.7649,0.0599],[0.2112,0.013],[0.4179,0.7459],[0.5926,0.5786],[0.0879,0.35],[0.9241,0.2571],[0.0459,0.2751],[0.8867,0.9795],[0.7938,0.9446],[0.1148,0.644],[0.5811,0.3665],[0.1702,0.1977],[0.968,0.0389],[0.2771,0.5042],[0.7564,0.6011],[0.3784,0.3949],[0.7334,0.2461],[0.2776,0.9161],[0.1553,0.8572],[0.638,0.679],[0.7574,0.0145],[0.5202,0.335],[0.5312,0.6405],[0.0684,0.5477],[0.4773,0.4004],[0.2037,0.5182],[0.4678,0.2401],[0.3455,0.67],[0.0095,0.5841],[0.5367,0.7504],[0.1203,0.0964],[0.3924,0.6006],[0.3799,0.9446],[0.033,0.8328],[0.2366,0.2257],[0.1428,0.6086],[0.1233,0.1148],[0.8053,0.3605],[0.0434,0.7324],[0.6595,0.0719],[0.8562,0.1078],[0.2781,0.2961]]},{"A":0,"B":448,"N":2004,"ord":2003,"pts":[[0.007,0.5846],[0.2611,0.9371],[0.5851,0.2556],[0.8293,0.4104],[0.7708,0.9281],[0.1613,0.7299],[0.4823,0.8178],[0.8682,0.7374],[0.5667,0.4813],[0.0504,0.0574],[0.5422,0.4563],[0.0429,0.3849],[0.2192,0.2801],[0.2361,0.5657],[0.7908,0.5671],[0.2806,0.8767],[0.8442,0.3904],[0.9076,0.6855],[0.4908,0.2981],[0.304,0.2976],[0.5192,0.0205],[0.8278,0.696],[0.3774,0.4983],[0.6625,0.7239],[0.66,0.8268],[0.301,0.8602],[0.0589,0.8917],[0.6705,0.9581],[0.2881,0.695],[0.0125,0.0035],[0.7449,0.4728],[0.3205,0.3669],[0.8372,0.8857],[0.018,0.0354],[0.2217,0.3914],[0.4598,0.8063],[0.1982,0.5652],[0.4423,0.306],[0.7489,0.654],[0.3954,0.5417],[0.6385,0.1892],[0.5886,0.4169],[0.8872,0.7998],[0.3625,0.5387],[0.1653,0.9531],[0.4793,0.1353],[0.4533,0.4408],[0.0509,0.6495],[0.2786,0.8457],[0.5701,0.686],[0.7244,0.4089],[0.8038,0.7738],[0.0399,0.9231],[0.3799,0.1133],[0.9171,0.672],[0.0664,0.635],[0.8487,0.0499],[0.336,0.5956],[0.358,0.9496],[0.2002,0.2207],[0.7584,0.9021],[0.7219,0.0874],[0.7464,0.5587],[0.8862,0.9166],[0.3525,0.8892],[0.9401,0.8807],[0.2746,0.6301],[0.0439,0.015],[0.8253,0.2661],[0.7853,0.9186],[0.9101,0.8667],[0.1558,0.3625],[0.4483,0.6001],[0.8897,0.4763],[0.5731,0.8837],[0.1717,0.5716],[0.7893,0.9566],[0.354,0.9705],[0.2631,0.8128],[0.8972,0.8607],[0.1837,0.2861],[0.3385,0.2032],[0.9111,0.8827],[0.5302,0.4603],[0.9256,0.8912],[0.331,0.9326],[0.661,0.3839],[0.9071,0.4533],[0.328,0.9835],[0.3844,0.8572],[0.1917,0.3949],[0.3994,0.98],[0.0944,0.5357],[0.2686,0.9551],[0.9735,0.6865],[0.7249,0.1722],[0.4868,0.8957],[0.7139,0.8422],[0.2411,0.6985],[0.9116,0.5821],[0.326,0.0334],[0.4144,0.4883],[0.2541,0.1877],[0.7564,0.3315],[0.4993,0.7144],[0.1912,0.4508],[0.8183,0.5202],[0.2941,0.6076],[0.0964,0.8352],[0.8547,0.0824],[0.0999,0.1503],[0.0974,0.2906],[0.1672,0.1198],[0.2501,0.5936],[0.8927,0.2591],[0.2292,0.2202],[0.1333,0.6355],[0.3275,0.2746],[0.9421,0.1093],[0.2571,0.8992],[0.9271,0.8412],[0.4978,0.9386],[0.8003,0.4788],[0.4988,0.0839],[0.4249,0.9895],[0.3315,0.9066],[0.7678,0.2846],[0.02,0.0899],[0.8213,0.2766],[0.8842,0.677],[0.3934,0.4648],[0.4433,0.6415],[0.1588,0.0305],[0.2951,0.2157],[0.7883,0.9511],[0.8967,0.9226],[0.1762,0.3045],[0.4963,0.7159],[0.9935,0.6201],[0.2257,0.1932],[0.4089,0.669],[0.7619,0.9056],[0.4713,0.2421],[0.5582,0.025],[0.7149,0.8053],[0.3904,0.1787],[0.662,0.2356],[0.2531,0.2391],[0.672,0.2267],[0.3115,0.682],[0.8028,0.9586],[0.8238,0.6915],[0.2896,0.8038],[0.4194,0.1663],[0.3335,0.7514],[0.4478,0.7554],[0.9161,0.4708],[0.0659,0.5402],[0.6016,0.9026],[0.1113,0.1408],[0.687,0.4638],[0.8333,0.8877],[0.4094,0.6141],[0.0849,0.316],[0.5856,0.5991],[0.657,0.2911],[0.1173,0.3674],[0.6261,0.4463],[0.6006,0.3809],[0.1283,0.0374],[0.0025,0.4958],[0.6141,0.1098],[0.7414,0.1348],[0.9206,0.1707],[0.0095,0.4588],[0.8168,0.7184],[0.4388,0.7539],[0.9096,0.3305],[0.7384,0.1628],[0.4284,0.0654],[0.0844,0.5766],[0.3704,0.3265],[0.7843,0.329],[0.8677,0.8153],[0.699,0.0784],[0.2287,0.6745],[0.0899,0.7079],[0.8912,0.0439],[0.3095,0.5157],[0.0579,0.5112],[0.1752,0.5931],[0.335,0.7274],[0.0719,0.5886],[0.67,0.9925],[0.8582,0.0459],[0.7349,0.322],[0.68,0.7753],[0.2796,0.4244],[0.1068,0.023],[0.5791,0.5052],[0.5941,0.7029],[0.4363,0.2871],[0.2436,0.4768],[0.1827,0.027],[0.5562,0.5906],[0.5761,0.1368],[0.4289,0.334],[0.693,0.7913],[0.5247,0.6311],[0.3665,0.9241],[0.8642,0.2411],[0.2426,0.6196],[0.1353,0.5127],[0.1887,0.1907],[0.5102,0.9221],[0.9915,0.0994],[0.5497,0.7923],[0.4753,0.1318],[0.641,0.993],[0.5686,0.8737],[0.6076,0.0549],[0.1003,0.1523],[0.0379,0.655],[0.0499,0.2741],[0.3769,0.5951],[0.4673,0.1702],[0.5607,0.2307],[0.5197,0.3794],[0.2282,0.6106],[0.3674,0.665],[0.8727,0.6041],[0.4998,0.0854],[0.6306,0.1982],[0.306,0.7574],[0.4513,0.7064],[0.1867,0.1757],[0.8552,0.2406],[0.5402,0.8447],[0.2561,0.7044],[0.1253,0.3934],[0.006,0.8387],[0.9216,0.661],[0.0005,0.1568],[0.5816,0.0764],[0.5162,0.8552],[0.4743,0.5142],[0.9186,0.359],[0.8013,0.9955],[0.7454,0.8198],[0.1777,0.3075],[0.9656,0.7119],[0.997,0.0394],[0.655,0.9715],[0.2866,0.1363],[0.7639,0.1767],[0.986,0.0115],[0.6665,0.343],[0.4548,0.032],[0.7813,0.2491],[0.014,0.2636],[0.8387,0.1952],[0.9231,0.5691],[0.6365,0.5432],[0.1013,0.3545],[0.3819,0.6435],[0.7029,0.66],[0.7319,0.3345],[0.1128,0.5771],[0.2042,0.0589],[0.6291,0.6116],[0.0924,0.2027],[0.7199,0.7289],[0.4393,0.674],[0.686,0.3195],[0.9965,0.9366],[0.0879,0.5197],[0.329,0.2866],[0.1892,0.4758],[0.4633,0.5627],[0.2841,0.687],[0.323,0.8382],[0.4353,0.2302],[0.6455,0.2232],[0.3689,0.9341],[0.3185,0.9201],[0.1373,0.9076],[0.308,0.8003],[0.5477,0.8942],[0.643,0.688],[0.8123,0.8208],[0.991,0.9875],[0.9016,0.0559],[0.313,0.7249],[0.4279,0.5022],[0.4608,0.5342],[0.2027,0.7918],[0.8043,0.9401],[0.7993,0.6166],[0.3899,0.4079],[0.7634,0.8392],[0.8367,0.7399],[0.8837,0.7868],[0.7723,0.0539],[0.2846,0.7833],[0.5132,0.7124],[0.969,0.1208],[0.4383,0.2676],[0.5297,0.5851],[0.8098,0.7828],[0.5861,0.1992],[0.315,0.1158],[0.8218,0.8937],[0.2911,0.5247],[0.1822,0.9316],[0.5487,0.9416],[0.7214,0.7813],[0.6495,0.6445],[0.2057,0.9131],[0.5781,0.0724],[0.316,0.974],[0.2506,0.1293],[0.3914,0.4398],[0.4558,0.348],[0.2082,0.6665],[0.8722,0.9361],[0.9301,0.4134],[0.5647,0.5552],[0.1478,0.0999],[0.2621,0.1403],[0.6086,0.2896],[0.7134,0.5222],[0.003,0.5976],[0.5372,0.1812],[0.8892,0.0494]]}]};
+/* ---------- Cofactor nesting view ---------- */
+let cfSpin=0, cfRAF=null;
+function bigTorus(R,r,op){
+  const N=56,X=[],Y=[],Z=[];
+  for(let i=0;i<=N;i++){const xr=[],yr=[],zr=[];for(let j=0;j<=N;j++){const c=R+r*Math.cos(TAU*j/N);xr.push(c*Math.cos(TAU*i/N));yr.push(c*Math.sin(TAU*i/N));zr.push(r*Math.sin(TAU*j/N));}X.push(xr);Y.push(yr);Z.push(zr);}
+  return {type:'surface',x:X,y:Y,z:Z,opacity:op,showscale:false,colorscale:[[0,css('--accent-soft')],[1,css('--line')]],hoverinfo:'skip',lighting:{ambient:.95,diffuse:.2,specular:.03},contours:{x:{show:false},y:{show:false},z:{show:false}}};
+}
+function posOnBig(u,R,r){ const c=R+r; return [c*Math.cos(TAU*u), c*Math.sin(TAU*u), 0]; } // outer equator
+function fiberRing(u,R,r,h,hiIdx){
+  // a small ring of h points sitting on the big torus surface at angle u (the fiber)
+  const cx=R*Math.cos(TAU*u), cy=R*Math.sin(TAU*u), cz=0, fr=r*0.72;
+  const tx=-Math.sin(TAU*u), ty=Math.cos(TAU*u); // tangent dir in xy-plane
+  const px=[],py=[],pz=[],cols=[];
+  for(let k=0;k<h;k++){const a=TAU*k/h;
+    px.push(cx + (r)*Math.cos(TAU*u) + fr*Math.cos(a)*tx*0 + fr*Math.cos(a)*Math.cos(TAU*u));
+    // place the fiber as a small circle in the (radial, z) plane at this u
+    px[k]=cx + (r*Math.cos(a))*Math.cos(TAU*u);
+    py.push(cy + (r*Math.cos(a))*Math.sin(TAU*u));
+    pz.push(r*Math.sin(a));
+    cols.push(k===hiIdx?css('--warm'):css('--accent'));
+  }
+  return {type:'scatter3d',mode:'markers',x:px,y:py,z:pz,marker:{size:5,color:cols},hoverinfo:'skip'};
+}
+function drawCofactor(animate){
+  const h=+$('cf-h').value; $('cf-h-o').textContent=h;
+  const R=2.4, r=0.72, acc=css('--accent'), warm=css('--warm'), fg=css('--fg'), muted=css('--muted');
+  let traces=[bigTorus(R,r,0.5)];
+  // outer prime-order torus highlighted as its equator ring
+  const ex=[],ey=[],ez=[]; for(let i=0;i<=120;i++){const u=i/120;ex.push((R+r)*Math.cos(TAU*u));ey.push((R+r)*Math.sin(TAU*u));ez.push(0);}
+  traces.push({type:'scatter3d',mode:'lines',x:ex,y:ey,z:ez,line:{color:acc,width:5},hoverinfo:'skip'});
+  // fibers of h points at several u positions
+  const nf=8;
+  const t = animate ? (cfSpin%1) : 0;
+  const hiIdx = h>1 ? Math.floor(t*h)%h : 0;
+  for(let f=0;f<nf;f++){ traces.push(fiberRing(f/nf, R, r, h, (f===0?hiIdx:-1))); }
+  // the ×h projection: the highlighted fiber point moves to the equator (outer torus)
+  if(h>1){
+    const u=0, a=TAU*hiIdx/h;
+    const from=[(R + r*Math.cos(a))*Math.cos(TAU*u), (R + r*Math.cos(a))*Math.sin(TAU*u), r*Math.sin(a)];
+    const to=[(R+r)*Math.cos(TAU*u),(R+r)*Math.sin(TAU*u),0];
+    const prog = animate ? ((cfSpin*2)%1) : 1;
+    const cur=[from[0]+(to[0]-from[0])*prog, from[1]+(to[1]-from[1])*prog, from[2]+(to[2]-from[2])*prog];
+    traces.push({type:'scatter3d',mode:'lines',x:[from[0],to[0]],y:[from[1],to[1]],z:[from[2],to[2]],line:{color:warm,width:2,dash:'dot'},hoverinfo:'skip'});
+    traces.push({type:'scatter3d',mode:'markers+text',x:[cur[0]],y:[cur[1]],z:[cur[2]],text:['×h'],textposition:'top center',textfont:{color:fg,size:13},marker:{size:9,color:warm,line:{color:fg,width:1}},hoverinfo:'skip'});
+  }
+  const lay=baseLayout(false); lay.scene.camera={eye:{x:1.6,y:1.6,z:1.3}}; lay.scene.aspectmode='data';
+  Plotly.react('p-cofactor',traces,lay,cfg);
+  const prime=h===1;
+  $('cf-facts').innerHTML=`<dt>Cofactor h</dt><dd>${h}</dd><dt>Fiber size</dt><dd>${h} point${h>1?'s':''} per base point</dd><dt>×h maps</dt><dd>${prime?'identity (nothing to clear)':'fiber → one outer point'}</dd>`;
+  $('cf-note').innerHTML = prime
+    ? "<strong>h = 1 is secp256k1.</strong> No fiber, no inner torus — the full group IS the prime-order torus. One surface, nothing to project. This is exactly why a cofactor-1 curve has no small-subgroup to leak into."
+    : `<strong>h = ${h}.</strong> Each base point carries a fiber of ${h} points (the small-order part). A key used with the full group leaks d mod ${h} through that fiber; multiplying by ${h} clears it. Curve25519 has h=8; our toy field has h=223.`;
+}
+function cfLoop(){ if(!$('cf-proj').checked){cfRAF=null;return;} cfSpin=(cfSpin+0.004)%1; if(current==='cofactor'){drawCofactor(true);cfRAF=requestAnimationFrame(cfLoop);} else cfRAF=null; }
+
+/* ---------- Double-torus / isogeny chain view ---------- */
+let chSpin=0, chRAF=null, chSpeed=0.0012, chZoom=1.5;
+function offsetTorus(cx, u, v, Rbig){ const R=1.5, r=0.55; const c=R+r*Math.cos(TAU*v); return [cx+c*Math.cos(TAU*u), c*Math.sin(TAU*u), r*Math.sin(TAU*v)]; }
+function torusSurfAt(cx){ const N=44,X=[],Y=[],Z=[]; for(let i=0;i<=N;i++){const xr=[],yr=[],zr=[];for(let j=0;j<=N;j++){const p=offsetTorus(cx,i/N,j/N);xr.push(p[0]);yr.push(p[1]);zr.push(p[2]);}X.push(xr);Y.push(yr);Z.push(zr);} return {type:'surface',x:X,y:Y,z:Z,opacity:.45,showscale:false,colorscale:[[0,css('--accent-soft')],[1,css('--line')]],hoverinfo:'skip',lighting:{ambient:.9,diffuse:.3,specular:.04},contours:{x:{show:false},y:{show:false},z:{show:false}}}; }
+function windingOrbit(cx, freq, phase, color, head){ const lx=[],ly=[],lz=[],S=420; for(let i=0;i<=S;i++){const t=i/S; const p=offsetTorus(cx, t, (freq*t+phase)%1); lx.push(p[0]);ly.push(p[1]);lz.push(p[2]);} const tr=[{type:'scatter3d',mode:'lines',x:lx,y:ly,z:lz,line:{color:color,width:4},hoverinfo:'skip'}]; if(head!==undefined){const p=offsetTorus(cx, head, (freq*head+phase)%1); tr.push({type:'scatter3d',mode:'markers',x:[p[0]],y:[p[1]],z:[p[2]],marker:{size:7,color:css('--warm'),line:{color:css('--fg'),width:1}},hoverinfo:'skip'});} return tr; }
+function fieldCard(cx, pts, color, zc, W){
+  // vertical billboard in the x-z plane (faces the camera, which looks down -y)
+  const X=[],Y=[],Z=[];
+  pts.forEach(function(pp){ X.push(cx+(pp[0]-0.5)*W); Y.push(0); Z.push(zc+(pp[1]-0.5)*W); });
+  return {type:'scatter3d',mode:'markers',x:X,y:Y,z:Z,marker:{size:2.6,color:color,opacity:.85},hoverinfo:'skip'};
+}
+function drawChain(animate){
+  const l1=+$('ch-l1').value, l2=+$('ch-l2').value; $('ch-l1-o').textContent='×'+l1; $('ch-l2-o').textContent='×'+l2;
+  const acc=css('--accent'), warm=css('--warm'), fg=css('--fg'), muted=css('--muted');
+  const cols=[acc, warm, css('--accent')];
+  const spacing=5.2, W=2.6; const centers=[-spacing,0,spacing];
+  const head = animate ? (chSpin%1) : undefined;
+  const Z0=1.6, ZF=-2.4;
+  let traces=[];
+  function liftT(tr){ if(tr.z){ if(Array.isArray(tr.z[0])) tr.z=tr.z.map(function(r){return r.map(function(z){return z+Z0;});}); else tr.z=tr.z.map(function(z){return z+Z0;}); } return tr; }
+  [[0,1],[1,l1],[2,l1*l2]].forEach(function(pr){ var i=pr[0],freq=pr[1];
+    traces.push(liftT(torusSurfAt(centers[i])));
+    windingOrbit(centers[i], freq, 0, cols[i], head).forEach(function(tr){ traces.push(liftT(tr)); });
+  });
+  [[0,1,'ℓ₁='+l1],[1,2,'ℓ₂='+l2]].forEach(function(a){
+    traces.push({type:'scatter3d',mode:'lines+text',x:[centers[a[0]]+1.9,centers[a[1]]-1.9],y:[0,0],z:[Z0,Z0],line:{color:muted,width:3,dash:'dot'},text:['',a[2]],textposition:'top center',textfont:{color:fg,size:13},hoverinfo:'skip'});
+  });
+  const CH=(typeof CHAIN_DATA!=='undefined')?CHAIN_DATA.chain:[];
+  const names=['E','E′','E″'];
+  centers.forEach(function(cx,i){
+    if(CH[i]){
+      traces.push(fieldCard(cx, CH[i].pts, cols[i], ZF, W));
+      // the matching point k*G, highlighted in sync with the winding head
+      if(head!==undefined){
+        var L=CH[i].pts.length, idx=Math.floor(head*L)%L, pp=CH[i].pts[idx];
+        traces.push({type:'scatter3d',mode:'markers',x:[cx+(pp[0]-0.5)*W],y:[0],z:[ZF+(pp[1]-0.5)*W],
+          marker:{size:9,color:warm,line:{color:fg,width:1.5},symbol:'circle'},hoverinfo:'skip'});
+      }
+    }
+    traces.push({type:'scatter3d',mode:'lines',x:[cx,cx],y:[0,0],z:[Z0-0.7,ZF+W*0.5+0.1],line:{color:muted,width:1,dash:'dot'},hoverinfo:'skip'});
+    traces.push({type:'scatter3d',mode:'text',x:[cx],y:[0],z:[Z0-1.0],text:[names[i]],textfont:{color:fg,size:17},hoverinfo:'skip'});
+    if(CH[i]) traces.push({type:'scatter3d',mode:'text',x:[cx],y:[0],z:[ZF-W*0.5-0.35],text:['#'+CH[i].N+'  j='+(CH[i].A? '≠':'=')+'0'],textfont:{color:muted,size:11},hoverinfo:'skip'});
+  });
+  const lay=baseLayout(false); lay.scene.camera={eye:{x:0.03*chZoom/1.5,y:2.0*chZoom/1.5,z:0.22*chZoom/1.5}}; lay.scene.aspectmode='data';
+  Plotly.react('p-chain',traces,lay,cfg);
+}
+function chainLoop(){ if(!$('ch-sync').checked){ chRAF=null; return; } chSpin=(chSpin+chSpeed)%1; if(current==='chain'){ drawChain(true); chRAF=requestAnimationFrame(chainLoop);} else chRAF=null; }
+
+/* ---------- 4D view ---------- */
+function draw4d(){
+  const al=+$('q-a').value, be=+$('q-b').value; $('q-a-o').textContent=al+'°'; $('q-b-o').textContent=be+'°';
+  const A=al*Math.PI/180, B=be*Math.PI/180, ca=Math.cos(A), sa=Math.sin(A), cb=Math.cos(B), sb=Math.sin(B);
+  const N=72, L=2.6, acc=css('--accent'), warm=css('--warm'), soft=css('--accent-soft'), traces=[];
+  [1,-1].forEach(s=>{const X=[],Y=[],Z=[],C=[];
+    for(let j=0;j<N;j++){const xr=[],yr=[],zr=[],cr=[];
+      for(let i=0;i<N;i++){const a=-L+2*L*i/(N-1), b=-L+2*L*j/(N-1);
+        const [sr,si]=csqrt(a*a*a-3*a*b*b+7, 3*a*a*b-b*b*b); const c=s*sr, d=s*si;
+        const c1=c*ca-d*sa, d1=c*sa+d*ca;           // rotate in the (Re y, Im y) plane
+        const b2=b*cb-d1*sb, d2=b*sb+d1*cb;         // rotate in the (Im x, hidden) plane
+        xr.push(a); yr.push(b2); zr.push(Math.abs(c1)>7?null:c1); cr.push(d2);}
+      X.push(xr);Y.push(yr);Z.push(zr);C.push(cr);}
+    traces.push({type:'surface',x:X,y:Y,z:Z,surfacecolor:C,cmin:-5,cmax:5,showscale:false,opacity:.9,
+      colorscale:[[0,acc],[.5,soft],[1,warm]],hovertemplate:'4th coord = %{surfacecolor:.2f}<extra></extra>'});});
+  const lay=baseLayout(true,['Re x','Im x (rotated)','height']);
+  lay.scene.zaxis.range=[-6,6]; lay.scene.aspectmode='manual'; lay.scene.aspectratio={x:1,y:1,z:.8};
+  Plotly.react('p-fourd',traces,lay,cfg);
+  $('q-h').textContent = al%180===0?'Re y':al%180===90?'Im y':`cos·Re y − sin·Im y (${al}°)`;
+  $('q-c').textContent = be===0||be===360?(al%180===0?'Im y':'mixed Re/Im y'):'mix of Im x and y';
+}
+let spin=null;
+function toggleSpin(){
+  if(spin){clearInterval(spin);spin=null;$('q-play').setAttribute('aria-pressed','false');$('q-play').textContent='Spin through 4D';return}
+  $('q-play').setAttribute('aria-pressed','true');$('q-play').textContent='Stop';
+  spin=setInterval(()=>{const s=$('q-a');s.value=(+s.value+3)%360;if(current==='fourd')draw4d();},90);
+}
+
+/* ---------- Finite field view ---------- */
+let fMode='torus';
+const isPrime=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+const primes=[]; for(let p=11;p<=400;p++) if(isPrime(p)&&p!==7) primes.push(p);
+const sel=$('f-p'); primes.forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=`${p}   (p mod 12 = ${p%12}${p%3===2?', supersingular':''})`;sel.appendChild(o);});
+sel.value='199';
+function inv(a,p){let r=1,b=mod(a,p),e=p-2;while(e){if(e&1)r=r*b%p;b=b*b%p;e>>=1}return r}
+function add(P,Q,p){ if(!P)return Q; if(!Q)return P;
+  if(P[0]===Q[0]&&mod(P[1]+Q[1],p)===0) return null;
+  const l = (P[0]===Q[0]&&P[1]===Q[1]) ? mod(3*P[0]*P[0]*inv(2*P[1],p),p) : mod((Q[1]-P[1])*inv(Q[0]-P[0],p),p);
+  const x=mod(l*l-P[0]-Q[0],p); return [x, mod(l*(P[0]-x)-P[1],p)]; }
+function curvePoints(p){const sq=new Map();for(let y=0;y<p;y++){const s=y*y%p;if(!sq.has(s))sq.set(s,[]);sq.get(s).push(y)}
+  const pts=[];for(let x=0;x<p;x++){const r=(x*x%p*x+7)%p;(sq.get(r)||[]).forEach(y=>pts.push([x,y]))}return pts}
+function orderOf(P,p,N){let Q=P,k=1;while(Q){Q=add(Q,P,p);k++;if(k>N+1)break}return k}
+function factor(n){const f=[];for(let d=2;d*d<=n;d++)while(n%d===0){f.push(d);n/=d}if(n>1)f.push(n);return f}
+function fmtFactors(f){const c={};f.forEach(x=>c[x]=(c[x]||0)+1);return Object.entries(c).map(([b,e])=>e>1?`${b}^${e}`:b).join(' × ')}
+function cmV(p,t){const v2=(4*p-t*t)/3;const v=Math.round(Math.sqrt(v2));return (Number.isInteger(v2)&&v*v===v2)?v:null}
+function analyse(p){const pts=curvePoints(p),N=pts.length+1;let G=null,best=0;
+  for(const P of pts){const o=orderOf(P,p,N);if(o>best){best=o;G=P}if(o===N)break}
+  const walk=[];let Q=G;for(let k=1;k<best;k++){walk.push(Q);Q=add(Q,G,p)}return {pts,N,G,ord:best,walk}}
+function drawFinite(){
+  const acc=css('--accent'), warm=css('--warm'), fg=css('--fg'), muted=css('--muted'), line=css('--line');
+  $('f-pctl').hidden = fMode!=='torus'; $('f-linectl').hidden = fMode!=='torus'; $('f-linctl').hidden = fMode!=='torus';
+  if(fMode==='torus'){
+    const p=+sel.value, A=analyse(p), t=p+1-A.N, f=factor(A.N), big=Math.max(...f), v=p%3===1?cmV(p,t):null;
+    const lin=$('f-lin').checked;
+    const xyz=A.walk.map(([x,y],k)=> lin ? torusXYZ((k+1)/A.ord, ((k+1)*5 % A.ord)/A.ord) : torusXYZ(x/p,y/p));
+    const traces=[torusSurface(.35)];
+    if($('f-lines').checked) traces.push({type:'scatter3d',mode:'lines',x:xyz.map(q=>q[0]),y:xyz.map(q=>q[1]),z:xyz.map(q=>q[2]),line:{color:muted,width:1.5},opacity:.55,hoverinfo:'skip'});
+    traces.push({type:'scatter3d',mode:'markers',x:xyz.map(q=>q[0]),y:xyz.map(q=>q[1]),z:xyz.map(q=>q[2]),
+      text:A.walk.map(([x,y],k)=>`${k+1}·G = (${x}, ${y})`),hovertemplate:'%{text}<extra></extra>',
+      marker:{size:3.5,color:A.walk.map((_,k)=>k),colorscale:[[0,acc],[1,warm]]}});
+    traces.push({type:'scatter3d',mode:'markers+text',x:[xyz[0][0]],y:[xyz[0][1]],z:[xyz[0][2]],text:['G'],textposition:'top center',textfont:{color:fg},marker:{size:7,color:warm,symbol:'diamond',line:{color:fg,width:1}},hoverinfo:'skip'});
+    Plotly.react('p-finite',traces,baseLayout(false),cfg);
+    const ss=p%3===2;
+    $('f-facts').innerHTML=`<dt>Field</dt><dd>F_${p} <span class="tag${ss?' warn':''}">${ss?'supersingular':'ordinary'}</span></dd>
+      <dt>p mod 12</dt><dd>${p%12}</dd><dt>#E</dt><dd>${A.N} = ${fmtFactors(f)}</dd>
+      <dt>Trace t</dt><dd>${t}</dd><dt>Cofactor</dt><dd>${A.N/big} (largest prime ${big})</dd>
+      <dt>G</dt><dd>(${A.G[0]}, ${A.G[1]}), order ${A.ord}</dd>
+      ${v!==null?`<dt>CM check</dt><dd>4·${p} = ${t}² + 3·${v}²</dd>`:''}`;
+  } else {
+    const list=[19,31,43,67,79,103,127,139,151,163,199,211,223].filter(isPrime);
+    const traces=[]; const cs=[acc,warm];
+    list.forEach((p,i)=>{const pts=curvePoints(p);
+      traces.push({type:'scatter3d',mode:'markers',x:pts.map(q=>q[0]/p),y:pts.map(q=>q[1]/p),z:pts.map(()=>i),
+        text:pts.map(q=>`p = ${p}: (${q[0]}, ${q[1]})`),hovertemplate:'%{text}<extra></extra>',
+        marker:{size:2.6,color:cs[i%2],opacity:.85}});});
+    const lay=baseLayout(true,['x / p','y / p','prime']);
+    lay.scene.zaxis.tickvals=list.map((_,i)=>i); lay.scene.zaxis.ticktext=list.map(String);
+    lay.scene.aspectmode='manual'; lay.scene.aspectratio={x:1,y:1,z:1.3};
+    Plotly.react('p-finite',traces,lay,cfg);
+    $('f-facts').innerHTML=`<dt>Layers</dt><dd>${list.length} primes, all ≡ 7 mod 12</dd>
+      <dt>Each layer</dt><dd>all points of y² = x³ + 7 over F_p, scaled to [0, 1)</dd>
+      <dt>Shared</dt><dd>the equation and the 4p = t² + 3v² rule</dd><dt>Not shared</dt><dd>any map between layers</dd>`;
+  }
+}
+
+/* ---------- routing, theme, wiring ---------- */
+const views={torus:drawTorus,riemann:drawRiemann,fourd:draw4d,chain:()=>{drawChain($('ch-sync').checked); if(!chRAF&&$('ch-sync').checked)chainLoop();},cofactor:()=>{drawCofactor($('cf-proj').checked); if(!cfRAF&&$('cf-proj').checked)cfLoop();},finite:drawFinite};
+['cf-h'].forEach(id=>$(id).addEventListener('input',()=>drawCofactor($('cf-proj').checked)));
+$('cf-proj').addEventListener('change',()=>{ if($('cf-proj').checked&&!cfRAF)cfLoop(); else drawCofactor(false); });
+['ch-l1','ch-l2'].forEach(id=>$(id).addEventListener('input',()=>drawChain($('ch-sync').checked)));
+$('ch-speed').addEventListener('input',function(){var v=+$('ch-speed').value;chSpeed=0.0005*v;$('ch-speed-o').textContent=v<=3?'slow':(v<=7?'medium':'fast');});
+$('ch-zoom').addEventListener('input',function(){chZoom=(+$('ch-zoom').value)/100;$('ch-zoom-o').textContent=(+$('ch-zoom').value)+'%';if(!chRAF)drawChain($('ch-sync').checked);});
+$('ch-sync').addEventListener('change',()=>{ if($('ch-sync').checked&&!chRAF)chainLoop(); else drawChain(false); });
+['q-a','q-b'].forEach(id=>$(id).addEventListener('input',draw4d));
+$('q-play').onclick=toggleSpin;
+let current=null;
+function show(name){ if(!views[name]) name='torus'; current=name;
+  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.view===name?'page':'false'));
+  Object.keys(views).forEach(k=>$('v-'+k).hidden = k!==name);
+  views[name](); requestAnimationFrame(()=>{try{Plotly.Plots.resize('p-'+name)}catch(e){}}); }
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+['t-m','t-a','t-b'].forEach(id=>$(id).addEventListener('input',drawTorus));
+$('t-sym').addEventListener('change',drawTorus);
+$('r-re').onclick=()=>{rMode='re';$('r-re').setAttribute('aria-pressed','true');$('r-im').setAttribute('aria-pressed','false');drawRiemann()};
+$('r-im').onclick=()=>{rMode='im';$('r-im').setAttribute('aria-pressed','true');$('r-re').setAttribute('aria-pressed','false');drawRiemann()};
+$('r-real').addEventListener('change',drawRiemann);
+$('f-mtorus').onclick=()=>{fMode='torus';$('f-mtorus').setAttribute('aria-pressed','true');$('f-mstack').setAttribute('aria-pressed','false');drawFinite()};
+$('f-mstack').onclick=()=>{fMode='stack';$('f-mstack').setAttribute('aria-pressed','true');$('f-mtorus').setAttribute('aria-pressed','false');drawFinite()};
+sel.addEventListener('change',drawFinite); $('f-lines').addEventListener('change',drawFinite); $('f-lin').addEventListener('change',drawFinite);
+const redraw=()=>current&&views[current]();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw)}catch(e){}
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(window.Plotly) show(location.hash.slice(1)); else window.addEventListener('load',()=>show(location.hash.slice(1)));
+})();
+</script>
+
+</body></html>

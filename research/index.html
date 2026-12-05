@@ -14,6 +14,14 @@ band_lead: "Papers in progress across Apple and platform security, hardware, AI 
   <p><a href="/research/ecc-curve-research/">Bitcoin, secp256k1 and ECC research</a> connects Bitcoin and cryptocurrency cryptography to the SEC 2 Koblitz parameter research, computational addendum, downloadable paper and conversation record, including corrections and the refusals that Rick reports stalled the proof.</p>
   <p><a href="https://github.com/rickmark/ecc-curve-research">Browse the source archive on GitHub</a></p>
 </section>
+<section class="band-graphite interactives-panel" aria-labelledby="interactives">
+  <h2 class="section-title section-title-band" id="interactives">Interactive figures</h2>
+  <p>The shape of secp256k1 and the group structure behind the ECC papers, as figures you can drag, step and play. Each runs in the browser; the source HTML is in the <a href="https://github.com/rickmark/ecc-curve-research/tree/main/artifacts">archive</a>.</p>
+  <ul class="interactive-grid">
+    {% for item in site.data.interactives.items %}<li>{% include interactive-card.html item=item %}</li>
+    {% endfor %}
+  </ul>
+</section>
 <h2>Cryptography in the news</h2>
 <p><a href="/blog/nsa-riemann-hypothesis-bitcoin-ecc/">NSA cryptography warnings, the Riemann Hypothesis proof and Bitcoin ECC research</a>: a sourced December 2026 comparison of AI-assisted mathematics, post-quantum migration and the open research archive.</p>
 <h2>Working papers</h2>

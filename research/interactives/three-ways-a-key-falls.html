@@ -1,0 +1,171 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Three Ways a Key Falls</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f4f5f9;--surface:#fff;--fg:#191b26;--muted:#5a5f73;--line:#dce0ea;--accent:#3538b8;
+--safe:#1f7a4d;--danger:#c43c5a;--warm:#c7791a;--soft:#e9eafb;
+--fd:"Space Grotesk",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1017;--surface:#191b25;--fg:#e8e9f2;--muted:#9aa0b6;--line:#2a2d3d;--accent:#8f92ff;--safe:#4fd08a;--danger:#ff7593;--warm:#f0a657;--soft:#242749;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1017;--surface:#191b25;--fg:#e8e9f2;--muted:#9aa0b6;--line:#2a2d3d;--accent:#8f92ff;--safe:#4fd08a;--danger:#ff7593;--warm:#f0a657;--soft:#242749;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--fb);line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-block:26px 46px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1{font-family:var(--fd);font-weight:700;font-size:clamp(1.55rem,3.3vw,2.2rem);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.lede{color:var(--muted);max-width:72ch;margin:0}
+.mono{font-family:var(--fm)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:11px;min-width:0}
+.card.safe{border-top:3px solid var(--safe)}.card.bad{border-top:3px solid var(--danger)}.card.an{border-top:3px solid var(--warm)}
+.card h2{font-family:var(--fd);font-size:1.05rem;margin:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tag{font-family:var(--fm);font-size:.66rem;padding:2px 7px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em}
+.tag.s{background:color-mix(in srgb,var(--safe) 20%,transparent);color:var(--safe)}
+.tag.b{background:color-mix(in srgb,var(--danger) 20%,transparent);color:var(--danger)}
+.tag.a{background:color-mix(in srgb,var(--warm) 22%,transparent);color:var(--warm)}
+.sub{color:var(--muted);font-size:.85rem;margin:0}
+.lw{width:100%;aspect-ratio:1/1;max-width:300px;margin:2px auto}
+canvas{width:100%;height:100%;display:block}
+.counter{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.86rem;align-items:baseline}
+.counter dt{color:var(--muted)}.counter dd{margin:0;font-family:var(--fm);font-variant-numeric:tabular-nums}
+.big{font-family:var(--fd);font-size:1.4rem;font-weight:700}
+.big.s{color:var(--safe)}.big.b{color:var(--danger)}.big.a{color:var(--warm)}
+.result{font-family:var(--fm);font-size:.8rem;padding:7px 9px;border-radius:8px;background:var(--soft);overflow-wrap:anywhere;min-height:1.1em}
+.ctls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-weight:600;font-size:.9rem;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.primary{background:var(--accent);color:#fff;border-color:transparent}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:disabled{opacity:.5}
+.foot{font-size:.8rem;color:var(--muted)}
+.note{font-size:.88rem;color:var(--muted);border-left:2px solid var(--line);padding-left:12px;max-width:74ch}
+h2.sec{font-family:var(--fd);font-size:1.15rem;margin:0}
+.fftgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.fftgrid{grid-template-columns:1fr}}
+.spec{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.spec h3{font-family:var(--fd);font-size:.95rem;margin:0}
+.spec canvas{width:100%;height:150px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-family:var(--fd);font-weight:600;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.04em}
+td.mono{font-family:var(--fm)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:7px">
+<h1>Three ways a key falls</h1>
+<p class="lede">The same discrete-log problem on three curves. The first is secure and must be walked the long way; the next two carry a planted weakness that short-circuits the walk. Every panel recovers a real secret key from live computation, then the spectra below show the quantum version of the same shortcut.</p>
+</header>
+<div class="grid3">
+<section class="card safe"><h2>Prime order <span class="tag s">secure</span></h2>
+<p class="sub mono" id="e-safe"></p><div class="lw"><canvas id="c-safe" width="600" height="600"></canvas></div>
+<dl class="counter"><dt>Keyframes</dt><dd id="safe-kf">—</dd><dt>Walk steps</dt><dd id="safe-w">—</dd><dt>Total ops</dt><dd class="big s" id="safe-o">—</dd></dl>
+<div class="result" id="safe-r">Press Run.</div></section>
+<section class="card bad"><h2>Smooth order <span class="tag b">backdoor</span></h2>
+<p class="sub mono" id="e-bad"></p><div class="lw"><canvas id="c-bad" width="600" height="600"></canvas></div>
+<dl class="counter"><dt>Split into</dt><dd id="bad-s">—</dd><dt>Walk (all loops)</dt><dd id="bad-w">—</dd><dt>Total ops</dt><dd class="big b" id="bad-o">—</dd></dl>
+<div class="result" id="bad-r">Press Run.</div></section>
+<section class="card an"><h2>Anomalous <span class="tag a">one step</span></h2>
+<p class="sub mono" id="e-an"></p><div class="lw"><canvas id="c-an" width="600" height="600"></canvas></div>
+<dl class="counter"><dt>Condition</dt><dd id="an-c">#E = p</dd><dt>Walk steps</dt><dd id="an-w">—</dd><dt>Total ops</dt><dd class="big a" id="an-o">—</dd></dl>
+<div class="result" id="an-r">Press Run.</div></section>
+</div>
+<div class="ctls"><button class="primary" id="run">Run all three</button><button id="reset">Reset</button><span class="foot" id="speed"></span></div>
+<div class="card" style="gap:10px">
+<h2 class="sec">What each weakness is</h2>
+<div class="scroll"><table><thead><tr><th>Curve</th><th>Order n</th><th>Shortcut</th><th>Cost (this size)</th><th>At n≈2²⁵⁶</th></tr></thead><tbody>
+<tr><td>Prime order</td><td class="mono" id="t1n"></td><td>none — BSGS must walk</td><td class="mono" id="t1c"></td><td class="mono">2¹²⁸</td></tr>
+<tr><td>Smooth order</td><td class="mono" id="t2n"></td><td>Pohlig–Hellman (CRT)</td><td class="mono" id="t2c"></td><td class="mono">√(largest factor)</td></tr>
+<tr><td>Anomalous</td><td class="mono" id="t3n"></td><td>Smart (p-adic log)</td><td class="mono" id="t3c"></td><td class="mono">O(log p) — instant</td></tr>
+</tbody></table></div>
+<p class="note">All three weaknesses live in the order <span class="mono">n</span>, which is fixed by the field <span class="mono">p</span> and the constant <span class="mono">b</span>. The generator G never matters. secp256k1 is immune because its n is a certified prime that equals neither p nor a smooth number.</p>
+</div>
+<h2 class="sec">The torus as an I/Q signal</h2>
+<p class="note">Read each multiple k·G as one complex sample. On the smooth torus, successive multiples are a point advancing at a constant rate — a <strong>pure tone</strong> whose frequency is the key. Over F_p the same multiples scatter, so the signal is <strong>broadband noise</strong> and the tone is hidden. An FFT shows the difference at a glance.</p>
+<div class="fftgrid">
+<div class="spec"><h3 style="color:var(--safe)">Torus I/Q — one clean tone</h3><canvas id="fft-t" width="700" height="300"></canvas><p class="sub">Single spike at the key frequency; every other bin is zero.</p></div>
+<div class="spec"><h3 style="color:var(--danger)">F_p I/Q — flat noise</h3><canvas id="fft-f" width="700" height="300"></canvas><p class="sub" id="fft-fcap"></p></div>
+</div>
+<p class="note" id="shor-note"></p>
+<p class="foot">Toy field sizes so every attack finishes instantly and the keys verify. The structure is identical at cryptographic sizes; only the numbers grow.</p>
+</div>
+<script>
+const D={"dlp": {"safe": {"p": 1000003, "n": 999007, "keyframes": 1000, "walk": 644, "ops": 1644}, "back": {"p": 1000003, "b": 1, "n": 998004, "factors": [[2, 2], [3, 1], [7, 1], [109, 2]], "largest": 109, "ops": 118, "parts": [{"q": 2, "e": 2, "size": 4, "ops": 3}, {"q": 3, "e": 1, "size": 3, "ops": 2}, {"q": 7, "e": 1, "size": 7, "ops": 3}, {"q": 109, "e": 2, "size": 11881, "ops": 110}]}, "speedup": 13.932203389830509}, "smart": {"p": 1031, "a": 4, "b": 2, "d_true": 489, "d_rec": 489, "ok": true, "bsgs_sqrt": 32}, "fft": {"p": 1051, "n": 1093, "torus_spec": [0.0, 1093.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "field_spec": [75.106, 21.323, 23.416, 27.736, 2.418, 46.817, 45.563, 24.982, 30.361, 58.024, 10.173, 39.382, 29.434, 12.726, 31.534, 62.67, 32.835, 18.84, 33.052, 24.707, 9.203, 25.305, 31.698, 33.641, 51.916, 30.044, 36.31, 31.795, 36.906, 38.526, 44.208, 42.689, 28.427, 26.755, 45.872, 32.393, 11.824, 11.377, 33.103, 39.152, 44.428, 8.263, 13.693, 31.475, 55.75, 15.93, 46.372, 15.257, 25.913, 37.82, 30.868, 34.355, 12.653, 6.42, 38.261, 32.947, 43.836, 10.953, 2.85, 55.846, 45.868, 31.499, 35.358, 21.564, 13.363, 24.355, 26.685, 23.757, 27.346, 28.736, 43.204, 48.015, 33.303, 21.86, 31.13, 39.541, 11.5, 15.027, 20.438, 17.454, 31.61, 38.181, 9.739, 34.569, 32.415, 24.367, 30.257, 33.438, 13.244, 16.085, 14.921, 41.084, 43.796, 15.012, 39.258, 2.511, 32.381, 17.593, 72.893, 43.431, 16.75, 10.35, 27.814, 67.73, 44.111, 48.263, 41.325, 49.657, 27.134, 50.748, 28.287, 43.881, 51.667, 23.027, 20.733, 30.245, 47.717, 22.966, 22.911, 27.423, 47.15, 16.943, 17.827, 14.034, 24.791, 23.163, 23.083, 11.485, 37.586, 11.896, 18.351, 32.126, 45.083, 31.678, 28.529, 9.587, 42.212, 38.462, 44.528, 10.497, 30.485, 33.735, 34.128, 14.749, 42.58, 27.75, 46.496, 11.879, 31.825, 70.741, 35.322, 41.954, 13.716, 53.761, 31.914, 20.459, 31.695, 13.141, 27.605, 15.953, 36.177, 12.563, 8.577, 8.89, 34.197, 28.489, 28.46, 35.367, 27.312, 47.707, 34.02, 42.587, 32.59, 18.685, 19.549, 41.049, 11.919, 23.293, 33.008, 30.754, 4.722, 36.873, 17.582, 5.175, 7.078, 34.23, 10.514, 37.372, 22.429, 25.115, 39.775, 18.418, 23.562, 24.996, 22.159, 39.878, 20.844, 23.82, 33.431, 27.356], "field_ratio": 1.0, "field_median": 27.786946592902765, "d_true": 437, "d_rec": 437, "shor_peak": [1, 656], "ok": true}};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id);
+const dpr=Math.min(2,window.devicePixelRatio||1);
+function fit(cv){const r=cv.getBoundingClientRect();cv.width=Math.max(1,r.width*dpr);cv.height=Math.max(1,r.height*dpr);return cv.getContext('2d');}
+const S=D.dlp.safe,B=D.dlp.back,AN=D.smart,F=D.fft;
+$('e-safe').textContent=`y² = x³ + 7 / F_${S.p}`;
+$('e-bad').textContent =`y² = x³ + ${B.b} / F_${B.p}`;
+$('e-an').textContent  =`y² = x³ + ${AN.a}x + ${AN.b} / F_${AN.p}`;
+$('t1n').textContent=S.n.toLocaleString()+' (prime)';
+$('t2n').textContent=B.n.toLocaleString()+' = '+B.factors.map(([q,e])=>e>1?q+'^'+e:q).join('·');
+$('t3n').textContent=AN.p.toLocaleString()+' = p';
+$('t1c').textContent='√n ≈ '+S.ops.toLocaleString()+' ops';
+$('t2c').textContent=B.ops+' ops';
+$('t3c').textContent='~'+(2*Math.ceil(Math.log2(AN.p)))+' ops';
+// ---- loop canvases ----
+function ring(ctx,W,H){const cx=W/2,cy=H/2,R=Math.min(W,H)*0.40;ctx.clearRect(0,0,W,H);ctx.lineWidth=Math.max(2,W*0.012);ctx.strokeStyle=css('--line');ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();return[cx,cy,R];}
+function drawSafe(wf){const cv=$('c-safe'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;const[cx,cy,R]=ring(ctx,W,H);
+ ctx.fillStyle=css('--safe');for(let j=0;j<48;j++){const a=-1.57+j/48*6.283;ctx.beginPath();ctx.arc(cx+R*Math.cos(a),cy+R*Math.sin(a),Math.max(2,W*0.013),0,7);ctx.fill();}
+ const qa=-1.57+0.6*6.283;ctx.lineWidth=Math.max(3,W*0.02);ctx.strokeStyle=css('--safe');ctx.beginPath();ctx.arc(cx,cy,R,qa,qa+wf*6.283);ctx.stroke();
+ const ha=qa+wf*6.283;ctx.fillStyle=css('--warm');ctx.beginPath();ctx.arc(cx+R*Math.cos(ha),cy+R*Math.sin(ha),Math.max(4,W*0.025),0,7);ctx.fill();
+ ctx.fillStyle=css('--fg');ctx.beginPath();ctx.arc(cx+R*Math.cos(qa),cy+R*Math.sin(qa),Math.max(3.5,W*0.02),0,7);ctx.fill();}
+function drawBad(prog){const cv=$('c-bad'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);const cx=W/2,cy=H/2,maxR=Math.min(W,H)*0.42;
+ const cols=[css('--danger'),css('--warm'),css('--accent'),css('--safe')];
+ B.parts.forEach((pt,i)=>{const R=maxR*(1-i*0.19);ctx.lineWidth=Math.max(1.6,W*0.009);ctx.strokeStyle=css('--line');ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
+  const col=cols[i%4],tk=Math.min(pt.size,48);ctx.fillStyle=col;for(let j=0;j<tk;j++){const a=-1.57+j/tk*6.283;ctx.beginPath();ctx.arc(cx+R*Math.cos(a),cy+R*Math.sin(a),Math.max(1.5,W*0.009),0,7);ctx.fill();}
+  const f=Math.max(0,Math.min(1,prog-i));if(f>0){ctx.lineWidth=Math.max(3,W*0.016);ctx.strokeStyle=col;ctx.beginPath();ctx.arc(cx,cy,R,-1.57,-1.57+f*6.283);ctx.stroke();}});}
+function drawAn(t){const cv=$('c-an'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);const cx=W/2,cy=H/2,R=Math.min(W,H)*0.33;
+ // morph a ring into a straight ruler (additive group) as t:0->1
+ ctx.lineWidth=Math.max(2,W*0.012);ctx.strokeStyle=css('--line');ctx.beginPath();
+ const yline=cy+R*1.2;const x0=cx-R*Math.PI*0.9,x1=cx+R*Math.PI*0.9;
+ for(let s=0;s<=80;s++){const u=s/80;const ang=-1.57+u*6.283;
+  const rx=cx+R*Math.cos(ang),ry=cy+R*Math.sin(ang);
+  const lx=x0+(x1-x0)*u,ly=yline;
+  const X=rx+(lx-rx)*t,Y=ry+(ly-ry)*t;if(s===0)ctx.moveTo(X,Y);else ctx.lineTo(X,Y);}
+ ctx.stroke();
+ // key marker at d/p along
+ const u=AN.d_true/AN.p,ang=-1.57+u*6.283;const rx=cx+R*Math.cos(ang),ry=cy+R*Math.sin(ang);
+ const lx=x0+(x1-x0)*u,X=rx+(lx-rx)*t,Y=ry+(yline-ry)*t;
+ ctx.fillStyle=css('--warm');ctx.beginPath();ctx.arc(X,Y,Math.max(5,W*0.028),0,7);ctx.fill();
+ ctx.font=`${Math.round(W*0.05)}px ${css('--fm')}`;ctx.fillStyle=css('--muted');ctx.textAlign='center';
+ ctx.fillText(t>0.7?('d = '+AN.d_true):'',cx,yline+R*0.5);}
+// ---- FFT spectra ----
+function spectrum(cid,data,color){const cv=$(cid),ctx=fit(cv),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+ const mx=Math.max(...data)||1,pad=H*0.12,bw=W/data.length;
+ ctx.strokeStyle=css('--line');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,H-pad);ctx.lineTo(W,H-pad);ctx.stroke();
+ ctx.fillStyle=color;data.forEach((v,i)=>{const h=(v/mx)*(H-2*pad);ctx.fillRect(i*bw,H-pad-h,Math.max(1,bw-0.5),h);});}
+function drawFFT(){spectrum('fft-t',F.torus_spec,css('--safe'));spectrum('fft-f',F.field_spec,css('--danger'));}
+$('fft-fcap').textContent=`No bin stands out — tallest is only ${(F.field_ratio).toFixed(2)}× the next. The key is invisible.`;
+$('shor-note').innerHTML=`<strong>This is where the quantum shortcut lives.</strong> Classically you cannot build the torus tone over F_p — forming it means knowing every k·G first (the full walk). A quantum computer prepares all samples in superposition and runs the FFT as the quantum Fourier transform: on this toy curve a 2-D QFT of f(a,b)=a·G−b·Q peaks at (${F.shor_peak[0]}, ${F.shor_peak[1]}), which reads off d = ${F.d_rec} (true key ${F.d_true}). That is Shor's algorithm, and it is why secp256k1 — unbreakable classically — still needs a post-quantum successor.`;
+// ---- run ----
+let anim=null,running=false;
+function layoutAll(){drawSafe(0);drawBad(0);drawAn(0);drawFFT();}
+function reset(){if(anim)cancelAnimationFrame(anim);running=false;
+ ['safe-kf','safe-w','safe-o','bad-s','bad-w','bad-o','an-w','an-o'].forEach(i=>$(i).textContent='—');
+ ['safe-r','bad-r','an-r'].forEach(i=>$(i).textContent='Press Run.');$('speed').textContent='';$('run').disabled=false;layoutAll();}
+function run(){if(running)return;running=true;$('run').disabled=true;
+ $('safe-kf').textContent=S.keyframes.toLocaleString();$('bad-s').textContent=B.parts.length+' loops';
+ const T=2600,t0=performance.now();
+ function frame(now){const t=Math.min(1,(now-t0)/T),e=1-Math.pow(1-t,3);
+  drawSafe(0.93*e);$('safe-w').textContent=Math.round(S.walk*e).toLocaleString();$('safe-o').textContent=Math.round(S.ops*e).toLocaleString();
+  drawBad(e*B.parts.length);$('bad-w').textContent=Math.round(B.ops*e);$('bad-o').textContent=Math.round(B.ops*e);
+  const anOps=2*Math.ceil(Math.log2(AN.p));drawAn(e);$('an-w').textContent='1';$('an-o').textContent=Math.max(1,Math.round(anOps*e));
+  if(t<1)anim=requestAnimationFrame(frame);else{
+   $('safe-o').textContent=S.ops.toLocaleString();$('safe-w').textContent=S.walk.toLocaleString();
+   $('bad-o').textContent=B.ops;$('bad-w').textContent=B.ops;$('an-o').textContent=anOps;
+   $('safe-r').textContent='key recovered: '+S.ops.toLocaleString()+' ops';
+   $('bad-r').textContent='key recovered: '+B.ops+' ops';
+   $('an-r').textContent='d = '+AN.d_true+' in 1 p-multiply';
+   $('speed').textContent=`Same-size curves. Backdoored ${(S.ops/B.ops).toFixed(0)}× faster; anomalous collapses to a single step.`;running=false;}}
+ anim=requestAnimationFrame(frame);}
+$('run').onclick=run;$('reset').onclick=reset;
+const rd=()=>layoutAll();
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',rd)}catch(e){}
+new MutationObserver(rd).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+window.addEventListener('resize',()=>{clearTimeout(window._t);window._t=setTimeout(layoutAll,150)});
+layoutAll();
+</script>
+</body></html>

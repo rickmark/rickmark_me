@@ -37,6 +37,7 @@
   </header>
 
   {% if page.hero %}{% include hero.html %}{% elsif page.about_hero %}{% include about-hero.html %}{% elsif page.band %}{% include page-band.html %}{% elsif page.layout == 'post' %}{% include post-band.html %}{% endif %}
+  {% if page.curve_figure %}{% include curve-band.html %}{% endif %}
   <main id="main-content" tabindex="-1" class="{% if page.wide %}wide{% else %}container{% endif %} site-main">
     {{ content }}
   </main>
