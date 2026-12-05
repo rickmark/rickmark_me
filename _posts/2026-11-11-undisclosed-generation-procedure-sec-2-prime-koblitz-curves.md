@@ -110,3 +110,5 @@ The mod 7 regularity and the 1806 divisibility are patterns whose mechanism, if 
 Nothing here should be read as a security claim in either direction. The curves are not shown weak, and they are not shown secure; several named attack paths are shown not to apply, which is a narrower statement. The value of the reconstruction is that it makes the undisclosed procedure explicit and testable, so that each residual property can be examined on its own terms rather than assumed benign.
 
 This is a working draft. Verification code for every computation above is available on request, and the figures can be regenerated from the published SEC 2 and NIST parameters.
+
+Related: my earlier work on secp256k1 from the software side, [Hardening the libsecp256k1 API: my 2021 proposals for opaque secret keys](/blog/libsecp256k1-api-hardening-2021/).
