@@ -24,7 +24,7 @@
   "triggers": { "crons": ["*/10 * * * *"] },
   "vars": {
     "TRANSLATE_MODEL": "@cf/openai/gpt-oss-120b",
-    "TRANSLATE_PAGES_PER_RUN": "4"
+    "TRANSLATE_PAGES_PER_RUN": "8"
   },
   "routes": [
     {

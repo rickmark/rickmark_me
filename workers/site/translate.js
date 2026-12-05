@@ -194,6 +194,32 @@ export function finishPage($, language, path) {
     const href = localHref($(el).attr('href'), language);
     if (href) $(el).attr('href', href);
   }
+  // Structured data describes this language version of the page.
+  for (const el of $('script[type="application/ld+json"]').toArray()) {
+    try {
+      const data = JSON.parse($(el).text());
+      for (const node of data['@graph'] || [data]) {
+        if (node['@type'] === 'BreadcrumbList') {
+          for (const item of node.itemListElement || []) {
+            const local = typeof item.item === 'string' && item.item.startsWith(`${ORIGIN}/`) && localHref(item.item.slice(ORIGIN.length), language);
+            if (local) item.item = `${ORIGIN}${local}`;
+          }
+          continue;
+        }
+        if (!['WebPage', 'ProfilePage', 'CollectionPage', 'BlogPosting', 'ScholarlyArticle'].includes(node['@type'])) continue;
+        node.inLanguage = language.hreflang;
+        for (const field of ['url', '@id']) {
+          if (typeof node[field] === 'string' && node[field].startsWith(`${ORIGIN}${path}`)) node[field] = node[field].replace(`${ORIGIN}${path}`, url);
+        }
+        if (node.mainEntityOfPage?.['@id']?.startsWith(`${ORIGIN}${path}`)) node.mainEntityOfPage['@id'] = node.mainEntityOfPage['@id'].replace(`${ORIGIN}${path}`, url);
+        if (['BlogPosting', 'ScholarlyArticle'].includes(node['@type'])) {
+          node.translationOfWork = { '@id': `${ORIGIN}${path}#article` };
+          node.headline = $('h1').first().text().trim() || node.headline;
+        }
+      }
+      $(el).text(JSON.stringify(data).replace(/</g, '\\u003c'));
+    } catch {}
+  }
   $('.lang-switch a').removeAttr('aria-current');
   $(`.lang-switch a[hreflang="${language.hreflang}"]`).attr('aria-current', 'true');
   const original = $('<a hreflang="en" lang="en"></a>').attr('href', path).text(language.original);
@@ -294,18 +320,14 @@ export async function serveTranslated(request, env, language, path) {
   if (env.TRANSLATIONS) {
     const { value, metadata } = await env.TRANSLATIONS.getWithMetadata(pageKey(language, path), { type: 'json', cacheTtl: 300 });
     if (value?.html && metadata?.source === source) {
-      return reply(value.html, metadata.complete
-        ? { 'x-translation': 'stored' }
-        : { 'x-translation': 'partial', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' });
+      return reply(value.html, { 'x-translation': metadata.complete ? 'stored' : 'partial' });
     }
   }
   if (!env.AI || !env.TRANSLATIONS) {
     return reply(finishPage(load(html, PARSE), language, path), { 'x-translation': 'unavailable', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' });
   }
   const page = await translatePage(env, language, path, html, source);
-  return reply(page.html, page.complete
-    ? { 'x-translation': 'fresh' }
-    : { 'x-translation': 'partial', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' });
+  return reply(page.html, { 'x-translation': page.complete ? 'fresh' : 'partial' });
 }
 
 // Cron: translate pages whose English changed (or never translated), a few per run,

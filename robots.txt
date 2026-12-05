@@ -9,3 +9,5 @@ Disallow:
 # AI reading guide: {{ '/llms.txt' | absolute_url }}
 # Full article text: {{ '/llms-full.txt' | absolute_url }}
 Sitemap: {{ '/sitemap.xml' | absolute_url }}
+# Machine-translated pages (/es/, /de/, /fr/, /pt/, /ja/, /zh/)
+Sitemap: {{ '/sitemap-translations.xml' | absolute_url }}

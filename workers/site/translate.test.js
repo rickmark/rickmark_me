@@ -57,7 +57,15 @@ test("translates a post, keeps code and markup, and stores the result", async ()
   assert.match($('meta[name="description"]').attr("content"), /^ES\[/);
   assert.deepEqual($("pre").map((_, el) => $(el).text()).get(), english("pre").map((_, el) => english(el).text()).get());
   assert.equal($("script").length, english("script").length);
-  assert.equal($('script[type="application/ld+json"]').text(), english('script[type="application/ld+json"]').text());
+  const graph = $('script[type="application/ld+json"]').map((_, el) => JSON.parse($(el).text())).get().flatMap(d => d["@graph"] || [d]);
+  assert.deepEqual(graph.find(n => n["@type"] === "BreadcrumbList").itemListElement.map(i => i.item), ["https://rickmark.me/es/", "https://rickmark.me/es/blog/", `https://rickmark.me/es${post}`]);
+  const article = graph.find(n => n["@type"] === "BlogPosting");
+  assert.equal(article.inLanguage, "es");
+  assert.equal(article.url, `https://rickmark.me/es${post}`);
+  assert.equal(article.translationOfWork["@id"], `https://rickmark.me${post}#article`);
+  assert.equal(graph.find(n => n["@type"] === "WebPage").url, `https://rickmark.me/es${post}`);
+  assert.equal(graph.find(n => n["@type"] === "Person")["@id"], "https://rickmark.me/about/#person");
+  assert.match($('meta[name="robots"]').attr("content"), /^index/);
   assert.equal($(".site-nav a").first().attr("href"), "/es/blog/");
   assert.equal($('link[rel="stylesheet"][href="/assets/style.css"]').length, 1);
   assert.equal($(".translation-notice a").attr("href"), post);
@@ -77,11 +85,11 @@ test("translates a post, keeps code and markup, and stores the result", async ()
   assert(!sent.some(s => s.includes("Back to top")), "footer translated twice");
 });
 
-test("keeps English for segments the model fails on, without indexing", async () => {
+test("keeps English for segments the model fails on", async () => {
   const env = { ASSETS: assets, AI: ai({ fail: s => s.includes("Research") }), TRANSLATIONS: kv() };
   const response = await get("/de/", env);
   assert.equal(response.headers.get("x-translation"), "partial");
-  assert.equal(response.headers.get("x-robots-tag"), "noindex");
+  assert.equal(response.headers.get("x-robots-tag"), null);
   const $ = load(await response.text());
   assert.equal($(".site-nav a").eq(1).text(), "Research");
 });
