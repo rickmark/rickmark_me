@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "test": "npm run build && node --test workers/site/src.test.js",
+    "test": "npm run build && node --test workers/site/src.test.js workers/site/translate.test.js",
     "check": "wrangler deploy --dry-run",
     "deploy": "wrangler deploy",
     "build": "node scripts/build.mjs && node scripts/check-site.mjs",

@@ -6,6 +6,7 @@ import { Liquid } from 'liquidjs';
 import MarkdownIt from 'markdown-it';
 import anchor from 'markdown-it-anchor';
 import hljs from 'highlight.js';
+import { LANGUAGES, ENGLISH } from '../workers/site/languages.js';
 
 const output = '_site';
 const site = parse(await readFile('site.yml', 'utf8'));
@@ -173,12 +174,18 @@ function seo(page) {
   } else if (page.url === '/') {
     node.about = {'@id': person['@id']};
   }
+  // Every indexable page is also served machine-translated under /<code>/ by the Worker.
+  const translatable = page.layout && page.url.endsWith('/') && page.sitemap !== false && !String(page.robots || '').includes('noindex');
+  page.alternates = translatable ? [ENGLISH, ...LANGUAGES].map(l => ({ code: l.code, hreflang: l.hreflang, name: l.name, url: l === ENGLISH ? page.url : `/${l.code}${page.url}` })) : [];
+  const alternates = page.alternates.map(l => `<link rel="alternate" hreflang="${l.hreflang}" href="${escape(absolute(l.url))}">`);
+  if (translatable) alternates.push(`<link rel="alternate" hreflang="x-default" href="${escape(url)}">`);
   const meta = (key, value, attr = 'property') => value ? `<meta ${attr}="${key}" content="${escape(value)}">` : '';
   return [
     `<title>${escape(title)}</title>`,
     meta('description', metaDescription, 'name'),
     meta('author', site.author.name, 'name'),
     `<link rel="canonical" href="${escape(url)}">`,
+    ...alternates,
     meta('og:title', name), meta('og:description', description), meta('og:url', url),
     meta('og:site_name', site.title), meta('og:locale', site.lang),
     meta('og:type', article ? 'article' : page.url === '/about/' ? 'profile' : 'website'),

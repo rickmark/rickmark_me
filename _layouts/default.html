@@ -47,6 +47,7 @@
     {% include footer-directory.html %}
     <div class="wide footer-row footer-bottom">
       <span class="footer-brand">{% include mark.html %}© {{ site.time | date: '%Y' }} {{ site.author.name }}</span>
+      {% if page.alternates.size > 0 %}<nav class="lang-switch" aria-label="Language" translate="no">{% for l in page.alternates %}<a href="{{ l.url }}" hreflang="{{ l.hreflang }}" lang="{{ l.hreflang }}"{% if l.code == 'en' %} aria-current="true"{% endif %}>{{ l.name }}</a>{% endfor %}</nav>{% endif %}
       <a href="{{ "/blog/rss/" | relative_url }}">RSS</a>
       <a class="footer-top" href="#top">Back to top ↑</a>
     </div>

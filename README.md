@@ -72,6 +72,34 @@ legacy heading anchors, then tests Worker behavior. The migration fixture under
 When intentionally changing an existing code sample or removing an old anchor, review
 and update its fixture too. New posts do not require updating the fixture.
 
+## Automatic translation
+
+Every indexable page is also served machine-translated under a language prefix:
+`/es/`, `/de/`, `/fr/`, `/pt/`, `/ja/` and `/zh/` (for example `/de/blog/<slug>/`).
+Nothing is committed for this: the Worker (`workers/site/translate.js`) fetches the
+English page from the static assets, sends its text to Workers AI and stores the
+finished page in the `TRANSLATIONS` KV namespace together with a hash of the English
+HTML. When a page changes, only its new or edited paragraphs go back to the model;
+header and footer text is translated once per language. A cron trigger every ten
+minutes pre-translates new and changed pages (`TRANSLATE_PAGES_PER_RUN` per run), so
+readers rarely wait; a page nobody has translated yet is translated on first visit.
+
+- Languages live in `workers/site/languages.js`; the build reads the same list for
+  the footer language switcher and the `hreflang` links in every page's head.
+- Code blocks, inline `code`, scripts, structured data and anything marked
+  `translate="no"` or `class="notranslate"` stay in English. Translated pages keep
+  internal links in the reader's language and show a notice linking the original.
+- A segment the model mangles (changed markup or an error) stays in English; such
+  pages are served with `X-Robots-Tag: noindex` until the cron completes them.
+  The `X-Translation` response header says `stored`, `fresh`, `partial` or
+  `unavailable`.
+- `TRANSLATE_MODEL` in `wrangler.jsonc` picks the model (default
+  `@cf/openai/gpt-oss-120b`). Third-party models such as `anthropic/claude-…` also
+  work through the AI binding when `TRANSLATE_GATEWAY` names an AI Gateway with
+  Unified Billing.
+- Wrangler creates the KV namespace on the first deploy. To retranslate everything,
+  bump `RENDER_VERSION` in `translate.js` (re-renders pages) or clear the namespace.
+
 ## Cloudflare deployment
 
 The root `wrangler.jsonc` serves `_site` with the `ASSETS` binding and runs
