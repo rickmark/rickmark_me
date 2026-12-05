@@ -16,6 +16,16 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
+  // Automatic translation (workers/site/translate.js): Workers AI translates pages
+  // served under /<language>/ and KV stores them. Wrangler creates the KV namespace
+  // on the first deploy. The cron pre-translates new and changed pages.
+  "ai": { "binding": "AI" },
+  "kv_namespaces": [{ "binding": "TRANSLATIONS" }],
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "vars": {
+    "TRANSLATE_MODEL": "@cf/openai/gpt-oss-120b",
+    "TRANSLATE_PAGES_PER_RUN": "4"
+  },
   "routes": [
     {
       "pattern": "rickmark.me/*",

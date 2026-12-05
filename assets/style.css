@@ -145,6 +145,15 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .footer-brand { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--band-text); }
 .footer-brand .mark { width: 16px; height: 16px; }
 .site-footer .b-ink { fill: var(--band-text); }
+.lang-switch { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.lang-switch a { color: var(--band-muted); }
+.lang-switch a:hover { color: var(--band-accent); text-decoration: none; }
+.lang-switch a[aria-current] { color: var(--band-text); border-bottom: 2px solid var(--band-accent); }
+.translation-notice {
+  margin: 0 0 var(--space-3); padding: 12px var(--space-2);
+  border-left: 4px solid var(--accent); border-radius: var(--radius-sm);
+  background: var(--accent-tint); color: var(--ink); font-size: 14px; line-height: 20px;
+}
 .icon { width: 16px; height: 16px; flex: none; }
 
 /* Colour blocks shared by the hero, mark and rules */

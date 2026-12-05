@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { load } from 'cheerio';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { parse } from 'yaml';
+import { LANGUAGES } from '../workers/site/languages.js';
 
 const site = parse(await readFile('site.yml', 'utf8'));
 const baseline = JSON.parse(await readFile('scripts/fixtures/migration.json', 'utf8'));
@@ -32,6 +33,9 @@ for (const url of urls) {
   const $ = load(content);
   assert.deepEqual($('link[rel="canonical"]').map((_,el) => $(el).attr('href')).get(), [url]);
   assert($('meta[name="description"]').attr('content'), `Missing description: ${url}`);
+  const alternates = $('link[rel="alternate"][hreflang]').map((_,el) => [[$(el).attr('hreflang'), $(el).attr('href')]]).get();
+  assert.deepEqual(Object.fromEntries(alternates), Object.fromEntries([['en', url], ...LANGUAGES.map(l => [l.hreflang, `${site.url}/${l.code}${pathname}`]), ['x-default', url]]), `hreflang links: ${url}`);
+  assert.equal($('.lang-switch a').length, LANGUAGES.length + 1, `Language switcher: ${url}`);
   assert(!$('meta[name="robots"]').attr('content')?.includes('noindex'), url);
   assert.equal($('meta[http-equiv="refresh"]').length, 0);
   assert($('h1').length > 0, `Missing heading: ${url}`);
