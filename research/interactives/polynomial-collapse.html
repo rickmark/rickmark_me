@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polynomial collapse: each constant as a product of prime-factor terms</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --ink:#e6e9ef; --dim:#9aa3b2;
+    --accent:#7cc4ff; --accent2:#ffd479; --good:#8fe388; --line:#2a2f3a; --warn:#ff8f8f;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#f6f7f9; --panel:#ffffff; --panel2:#f0f2f6; --ink:#1a1d23; --dim:#5a6372;
+      --accent:#1769aa; --accent2:#b5781a; --good:#2e7d32; --line:#dce0e8; --warn:#c0392b;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --ink:#e6e9ef; --dim:#9aa3b2;
+    --accent:#7cc4ff; --accent2:#ffd479; --good:#8fe388; --line:#2a2f3a; --warn:#ff8f8f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:960px;margin:0 auto;padding:28px 16px 64px}
+  h1{font-size:1.5rem;line-height:1.25;margin:0 0 .3rem}
+  .sub{color:var(--dim);margin:0 0 1.3rem}
+  code,.mono{font-family:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace}
+  p{margin:.6rem 0}
+  a{color:var(--accent)}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:1.1rem 0 1rem}
+  .tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);
+    padding:7px 12px;border-radius:8px;cursor:pointer;font-size:.9rem}
+  .tab.active{border-color:var(--accent);color:var(--accent);background:var(--panel2)}
+  .tab.overlay{margin-left:6px;border-style:dashed}
+  .tab.overlay.active{border-color:var(--accent2);color:var(--accent2)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px;margin:14px 0}
+  .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.9rem}
+  .meta .k{color:var(--dim)}
+  .meta .v{word-break:break-all}
+  table.cmp{width:100%;border-collapse:collapse;font-size:.86rem}
+  table.cmp th,table.cmp td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.cmp th{color:var(--dim);font-weight:600}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+  .poly{font-size:1.02rem;line-height:2.1;word-break:break-word}
+  .term{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:3px 8px;margin:3px 4px;
+    background:var(--panel2);white-space:nowrap;transition:border-color .15s,color .15s}
+  .term .p{color:var(--accent2)}
+  .term.lit{border-color:var(--good)}
+  .term .val{color:var(--good)}
+  .ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 2px}
+  .ctl label{color:var(--dim);font-size:.9rem}
+  input[type=range]{flex:1;min-width:220px;accent-color:var(--accent)}
+  input[type=number]{width:120px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:5px 7px}
+  .xbtns{display:flex;gap:6px}
+  .xbtn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:6px;
+    padding:4px 9px;cursor:pointer;font-size:.85rem}
+  .pval{font-size:1.02rem;margin:10px 0 0}
+  .pval b{color:var(--accent)}
+  .collapse-eq{margin-top:10px;padding:11px 12px;border-radius:10px;border:1px dashed var(--line);
+    background:var(--panel2);font-size:.92rem;display:none}
+  .collapse-eq.show{display:block;border-color:var(--good)}
+  canvas{width:100%;height:300px;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:10px}
+  details{margin-top:12px}
+  summary{cursor:pointer;color:var(--dim)}
+  .expanded{font-size:.82rem;word-break:break-all;color:var(--dim);margin-top:8px}
+  .note{color:var(--dim);font-size:.86rem}
+  .hl{color:var(--accent2)}
+  .foot{color:var(--dim);font-size:.82rem;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Each constant as a polynomial that collapses to its prime factors</h1>
+  <p class="sub">Give every prime cofactor pᵢ of a number N the linear term (1 + (pᵢ−1)·x) and multiply them.
+  At x = 1 each term is exactly pᵢ, so the product turns back into the factorization and equals N.</p>
+
+  <p>The shared half-generator constant <code>B</code> and the four Koblitz half-generators <code>x(G/2)</code>
+  from the <a href="An%20Undisclosed%20Generation%20Procedure%20in%20the%20SEC%202%20Prime%20Koblitz%20Curves.md">SEC&nbsp;2 Koblitz papers</a>
+  are each <em>composite</em> (see <a href="Addendum%20Computational%20Checks%20on%20the%20SEC%202%20Koblitz%20Residues.md">addendum Finding&nbsp;10</a>).
+  This page renders that factorization as one polynomial:</p>
+
+  <p style="text-align:center;font-size:1.08rem" class="mono">p(x) = ∏ᵢ ( 1 + (pᵢ − 1)·x )<span class="note">&nbsp;&nbsp;→&nbsp;&nbsp;p(0)=1,&nbsp; p(1)=∏ᵢ pᵢ = N</span></p>
+
+  <p class="note">The coefficients of the expanded polynomial are the elementary symmetric sums of the (pᵢ−1);
+  its degree equals the number of prime factors (with multiplicity). Non-integer x is allowed — drag the slider
+  below 1 and the "primes" deform continuously, snapping back to the integer factorization exactly at x=1.
+  Pick <span class="hl">⊕ overlay all</span> to compare every curve on one axis.</p>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="panel">
+    <div class="meta" id="meta"></div>
+  </div>
+
+  <div class="panel">
+    <div class="note" id="polyhead" style="margin-bottom:8px">Factor terms <span class="mono">(1 + (pᵢ−1)·x)</span> — live value at the chosen x:</div>
+    <div class="poly" id="poly"></div>
+
+    <div class="ctl" style="margin-top:14px">
+      <label for="x">x =</label>
+      <input type="range" id="x" min="-0.1" max="1.3" step="0.001" value="1">
+      <input type="number" id="xnum" min="-0.1" max="1.3" step="0.001" value="1">
+      <div class="xbtns">
+        <button class="xbtn" data-x="0">0</button>
+        <button class="xbtn" data-x="0.5">½</button>
+        <button class="xbtn" data-x="1">1</button>
+      </div>
+    </div>
+    <div class="pval" id="pval"></div>
+    <div class="collapse-eq" id="collapse"></div>
+  </div>
+
+  <div class="panel">
+    <div class="note" id="plothead" style="margin-bottom:8px">log₁₀ |p(x)| across x — the climb from p(0)=1 up to p(1)=N:</div>
+    <canvas id="plot" width="920" height="300"></canvas>
+  </div>
+
+  <details>
+    <summary>Expanded polynomial (elementary symmetric coefficients, exact)</summary>
+    <div class="expanded mono" id="expanded"></div>
+  </details>
+
+  <p class="foot">
+    Construction by @Rick Mark, Dec&nbsp;5&nbsp;2026. All values are exact (BigInt); the curve
+    <code>x(G/2)</code> and the shared constant <code>B</code> come straight from the published SEC&nbsp;2 / NIST
+    parameters and reproduce with <code>tools/scan_small_curves.py</code>. This is a way of <em>drawing</em> the
+    factorization — the polynomial encodes the multiset of prime cofactors, nothing more. It is not a field, a
+    modulus or a trapdoor; see the addendum's Finding&nbsp;10.
+  </p>
+</div>
+
+<script>
+"use strict";
+const DATA = {
+  "B": {label:"B — shared half-generator core (≈152-bit)", hex:"0x8ce563f89a0ed9414f5aa28ad0d96d6795f9c6",
+        dec:"3142087059675443346536635748423743997530732998", bits:152,
+        factors:[["2",1],["3",1],["7",1],["43",1],["13217",1],["147227",1],["10701583",1],["1003369105457",1],["83266702588577",1]]},
+  "secp160k1": {label:"secp160k1 — x(G/2)", hex:"0x48ce563f89a0ed9414f5aa28ad0d96d6795f9c62",
+        dec:"415648802287532823095507380153850658874474863714", bits:159,
+        factors:[["2",1],["3",1],["61",1],["113",1],["375481",1],["1680634250270909",1],["15925967632549675403627",1]]},
+  "secp192k1": {label:"secp192k1 — x(G/2)", hex:"0x554123b78ce563f89a0ed9414f5aa28ad0d96d6795f9c66",
+        dec:"130652066376638807786045460920376431084503969463292370022", bits:187,
+        factors:[["2",1],["17",3],["193",1],["2393",1],["9466162591",1],["561518584391",1],["5416283912548426107367763",1]]},
+  "secp224k1": {label:"secp224k1 — x(G/2)  (= secp256k1)", hex:"0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63",
+        dec:"86918276961810349294276103416548851884759982251107", bits:166,
+        factors:[["3",1],["3513247399",1],["17979416809",1],["2931100532903",1],["156485753454905353",1]]},
+  "secp256k1": {label:"secp256k1 — x(G/2)  (= secp224k1)", hex:"0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63",
+        dec:"86918276961810349294276103416548851884759982251107", bits:166,
+        factors:[["3",1],["3513247399",1],["17979416809",1],["2931100532903",1],["156485753454905353",1]]}
+};
+const ORDER = ["B","secp160k1","secp192k1","secp224k1","secp256k1"];
+const COLORS = {B:"#7cc4ff", secp160k1:"#8fe388", secp192k1:"#ffd479", secp224k1:"#ff8f8f", secp256k1:"#c58cff"};
+const DASH = {secp256k1:[5,4]}; // 256k1 identical to 224k1 — dash so both read
+let current = "B";
+const XMIN=-0.1, XMAX=1.3;
+
+function grp(s){ return s.replace(/\B(?=(\d{3})+(?!\d))/g,","); }
+function shortDec(s){ return s.length>22 ? s.slice(0,8)+"…"+s.slice(-6)+" ("+s.length+" digits)" : grp(s); }
+function primeList(d){ const out=[]; for(const [p,m] of d.factors){ for(let i=0;i<m;i++) out.push(BigInt(p)); } return out; }
+function expandCoeffs(d){
+  let coeffs=[1n];
+  for(const p of primeList(d)){
+    const a=p-1n; const next=new Array(coeffs.length+1).fill(0n);
+    for(let i=0;i<coeffs.length;i++){ next[i]+=coeffs[i]; next[i+1]+=coeffs[i]*a; }
+    coeffs=next;
+  }
+  return coeffs;
+}
+function sup(n){const map={"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};return String(n).split("").map(c=>map[c]||c).join("");}
+function sci(v){
+  if(v===0) return "0"; const neg=v<0; v=Math.abs(v);
+  const e=Math.floor(Math.log10(v));
+  if(e>=-3 && e<6) return (neg?"-":"")+v.toLocaleString(undefined,{maximumFractionDigits:3});
+  const mant=v/Math.pow(10,e);
+  return (neg?"-":"")+mant.toFixed(3)+"×10"+sup(e);
+}
+// log10|p(x)| and sign
+function logAbsP(d, x){
+  let s=0, sign=1;
+  for(const p of primeList(d)){
+    const a=Number(p)-1; const v=1+a*x;
+    if(v===0) return {log:-Infinity, sign:0};
+    if(v<0) sign=-sign;
+    s+=Math.log10(Math.abs(v));
+  }
+  return {log:s, sign};
+}
+function isOverlay(){ return current==="overlay"; }
+
+function tabs(){
+  const t=document.getElementById("tabs"); t.innerHTML="";
+  for(const k of ORDER){
+    const b=document.createElement("button");
+    b.className="tab"+(k===current?" active":""); b.textContent=k;
+    b.onclick=()=>{ current=k; render(); };
+    t.appendChild(b);
+  }
+  const o=document.createElement("button");
+  o.className="tab overlay"+(isOverlay()?" active":""); o.textContent="⊕ overlay all";
+  o.onclick=()=>{ current="overlay"; render(); };
+  t.appendChild(o);
+}
+
+function meta(){
+  const m=document.getElementById("meta");
+  if(isOverlay()){
+    let rows=ORDER.map(k=>{
+      const d=DATA[k];
+      return `<tr><td><span class="sw" style="background:${COLORS[k]}"></span>${k}</td>`+
+             `<td>${d.bits}</td><td>${primeList(d).length}</td>`+
+             `<td class="mono">${shortDec(d.dec)}</td></tr>`;
+    }).join("");
+    m.innerHTML = `<div style="grid-column:1/3"><table class="cmp">`+
+      `<tr><th>curve</th><th>bits</th><th>deg</th><th>N</th></tr>${rows}</table>`+
+      `<div class="note" style="margin-top:8px">secp224k1 and secp256k1 share the same x(G/2), so their curves coincide (256k1 drawn dashed).</div></div>`;
+    return;
+  }
+  const d=DATA[current];
+  m.innerHTML =
+    `<div class="k">name</div><div class="v">${d.label}</div>`+
+    `<div class="k">N (hex)</div><div class="v mono">${d.hex}</div>`+
+    `<div class="k">N (dec)</div><div class="v mono">${grp(d.dec)}</div>`+
+    `<div class="k">bits</div><div class="v">${d.bits}</div>`+
+    `<div class="k">factors</div><div class="v mono">${d.factors.map(([p,mu])=>mu>1?`${p}<span class="note">^${mu}</span>`:p).join(" · ")}</div>`+
+    `<div class="k">degree</div><div class="v">${primeList(d).length}</div>`;
+}
+
+function poly(x){
+  const host=document.getElementById("poly"), head=document.getElementById("polyhead");
+  host.innerHTML="";
+  if(isOverlay()){
+    head.innerHTML=`Each curve's p(x) at the chosen x — legend:`;
+    host.innerHTML = ORDER.map(k=>`<span class="term"><span class="sw" style="background:${COLORS[k]}"></span>${k}</span>`).join("");
+    return;
+  }
+  head.innerHTML=`Factor terms <span class="mono">(1 + (pᵢ−1)·x)</span> — live value at the chosen x:`;
+  const d=DATA[current], atOne=Math.abs(x-1)<1e-9;
+  d.factors.forEach(([p,mu])=>{
+    for(let j=0;j<mu;j++){
+      const span=document.createElement("span");
+      span.className="term"+(atOne?" lit":"");
+      const a=Number(BigInt(p))-1, val=1+a*x;
+      span.innerHTML = atOne ? `<span class="val">${p}</span>`
+        : `1 + <span class="p">${(BigInt(p)-1n).toString()}</span>·x <span class="note">= ${sci(val)}</span>`;
+      host.appendChild(span);
+    }
+  });
+}
+
+function pval(x){
+  const el=document.getElementById("pval"), ce=document.getElementById("collapse");
+  const atOne=Math.abs(x-1)<1e-9, atZero=Math.abs(x)<1e-9;
+  if(isOverlay()){
+    ce.className="collapse-eq";
+    let rows=ORDER.map(k=>{
+      const d=DATA[k];
+      if(atOne) return `<span class="term"><span class="sw" style="background:${COLORS[k]}"></span>${k}: <b>N</b>=${shortDec(d.dec)}</span>`;
+      const {log,sign}=logAbsP(d,x); const e=Math.floor(log), mant=Math.pow(10,log-e);
+      const disp = log===-Infinity?"0":(sign<0?"−":"")+mant.toFixed(2)+"×10"+sup(e);
+      return `<span class="term"><span class="sw" style="background:${COLORS[k]}"></span>${k}: ${disp}</span>`;
+    }).join("");
+    el.innerHTML = `<div class="note" style="margin-bottom:6px">p(${atOne?"1":x.toFixed(3)}) per curve:</div>${rows}`;
+    return;
+  }
+  const d=DATA[current];
+  if(atOne){
+    el.innerHTML=`p(1) = <b>N</b> = ${grp(d.dec)}`;
+    ce.className="collapse-eq show";
+    ce.innerHTML=`<span class="hl">x = 1 — collapse to the factorization:</span><br><span class="mono">`+
+      d.factors.map(([p,mu])=>mu>1?`${p}^${mu}`:p).join(" · ")+` = ${grp(d.dec)}</span>`;
+  }else{
+    const {log,sign}=logAbsP(d,x); const e=Math.floor(log), mant=Math.pow(10,log-e);
+    const disp = log===-Infinity?"0":(sign<0?"−":"")+mant.toFixed(4)+"×10"+sup(e);
+    el.innerHTML=`p(${x.toFixed(3)}) ≈ <b>${disp}</b>`+(atZero?`  <span class="note">(p(0)=1)</span>`:``);
+    ce.className="collapse-eq";
+  }
+}
+
+function plot(x){
+  const cv=document.getElementById("plot"), ctx=cv.getContext("2d");
+  const W=cv.width, H=cv.height, padL=46, padR=12, padT=14, padB=26;
+  ctx.clearRect(0,0,W,H);
+  const css=getComputedStyle(document.documentElement);
+  const line=css.getPropertyValue("--line").trim()||"#2a2f3a";
+  const ink=css.getPropertyValue("--ink").trim()||"#e6e9ef";
+  const dim=css.getPropertyValue("--dim").trim()||"#9aa3b2";
+  const accent=css.getPropertyValue("--accent").trim()||"#7cc4ff";
+  const accent2=css.getPropertyValue("--accent2").trim()||"#ffd479";
+  const keys = isOverlay()? ORDER : [current];
+  const N=280;
+  // compute samples + global ymax
+  let series={}, ymax=1;
+  for(const k of keys){
+    const d=DATA[k], arr=[];
+    for(let i=0;i<=N;i++){ const xx=XMIN+(XMAX-XMIN)*i/N; const {log}=logAbsP(d,xx);
+      const y=(log===-Infinity)?0:Math.max(0,log); arr.push([xx,y]); if(y>ymax)ymax=y; }
+    series[k]=arr;
+  }
+  const X=xx=>padL+(xx-XMIN)/(XMAX-XMIN)*(W-padL-padR);
+  const Y=yy=>H-padB-(yy/ymax)*(H-padT-padB);
+  // axes
+  ctx.strokeStyle=line; ctx.lineWidth=1; ctx.beginPath();
+  ctx.moveTo(padL,padT); ctx.lineTo(padL,H-padB); ctx.lineTo(W-padR,H-padB); ctx.stroke();
+  ctx.fillStyle=dim; ctx.font="11px ui-monospace,monospace"; ctx.textAlign="right";
+  const step=Math.max(1,Math.ceil(ymax/5));
+  for(let g=0; g<=ymax+0.001; g+=step){
+    const yy=Y(g); ctx.strokeStyle=line; ctx.globalAlpha=.5;
+    ctx.beginPath(); ctx.moveTo(padL,yy); ctx.lineTo(W-padR,yy); ctx.stroke(); ctx.globalAlpha=1;
+    ctx.fillText("10"+sup(g), padL-6, yy+3);
+  }
+  ctx.textAlign="center";
+  [[0,"0"],[0.5,"½"],[1,"1"]].forEach(([xx,lab])=>ctx.fillText(lab, X(xx), H-padB+15));
+  // x=1 marker
+  ctx.strokeStyle=accent2; ctx.setLineDash([4,3]); ctx.beginPath();
+  ctx.moveTo(X(1),padT); ctx.lineTo(X(1),H-padB); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle=accent2; ctx.textAlign="left"; ctx.fillText("x=1 → N", X(1)+5, padT+10);
+  // curves
+  for(const k of keys){
+    ctx.strokeStyle = isOverlay()? COLORS[k] : accent;
+    ctx.lineWidth=2; ctx.setLineDash(DASH[k]||[]);
+    ctx.beginPath();
+    series[k].forEach(([xx,yy],i)=>{ const px=X(xx),py=Y(yy); i?ctx.lineTo(px,py):ctx.moveTo(px,py); });
+    ctx.stroke(); ctx.setLineDash([]);
+    // current-x dot
+    const {log}=logAbsP(DATA[k],x); const cy=Y(log===-Infinity?0:Math.max(0,log));
+    ctx.fillStyle= isOverlay()? COLORS[k] : ink; ctx.beginPath(); ctx.arc(X(x),cy,3.5,0,7); ctx.fill();
+  }
+  // legend (overlay)
+  if(isOverlay()){
+    let ly=padT+6; ctx.textAlign="left"; ctx.font="11px ui-monospace,monospace";
+    for(const k of keys){
+      ctx.fillStyle=COLORS[k]; ctx.fillRect(padL+8, ly-8, 10, 10);
+      ctx.fillStyle=ink; ctx.fillText(k+" ("+DATA[k].bits+"b)", padL+24, ly+1);
+      ly+=15;
+    }
+  }
+}
+
+function expanded(){
+  const el=document.getElementById("expanded");
+  if(isOverlay()){ el.innerHTML=`Select a single number (tab above) to see its expanded coefficients.`; return; }
+  const d=DATA[current], c=expandCoeffs(d);
+  let sum=0n; for(const v of c) sum+=v;
+  const terms=c.map((v,k)=> k===0?`${v.toString()}` : `${v.toString()}·x${k===1?"":sup(k)}`);
+  el.innerHTML = `p(x) = ${terms.join(" + ")}<br><br>`+
+    `check  p(1) = Σ coeffs = ${grp(sum.toString())}  ${sum.toString()===d.dec?'<span style="color:var(--good)">= N ✓</span>':'<span style="color:var(--warn)">≠ N</span>'}`;
+}
+
+function draw(x){ poly(x); pval(x); plot(x); }
+function render(){ tabs(); meta(); draw(parseFloat(document.getElementById("x").value)); expanded(); }
+
+const slider=document.getElementById("x"), xnum=document.getElementById("xnum");
+function setX(v){
+  v=Math.min(XMAX,Math.max(XMIN,v)); slider.value=v; xnum.value=v; draw(parseFloat(v));
+}
+slider.addEventListener("input",()=>setX(parseFloat(slider.value)));
+xnum.addEventListener("input",()=>setX(parseFloat(xnum.value||"1")));
+document.querySelectorAll(".xbtn").forEach(b=>b.addEventListener("click",()=>setX(parseFloat(b.dataset.x))));
+window.addEventListener("resize",()=>plot(parseFloat(slider.value)));
+
+render();
+</script>
+</body>
+</html>

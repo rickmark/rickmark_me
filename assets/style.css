@@ -665,6 +665,89 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .post-nav a:last-child { text-align: left; }
 }
 
+/* ECC research: curve-shape band and interactive figures (scripts/curves.mjs) */
+.curve-band > .wide { padding-top: var(--space-4); padding-bottom: var(--space-4); }
+.curve-band-title { margin: var(--space-1) 0 var(--space-3); font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.01em; color: var(--band-text); }
+.curve-hero { margin: 0; }
+.curve-hero-panels { display: grid; grid-template-columns: 4fr 3fr; gap: var(--space-2); }
+.curve-panel { margin: 0; padding: var(--space-2); background: var(--band-raised); border-radius: var(--radius-lg); display: flex; flex-direction: column; }
+.curve-panel-label { margin: 0 0 var(--space-1); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.curve-panel-label .label { color: var(--band-accent); }
+.curve-eq { font-family: var(--font-mono); font-size: 15px; color: var(--band-text); }
+.curve-panel-note { margin: var(--space-1) 0 0; font-size: 14px; line-height: 22px; color: var(--band-muted); }
+.curve-art { display: block; width: 100%; height: auto; flex: 1 1 auto; }
+.curve-hero-caption { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: var(--space-2); font-size: 15px; line-height: 24px; color: var(--band-muted); }
+.curve-hero-caption b { color: var(--band-text); font-weight: 600; }
+.curve-hero-caption a { margin-left: auto; font-weight: 600; }
+.prime-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: 4px; vertical-align: middle; }
+.prime-chips button {
+  font: 500 13px/18px var(--font-mono); padding: 3px 10px; cursor: pointer;
+  color: var(--band-text); background: transparent; border: 1px solid var(--band-muted); border-radius: var(--radius-md);
+}
+.prime-chips button:hover { border-color: var(--band-accent); color: var(--band-accent); }
+.prime-chips button[aria-pressed="true"] { background: var(--band-accent); border-color: var(--band-accent); color: var(--band-bg); }
+.prime-chips button:focus-visible { outline: 2px solid var(--band-signal); outline-offset: 2px; }
+/* SVG marks: always drawn on the graphite band, so they use the fixed band colours. */
+.c-axis { stroke: var(--band-muted); stroke-width: 1; fill: none; opacity: 0.6; }
+.c-frame { stroke: var(--band-muted); stroke-width: 1; fill: none; opacity: 0.35; }
+.c-curve-line { stroke: var(--band-accent); stroke-width: 3.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.c-signal-line { stroke: var(--band-signal); stroke-width: 2.5; fill: none; }
+.c-paper-line { stroke: var(--band-paper); stroke-width: 2; fill: none; }
+.c-muted-line { stroke: var(--band-muted); stroke-width: 2; fill: none; stroke-dasharray: 5 4; }
+.c-chord { stroke: var(--band-signal); stroke-width: 2; fill: none; }
+.c-reflect { stroke: var(--band-muted); stroke-width: 1.5; stroke-dasharray: 4 4; fill: none; }
+.c-wire { stroke: var(--band-muted); stroke-width: 1; fill: none; opacity: 0.55; }
+.c-wire-strong { stroke: var(--band-accent); stroke-width: 1.4; fill: none; }
+.c-curve-dot, .c-curve-fill { fill: var(--band-accent); }
+.c-signal-dot, .c-signal-fill { fill: var(--band-signal); }
+.c-paper-fill { fill: var(--band-paper); }
+.c-muted-dot { fill: var(--band-bg); stroke: var(--band-muted); stroke-width: 2; }
+.c-faint-dot { fill: var(--band-muted); opacity: 0.55; }
+.c-label { fill: var(--band-text); font: 600 16px var(--font-mono); }
+.c-tick { fill: var(--band-muted); font: 500 12px var(--font-mono); }
+.c-tick-strong { fill: var(--band-text); font: 600 13px var(--font-mono); }
+
+.interactives-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-2); margin-top: var(--space-4); }
+.interactives-head .section-title { margin: 0 0 var(--space-2); }
+.interactive-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.interactive-card {
+  display: flex; flex-direction: column; height: 100%; overflow: hidden;
+  background: var(--band-raised); border-radius: var(--radius-md); border-top: 4px solid var(--band-signal);
+}
+.interactive-grid li:nth-child(3n+1) .interactive-card { border-top-color: var(--band-accent); }
+.interactive-grid li:nth-child(3n) .interactive-card { border-top-color: var(--band-paper); }
+.band-graphite a.interactive-card { color: var(--band-text); }
+.interactive-card:hover { text-decoration: none; background: #3a3d42; }
+.interactive-art { position: relative; display: block; background: var(--band-bg); }
+.curve-thumb { display: block; width: 100%; height: auto; }
+.interactive-badge {
+  position: absolute; top: 10px; right: 10px; padding: 2px 8px; border-radius: var(--radius-sm);
+  font: 500 11px/16px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--band-accent); color: var(--band-bg);
+}
+.interactive-body { display: flex; flex-direction: column; gap: 4px; padding: var(--space-2); }
+.interactive-body strong { font-size: 19px; line-height: 26px; font-weight: 600; }
+.interactive-summary { font-size: 14px; line-height: 21px; color: var(--band-muted); }
+.interactive-card:hover .interactive-summary { color: var(--band-text); }
+/* On light pages (Research index) the same cards sit in a graphite panel. */
+.interactives-panel { margin: var(--space-3) 0; padding: var(--space-3); border-radius: var(--radius-lg); }
+.interactives-panel .section-title { margin-top: 0; }
+.interactives-panel p { color: var(--band-muted); max-width: 68ch; }
+.interactive-embed { margin: var(--space-3) 0; }
+.interactive-embed iframe { display: block; width: 100%; height: 760px; border: 1px solid var(--hairline); border-radius: var(--radius-md); background: #0d0e10; }
+.interactive-embed figcaption { margin-top: var(--space-1); font-size: 14px; line-height: 22px; color: var(--ink-muted); }
+@media (max-width: 860px) {
+  .curve-hero-panels { grid-template-columns: 1fr; }
+  .interactive-grid { grid-template-columns: 1fr 1fr; }
+  .curve-hero-caption a { margin-left: 0; }
+}
+@media (max-width: 600px) {
+  .interactive-grid { grid-template-columns: 1fr; }
+  .curve-band-title { font-size: 26px; line-height: 32px; }
+  .interactives-panel { padding: var(--space-2); }
+  .interactive-embed iframe { height: 640px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   a { transition: none; }
 }

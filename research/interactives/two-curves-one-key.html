@@ -1,0 +1,218 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Two Curves, One Key</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+:root{--bg:#f4f5f9;--surface:#fff;--fg:#191b26;--muted:#5a5f73;--line:#dce0ea;
+  --a1:#3538b8;--a2:#1f7a4d;--warm:#c7791a;--danger:#c43c5a;
+  --fd:"Space Grotesk",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif;--fm:"JetBrains Mono",monospace;}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1017;--surface:#191b25;--fg:#e8e9f2;--muted:#9aa0b6;--line:#2a2d3d;--a1:#8f92ff;--a2:#4fd08a;--warm:#f0a657;--danger:#ff7593;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1017;--surface:#191b25;--fg:#e8e9f2;--muted:#9aa0b6;--line:#2a2d3d;--a1:#8f92ff;--a2:#4fd08a;--warm:#f0a657;--danger:#ff7593;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--fb);line-height:1.5;margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding:26px 16px 54px;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--fd);font-weight:700;font-size:clamp(1.4rem,2.8vw,1.9rem);margin:0}
+.lede{color:var(--muted);max-width:72ch;margin:0;font-size:.93rem}
+.row{display:flex;flex-direction:column;gap:14px}
+.inner{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.inner{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.panel h2{font-family:var(--fd);font-size:.97rem;margin:0;display:flex;align-items:center;gap:7px}
+.panel .sub{color:var(--muted);font-size:.82rem;margin:0}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0}
+.pring{width:100%;aspect-ratio:1;min-width:0}
+.pscat{width:100%;aspect-ratio:1;min-width:0}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:10px 0}
+.kbd{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 18px;font-family:var(--fd);font-weight:700;font-size:1.3rem;color:var(--warm);min-width:80px;text-align:center}
+.arrow{color:var(--muted);font-size:.8rem;text-align:center;line-height:1.3}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:4px 0}
+input[type=range]{accent-color:var(--a1)}
+button{font:inherit;font-weight:600;padding:7px 15px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.note{font-size:.87rem;color:var(--muted);border-left:2px solid var(--line);padding-left:12px;max-width:76ch}
+.tag{font-family:var(--fm);font-size:.68rem;padding:2px 7px;border-radius:99px}
+.tc1{background:color-mix(in srgb,var(--a1) 18%,transparent);color:var(--a1)}
+.tc2{background:color-mix(in srgb,var(--a2) 18%,transparent);color:var(--a2)}
+.mono{font-family:var(--fm);font-size:.82rem}
+</style>
+
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:7px">
+  <h1>Two curves, one key</h1>
+  <p class="lede">The same private key <em>k</em> generates a public point on <strong>E₁: y²=x³+1</strong> and simultaneously a completely different point on <strong>E₂: y²=x³+2</strong>, both over F₁₉₇. Stepping k through one torus steps the other in lockstep. The two curves are independent — no isogeny, no shared group law — yet one scalar drives both.</p>
+</header>
+
+<div class="row">
+  <!-- curve A — slow, one tick per B loop -->
+  <div class="panel">
+    <h2><span class="dot" style="background:var(--a1)"></span>Curve A — E₁: y²=x³+1 <span class="tag tc1">slow · 1 tick per B loop</span></h2>
+    <p class="sub">k_A·G₁ advances one step each time B completes a full revolution</p>
+    <div class="inner">
+      <div class="pring" id="rA"></div>
+      <div class="pscat" id="sA"></div>
+    </div>
+    <div class="mono" id="ptA" style="color:var(--a1);min-height:1.4em"></div>
+  </div>
+
+  <!-- shared state display -->
+  <div style="display:flex;align-items:center;gap:16px;padding:0 4px">
+    <div class="kbd" id="kbadge" style="font-size:1rem;padding:6px 14px">k_A=1 · k_B=1</div>
+    <div style="font-size:.78rem;color:var(--muted);line-height:1.5">A ticks once<br>per B loop —<br>same gear<br>as before,<br>two curves</div>
+  </div>
+
+  <!-- curve B — fast, advances every tick -->
+  <div class="panel">
+    <h2><span class="dot" style="background:var(--a2)"></span>Curve B — E₂: y²=x³+2 <span class="tag tc2">fast · every tick</span></h2>
+    <p class="sub">k_B·G₂ cycles continuously — 11 steps then back to G₂</p>
+    <div class="inner">
+      <div class="pring" id="rB"></div>
+      <div class="pscat" id="sB"></div>
+    </div>
+    <div class="mono" id="ptB" style="color:var(--a2);min-height:1.4em"></div>
+  </div>
+</div>
+
+<div class="ctl">
+  <label style="font-size:.88rem">k_A (slow) <output id="kao">1</output></label>
+  <input id="kaslide" type="range" min="1" max="11" value="1">
+  <label style="font-size:.88rem">k_B (fast) <output id="kbo">1</output></label>
+  <input id="kbslide" type="range" min="1" max="11" value="1">
+  <button id="play">Play</button>
+  <label style="font-size:.82rem;color:var(--muted)">order 11 on both · 11×11=121 combined states</label>
+</div>
+
+<div class="panel" style="gap:9px">
+  <p class="note">Each torus is an independent elliptic curve over F₁₉₇ — different equations, different point sets, different generators G₁ and G₂. What they share is <em>only the index k</em>. Because k·G on any curve is a one-way function, an observer of one public point can't find k. But a party who <strong>knows</strong> s such that G₂ = s·G₁ can compute k·G₂ = s·(k·G₁) from your public key on E₁ — the dual-curve trapdoor idea. This visualisation shows the geometric reality: same k, completely different positions on two independent surfaces.</p>
+  <p class="note">The order-11 subgroups used here are toy-sized for illustration. At real key sizes (n ≈ 2²⁵⁶) the ring has 2²⁵⁶ teeth and the scatter fills a 256-bit plane — same lockstep, astronomically harder to invert.</p>
+</div>
+</div>
+
+<script>
+const D={
+  "p":197,
+  "ord":11,
+  "G1":[135,35],"G2":[111,181],
+  "orbit1":[[135,35],[171,130],[3,182],[168,51],[48,43],[48,154],[168,146],[3,15],[171,67],[135,162],null],
+  "orbit2":[[111,181],[147,57],[143,170],[133,159],[151,56],[151,141],[133,38],[143,27],[147,140],[111,16],null],
+  "pts1":[[0,1],[0,196],[2,3],[2,194],[3,15],[3,182],[4,38],[4,159],[10,4],[10,193],[11,97],[11,100],[16,74],[16,123],[20,11],[20,186],[25,76],[25,121],[27,56],[27,141],[35,18],[35,179],[37,5],[37,192],[38,86],[38,111],[39,90],[39,107],[40,31],[40,166],[41,13],[41,184],[44,9],[44,188],[45,30],[45,167],[46,77],[46,120],[48,43],[48,154],[49,89],[49,108],[52,98],[52,99],[53,52],[53,145],[54,72],[54,125],[56,22],[56,175],[58,87],[58,110],[62,64],[62,133],[63,45],[63,152],[64,23],[64,174],[67,39],[67,158],[70,40],[70,157],[71,95],[71,102],[74,28],[74,169],[76,88],[76,109],[77,26],[77,171],[79,46],[79,151],[81,85],[81,112],[82,44],[82,153],[89,33],[89,164],[90,62],[90,135],[91,21],[91,176],[93,91],[93,106],[94,69],[94,128],[96,73],[96,124],[100,63],[100,134],[105,60],[105,137],[113,55],[113,142],[114,41],[114,156],[115,6],[115,191],[117,2],[117,195],[118,29],[118,168],[119,66],[119,131],[120,36],[120,161],[121,27],[121,170],[122,10],[122,187],[123,20],[123,177],[124,16],[124,181],[126,32],[126,165],[127,61],[127,136],[128,65],[128,132],[129,93],[129,104],[132,83],[132,114],[133,8],[133,189],[134,12],[134,185],[135,35],[135,162],[136,84],[136,113],[138,68],[138,129],[139,71],[139,126],[141,75],[141,122],[143,48],[143,149],[145,53],[145,144],[147,80],[147,117],[148,54],[148,143],[155,24],[155,173],[157,82],[157,115],[159,17],[159,180],[160,78],[160,119],[161,25],[161,172],[163,57],[163,140],[165,59],[165,138],[166,96],[166,101],[167,37],[167,160],[168,51],[168,146],[171,67],[171,130],[172,50],[172,147],[173,19],[173,178],[175,42],[175,155],[176,14],[176,183],[178,49],[178,148],[181,47],[181,150],[182,70],[182,127],[183,58],[183,139],[184,94],[184,103],[186,7],[186,190],[188,81],[188,116],[193,79],[193,118],[194,34],[194,163],[195,92],[195,105],[196,0]],
+  "pts2":[[2,73],[2,124],[3,63],[3,134],[5,18],[5,179],[7,98],[7,99],[12,96],[12,101],[15,15],[15,182],[16,54],[16,143],[17,37],[17,160],[18,11],[18,186],[19,44],[19,153],[21,2],[21,195],[24,6],[24,191],[25,8],[25,189],[27,24],[27,173],[29,95],[29,102],[33,26],[33,171],[37,82],[37,115],[39,40],[39,157],[40,78],[40,119],[47,20],[47,177],[49,47],[49,150],[50,33],[50,164],[53,12],[53,185],[54,76],[54,121],[55,75],[55,122],[57,58],[57,139],[59,86],[59,111],[60,22],[60,175],[61,32],[61,165],[62,74],[62,123],[64,50],[64,147],[65,3],[65,194],[67,52],[67,145],[68,66],[68,131],[69,30],[69,167],[70,5],[70,192],[71,84],[71,113],[72,59],[72,138],[75,10],[75,187],[76,72],[76,125],[78,93],[78,104],[80,14],[80,183],[81,79],[81,118],[82,19],[82,178],[86,39],[86,158],[88,53],[88,144],[89,41],[89,156],[92,46],[92,151],[94,25],[94,172],[95,69],[95,128],[97,34],[97,163],[99,43],[99,154],[101,92],[101,105],[102,94],[102,103],[104,28],[104,169],[105,45],[105,152],[108,80],[108,117],[109,97],[109,100],[110,55],[110,142],[111,16],[111,181],[115,49],[115,148],[118,60],[118,137],[119,90],[119,107],[122,62],[122,135],[123,91],[123,106],[124,81],[124,116],[126,51],[126,146],[133,38],[133,159],[142,17],[142,180],[143,27],[143,170],[147,57],[147,140],[151,56],[151,141],[152,65],[152,132],[154,87],[154,110],[159,68],[159,129],[160,61],[160,136],[164,71],[164,126],[165,85],[165,112],[166,67],[166,130],[167,42],[167,155],[168,89],[168,108],[169,36],[169,161],[170,77],[170,120],[171,64],[171,133],[172,48],[172,149],[174,7],[174,190],[176,0],[181,35],[181,162],[182,31],[182,166],[183,4],[183,193],[184,13],[184,184],[185,21],[185,176],[188,88],[188,109],[189,9],[189,188],[190,29],[190,168],[193,23],[193,174],[194,70],[194,127],[195,83],[195,114],[196,1],[196,196]]
+};
+
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id);
+const cfg={displaylogo:false,responsive:true,displayModeBar:false};
+
+function ringLayout(){return{paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',margin:{l:6,r:6,t:6,b:6},showlegend:false,xaxis:{range:[-1.3,1.3],visible:false},yaxis:{range:[-1.3,1.3],visible:false,scaleanchor:'x'}};}
+
+function drawRing(id, n, step, color){
+  // step = 0-indexed position (0 = first orbit element = 1*G)
+  const cx=[],cy=[];
+  for(let i=0;i<=72;i++){cx.push(Math.cos(2*Math.PI*i/72));cy.push(Math.sin(2*Math.PI*i/72));}
+  const px=[],py=[];
+  for(let i=0;i<n;i++){px.push(Math.cos(2*Math.PI*i/n));py.push(Math.sin(2*Math.PI*i/n));}
+  const isO = step>=n;
+  const sx=isO?0:Math.cos(2*Math.PI*step/n), sy=isO?0:Math.sin(2*Math.PI*step/n);
+  const warm=css('--warm'), fg=css('--fg'), line=css('--line');
+  const traces=[
+    {x:cx,y:cy,mode:'lines',type:'scatter',line:{color:line,width:2},hoverinfo:'skip'},
+    {x:px,y:py,mode:'markers',type:'scatter',marker:{size:8,color:color,opacity:.7},hoverinfo:'skip'},
+  ];
+  if(isO){
+    traces.push({x:[0],y:[0],mode:'markers',type:'scatter',
+      marker:{size:30,color:'rgba(199,121,26,0.15)',symbol:'circle'},hoverinfo:'skip'});
+    traces.push({x:[0],y:[0],mode:'markers+text',type:'scatter',text:['O'],textposition:'top center',
+      textfont:{color:fg,size:11},marker:{size:18,color:warm,symbol:'star',line:{color:fg,width:2}},hoverinfo:'skip'});
+  } else {
+    traces.push({x:[0,sx],y:[0,sy],mode:'lines',type:'scatter',line:{color:warm,width:2,dash:'dot'},hoverinfo:'skip'});
+    traces.push({x:[sx],y:[sy],mode:'markers+text',type:'scatter',
+      text:[''+(step+1)+'·G'],textposition:'top center',textfont:{color:fg,size:9},
+      marker:{size:13,color:warm,line:{color:fg,width:1.5}},hoverinfo:'skip'});
+  }
+  Plotly.react(id,traces,ringLayout(),cfg);
+}
+
+function scatLayout(color){
+  const line=css('--line'),mut=css('--muted');
+  return{paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',
+    margin:{l:26,r:6,t:30,b:26},font:{color:mut,size:9},showlegend:false,
+    xaxis:{range:[-8,205],gridcolor:line,zeroline:false},
+    yaxis:{range:[-8,205],gridcolor:line,zeroline:false},
+    shapes:[{type:'rect',x0:-8,x1:205,y0:198,y1:210,fillcolor:'rgba(199,121,26,0.07)',line:{width:0}},
+            {type:'line',x0:-8,x1:205,y0:198,y1:198,line:{color:line,width:1,dash:'dot'}}],
+    annotations:[{x:100,y:204,text:'O = [0:1:0]',showarrow:false,font:{color:mut,size:8},xanchor:'center'}]
+  };
+}
+
+function drawScat(id, pts, orbit, step, color){
+  const warm=css('--warm'),mut=css('--muted'),fg=css('--fg');
+  const orb=orbit.filter(o=>o);
+  const isO=step>=D.ord;
+  const traces=[
+    {x:pts.map(p=>p[0]),y:pts.map(p=>p[1]),mode:'markers',type:'scatter',
+     marker:{size:4,color:mut,opacity:.35},hoverinfo:'skip'},
+    {x:orb.map(p=>p[0]),y:orb.map(p=>p[1]),mode:'markers',type:'scatter',
+     marker:{size:7,color:color,opacity:.8},hoverinfo:'skip'},
+  ];
+  if(isO){
+    // O highlighted: large star + outer ring glow
+    traces.push({x:[100],y:[204],mode:'markers',type:'scatter',
+      marker:{size:28,color:'rgba(199,121,26,0.18)',symbol:'circle'},hoverinfo:'skip'});
+    traces.push({x:[100],y:[204],mode:'markers+text',type:'scatter',text:['O = [0:1:0]'],
+      textposition:'top center',textfont:{color:fg,size:10,family:css('--fd')},
+      marker:{size:18,color:warm,symbol:'star',line:{color:fg,width:2}},hoverinfo:'skip'});
+  } else {
+    const pt=orbit[step];
+    if(pt) traces.push({x:[pt[0]],y:[pt[1]],mode:'markers+text',type:'scatter',
+      text:['k·G'],textposition:'top center',textfont:{color:fg,size:9},
+      marker:{size:13,color:warm,line:{color:fg,width:1.5}},hoverinfo:'skip'});
+  }
+  Plotly.react(id,traces,scatLayout(color),cfg);
+}
+
+let playing=null;
+
+function render(){
+  const ka=+$('kaslide').value; // 1-based, 11 = O
+  const kb=+$('kbslide').value;
+  $('kao').textContent=ka<=D.ord-1?ka:'O';
+  $('kbo').textContent=kb<=D.ord-1?kb:'O';
+  $('kbadge').textContent=`k_A=${ka<=D.ord-1?ka:'O'} · k_B=${kb<=D.ord-1?kb:'O'}`;
+  const stepA=ka-1, stepB=kb-1;
+  const c1=css('--a1'), c2=css('--a2');
+  drawRing('rA',D.ord,stepA,c1);
+  drawRing('rB',D.ord,stepB,c2);
+  drawScat('sA',D.pts1,D.orbit1,stepA,c1);
+  drawScat('sB',D.pts2,D.orbit2,stepB,c2);
+  const ptA=stepA<D.ord?D.orbit1[stepA]:null;
+  const ptB=stepB<D.ord?D.orbit2[stepB]:null;
+  $('ptA').textContent=ptA?`k_A·G₁ = (${ptA[0]}, ${ptA[1]})`:'k_A·G₁ = O';
+  $('ptB').textContent=ptB?`k_B·G₂ = (${ptB[0]}, ${ptB[1]})`:'k_B·G₂ = O';
+}
+
+$('kaslide').addEventListener('input',render);
+$('kbslide').addEventListener('input',render);
+
+$('play').onclick=()=>{
+  if(playing){clearInterval(playing);playing=null;$('play').textContent='Play';return;}
+  $('play').textContent='Stop';
+  playing=setInterval(()=>{
+    // B advances every tick (1→11→1→...)
+    let kb=+$('kbslide').value%11+1;
+    $('kbslide').value=kb;
+    // A advances one step each time B wraps back to 1
+    if(kb===1){
+      let ka=+$('kaslide').value%11+1;
+      $('kaslide').value=ka;
+    }
+    render();
+  },320);
+};
+
+const rd=()=>render();
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',rd)}catch(e){}
+new MutationObserver(rd).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+window.addEventListener('resize',()=>{clearTimeout(window._t);window._t=setTimeout(render,150)});
+render();
+</script>
+
+</body></html>

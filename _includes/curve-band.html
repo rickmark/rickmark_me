@@ -1,0 +1,28 @@
+{%- comment -%}
+Graphite band with the curve-shape figure and the interactive figures from the ECC
+research archive. Shown when a page sets `curve_figure: true`. Cards list the
+interactives whose `posts` include this page, or every one when `interactives: all`;
+`interactive_limit` caps the count (the home page shows three).
+{%- endcomment -%}
+<section class="band band-graphite curve-band" aria-labelledby="curve-band-title">
+  <div class="wide">
+    <p class="label label-accent">The shape of the curve</p>
+    <h2 class="curve-band-title" id="curve-band-title">{{ page.curve_title | default: 'y² = x³ + 7, the curve behind Bitcoin' }}</h2>
+    {{ site.curves.hero }}
+    <div class="interactives-head">
+      <h3 class="section-title section-title-band">Interactive figures</h3>
+      <a href="/research/#interactives">All interactive figures →</a>
+    </div>
+    <ul class="interactive-grid">
+      {%- assign shown = 0 -%}
+      {%- for item in site.data.interactives.items -%}
+      {%- if page.interactives == 'all' or item.posts contains page.url -%}
+      {%- if page.interactive_limit == nil or shown < page.interactive_limit -%}
+      {%- assign shown = shown | plus: 1 %}
+      <li>{% include interactive-card.html item=item %}</li>
+      {%- endif -%}
+      {%- endif -%}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

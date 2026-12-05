@@ -1,0 +1,145 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Clean Tori, Chaotic Curve</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+:root{--bg:#f4f5f9;--surface:#fff;--fg:#191b26;--muted:#5a5f73;--line:#dce0ea;--accent:#3538b8;--accent2:#1f7a4d;--warm:#c7791a;--danger:#c43c5a;
+--fd:"Space Grotesk",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif;--fm:"JetBrains Mono",monospace;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1017;--surface:#191b25;--fg:#e8e9f2;--muted:#9aa0b6;--line:#2a2d3d;--accent:#8f92ff;--accent2:#4fd08a;--warm:#f0a657;--danger:#ff7593;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1017;--surface:#191b25;--fg:#e8e9f2;--muted:#9aa0b6;--line:#2a2d3d;--accent:#8f92ff;--accent2:#4fd08a;--warm:#f0a657;--danger:#ff7593;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--fb);line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding-block:26px 46px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1{font-family:var(--fd);font-weight:700;font-size:clamp(1.45rem,3vw,2rem);margin:0}
+.lede{color:var(--muted);max-width:74ch;margin:0}
+.row{display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr;gap:12px;align-items:stretch}
+@media (max-width:820px){.row{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.panel h2{font-family:var(--fd);font-size:.98rem;margin:0;display:flex;align-items:center;gap:7px}
+.panel .sub{color:var(--muted);font-size:.82rem;margin:0}
+.dot{width:10px;height:10px;border-radius:99px;display:inline-block}
+.plot{width:100%;aspect-ratio:1/1;min-width:0}
+.op{display:flex;align-items:center;justify-content:center;color:var(--warm);font-family:var(--fd);font-weight:700}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=range]{accent-color:var(--accent)}
+button{font:inherit;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.note{font-size:.88rem;color:var(--muted);border-left:2px solid var(--line);padding-left:12px;max-width:76ch}
+.tag{font-family:var(--fm);font-size:.68rem;padding:2px 7px;border-radius:99px}
+.tw{background:color-mix(in srgb,var(--danger) 20%,transparent);color:var(--danger)}
+.ts{background:color-mix(in srgb,var(--accent2) 20%,transparent);color:var(--accent2)}
+</style>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:7px">
+<h1>Clean tori → chaotic curve</h1>
+<p class="lede">Two clean cyclic tori — orders 18 and 11 — are the CRT factors of one supersingular curve E(F₁₉₇). Their product is the full group (order 198), whose point set looks chaotic. Because it <em>factors</em> into the two clean pieces, its discrete log breaks apart with them (Pohlig–Hellman). A chaotic scatter that hides a product is a weak curve.</p>
+</header>
+<div class="row">
+  <div class="panel"><h2><span class="dot" style="background:var(--accent)"></span>Torus A — ℤ/18</h2><p class="sub">a clean cyclic factor: 18 evenly spaced steps</p><div class="plot" id="pA"></div></div>
+  <div class="panel"><h2><span class="dot" style="background:var(--accent2)"></span>Torus B — ℤ/11</h2><p class="sub">a different cyclic factor: 11 evenly spaced steps</p><div class="plot" id="pB"></div></div>
+  <div class="panel"><h2><span class="dot" style="background:var(--warm)"></span>The plot — E(F₁₉₇) <span class="tag tw">weak</span></h2><p class="sub">the product group, 198 points; (a mod 18, b mod 11) → one curve point</p><div class="plot" id="pC"></div></div>
+  <div class="panel"><h2><span class="dot" style="background:var(--danger)"></span>Real curve y²=x³+1</h2><p class="sub">the continuous shape; orange dot = selected point, O rises to infinity</p><div class="plot" id="pCurve"></div></div>
+</div>
+<div class="ctl"><label>a (mod 18) <output id="ao">0</output></label><input id="a" type="range" min="0" max="17" value="0">
+<label>b (mod 11) <output id="bo">0</output></label><input id="b" type="range" min="0" max="10" value="0">
+<button id="play">Play</button>
+<label style="display:flex;gap:6px;align-items:center;font-size:.88rem"><input type="radio" name="spin" id="same" checked> same spin</label>
+<label style="display:flex;gap:6px;align-items:center;font-size:.88rem"><input type="radio" name="spin" id="counter"> counter-rotate</label></div>
+<div class="panel" style="gap:9px">
+<p class="note">Press Play and watch it run like gears: the fast wheel (ℤ/11) completes a full turn, then the slow wheel (ℤ/18) clicks forward one — an odometer. Each click lands on exactly one point of the chaotic curve, and because 18 and 11 are coprime the gears walk through all 198 points before repeating. Every curve point is just a pair of gear readings (a mod 18, b mod 11). The chaos on the right is only two clocks read at once.</p>
+<p class="note"><span class="tag ts">secp256k1</span> has <strong>prime</strong> order — it is <strong>not</strong> a product of smaller tori. There are no clean factors to put on the left; the whole group is one indivisible cycle. That's precisely why its scatter can't be broken apart the way this one can. The "two governing curves" picture is real here because this curve's order factors; secp256k1's order is prime, so it has exactly one torus and no hidden factors.</p>
+</div>
+</div>
+<script>
+const D={"p":197,"nA":18,"nB":11,"oA":[[117,2],[25,121],[2,194],[132,83],[119,66],[0,196],[37,192],[181,150],[196,0],[181,47],[37,5],[0,1],[119,131],[132,114],[2,3],[25,76],[117,195],null],"oB":[[135,35],[171,130],[3,182],[168,51],[48,43],[48,154],[168,146],[3,15],[171,67],[135,162],null],"allpts":[[0,1],[0,196],[2,3],[2,194],[3,15],[3,182],[4,38],[4,159],[10,4],[10,193],[11,97],[11,100],[16,74],[16,123],[20,11],[20,186],[25,76],[25,121],[27,56],[27,141],[35,18],[35,179],[37,5],[37,192],[38,86],[38,111],[39,90],[39,107],[40,31],[40,166],[41,13],[41,184],[44,9],[44,188],[45,30],[45,167],[46,77],[46,120],[48,43],[48,154],[49,89],[49,108],[52,98],[52,99],[53,52],[53,145],[54,72],[54,125],[56,22],[56,175],[58,87],[58,110],[62,64],[62,133],[63,45],[63,152],[64,23],[64,174],[67,39],[67,158],[70,40],[70,157],[71,95],[71,102],[74,28],[74,169],[76,88],[76,109],[77,26],[77,171],[79,46],[79,151],[81,85],[81,112],[82,44],[82,153],[89,33],[89,164],[90,62],[90,135],[91,21],[91,176],[93,91],[93,106],[94,69],[94,128],[96,73],[96,124],[100,63],[100,134],[105,60],[105,137],[113,55],[113,142],[114,41],[114,156],[115,6],[115,191],[117,2],[117,195],[118,29],[118,168],[119,66],[119,131],[120,36],[120,161],[121,27],[121,170],[122,10],[122,187],[123,20],[123,177],[124,16],[124,181],[126,32],[126,165],[127,61],[127,136],[128,65],[128,132],[129,93],[129,104],[132,83],[132,114],[133,8],[133,189],[134,12],[134,185],[135,35],[135,162],[136,84],[136,113],[138,68],[138,129],[139,71],[139,126],[141,75],[141,122],[143,48],[143,149],[145,53],[145,144],[147,80],[147,117],[148,54],[148,143],[155,24],[155,173],[157,82],[157,115],[159,17],[159,180],[160,78],[160,119],[161,25],[161,172],[163,57],[163,140],[165,59],[165,138],[166,96],[166,101],[167,37],[167,160],[168,51],[168,146],[171,67],[171,130],[172,50],[172,147],[173,19],[173,178],[175,42],[175,155],[176,14],[176,183],[178,49],[178,148],[181,47],[181,150],[182,70],[182,127],[183,58],[183,139],[184,94],[184,103],[186,7],[186,190],[188,81],[188,116],[193,79],[193,118],[194,34],[194,163],[195,92],[195,105],[196,0]]};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id);
+const cfg={displaylogo:false,responsive:true,displayModeBar:false};
+function ringLayout(){return{paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',margin:{l:8,r:8,t:8,b:8},showlegend:false,xaxis:{range:[-1.25,1.25],visible:false},yaxis:{range:[-1.25,1.25],visible:false,scaleanchor:'x'}};}
+function ring(id,m,sel,color){
+  const cx=[],cy=[];for(let i=0;i<=72;i++){cx.push(Math.cos(2*Math.PI*i/72));cy.push(Math.sin(2*Math.PI*i/72));}
+  const px=[],py=[];for(let k=0;k<m;k++){px.push(Math.cos(2*Math.PI*k/m));py.push(Math.sin(2*Math.PI*k/m));}
+  const s=sel%m, z=[Math.cos(2*Math.PI*s/m),Math.sin(2*Math.PI*s/m)];
+  Plotly.react(id,[
+    {x:cx,y:cy,mode:'lines',type:'scatter',line:{color:css('--line'),width:2},hoverinfo:'skip'},
+    {x:px,y:py,mode:'markers',type:'scatter',marker:{size:7,color:color},hoverinfo:'skip'},
+    {x:[0,z[0]],y:[0,z[1]],mode:'lines',type:'scatter',line:{color:css('--warm'),width:2,dash:'dot'},hoverinfo:'skip'},
+    {x:[z[0]],y:[z[1]],mode:'markers+text',type:'scatter',text:[''+s],textposition:'top center',textfont:{color:css('--fg')},marker:{size:12,color:css('--warm'),line:{color:css('--fg'),width:1}},hoverinfo:'skip'}
+  ],ringLayout(),cfg);
+}
+function scatterLayout(){const line=css('--line'),mut=css('--muted');return{paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',margin:{l:28,r:8,t:36,b:26},font:{color:mut,size:9},showlegend:false,xaxis:{range:[-6,203],gridcolor:line,zeroline:false},yaxis:{range:[-6,218],gridcolor:line,zeroline:false},shapes:[{type:'rect',x0:-6,x1:203,y0:204,y1:218,fillcolor:'rgba(199,121,26,0.06)',line:{width:0}},{type:'line',x0:-6,x1:203,y0:204,y1:204,line:{color:line,width:1,dash:'dot'}}],annotations:[{x:100,y:211,text:'projective closure  —  O = [0 : 1 : 0]  (point at ∞)',showarrow:false,font:{color:mut,size:8},xanchor:'center',yanchor:'middle'}]};}
+function crt(a,b){ // (a mod18, b mod11) -> k mod198, then k*G is the curve point; we index oA/oB product via k
+  let k=0; while(k<198){ if(k%18===((a%18)+18)%18 && k%11===((b%11)+11)%11) break; k++; }
+  return k;
+}
+function drawC(a,b){
+  const all=D.allpts, warm=css('--warm'), mut=css('--muted'), fg=css('--fg'), acc=css('--accent2');
+  const k=crt(a,b);
+  const base={x:all.map(p=>p[0]),y:all.map(p=>p[1]),mode:'markers',type:'scatter',marker:{size:5,color:mut,opacity:.5},hoverinfo:'skip'};
+  let hi;
+  if(k===0){
+    // identity element — lives only in the projective closure zone above the dashed line
+    hi={x:[100],y:[211],mode:'markers+text',type:'scatter',
+      text:['O  (identity)'],textposition:'top center',textfont:{color:fg,size:10},
+      marker:{size:16,color:warm,symbol:'star',line:{color:fg,width:1.5}},hoverinfo:'skip'};
+  } else {
+    const pt=all[k%all.length];
+    hi={x:[pt[0]],y:[pt[1]],mode:'markers+text',type:'scatter',
+      text:['('+a+','+b+')'],textposition:'top center',textfont:{color:fg},
+      marker:{size:13,color:warm,line:{color:fg,width:1}},hoverinfo:'skip'};
+  }
+  // tangent/curve line through selected point (y²=x³+1 real curve, only the matching y shown)
+  Plotly.react('pC',[base,hi],scatterLayout(),cfg);
+  // also drive the curve-shape subplot
+  drawCurve(k===0?null:all[k%all.length]);
+}
+function drawCurve(pt){
+  const warm=css('--warm'),acc=css('--accent'),mut=css('--muted'),line=css('--line'),fg=css('--fg');
+  // real curve y²=x³+1, x in [-1.5, 2.5]
+  const xs=[],y1=[],y2=[];
+  for(let i=0;i<=200;i++){const x=-1.5+i*4/200;const r=x*x*x+1;if(r>=0){xs.push(x);y1.push(Math.sqrt(r));y2.push(-Math.sqrt(r));}}
+  const traces=[
+    {x:xs.concat([...xs].reverse()),y:y1.concat([...y2].reverse()),fill:'toself',fillcolor:'rgba(53,56,184,0.08)',mode:'none',type:'scatter',hoverinfo:'skip'},
+    {x:xs,y:y1,mode:'lines',type:'scatter',line:{color:acc,width:2},hoverinfo:'skip'},
+    {x:xs,y:y2,mode:'lines',type:'scatter',line:{color:acc,width:2},hoverinfo:'skip'},
+  ];
+  if(pt){
+    // map finite field point (px,py) to real curve: same x reduced mod p, check sign of py
+    const px=pt[0],py=pt[1],p=D.p;
+    // normalised x in [-p/2, p/2] → scale to [-1.5,2.5] real range
+    const xn=px>p/2?px-p:px; const rx=xn/p*4-0.5;
+    const r2=rx*rx*rx+1; if(r2>=0){
+      const ry=Math.sqrt(r2)*(py>p/2?-1:1);
+      traces.push({x:[rx],y:[ry],mode:'markers+text',type:'scatter',
+        text:['('+px+','+py+')'],textposition:'top center',textfont:{color:fg,size:9},
+        marker:{size:12,color:warm,line:{color:fg,width:1}},hoverinfo:'skip'});
+      // tangent line
+      const slope=3*rx*rx/(2*(ry||0.0001));
+      const tx0=rx-0.6,tx1=rx+0.6;
+      traces.push({x:[tx0,tx1],y:[ry+slope*(tx0-rx),ry+slope*(tx1-rx)],
+        mode:'lines',type:'scatter',line:{color:warm,width:1,dash:'dot'},hoverinfo:'skip'});
+    }
+  } else {
+    // O — mark it at "top" of curve arm
+    traces.push({x:[0],y:[1],mode:'markers+text',type:'scatter',text:['O→∞'],
+      textposition:'top center',textfont:{color:fg,size:9},
+      marker:{size:14,color:warm,symbol:'star',line:{color:fg,width:1}},hoverinfo:'skip'});
+  }
+  const lay={paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',
+    margin:{l:30,r:8,t:8,b:28},font:{color:css('--muted'),size:9},showlegend:false,
+    xaxis:{range:[-1.6,2.6],gridcolor:line,zeroline:true,zerolinecolor:line,title:{text:'x (real analogue)',standoff:4}},
+    yaxis:{range:[-3,3],gridcolor:line,zeroline:true,zerolinecolor:line,title:{text:'y',standoff:4}}};
+  Plotly.react('pCurve',traces,lay,cfg);
+}
+let playing=null;
+function render(){const a=+$('a').value,b=+$('b').value;$('ao').textContent=a;$('bo').textContent=b;ring('pA',18,a,css('--accent'));ring('pB',11,b,css('--accent2'));drawC(a,b);}
+$('a').addEventListener('input',render); $('b').addEventListener('input',render);
+$('play').onclick=()=>{ if(playing){clearInterval(playing);playing=null;$('play').textContent='Play';return;} $('play').textContent='Stop'; playing=setInterval(()=>{ const ctr=$('counter').checked; let b=((+$('b').value)+(ctr?10:1))%11; $('b').value=b; if((ctr && b===10) || (!ctr && b===0)){ $('a').value=((+$('a').value)+1)%18; } render();},280);};
+const rd=()=>render();
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',rd)}catch(e){}
+new MutationObserver(rd).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+window.addEventListener('resize',()=>{clearTimeout(window._t);window._t=setTimeout(render,150)});
+render();
+</script>
+</body></html>
