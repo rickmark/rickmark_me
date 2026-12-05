@@ -11,6 +11,7 @@ items:
     summary: "The secp256k1 equation as a complex torus, as two sheets over ℂ, and as the point clouds it becomes mod small primes. Drag to rotate."
     source_file: "Shapes of y² = x³ + 7.html"
     posts:
+      - /blog/libsecp256k1-api-hardening-2021/
       - /research/ecc-curve-research/
       - /blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/
       - /blog/nsa-riemann-hypothesis-bitcoin-ecc/
@@ -30,6 +31,7 @@ items:
     summary: "One discrete-log problem on a prime-order, a smooth-order and an anomalous curve. Each panel recovers a real key live, so the shortcut is visible."
     source_file: "Three Ways a Key Falls.html"
     posts:
+      - /blog/libsecp256k1-api-hardening-2021/
       - /research/ecc-curve-research/
       - /blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/
       - /blog/nsa-riemann-hypothesis-bitcoin-ecc/
