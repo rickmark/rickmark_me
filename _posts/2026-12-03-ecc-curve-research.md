@@ -33,6 +33,10 @@ The [Blackbird refusal transcript](https://github.com/rickmark/ecc-curve-researc
 
 Authorship also matters. Claude generated the assurance-style investigation materials, and I repeatedly pushed back on their claims and framing. The [authorship and corrections record](https://github.com/rickmark/ecc-curve-research/blob/main/context/authorship-and-corrections.md) connects those objections to specific messages. Early assurance language is not my unqualified endorsement, and later revised papers must be read separately from earlier outputs.
 
+## Earlier secp256k1 work: libsecp256k1 API hardening (2021)
+
+Before the parameter research, I worked on secp256k1 from the software side. In March 2021, as a Security Architect at Coinbase working on wallet and key security, I proposed API hardening for libsecp256k1, the library Bitcoin Core uses: an opaque secret key type and stronger fixed-size byte types (PR #911), and a symbol that reports the library version (PR #914). Both pull requests were closed without being merged. Read [Hardening the libsecp256k1 API: my 2021 proposals](/blog/libsecp256k1-api-hardening-2021/) for what I proposed and why.
+
 ## Papers and computational notes
 
 ### Three Residues of One Undisclosed Procedure in the SEC 2 Koblitz Curves
