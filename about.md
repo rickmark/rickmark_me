@@ -23,7 +23,7 @@ redirect_from:
     </li>
     <li>
       <h3>Coinbase <span>Security Architect</span></h3>
-      <p>I worked on wallet and key security. That work led me to propose API hardening for <a href="{{ '/blog/libsecp256k1-api-hardening-2021/' | relative_url }}">libsecp256k1</a>, the secp256k1 library Bitcoin Core uses, in 2021: an opaque secret key type, stronger fixed-size byte types and a library version symbol.</p>
+      <p>I worked on wallet and key security. That work led me to propose API hardening for <a href="{{ '/blog/libsecp256k1-api-hardening-2021/' | relative_url }}">libsecp256k1</a>, the secp256k1 library Bitcoin Core uses, in 2021: an opaque secret key type, stronger fixed-size byte types and a library version symbol. The same year I removed unsafe FFI and OpenSSL monkey patches from <a href="{{ '/blog/money-tree-bip32-openssl-hardening-2021/' | relative_url }}">money-tree</a>, a Ruby BIP32 HD wallet library; that fix was merged.</p>
     </li>
     <li>
       <h3>Dropbox <span>Senior Security Engineer</span></h3>

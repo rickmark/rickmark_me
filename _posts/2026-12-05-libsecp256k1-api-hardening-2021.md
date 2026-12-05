@@ -12,6 +12,8 @@ tags:
 render_with_liquid: false
 curve_figure: true
 ---
+*Part of one story: hardening cryptographic key handling in open-source wallet libraries during my time at Coinbase. The companion post covers [the money-tree fix](/blog/money-tree-bip32-openssl-hardening-2021/), which removed unsafe OpenSSL patches from a Ruby BIP32 wallet library.*
+
 In March 2021 I was a Security Architect at Coinbase, working on wallet and key security: how the keys that protect customer funds are held and handled in code. That meant spending a lot of time with [libsecp256k1](https://github.com/bitcoin-core/secp256k1), the elliptic-curve library that Bitcoin Core uses for secp256k1 signatures and keys. Out of that work I opened two pull requests and four issues proposing changes to the library's API. None of the pull requests were merged, and all of the issues are closed. They were proposals, and this is a record of what I proposed and why.
 
 ## The problem: a secret key is just 32 bytes
@@ -39,5 +41,7 @@ The maintainers pointed to the extrakeys module's `keypair` type, which holds a 
 - [Issue #913](https://github.com/bitcoin-core/secp256k1/issues/913) proposed a single context type with a two-phase setup: allocate, then initialize.
 
 ## Where this fits
+
+The same month, I worked on the Ruby side of the same problem. In [money-tree](/blog/money-tree-bip32-openssl-hardening-2021/), a Ruby BIP32 HD wallet library, I removed monkey patches to OpenSSL's elliptic-curve Point class and a second, FFI-based OpenSSL binding. That pull request was merged in December 2021. Together the two are one piece of work: finding the places where a wallet library can mishandle a key without anyone noticing, and closing them.
 
 This was my first serious look at secp256k1 itself, and it was about the edges: how keys cross an API boundary and what types can prevent at compile time. My later [working paper on the SEC 2 prime Koblitz curves](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/) comes at the same curve from the other end, looking at how its parameters and generator were chosen. The [ECC curve research guide](/research/ecc-curve-research/) collects that work.
