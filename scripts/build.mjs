@@ -43,6 +43,13 @@ function imageSize(file) {
   if (data.toString('ascii', 8, 12) === 'WEBP' && data.toString('ascii', 12, 16) === 'VP8X') {
     return [1 + data.readUIntLE(24, 3), 1 + data.readUIntLE(27, 3)];
   }
+  if (data.toString('ascii', 8, 12) === 'WEBP' && data.toString('ascii', 12, 16) === 'VP8 ') {
+    return [data.readUInt16LE(26) & 0x3fff, data.readUInt16LE(28) & 0x3fff];
+  }
+  if (data.toString('ascii', 8, 12) === 'WEBP' && data.toString('ascii', 12, 16) === 'VP8L') {
+    const bits = data.readUInt32LE(21);
+    return [1 + (bits & 0x3fff), 1 + ((bits >> 14) & 0x3fff)];
+  }
   if (data[0] === 0xff && data[1] === 0xd8) {
     for (let i = 2; i + 9 < data.length;) {
       const marker = data[i + 1];
