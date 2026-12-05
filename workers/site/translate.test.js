@@ -3,7 +3,7 @@ import test from "node:test";
 import { readFile } from "node:fs/promises";
 import { load } from "cheerio";
 import worker from "./src.js";
-import { acceptable, localHref, warm } from "./translate.js";
+import { acceptable, consume, localHref, warm } from "./translate.js";
 import { LANGUAGES } from "./languages.js";
 
 // Serves the built _site the way the assets binding does (auto trailing slash).
@@ -57,7 +57,15 @@ test("translates a post, keeps code and markup, and stores the result", async ()
   assert.match($('meta[name="description"]').attr("content"), /^ES\[/);
   assert.deepEqual($("pre").map((_, el) => $(el).text()).get(), english("pre").map((_, el) => english(el).text()).get());
   assert.equal($("script").length, english("script").length);
-  assert.equal($('script[type="application/ld+json"]').text(), english('script[type="application/ld+json"]').text());
+  const graph = $('script[type="application/ld+json"]').map((_, el) => JSON.parse($(el).text())).get().flatMap(d => d["@graph"] || [d]);
+  assert.deepEqual(graph.find(n => n["@type"] === "BreadcrumbList").itemListElement.map(i => i.item), ["https://rickmark.me/es/", "https://rickmark.me/es/blog/", `https://rickmark.me/es${post}`]);
+  const article = graph.find(n => n["@type"] === "BlogPosting");
+  assert.equal(article.inLanguage, "es");
+  assert.equal(article.url, `https://rickmark.me/es${post}`);
+  assert.equal(article.translationOfWork["@id"], `https://rickmark.me${post}#article`);
+  assert.equal(graph.find(n => n["@type"] === "WebPage").url, `https://rickmark.me/es${post}`);
+  assert.equal(graph.find(n => n["@type"] === "Person")["@id"], "https://rickmark.me/about/#person");
+  assert.match($('meta[name="robots"]').attr("content"), /^index/);
   assert.equal($(".site-nav a").first().attr("href"), "/es/blog/");
   assert.equal($('link[rel="stylesheet"][href="/assets/style.css"]').length, 1);
   assert.equal($(".translation-notice a").attr("href"), post);
@@ -77,11 +85,11 @@ test("translates a post, keeps code and markup, and stores the result", async ()
   assert(!sent.some(s => s.includes("Back to top")), "footer translated twice");
 });
 
-test("keeps English for segments the model fails on, without indexing", async () => {
+test("keeps English for segments the model fails on", async () => {
   const env = { ASSETS: assets, AI: ai({ fail: s => s.includes("Research") }), TRANSLATIONS: kv() };
   const response = await get("/de/", env);
   assert.equal(response.headers.get("x-translation"), "partial");
-  assert.equal(response.headers.get("x-robots-tag"), "noindex");
+  assert.equal(response.headers.get("x-robots-tag"), null);
   const $ = load(await response.text());
   assert.equal($(".site-nav a").eq(1).text(), "Research");
 });
@@ -129,4 +137,37 @@ test("cron pre-translates changed pages within its budget", async () => {
   const second = await warm(env, 3);
   assert.equal(second.length, 3);
   assert(!second.some(p => first.includes(p)));
+});
+
+test("with the queue bound, a first visit is queued and answered 503 until translated", async () => {
+  const sent = [];
+  const env = { ASSETS: assets, AI: ai(), TRANSLATIONS: kv(), TRANSLATE_QUEUE: { async send(body) { sent.push(body); } } };
+  let response = await get("/pt/about/", env);
+  assert.equal(response.status, 503);
+  assert.equal(response.headers.get("retry-after"), "300");
+  assert.equal(response.headers.get("x-robots-tag"), "noindex");
+  assert.equal(load(await response.text())(".translation-notice").attr("lang"), "pt");
+  assert.deepEqual(sent, [{ code: "pt", path: "/about/" }]);
+  assert.equal(env.AI.calls.length, 0);
+
+  const acks = [];
+  const message = body => ({ body, ack() { acks.push(body.path); }, retry() { throw new Error("retried"); } });
+  await consume({ messages: [message(sent[0]), message(sent[0]), message({ code: "xx", path: "/" })] }, env);
+  assert.equal(acks.length, 3);
+  const calls = env.AI.calls.length;
+  assert(calls > 0);
+  response = await get("/pt/about/", env);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("x-translation"), "stored");
+
+  // An edited page keeps serving the old translation while the queue refreshes it.
+  const stored = env.TRANSLATIONS.store.get("page:pt:/about/");
+  stored.metadata = { ...stored.metadata, source: "old" };
+  response = await get("/pt/about/", env);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("x-translation"), "updating");
+  assert.equal(sent.length, 2);
+  await consume({ messages: [message(sent[1])] }, env);
+  assert.equal(env.AI.calls.length, calls, "unchanged segments are not re-sent");
+  assert.equal((await get("/pt/about/", env)).headers.get("x-translation"), "stored");
 });

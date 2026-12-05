@@ -8,6 +8,7 @@
 import { load } from 'cheerio/slim';
 import { LANGUAGES, byCode } from './languages.js';
 
+let reasoningAccepted;
 export const DEFAULT_MODEL = '@cf/openai/gpt-oss-120b';
 const ORIGIN = 'https://rickmark.me';
 // Bump to discard every stored page (not the stored segment translations).
@@ -143,14 +144,29 @@ export async function translateAll(env, language, items) {
   const run = async (group, attempt = 0) => {
     let translations = null;
     try {
-      const result = await env.AI.run(model, {
+      const input = {
         messages: [
           { role: 'system', content: instructions(language) },
           { role: 'user', content: JSON.stringify({ segments: group.map(item => item.source) }) },
         ],
         max_tokens: 16384,
         temperature: 0.2,
-      }, env.TRANSLATE_GATEWAY ? { gateway: { id: env.TRANSLATE_GATEWAY } } : undefined);
+      };
+      const options = env.TRANSLATE_GATEWAY ? { gateway: { id: env.TRANSLATE_GATEWAY } } : undefined;
+      // Translation needs little reasoning; low effort is several times faster.
+      const effort = env.TRANSLATE_REASONING ?? 'low';
+      let result;
+      if (effort && reasoningAccepted !== false) {
+        try {
+          result = await env.AI.run(model, { ...input, reasoning_effort: effort }, options);
+          reasoningAccepted = true;
+        } catch (error) {
+          if (reasoningAccepted) throw error;
+          reasoningAccepted = false;
+          console.warn(`translate: model rejected reasoning_effort (${error}); retrying without it`);
+        }
+      }
+      result ??= await env.AI.run(model, input, options);
       translations = parseTranslations(textOf(result));
     } catch (error) {
       console.error(`translate ${language.code}: ${error}`);
@@ -193,6 +209,32 @@ export function finishPage($, language, path) {
     if ($(el).attr('hreflang')) continue;
     const href = localHref($(el).attr('href'), language);
     if (href) $(el).attr('href', href);
+  }
+  // Structured data describes this language version of the page.
+  for (const el of $('script[type="application/ld+json"]').toArray()) {
+    try {
+      const data = JSON.parse($(el).text());
+      for (const node of data['@graph'] || [data]) {
+        if (node['@type'] === 'BreadcrumbList') {
+          for (const item of node.itemListElement || []) {
+            const local = typeof item.item === 'string' && item.item.startsWith(`${ORIGIN}/`) && localHref(item.item.slice(ORIGIN.length), language);
+            if (local) item.item = `${ORIGIN}${local}`;
+          }
+          continue;
+        }
+        if (!['WebPage', 'ProfilePage', 'CollectionPage', 'BlogPosting', 'ScholarlyArticle'].includes(node['@type'])) continue;
+        node.inLanguage = language.hreflang;
+        for (const field of ['url', '@id']) {
+          if (typeof node[field] === 'string' && node[field].startsWith(`${ORIGIN}${path}`)) node[field] = node[field].replace(`${ORIGIN}${path}`, url);
+        }
+        if (node.mainEntityOfPage?.['@id']?.startsWith(`${ORIGIN}${path}`)) node.mainEntityOfPage['@id'] = node.mainEntityOfPage['@id'].replace(`${ORIGIN}${path}`, url);
+        if (['BlogPosting', 'ScholarlyArticle'].includes(node['@type'])) {
+          node.translationOfWork = { '@id': `${ORIGIN}${path}#article` };
+          node.headline = $('h1').first().text().trim() || node.headline;
+        }
+      }
+      $(el).text(JSON.stringify(data).replace(/</g, '\\u003c'));
+    } catch {}
   }
   $('.lang-switch a').removeAttr('aria-current');
   $(`.lang-switch a[hreflang="${language.hreflang}"]`).attr('aria-current', 'true');
@@ -291,21 +333,55 @@ export async function serveTranslated(request, env, language, path) {
   const head = request.method === 'HEAD';
   const reply = (body, extra) => htmlResponse(head ? null : body, language, 200, extra);
   const source = await sourceHash(html);
+  let stored = null;
   if (env.TRANSLATIONS) {
-    const { value, metadata } = await env.TRANSLATIONS.getWithMetadata(pageKey(language, path), { type: 'json', cacheTtl: 300 });
+    const { value, metadata } = await env.TRANSLATIONS.getWithMetadata(pageKey(language, path), { type: 'json', cacheTtl: 60 });
     if (value?.html && metadata?.source === source) {
-      return reply(value.html, metadata.complete
-        ? { 'x-translation': 'stored' }
-        : { 'x-translation': 'partial', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' });
+      return reply(value.html, { 'x-translation': metadata.complete ? 'stored' : 'partial' });
     }
+    stored = value?.html ? value : null;
   }
   if (!env.AI || !env.TRANSLATIONS) {
     return reply(finishPage(load(html, PARSE), language, path), { 'x-translation': 'unavailable', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' });
   }
+  // A first translation takes up to a minute, too long for readers and crawlers to
+  // wait. With the queue bound it happens in the background: an outdated stored
+  // page is served meanwhile, and a page never translated answers 503 with
+  // Retry-After (so crawlers come back) and the English text for readers.
+  if (env.TRANSLATE_QUEUE) {
+    await env.TRANSLATE_QUEUE.send({ code: language.code, path });
+    if (stored) return reply(stored.html, { 'x-translation': 'updating', 'cache-control': 'public, max-age=60' });
+    return htmlResponse(head ? null : finishPage(load(html, PARSE), language, path), language, 503, {
+      'x-translation': 'queued', 'cache-control': 'no-store', 'retry-after': '300', 'x-robots-tag': 'noindex',
+    });
+  }
   const page = await translatePage(env, language, path, html, source);
-  return reply(page.html, page.complete
-    ? { 'x-translation': 'fresh' }
-    : { 'x-translation': 'partial', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' });
+  return reply(page.html, { 'x-translation': page.complete ? 'fresh' : 'partial' });
+}
+
+// Queue consumer: translate pages readers or crawlers asked for, skipping any that
+// are already current (the same page is often queued several times).
+export async function consume(batch, env) {
+  const done = new Set();
+  for (const message of batch.messages) {
+    const language = byCode(message.body?.code);
+    const path = message.body?.path;
+    const id = `${message.body?.code}:${path}`;
+    if (!language || typeof path !== 'string' || !path.startsWith('/') || done.has(id)) { message.ack(); continue; }
+    try {
+      const { html } = await englishPage(env, path);
+      if (html !== null) {
+        const source = await sourceHash(html);
+        const { metadata } = await env.TRANSLATIONS.getWithMetadata(pageKey(language, path));
+        if (metadata?.source !== source || !metadata.complete) await translatePage(env, language, path, html, source);
+      }
+      done.add(id);
+      message.ack();
+    } catch (error) {
+      console.error(`translate queue ${id}: ${error}`);
+      message.retry({ delaySeconds: 120 });
+    }
+  }
 }
 
 // Cron: translate pages whose English changed (or never translated), a few per run,
