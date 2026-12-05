@@ -3,7 +3,7 @@ import test from "node:test";
 import { readFile } from "node:fs/promises";
 import { load } from "cheerio";
 import worker from "./src.js";
-import { acceptable, localHref, warm } from "./translate.js";
+import { acceptable, consume, localHref, warm } from "./translate.js";
 import { LANGUAGES } from "./languages.js";
 
 // Serves the built _site the way the assets binding does (auto trailing slash).
@@ -137,4 +137,37 @@ test("cron pre-translates changed pages within its budget", async () => {
   const second = await warm(env, 3);
   assert.equal(second.length, 3);
   assert(!second.some(p => first.includes(p)));
+});
+
+test("with the queue bound, a first visit is queued and answered 503 until translated", async () => {
+  const sent = [];
+  const env = { ASSETS: assets, AI: ai(), TRANSLATIONS: kv(), TRANSLATE_QUEUE: { async send(body) { sent.push(body); } } };
+  let response = await get("/pt/about/", env);
+  assert.equal(response.status, 503);
+  assert.equal(response.headers.get("retry-after"), "300");
+  assert.equal(response.headers.get("x-robots-tag"), "noindex");
+  assert.equal(load(await response.text())(".translation-notice").attr("lang"), "pt");
+  assert.deepEqual(sent, [{ code: "pt", path: "/about/" }]);
+  assert.equal(env.AI.calls.length, 0);
+
+  const acks = [];
+  const message = body => ({ body, ack() { acks.push(body.path); }, retry() { throw new Error("retried"); } });
+  await consume({ messages: [message(sent[0]), message(sent[0]), message({ code: "xx", path: "/" })] }, env);
+  assert.equal(acks.length, 3);
+  const calls = env.AI.calls.length;
+  assert(calls > 0);
+  response = await get("/pt/about/", env);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("x-translation"), "stored");
+
+  // An edited page keeps serving the old translation while the queue refreshes it.
+  const stored = env.TRANSLATIONS.store.get("page:pt:/about/");
+  stored.metadata = { ...stored.metadata, source: "old" };
+  response = await get("/pt/about/", env);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("x-translation"), "updating");
+  assert.equal(sent.length, 2);
+  await consume({ messages: [message(sent[1])] }, env);
+  assert.equal(env.AI.calls.length, calls, "unchanged segments are not re-sent");
+  assert.equal((await get("/pt/about/", env)).headers.get("x-translation"), "stored");
 });

@@ -1,4 +1,4 @@
-import { languagePath, serveTranslated, warm } from "./translate.js";
+import { consume, languagePath, serveTranslated, warm } from "./translate.js";
 
 // The fixed destination prevents user-controlled paths becoming external redirects.
 export default {
@@ -19,6 +19,10 @@ export default {
       status: 301,
       headers: { Location: target.href },
     });
+  },
+  // Translates pages first requested by readers or crawlers, in the background.
+  queue(batch, env) {
+    return consume(batch, env);
   },
   // Pre-translates new and changed pages so readers rarely wait for the model.
   async scheduled(controller, env, ctx) {

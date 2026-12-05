@@ -18,10 +18,15 @@
   },
   // Automatic translation (workers/site/translate.js): Workers AI translates pages
   // served under /<language>/ and KV stores them. Wrangler creates the KV namespace
-  // on the first deploy. The cron pre-translates new and changed pages.
+  // on the first deploy. The cron pre-translates new and changed pages; the queue
+  // (also created on deploy) translates pages first requested by a visitor.
   "ai": { "binding": "AI" },
   "kv_namespaces": [{ "binding": "TRANSLATIONS" }],
   "triggers": { "crons": ["*/10 * * * *"] },
+  "queues": {
+    "producers": [{ "binding": "TRANSLATE_QUEUE", "queue": "rickmark-me-translate" }],
+    "consumers": [{ "queue": "rickmark-me-translate", "max_batch_size": 5, "max_batch_timeout": 5, "max_concurrency": 2, "max_retries": 3 }]
+  },
   "vars": {
     "TRANSLATE_MODEL": "@cf/openai/gpt-oss-120b",
     "TRANSLATE_PAGES_PER_RUN": "8"
