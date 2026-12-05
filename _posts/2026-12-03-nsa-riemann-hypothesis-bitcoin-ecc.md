@@ -4,7 +4,7 @@ seo_title: "NSA Warning, RH Proof & Bitcoin ECC | Rick Mark-Penwell"
 date: 2026-12-03 18:00:00 -0700
 description: "Connect the December 2026 NSA cryptography warning and Riemann Hypothesis proof to Bitcoin, secp256k1 and open ECC research—with sources and evidence limits."
 tags: [Bitcoin, cryptocurrency, ECC, secp256k1, P-256, NSA, CISA, Riemann Hypothesis, post-quantum cryptography, AI-assisted mathematics, research commentary]
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-05
 render_with_liquid: false
 ---
 
@@ -43,6 +43,14 @@ First, the procedure pins the coefficient **b** to an output of a hash—`b` mus
 Second, the seed pins **only `b`**. The base point **G** is outside the procedure entirely—selected at will, with no published derivation from the seed or from anything else. So even taking the seed at face value, the "verifiable" story covers the curve coefficient and then stops; the generator, the very object this archive reconstructs for the k1 curves, is left undocumented on the r1 curves too. (In a prime-order group the choice of `G` is not itself a discrete-log trapdoor—a point this archive makes directly—so this is a provenance gap, not a demonstrated break.)
 
 Put together, an output of a hash whose input is unjustified, plus a generator chosen freely, leaves "verifiably random" verifying very little: it demonstrates that `b` follows from a seed, not that the seed, or the generator, was honest. That is the same question this archive raises for the k1 curves—what chose these exact values—arriving on the family that was supposed to already have an answer.
+
+### A hypothesis: what the random `b` might be protecting
+
+*This section is my own conjecture, not an established result.* The two gaps above may not be independent. The reading I find hard to dismiss is this: if a curve were chosen to someone's advantage, the free choice of **G** is the lever. A generator is selected at will with no derivation, so anyone with a criterion for an "advantageous" `G`—whatever that criterion might be—could simply pick it and publish it, and nothing in the "verifiably random" procedure would record that they had. The hashed **b**, on this reading, is not what protects the user; it is what protects the *seed*. By making `b` a checkable function of a 160-bit seed, the procedure draws the eye toward a tidy derivation and away from the one input that was never justified—the seed itself—which is exactly where a trapdoor, if one existed, would have to live. The random-looking `b` launders attention onto a value that follows honestly from a number nobody can account for. That is unlike the k1 curves, which ship no seed at all and so have nothing of the kind to launder—a thinner provenance story, not a cleaner one.
+
+If that is right, then "verifiably random" needs a genuine nothing-up-my-sleeve justification for **both** `G` and `b`—and, behind `b`, for the seed—to mean anything at all. With `G` free and the seed unexplained, it rules out only the one form of tampering nobody was going to attempt (an un-hashed `b`) and is, as an assurance, useless.
+
+Two caveats keep this a conjecture rather than an accusation. First, the prime-order point above still holds: a freely chosen `G` is not by itself a known discrete-log trapdoor, so this is an argument from unexplained provenance and irreducible "we can't rule it out," not a demonstrated mechanism—and a [side-by-side scan](https://github.com/rickmark/ecc-curve-research/tree/main/tools) of `G/k` on the r1 curves finds no unusually small or structured generator (over `k = 1…4000` the closest any coordinate comes to 0 or `p` is 177, 210 and 240 bits on P-192, P-224 and P-256, an ordinary random-walk profile), so there is no evidence of an *exploited* choice—only an unexplained one. Second, none of this makes the k1 curves safer by comparison: they carry no seed and no nothing-up-my-sleeve derivation at all, the very gap this archive exists to document.
 
 ## The Riemann Hypothesis proof and independent verification
 
