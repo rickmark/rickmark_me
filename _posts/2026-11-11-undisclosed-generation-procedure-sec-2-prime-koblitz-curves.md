@@ -52,6 +52,8 @@ The shared low digits are intact across all four curves, so the per-curve values
 
 A reduction origin is not excluded on the mathematics, however. The curve primes are distinct and so pairwise coprime, so by the Chinese Remainder Theorem some larger integer has exactly the observed residues modulo each of them — a single larger value reduced per curve is possible, and the intact low digits only make truncation the simpler reading rather than refuting reduction. Whether the original procedure actually performed a modular reduction is a separate historical question the published parameters do not settle. That CRT guarantee is what gives the larger-field reading — one object defined over the integers, reduced into each curve's field — its footing: it is a live possibility, not something the shared block rules out.
 
+*This Chinese Remainder Theorem framing — that pairwise-coprime moduli guarantee a larger integer with the specified residues, so possibility is established while historical use stays open — was contributed by Kevin M.*
+
 ## The reconstructed selection rule
 
 One rule reproduces every prime and every b across all four curves: among primes p = 2^k − 2^32 − c (c = 1, 3, 5, …) with p ≡ 1 (mod 3), take the first whose curve y² = x³ + b has prime order for some b in {3, 5, 7}, and use the smallest such b. The order of each candidate was found from the six sextic-twist possibilities via Cornacchia and confirmed against random points; the procedure reproduces every published group order n exactly.
