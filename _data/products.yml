@@ -15,6 +15,7 @@
     - Tracks whether each document is your own work, a reference, or something you received
     - Runs its models locally through llama.cpp, Ollama or LM Studio
     - Works with Claude Desktop, Claude Code, Cursor and other MCP clients
+    - "Garage Remote reaches your own computers end to end through Garage Door, over a <a href=\"/blog/sealed-transport-end-to-end-encrypted-mcp/\">sealed MCP transport</a> built on the Noise Protocol Framework"
     - Signed macOS app for Apple Silicon (macOS 14 and later), a TestFlight beta, a Linux command line, and Windows on the way
   shots:
     - src: /assets/images/products/garage-site.webp
