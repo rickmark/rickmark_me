@@ -5,6 +5,9 @@ description: "How Apple's minimal boot UX hides a Mac's lowered security state, 
 render_with_liquid: false
 redirect_from:
   - /how-minimalism-hurts-security/
+references:
+  - apple-silicon-boot-modes
+  - apple-startup-disk-policy
 ---
 # Apple Device Boot Process
 

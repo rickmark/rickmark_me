@@ -6,6 +6,14 @@ tags:
   - working draft
   - Apple security
 render_with_liquid: false
+references:
+  - apple-secure-enclave
+  - apple-rng
+  - apple-silicon-boot
+  - apple-localpolicy
+  - sp-800-90a
+  - idevicerestore-459
+  - {"title": "security_research: notes, screenshots and the deadbeef APTicket", "url": "https://github.com/rickmark/security_research", "type": "software", "authors": ["Rick Mark-Penwell"]}
 ---
 *Working draft.* See [About 'WIP'](/blog/about-wip/). Written up from my notes in [security_research](https://github.com/rickmark/security_research) (July 2026), which also hold the screenshots and the ticket file referred to below. It follows on from [The Security Weakness of the M1](/blog/the-security-weakness-of-the-m1/) (2022). The SEP firmware on Apple silicon Macs is encrypted and no plaintext version exists, so parts of this analysis are inferred from earlier iPhone and iPad SEP versions. Statements about internal behavior are hypotheses unless they are marked as observations.
 
@@ -103,10 +111,3 @@ The practical consequence is that a user is protected only by a password that is
 ## 8. Limitations
 
 This is a single-device study built on observation and inference. The SEP firmware cannot be read in plaintext, so the generator model in Section 2 is a design that would satisfy FIPS, not a recovered implementation. The DEADBEEF ticket proves only that such a ticket was signed; it does not show who requested it or what it was used for. The aim of this draft is to state the assumptions precisely enough that each can be confirmed or ruled out.
-
-## References
-
-- Apple Platform Security Guide (Secure Enclave, boot process, LocalPolicy). *(to add specific sections)*
-- [libimobiledevice/idevicerestore#459](https://github.com/libimobiledevice/idevicerestore/pull/459).
-- NIST SP 800-90A, Recommendation for Random Number Generation Using Deterministic Random Bit Generators. *(to verify revision)*
-- [security_research](https://github.com/rickmark/security_research): notes, screenshots and `deadbeef_apticket.der`.

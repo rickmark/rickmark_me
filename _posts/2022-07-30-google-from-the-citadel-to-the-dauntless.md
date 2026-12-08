@@ -7,6 +7,8 @@ redirect_from:
   - /untitled-2/
   - /blog/untitled-2/
 render_with_liquid: false
+references:
+  - titan-m-odyssey-2021
 ---
 
 **DANGER: Incomplete analysis and conjecture based on real world observation.**

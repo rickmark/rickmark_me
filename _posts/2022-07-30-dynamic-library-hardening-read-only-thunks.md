@@ -5,6 +5,9 @@ description: "A proposal to make dynamic-linking thunks read-only after binding,
 render_with_liquid: false
 redirect_from:
   - /dynamic-library-hardening-read-only-thunks/
+references:
+  - qualcomm-pac-2017
+  - linux-arm64-pac
 ---
 
 ### Problem

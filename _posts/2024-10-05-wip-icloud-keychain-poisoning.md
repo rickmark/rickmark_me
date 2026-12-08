@@ -8,6 +8,10 @@ tags:
   - Apple security
 redirect_from:
   - /wip-icloud-keychain-poisoning/
+references:
+  - apple-icloud-keychain
+  - apple-keychain-syncing
+  - {"title": "rickmark/chainfix (source repository)", "url": "https://github.com/rickmark/chainfix", "type": "software", "authors": ["Rick Mark-Penwell"]}
 ---
 # tl;dr
 

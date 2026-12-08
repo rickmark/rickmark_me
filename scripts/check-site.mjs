@@ -7,6 +7,7 @@ import { parse } from 'yaml';
 import { LANGUAGES } from '../workers/site/languages.js';
 
 const site = parse(await readFile('site.yml', 'utf8'));
+const absolute = value => new URL(String(value), site.url).href;
 const baseline = JSON.parse(await readFile('scripts/fixtures/migration.json', 'utf8'));
 const filename = pathname => `_site${pathname}${pathname.endsWith('/') ? 'index.html' : ''}`;
 const read = pathname => readFile(filename(pathname), 'utf8');
@@ -73,12 +74,24 @@ for (const url of urls) {
     if ($('.post-meta .tag').map((_,el) => $(el).text()).get().includes('working draft')) assert.equal(article['@type'], 'ScholarlyArticle', url);
     assert(guide.includes(`](${url})`), url);
     assert($('.post-meta time').text().trim(), `Missing article date: ${url}`);
+    const cited = $('section.references > ol > li');
+    assert.equal(article.citation?.length || 0, cited.length, `Reference list and schema citations differ: ${url}`);
+    for (const citation of article.citation || []) assert(citation.name && /^https:\/\//.test(citation.url), `Incomplete citation: ${url}`);
+    for (const link of $('section.references a').toArray()) assert(/^(https:\/\/|\/)/.test($(link).attr('href')), `Bad reference link: ${url}`);
+    if (article['@type'] === 'ScholarlyArticle') assert.equal($('meta[name="citation_reference"]').length, cited.length, `Scholar citation tags: ${url}`);
+    if (cited.length) assert(llmsFull.includes(absolute(article.citation[0].url)), `References missing from llms-full.txt: ${url}`);
   }
   for (const image of $('img').toArray()) {
     const src = $(image).attr('src');
     if (src?.startsWith('/')) await access(`_site${new URL(src, site.url).pathname}`);
   }
 }
+// The bibliography lists every cited work once, each linking back to an article that cites it.
+const bibliography = load(await read('/research/references/'));
+const entries = bibliography('ol.bibliography > li');
+assert(entries.length > 0, 'Empty bibliography');
+assert.equal(new Set(entries.map((_, el) => bibliography(el).attr('id')).get()).size, entries.length, 'Duplicate bibliography entries');
+for (const link of bibliography('.ref-cited a').toArray()) assert(urls.includes(new URL(bibliography(link).attr('href'), site.url).href), `Bibliography links a missing article: ${bibliography(link).attr('href')}`);
 assert(load(await read('/404.html'))('meta[name="robots"]').attr('content').includes('noindex'));
 assert((await read('/robots.txt')).includes(`Sitemap: ${site.url}/sitemap.xml`));
 const feed = await xml('/blog/feed.xml');

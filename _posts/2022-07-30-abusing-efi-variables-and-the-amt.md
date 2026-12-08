@@ -5,6 +5,12 @@ description: "Speculation on how ring 0 code could plant EFI variables in NVRAM,
 render_with_liquid: false
 redirect_from:
   - /abusing-efi-variables-and-the-amt/
+references:
+  - uefi-spec
+  - lojax-2018
+  - sp-800-147
+  - intel-amt-stealth-2017
+  - intel-me-bheu-2017
 ---
 ## Speculation on How EFI was Modified:
 

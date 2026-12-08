@@ -344,6 +344,18 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .post-list a:hover { color: var(--accent); text-decoration: none; }
 .paper-list .paper-summary { flex: 1 1 100%; margin: 0; color: var(--ink-muted); font-size: 15px; line-height: 24px; max-width: 72ch; }
 
+/* Reference lists: a post's References section and the /research/references/ bibliography */
+.references { margin-top: var(--space-4); padding-top: var(--space-2); border-top: 1px solid var(--hairline); }
+.prose .references ol, ol.references { max-width: 72ch; padding-left: 2.4em; font-size: 15px; line-height: 24px; }
+ol.references { margin: 0 0 var(--space-3); border-top: 0; padding-top: 0; }
+.references li { margin: 0 0 12px; padding-left: 4px; }
+.references li::marker { color: var(--signal); font-family: var(--font-mono); font-size: 13px; }
+.references li:target { background: var(--accent-tint); }
+.ref-title { font-style: normal; font-weight: 500; }
+.ref-authors, .ref-venue { color: var(--ink-muted); }
+.ref-ids { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+.ref-note, .ref-cited { display: block; color: var(--ink-muted); font-size: 14px; }
+
 .tag {
   display: inline-block;
   font-family: var(--font-mono);

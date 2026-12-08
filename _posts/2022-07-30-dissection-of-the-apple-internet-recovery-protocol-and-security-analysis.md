@@ -5,6 +5,9 @@ description: "A dissection of the Apple Internet Recovery protocol, how its Base
 render_with_liquid: false
 redirect_from:
   - /dissection-of-the-apple-internet-recovery-protocol-and-security-analysis/
+references:
+  - apple-recoveryos
+  - apple-intel-uefi
 ---
 
 NOTE: The authors' machine always downgrades from 10.15.3 to 10.13.0 via

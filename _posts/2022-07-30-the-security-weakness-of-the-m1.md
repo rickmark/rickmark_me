@@ -5,6 +5,10 @@ description: "Why the encrypted iBoot on Apple's M1 makes its boot-integrity gua
 render_with_liquid: false
 redirect_from:
   - /the-security-weakness-of-the-m1/
+references:
+  - apple-silicon-boot
+  - apple-platform-security
+  - ipwndfu-checkm8
 ---
 # tl;dr
 

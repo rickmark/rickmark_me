@@ -5,6 +5,9 @@ description: "Two proposed iOS hardening features for subsystems that parse untr
 render_with_liquid: false
 redirect_from:
   - /datamigration-ios-mitigations/
+references:
+  - blastdoor-2021
+  - qualcomm-pac-2017
 ---
 # Introduction
 

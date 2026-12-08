@@ -5,6 +5,9 @@ description: "A list of Apple security choices that hinder research and users: u
 render_with_liquid: false
 redirect_from:
   - /how-apple-gets-security-wrong/
+references:
+  - apple-platform-security
+  - ipwndfu-checkm8
 ---
 NOTE: Much of this is older analysis and some is addressed by Developer Mode and Lockdown mode in iOS 16
 

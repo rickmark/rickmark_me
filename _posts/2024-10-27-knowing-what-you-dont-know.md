@@ -5,6 +5,9 @@ description: "How anyone on your network can wipe logs by abusing NTP and log ro
 render_with_liquid: false
 redirect_from:
   - /knowing-what-you-dont-know/
+references:
+  - rfc5905
+  - ntp-attacks-2016
 ---
 Log Rotate, NTP, and how to cover your tracks as an attacker…
 

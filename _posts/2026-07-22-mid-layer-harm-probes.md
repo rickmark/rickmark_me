@@ -6,6 +6,17 @@ tags:
   - working draft
   - AI security
 render_with_liquid: false
+references:
+  - repe-2023
+  - circuit-breakers-2024
+  - llama-guard-2023
+  - refusal-direction-2024
+  - linear-probes-2016
+  - gcg-2023
+  - neuronpedia
+  - arm-etm
+  - linux-coresight
+  - {"title": "rickmark/llm_research (source repository)", "url": "https://github.com/rickmark/llm_research", "type": "software", "authors": ["Rick Mark-Penwell"]}
 ---
 *Working draft.* See [About 'WIP'](/blog/about-wip/). Written up from my notes in [llm_research](https://github.com/rickmark/llm_research) (July 2026). Nothing here has been implemented or measured yet; every claim is a design hypothesis. A companion draft, [Constraint Pressure](/blog/constraint-pressure-grammar-constrained-decoding-prompt-injection/), reads a different internal signal, the pre-mask logits, for prompt injection.
 
@@ -93,11 +104,3 @@ We think this should be treated like a debug and trace feature. ARM's Embedded T
 - **Map maintenance.** Cohort maps must be rebuilt when the model family or tokenizer changes, and an attacker who knows the map could search for inputs that reach the concept through other neurons.
 - **Category definitions.** The detector is only as good as the contrast sets used to build it, and harm categories are contested. The targeted second check exists to apply an explicit definition rather than leave the decision to the detector alone.
 - **Hardware.** The trace port is a proposal; without it, deployment pays the software cost measured in experiment 6.
-
-## References
-
-- Zou, A. et al. Representation Engineering: A Top-Down Approach to AI Transparency. arXiv 2310.01405, 2023. *(to verify)*
-- Zou, A. et al. Improving Alignment and Robustness with Circuit Breakers. arXiv 2406.04313, 2024. *(to verify)*
-- Inan, H. et al. Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations. 2023. *(to verify)*
-- Neuronpedia, an open platform for interpretability research. *(to add)*
-- ARM CoreSight Embedded Trace Macrocell architecture specification. *(to add)*

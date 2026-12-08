@@ -11,6 +11,10 @@ tags:
   - key security
 render_with_liquid: false
 curve_figure: true
+references:
+  - libsecp256k1
+  - sec2
+  - bip32
 ---
 *Part of one story: hardening cryptographic key handling in open-source wallet libraries during my time at Coinbase. The companion post covers [the money-tree fix](/blog/money-tree-bip32-openssl-hardening-2021/), which removed unsafe OpenSSL patches from a Ruby BIP32 wallet library.*
 

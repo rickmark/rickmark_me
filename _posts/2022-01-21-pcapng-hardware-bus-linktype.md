@@ -6,6 +6,11 @@ tags:
   - working draft
   - standards proposal
 render_with_liquid: false
+references:
+  - pcapng-draft
+  - tcpdump-linktypes
+  - jesd216
+  - {"title": "pcapng_linktype_hardware: the proposal text", "url": "https://github.com/rickmark/pcapng_linktype_hardware", "type": "software", "authors": ["Rick Mark-Penwell"]}
 ---
 *Working draft and standards proposal.* See [About 'WIP'](/blog/about-wip/). From [pcapng_linktype_hardware](https://github.com/rickmark/pcapng_linktype_hardware) (January 2022). This is a design proposal for discussion, not a ratified format.
 
@@ -47,9 +52,3 @@ Each SPI transfer frame should carry: direction and target; the mode (SPI, Dual-
 - The exact option layout for the JEDEC next-layer protocol inside the topology block's namespace.
 - Whether `BLOCK_LINK_CHANGE` should be adopted for Ethernet and other existing link types as part of the same proposal, or separately.
 - Alignment with the IANA/tcpdump process for allocating a new LINKTYPE value.
-
-## References
-
-- pcapng specification (Enhanced Packet Block, Interface Description Block, Name Resolution Block). *(to add)*
-- JEDEC SPI flash command set (SFDP). *(to add)*
-- [pcapng_linktype_hardware](https://github.com/rickmark/pcapng_linktype_hardware): the proposal text.

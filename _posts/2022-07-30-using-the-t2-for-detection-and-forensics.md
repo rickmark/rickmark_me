@@ -5,6 +5,11 @@ description: "Using Apple's T2 chip as an independent vantage point for detectin
 render_with_liquid: false
 redirect_from:
   - /using-the-t2-for-detection-and-forensics/
+references:
+  - checkra1n
+  - ipwndfu-checkm8
+  - apple-hardware-security
+  - webusb
 ---
 
 ## Todays Need

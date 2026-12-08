@@ -6,6 +6,18 @@ tags:
   - working draft
   - Apple security
 render_with_liquid: false
+references:
+  - {"title": "mojo_thor: firmware, logs and the annotated MojoKDP disassembly", "url": "https://github.com/rickmark/mojo_thor", "type": "software", "authors": ["Rick Mark-Penwell"]}
+  - {"title": "rickmark/efivalidate (source repository)", "url": "https://github.com/rickmark/efivalidate", "type": "software", "authors": ["Rick Mark-Penwell"]}
+  - {"title": "rickmark/peiutil (source repository)", "url": "https://github.com/rickmark/peiutil", "type": "software", "authors": ["Rick Mark-Penwell"]}
+  - {"title": "rickmark/smcutil (source repository)", "url": "https://github.com/rickmark/smcutil", "type": "software", "authors": ["Rick Mark-Penwell"]}
+  - {"title": "rickmark/huffdiff (source repository)", "url": "https://github.com/rickmark/huffdiff", "type": "software", "authors": ["Rick Mark-Penwell"]}
+  - {"title": "rickmark/loki_remove (source repository)", "url": "https://github.com/rickmark/loki_remove", "type": "software", "authors": ["Rick Mark-Penwell"]}
+  - duo-apple-efi-2017
+  - recon-2014-smc
+  - thunderstrike-2014
+  - thunderstrike2-2015
+  - apple-intel-uefi
 ---
 *Working draft.* See [About 'WIP'](/blog/about-wip/). From [mojo_thor](https://github.com/rickmark/mojo_thor) (analysis begun 2017). This is a single-machine case built on artifacts recovered from compromised hardware, so some of the analysis was necessarily done on an untrusted system and is marked where it is inference rather than observation. This writeup stays with the technical artifacts: the firmware, the kernel module, and the detection steps. The tooling named here (`efivalidate`, `peiutil`, `smcutil`, `huffdiff`, `loki_remove`) is early and in progress.
 
@@ -52,11 +64,3 @@ Removal below the OS is hard: because persistence is in firmware, an OS reinstal
 ## 5. Status and limitations
 
 This is one case, analyzed in part on compromised hardware, which is a fundamental limitation on every conclusion here: tools running on an affected machine cannot be fully trusted. The firmware delivery via `ThorUtil` is a working theory supported by physical signs of service on an owner-only machine, not a proven chain. The names Mojo, Thor and Loki are labels for observed components, not an attribution. The value of the writeup is the concrete artifacts, the firmware diffs, the MojoKDP disassembly, and the detection steps, which others can check against their own machines.
-
-## References
-
-- Tooling: [efivalidate](https://github.com/rickmark/efivalidate), [peiutil](https://github.com/rickmark/peiutil), [smcutil](https://github.com/rickmark/smcutil), [huffdiff](https://github.com/rickmark/huffdiff), [loki_remove](https://github.com/rickmark/loki_remove).
-- [The Apple of Your EFI: Mac Firmware Security Research](https://duo.com/blog/the-apple-of-your-efi-mac-firmware-security-research), Duo Security.
-- [REcon 2014: Apple SMC, the place to be (for an implant)](https://www.youtube.com/watch?v=nSqpinjjgmg).
-- Apple `eficheck`, introduced in macOS High Sierra.
-- [mojo_thor](https://github.com/rickmark/mojo_thor): firmware, logs, and the annotated MojoKDP disassembly.

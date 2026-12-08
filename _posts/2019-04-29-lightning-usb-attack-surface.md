@@ -6,6 +6,15 @@ tags:
   - working draft
   - hardware security
 render_with_liquid: false
+references:
+  - {"title": "rickmark/badusb (source repository)", "url": "https://github.com/rickmark/badusb", "type": "software", "authors": ["Rick Mark-Penwell"]}
+  - {"title": "rickmark/lightning_strike (source repository)", "url": "https://github.com/rickmark/lightning_strike", "type": "software", "authors": ["Rick Mark-Penwell"]}
+  - {"title": "rickmark/lightning_dfu (source repository)", "url": "https://github.com/rickmark/lightning_dfu", "type": "software", "authors": ["Rick Mark-Penwell"]}
+  - {"title": "Plug'nPwn: Connect to Jailbreak", "url": "/blog/plugnpwn-connect-to-jailbreak/", "type": "post"}
+  - {"title": "ACE Controller Secrets", "url": "/blog/ace-controller-secrets/", "type": "post"}
+  - webusb
+  - ipwndfu-checkm8
+  - badusb-2014
 ---
 *Working draft.* See [About 'WIP'](/blog/about-wip/). A survey drawn from three of my repositories: [badusb](https://github.com/rickmark/badusb) (USB mass-storage TOCTOU, 2019), [lightning_strike](https://github.com/rickmark/lightning_strike) (Lightning USB captures and a WebUSB proof of concept, 2019 and 2021) and [lightning_dfu](https://github.com/rickmark/lightning_dfu) (accessory-ID DFU signaling, 2021). The connector-specific parts are from 2021; the storage work is from 2019. It builds on the posts [PlugNPwn: Connect to Jailbreak](/blog/plugnpwn-connect-to-jailbreak/) and [ACE Controller Secrets](/blog/ace-controller-secrets/).
 
@@ -50,10 +59,3 @@ None of these is an exploit on its own. They are the preconditions an exploit ch
 - The TOCTOU harness demonstrates the primitive against a backing image; tying it to a specific signed restore flow, and showing a verifier that reads twice, is the next step.
 - The WebUSB configuration switch is shown to succeed; mapping each Apple USB configuration and alternate interface to the device state that exposes it, from the captures, is unfinished.
 - The DFU-over-accessory work is an early microcontroller sketch, not a reliable trigger, and the exact ACC_ID signaling needs to be pinned down and tested across devices.
-
-## References
-
-- [badusb](https://github.com/rickmark/badusb), [lightning_strike](https://github.com/rickmark/lightning_strike), [lightning_dfu](https://github.com/rickmark/lightning_dfu).
-- [PlugNPwn: Connect to Jailbreak](/blog/plugnpwn-connect-to-jailbreak/) and [ACE Controller Secrets](/blog/ace-controller-secrets/).
-- WebUSB specification, W3C. *(to add)*
-- checkm8 and the SecureROM DFU attack surface. *(to add)*

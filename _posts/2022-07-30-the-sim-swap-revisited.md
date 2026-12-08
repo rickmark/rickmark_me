@@ -5,6 +5,8 @@ description: "How SIM swaps work, from IMSI, IMEI, EID and Ki to cellular regist
 render_with_liquid: false
 redirect_from:
   - /the-sim-swap-revisited/
+references:
+  - simswap-2020
 ---
 ## Terms
 

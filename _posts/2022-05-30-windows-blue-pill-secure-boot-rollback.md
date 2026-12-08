@@ -6,6 +6,13 @@ tags:
   - working draft
   - platform security
 render_with_liquid: false
+references:
+  - blue-pill-2006
+  - cve-2022-21894
+  - blacklotus-2023
+  - ms-secure-boot
+  - ms-bcd-uefi
+  - {"title": "windows-bluepill: captured boot artifacts and notes", "url": "https://github.com/rickmark/windows-bluepill", "type": "software", "authors": ["Rick Mark-Penwell"]}
 ---
 *Working draft.* See [About 'WIP'](/blog/about-wip/). Written up from my notes and captured boot artifacts in [windows-bluepill](https://github.com/rickmark/windows-bluepill) (analysis files May 2022). It is based on observations in the wild and is a hypothesis about how a compromise could work, not a demonstrated exploit. A companion draft covers the equivalent sanctioned-path attack on Apple silicon: [A Bootkit from the Sanctioned Path](/blog/m1-unsigned-os-bootkit/).
 
@@ -57,8 +64,3 @@ Surface devices appear to build their configuration and recovery UI directly on 
 ## 6. Limitations
 
 This is a hypothesis grounded in boot artifacts captured from a machine, not a built and demonstrated rootkit. The driver chain in Section 3 is described from what was present on that device; confirming it is an exploitable entry point, rather than a stale but inert driver, is the main open task. Several BCD findings are observations of undocumented values, which means the next step is documentation and controlled testing, not a stronger claim.
-
-## References
-
-- Microsoft Boot Configuration Data (BCD) and Secure Boot documentation. *(to add specific references)*
-- [windows-bluepill](https://github.com/rickmark/windows-bluepill): the captured boot artifacts and notes.

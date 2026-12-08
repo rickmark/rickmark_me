@@ -9,6 +9,14 @@ last_modified_at: 2026-12-03
 render_with_liquid: false
 curve_figure: true
 interactives: all
+references:
+  - sec2
+  - koblitz-1991
+  - glv-2001
+  - safecurves
+  - bada55-2014
+  - ecc-in-practice-2013
+  - ecc-curve-research
 ---
 
 This is a reading guide to my [ECC and curve research archive](https://github.com/rickmark/ecc-curve-research): papers, computational notes, visualizations and the conversations behind them. The work examines the parameters of the four SEC 2 prime-field Koblitz curves—secp160k1, secp192k1, secp224k1 and secp256k1—and possible explanations for their generation procedure.
