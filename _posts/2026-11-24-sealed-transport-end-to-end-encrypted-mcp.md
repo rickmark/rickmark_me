@@ -8,6 +8,16 @@ tags:
   - cryptography
   - AI security
 render_with_liquid: false
+references:
+  - mcp-spec
+  - noise-spec
+  - noise-explorer-2018
+  - wireguard-2017
+  - rfc6455
+  - json-rpc-2
+  - rfc2119
+  - rfc8174
+  - rfc4648
 ---
 *Working draft (Specification Enhancement Proposal, not yet submitted).* See [About 'WIP'](/blog/about-wip/). This is the sealed stream that [Garage](/products/#garage) Door has used since November 12, 2026 to connect Garage Remote on iOS, Android and the desktop to a person's own nodes, restated as an extension to the [Model Context Protocol](https://modelcontextprotocol.io/) so that any client, server or relay could implement it. The extension identifier below is a proposal; the MCP project has not adopted it.
 

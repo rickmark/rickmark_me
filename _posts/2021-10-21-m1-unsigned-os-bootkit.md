@@ -6,6 +6,16 @@ tags:
   - working draft
   - Apple security
 render_with_liquid: false
+references:
+  - asahi-m1n1
+  - asahi-docs
+  - apple-silicon-boot
+  - apple-silicon-boot-modes
+  - apple-startup-disk-policy
+  - apple-localpolicy
+  - apple-recoveryos
+  - blue-pill-2006
+  - {"title": "eff_you_os: the original M1 unsigned-OS bootkit notes", "url": "https://github.com/rickmark/eff_you_os", "type": "software", "authors": ["Rick Mark-Penwell"]}
 ---
 *Working draft.* See [About 'WIP'](/blog/about-wip/). Written up from my notes in [eff_you_os](https://github.com/rickmark/eff_you_os) (October 2021). It is an attack design, not a demonstrated exploit; the SEP-emulation step in particular is a sketch. A companion draft looks at the equivalent sanctioned-path attack on Windows: [Windows Blue Pill](/blog/windows-blue-pill-secure-boot-rollback/).
 
@@ -48,9 +58,3 @@ The weakest step, and the one most clearly still a sketch, is intercepting the S
 ## 5. Limitations
 
 Nothing here is a working exploit. The SEP-emulation step in Section 3 is unproven and may not be feasible as described. The attack assumes one instance of administrative access, which is the whole security boundary it crosses. The point of writing it up is that each step after that access uses a sanctioned mechanism, which is why the proposed fixes are about visibility and credential separation rather than patching a bug.
-
-## References
-
-- Asahi Linux: [m1n1](https://github.com/AsahiLinux/m1n1) and [docs](https://github.com/AsahiLinux/docs).
-- Apple Platform Security Guide (startup security, recovery, LocalPolicy). *(to add sections)*
-- [eff_you_os](https://github.com/rickmark/eff_you_os): the original notes.

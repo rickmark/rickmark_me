@@ -5,6 +5,10 @@ description: "Early notes on what SSH access to Apple's T2 chip via checkra1n ma
 render_with_liquid: false
 redirect_from:
   - /checkra1n-and-the-t2/
+references:
+  - checkra1n
+  - ipwndfu-checkm8
+  - apple-hardware-security
 ---
 Given the interest in the industry I've decided to make some quick notes from earlier this year available, I plan to expland on this later:
 

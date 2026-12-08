@@ -4,6 +4,7 @@ layout: default
 <article class="prose post">
   {% if page.image %}<img class="post-cover" src="{{ page.image | relative_url }}" alt="">{% endif %}
   {{ content }}
+  {{ page.references_html }}
 </article>
 <nav class="post-nav">
   {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}

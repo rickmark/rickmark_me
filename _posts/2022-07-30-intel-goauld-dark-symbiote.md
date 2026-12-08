@@ -5,6 +5,12 @@ description: "An analysis of a suspicious Intel ME and AMT firmware capture: a d
 render_with_liquid: false
 redirect_from:
   - /intel-goauld-dark-symbiote/
+references:
+  - intel-me-bheu-2017
+  - intel-me-hap-2017
+  - intel-sa-00086
+  - intel-amt-stealth-2017
+  - uefi-spec
 ---
 # About the name…
 

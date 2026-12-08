@@ -5,6 +5,10 @@ description: "Reverse engineering the Apple ACE USB-C controller (TI TPS65986) o
 render_with_liquid: false
 redirect_from:
   - /ace-controller-secrets/
+references:
+  - tps65986
+  - ipwndfu-checkm8
+  - checkra1n
 ---
 NOTE: This was originally published on `blog.t8012.dev` in conjunction with h0meus3r, mrarm, and aunali1
 

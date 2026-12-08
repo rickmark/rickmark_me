@@ -11,6 +11,13 @@ tags:
   - cryptography
   - key security
 render_with_liquid: false
+references:
+  - {"title": "money-tree: Ruby implementation of BIP32 HD wallets", "url": "https://github.com/GemHQ/money-tree", "type": "software", "authors": ["GemHQ"]}
+  - {"title": "Ruby OpenSSL bindings", "url": "https://github.com/ruby/openssl", "type": "software", "authors": ["Ruby core team"]}
+  - bip32
+  - rfc6979
+  - libsecp256k1
+  - sec2
 ---
 *Part of one story: hardening cryptographic key handling in open-source wallet libraries during my time at Coinbase. The companion post covers [my libsecp256k1 API proposals](/blog/libsecp256k1-api-hardening-2021/) from the same month.*
 

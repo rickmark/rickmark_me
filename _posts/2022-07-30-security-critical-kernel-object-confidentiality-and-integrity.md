@@ -5,6 +5,9 @@ description: "A CC BY 4.0 design, drawing on public ARM documentation, for prote
 render_with_liquid: false
 redirect_from:
   - /security-critical-kernel-object-confidentiality-and-integrity/
+references:
+  - qualcomm-pac-2017
+  - linux-arm64-pac
 ---
 # License
 

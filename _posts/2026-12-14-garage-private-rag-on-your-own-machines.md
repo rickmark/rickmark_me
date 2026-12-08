@@ -8,6 +8,11 @@ tags:
   - RAG
   - MCP
 render_with_liquid: false
+references:
+  - rag-2020
+  - hnsw-2016
+  - pgvector
+  - mcp-spec
 ---
 [Garage](/products/#garage) ([garagerag.app](https://garagerag.app)) is the search engine I wanted for my own life: everything I have written, collected and been sent, indexed on my own computer, and handed to an AI assistant one excerpt at a time. It is MIT-licensed, the source is at [lwm-luminx/garage-rag](https://github.com/lwm-luminx/garage-rag), and it runs as a signed Mac app, a `garage` command line on macOS, Linux and Windows, and a Windows app in development.
 

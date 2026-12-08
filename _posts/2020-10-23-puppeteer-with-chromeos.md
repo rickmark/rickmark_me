@@ -5,6 +5,10 @@ description: "Driving headed Chrome on ChromeOS with Puppeteer to test WebUSB co
 render_with_liquid: false
 redirect_from:
   - /puppeteer-with-chromeos/
+references:
+  - puppeteer
+  - webusb
+  - usbmuxd
 ---
 # “Headed” Chrome Testing
 

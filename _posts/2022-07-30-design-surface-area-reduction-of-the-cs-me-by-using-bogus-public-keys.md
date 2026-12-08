@@ -5,6 +5,10 @@ description: "A proposal to shrink the Intel CS/ME attack surface by provisionin
 render_with_liquid: false
 redirect_from:
   - /design-surface-area-reduction-of-the-cs-me-by-using-bogus-public-keys/
+references:
+  - intel-me-hap-2017
+  - intel-sa-00086
+  - intel-me-bheu-2017
 ---
 # The CS/ME is Scary…
 

@@ -5,6 +5,10 @@ description: "A design for boot flash that pairs one-time-programmable PROM with
 render_with_liquid: false
 redirect_from:
   - /design-hybrid-prom-spi-flash/
+references:
+  - sp-800-193
+  - sp-800-147
+  - jesd216
 ---
 # Todays Problem:
 

@@ -7,6 +7,19 @@ tags:
   - cryptography
 render_with_liquid: false
 curve_figure: true
+references:
+  - sec2
+  - sec1
+  - koblitz-1991
+  - glv-2001
+  - mov-1993
+  - safecurves
+  - bada55-2014
+  - ecc-in-practice-2013
+  - fips-186-5
+  - sp-800-186
+  - rfc5639
+  - ecc-curve-research
 ---
 *Working draft.* See [About 'WIP'](/blog/about-wip/).
 

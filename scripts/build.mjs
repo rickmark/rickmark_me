@@ -103,6 +103,78 @@ for (const [i, post] of site.posts.entries()) {
   post.previous = site.posts[i+1];
   post.next = site.posts[i-1];
 }
+// External works a post cites: keys into _data/references.yml, or inline entries.
+const referenceTypes = {
+  paper: 'ScholarlyArticle', standard: 'TechArticle', spec: 'TechArticle', docs: 'TechArticle',
+  software: 'SoftwareSourceCode', talk: 'PresentationDigitalDocument', article: 'Article',
+  advisory: 'Report', patent: 'CreativeWork', model: 'SoftwareApplication', post: 'BlogPosting',
+};
+const referenceGroups = [
+  ['paper', 'Papers'], ['standard', 'Standards'], ['spec', 'Specifications'], ['docs', 'Documentation'],
+  ['talk', 'Talks'], ['article', 'Articles'], ['advisory', 'Advisories'], ['software', 'Software and repositories'],
+  ['model', 'Models'], ['patent', 'Patents'], ['post', 'Articles on this site'],
+];
+const organization = /\b(research|group|forum|institute|technologies|security|apple|microsoft|meta|intel|jedec|arm|texas instruments|qualcomm|google|contributors|team|documentation|database|project|linux|libimobiledevice|asahi|tcpdump|uefi|w3c|developer)\b/i;
+function resolveReference(entry, file) {
+  const known = typeof entry === 'string' ? site.data.references?.[entry] : entry;
+  if (!known) throw new Error(`Unknown reference "${entry}" in ${file}: add it to _data/references.yml`);
+  const ref = { key: typeof entry === 'string' ? entry : entry.key, ...known, authors: [].concat(known.authors || []).map(String) };
+  if (!ref.title) throw new Error(`Reference without a title in ${file}: ${JSON.stringify(entry)}`);
+  if (ref.arxiv && !/^\d{4}\.\d{4,5}$/.test(String(ref.arxiv))) throw new Error(`Bad arXiv id ${ref.arxiv} in ${file}`);
+  if (ref.doi && !/^10\.\d{4,9}\/\S+$/.test(String(ref.doi))) throw new Error(`Bad DOI ${ref.doi} in ${file}`);
+  if (ref.type && !referenceTypes[ref.type]) throw new Error(`Unknown reference type ${ref.type} in ${file}`);
+  ref.arxiv_url = ref.arxiv ? `https://arxiv.org/abs/${ref.arxiv}` : null;
+  ref.doi_url = ref.doi ? `https://doi.org/${ref.doi}` : null;
+  ref.link = ref.url || ref.arxiv_url || ref.doi_url;
+  if (!ref.link || !/^(https:\/\/|\/)/.test(ref.link)) throw new Error(`Reference needs an https or site URL in ${file}: ${ref.title}`);
+  return ref;
+}
+const referenceHtml = (ref, citedBy = [], id = ref.key) => {
+  const parts = [];
+  if (ref.authors.length) { const names = ref.authors.join(', ').replace(/, et al\.$/, ' et al.'); parts.push(`<span class="ref-authors">${escape(names)}${names.endsWith('.') ? '' : '.'}</span>`); }
+  parts.push(`<cite class="ref-title"><a href="${escape(ref.link)}">${escape(ref.title)}</a></cite>.`);
+  const where = [ref.venue, ref.publisher].filter(Boolean).join(', ');
+  const year = ref.year && !where.includes(String(ref.year)) ? ref.year : null;
+  if (where || year) parts.push(`<span class="ref-venue">${escape([where, year].filter(Boolean).join(', '))}.</span>`);
+  const ids = [];
+  if (ref.arxiv) ids.push(`arXiv:<a href="${ref.arxiv_url}">${escape(ref.arxiv)}</a>`);
+  if (ref.doi) ids.push(`doi:<a href="${escape(ref.doi_url)}">${escape(ref.doi)}</a>`);
+  if (ids.length) parts.push(`<span class="ref-ids">${ids.join(' · ')}</span>`);
+  if (ref.note) parts.push(`<span class="ref-note">${escape(ref.note)}</span>`);
+  if (citedBy.length) parts.push(`<span class="ref-cited">Cited in ${citedBy.map(p => `<a href="${escape(p.url)}">${escape(p.title)}</a>`).join(', ')}.</span>`);
+  return `<li id="ref-${escape(id)}">${parts.join(' ')}</li>`;
+};
+const referenceSchema = ref => ({
+  '@type': referenceTypes[ref.type] || 'CreativeWork', name: ref.title, url: absolute(ref.link),
+  ...(ref.authors.length ? { author: ref.authors.filter(a => a !== 'et al.').map(name => ({'@type': organization.test(name) ? 'Organization' : 'Person', name})) } : {}),
+  ...(ref.year ? { datePublished: String(ref.year) } : {}),
+  ...(ref.venue ? { isPartOf: ref.venue } : {}),
+  ...([ref.arxiv_url, ref.doi_url].filter(u => u && u !== ref.link).length ? { sameAs: [ref.arxiv_url, ref.doi_url].filter(u => u && u !== ref.link) } : {}),
+  ...(ref.arxiv || ref.doi ? { identifier: [
+    ...(ref.arxiv ? [{'@type': 'PropertyValue', propertyID: 'arXiv', value: String(ref.arxiv)}] : []),
+    ...(ref.doi ? [{'@type': 'PropertyValue', propertyID: 'DOI', value: String(ref.doi)}] : []),
+  ] } : {}),
+});
+const citedBy = new Map();
+for (const post of site.posts) {
+  post.citations = (post.references || []).map(entry => resolveReference(entry, post.file));
+  post.references_html = post.citations.length
+    ? `<section class="references" aria-labelledby="references">\n<h2 id="references">References</h2>\n<ol translate="no">\n${post.citations.map((ref, i) => referenceHtml(ref, [], ref.key || String(i + 1))).join('\n')}\n</ol>\n</section>`
+    : '';
+  for (const ref of post.citations) if (ref.key) {
+    if (!citedBy.has(ref.key)) citedBy.set(ref.key, []);
+    citedBy.get(ref.key).push(post);
+  }
+}
+// The site-wide bibliography at /research/references/, grouped by kind of work.
+site.bibliography_count = citedBy.size;
+site.bibliography_html = referenceGroups.map(([type, label]) => {
+  const refs = [...citedBy.keys()].map(key => resolveReference(key, '_data/references.yml')).filter(ref => (ref.type || 'paper') === type)
+    .sort((a, b) => a.title.localeCompare(b.title));
+  if (!refs.length) return '';
+  const id = `refs-${type}`;
+  return `<section aria-labelledby="${id}">\n<h2 id="${id}">${label}</h2>\n<ol class="references bibliography" translate="no">\n${refs.map(ref => referenceHtml(ref, citedBy.get(ref.key))).join('\n')}\n</ol>\n</section>`;
+}).join('\n');
 site.post_years = [];
 for (const post of site.posts) {
   const year = post.date.slice(0,4);
@@ -173,6 +245,7 @@ function seo(page) {
       mainEntityOfPage: {'@id': node['@id']}, isPartOf: {'@id': website['@id']},
       image: absolute(image), inLanguage: 'en-US', wordCount: words, isAccessibleForFree: true,
       ...(page.tags.length ? { keywords: page.tags.join(', '), articleSection: page.tags.find(t => t !== draftTag) || page.tags[0] } : {}),
+      ...(page.citations?.length ? { citation: page.citations.map(referenceSchema) } : {}),
     });
   } else if (page.url === '/about/') {
     node['@type'] = 'ProfilePage';
@@ -204,6 +277,11 @@ function seo(page) {
     meta('twitter:title', name, 'name'), meta('twitter:description', metaDescription, 'name'),
     meta('twitter:image', absolute(image), 'name'), meta('twitter:image:alt', imageAlt, 'name'),
     article ? meta('article:published_time', page.date) + meta('article:modified_time', iso(modified)) + meta('article:author', site.author.url) + page.tags.map(tag => meta('article:tag', tag)).join('') : '',
+    // Google Scholar reads Highwire Press tags; give working papers and their reference lists.
+    draft ? [meta('citation_title', name, 'name'), meta('citation_author', site.author.name, 'name'),
+      meta('citation_publication_date', page.date.slice(0, 10).replace(/-/g, '/'), 'name'),
+      ...page.citations.map(ref => meta('citation_reference', [`citation_title=${ref.title}`, ...ref.authors.filter(a => a !== 'et al.').map(a => `citation_author=${a}`),
+        ref.year && `citation_publication_date=${ref.year}`, ref.venue && `citation_journal_title=${ref.venue}`, ref.arxiv && `citation_arxiv_id=${ref.arxiv}`, ref.doi && `citation_doi=${ref.doi}`].filter(Boolean).join('; '), 'name'))].join('') : '',
     `<script type="application/ld+json">${json({'@context':'https://schema.org', '@graph': graph})}</script>`,
   ].filter(Boolean).join('\n');
 }
@@ -246,7 +324,7 @@ for (const file of ['favicon.ico', 'facicon.ico']) await cp(file, `${output}/${f
 await cp('CNAME', `${output}/CNAME`);
 await writeFile(`${output}/.nojekyll`, '');
 const pages = [...site.posts];
-for (const [file, url] of Object.entries({'index.html':'/', 'about.md':'/about/', 'products.html':'/products/', 'blog/index.html':'/blog/', 'research/index.html':'/research/', '404.md':'/404.html', 'robots.txt':'/robots.txt', 'llms.txt':'/llms.txt', 'blog/rss.html':'/blog/rss/', 'rss.html':'/rss/', 'blog/robots.txt':'/blog/robots.txt'})) {
+for (const [file, url] of Object.entries({'index.html':'/', 'about.md':'/about/', 'products.html':'/products/', 'blog/index.html':'/blog/', 'research/index.html':'/research/', 'research/references.html':'/research/references/', '404.md':'/404.html', 'robots.txt':'/robots.txt', 'llms.txt':'/llms.txt', 'blog/rss.html':'/blog/rss/', 'rss.html':'/rss/', 'blog/robots.txt':'/blog/robots.txt'})) {
   const page = await source(file);
   pages.push({...page, url:page.permalink || url});
 }
@@ -292,7 +370,7 @@ await emit('/sitemap.xml', urlset(indexable.map(p => `<url><loc>${escape(absolut
 // Machine-translated pages are served by the Worker, not written to _site.
 await emit('/sitemap-translations.xml', urlset(indexable.flatMap(p => (p.alternates || []).filter(l => l.code !== 'en').map(l => `<url><loc>${escape(absolute(l.url))}</loc>${lastmod(p)}${hreflangs(p)}</url>`)).join('')));
 await emit('/blog/feed.xml', `<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>${escape(site.title)}</title><id>${site.url}/blog/</id><link href="${site.url}/blog/feed.xml" rel="self"/><link href="${site.url}/blog/"/><updated>${site.posts[0].date}</updated><author><name>${escape(site.author.name)}</name><uri>${site.author.url}</uri></author>${site.posts.slice(0,100).map(p => `<entry><title>${escape(p.title)}</title><id>${absolute(p.url)}</id><link href="${absolute(p.url)}"/><published>${p.date}</published><updated>${iso(p.last_modified_at || p.date)}</updated><summary>${escape(p.description)}</summary><content type="html">${escape(p.content)}</content></entry>`).join('')}</feed>`);
-const fullText = page => `# ${page.title}\n\nURL: ${absolute(page.url)}\n${page.date ? `Published: ${page.date.slice(0, 10)}\n` : ''}${page.last_modified_at ? `Updated: ${iso(page.last_modified_at).slice(0, 10)}\n` : ''}${page.tags?.length ? `Tags: ${page.tags.join(', ')}\n` : ''}Author: ${site.author.name}\nSummary: ${page.description}\n\n${page.markdown.trim()}\n`;
+const fullText = page => `# ${page.title}\n\nURL: ${absolute(page.url)}\n${page.date ? `Published: ${page.date.slice(0, 10)}\n` : ''}${page.last_modified_at ? `Updated: ${iso(page.last_modified_at).slice(0, 10)}\n` : ''}${page.tags?.length ? `Tags: ${page.tags.join(', ')}\n` : ''}Author: ${site.author.name}\nSummary: ${page.description}\n\n${page.markdown.trim()}\n${page.citations?.length ? `\n## References\n\n${page.citations.map(ref => `- ${[ref.authors.join(', '), ref.title, [ref.venue, ref.year].filter(Boolean).join(', '), ref.arxiv && `arXiv:${ref.arxiv}`, ref.doi && `doi:${ref.doi}`].filter(Boolean).join('. ')}. ${absolute(ref.link)}`).join('\n')}\n` : ''}`;
 const about = pages.find(p => p.url === '/about/');
 await emit('/llms-full.txt', `# ${site.author.name}: full text\n\n> Complete text of every article on ${site.url}, newest first, for language models and offline readers. Each article lists its canonical URL and date; cite the canonical URL. Articles tagged "working draft" are unfinished research. A shorter guide is at ${absolute('/llms.txt')}.\n\n${[about, ...site.posts].map(fullText).join('\n---\n\n')}`);
 console.log(`Built ${indexable.length} canonical pages and ${Object.keys(redirects).length} redirects to ${output} using Node ${process.version}.`);

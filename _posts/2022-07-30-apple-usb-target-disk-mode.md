@@ -5,6 +5,9 @@ description: "An analysis of Apple Target Disk Mode over USB and Thunderbolt on 
 render_with_liquid: false
 redirect_from:
   - /apple-usb-target-disk-mode/
+references:
+  - thunderclap-2019
+  - thunderstrike-2014
 ---
 # Introduction
 

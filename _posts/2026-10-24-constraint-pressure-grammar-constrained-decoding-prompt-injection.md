@@ -6,6 +6,23 @@ tags:
   - working draft
   - AI security
 render_with_liquid: false
+references:
+  - detection-to-decision-2026
+  - confidently-wrong-2026
+  - datasentinel-2025
+  - how-not-to-detect-2025
+  - uniguardian-2025
+  - probelogits-2026
+  - benchmarks-lie-2026
+  - gad-2024
+  - shieldgemma-2024
+  - prompt-guard-2
+  - liu-2023-formalizing
+  - gcd-2023
+  - outlines-2023
+  - greshake-2023
+  - perez-ribeiro-2022
+  - hines-2024-spotlighting
 ---
 *Working draft (v2).* See [About 'WIP'](/blog/about-wip/). The draft is timestamped in a [public gist](https://gist.github.com/rickmark/40b5c20aa884ebce3c658c55706f72c8) with its SHA-256, `4cb97b728f9e5be51443362c2d2ffef88b1f9c15fa96bd6697c38782cb45d89f`. Its companion paper applies the same signal to driving: [Microfiche Experts](/blog/microfiche-experts-geographically-streamed-mixture-of-experts/).
 
@@ -146,18 +163,5 @@ The full study adds tier 4 (adaptive, within a fixed query budget), all four pol
 **Prior work claim.** The decision-first scoring derives from the author's internal work at Meta. Technical detail is limited to what is already public, and the author's disclosure obligations should be checked before submission.
 
 **Ethics.** All evaluation data is synthetic or scrubbed; real patrons did not consent to experiments. The live system discloses that an AI moderates the room and names the model actually running it. Shadow mode means no one is acted on during the study.
-
-## References
-
-- [From Detection to Decision: Calibration and Deferral for Prompt-Injection Detection](https://arxiv.org/abs/2610.20907), arXiv 2610.20907.
-- [Confidently Wrong: Severity-Aware Calibration of Prompt-Injection Detectors under Attack Shift](https://arxiv.org/pdf/2606.22659), arXiv 2606.22659.
-- [DataSentinel: A Game-Theoretic Detection of Prompt Injection Attacks](https://arxiv.org/abs/2504.11358), arXiv 2504.11358.
-- [How Not to Detect Prompt Injections with an LLM](https://arxiv.org/html/2507.05630v3), arXiv 2507.05630.
-- [UniGuardian: A Unified Defense for Detecting Prompt Injection, Backdoor Attacks and Adversarial Attacks in Large Language Models](https://arxiv.org/pdf/2502.13141), arXiv 2502.13141.
-- [ProbeLogits: Kernel-Level LLM Inference Primitives for AI-Native Operating Systems](https://arxiv.org/html/2604.11943), arXiv 2604.11943.
-- [When Benchmarks Lie: Evaluating Malicious Prompt Classifiers Under True Distribution Shift](https://arxiv.org/html/2602.14161v1), arXiv 2602.14161.
-- Grammar-aligned decoding (2024) — approximate; locate and verify before submission.
-- ShieldGemma and Llama Prompt Guard 2 model cards — to add.
-- Known-answer detection (Liu et al., formalizing and benchmarking prompt injection) — to add from the DataSentinel references.
 
 Supersedes the earlier draft "Off-Format Probability Mass as a Prompt-Injection Canary in Logprob-Scored LLM Classifiers".

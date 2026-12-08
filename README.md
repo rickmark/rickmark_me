@@ -72,6 +72,25 @@ legacy heading anchors, then tests Worker behavior. The migration fixture under
 When intentionally changing an existing code sample or removing an old anchor, review
 and update its fixture too. New posts do not require updating the fixture.
 
+## References and citations
+
+External works live once in `_data/references.yml` (title, authors, venue, year, and
+an `arxiv` id, `doi` or `url`). A post cites them by key in its front matter:
+
+```yaml
+references:
+  - sec2
+  - glv-2001
+  - {"title": "rickmark/badusb (source repository)", "url": "https://github.com/rickmark/badusb", "type": "software"}
+```
+
+The build renders a numbered References section at the end of the post, adds a
+schema.org `citation` list to the article's JSON-LD, Google Scholar `citation_reference`
+tags on working drafts, a References block in `/llms-full.txt`, and lists every keyed
+work on `/research/references/` with links back to the articles citing it. An unknown
+key, a malformed arXiv id or DOI, or a missing URL fails the build. Verify each new entry
+against its source before adding it.
+
 ## Automatic translation
 
 Every indexable page is also served machine-translated under a language prefix:

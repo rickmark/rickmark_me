@@ -5,6 +5,10 @@ description: "Plug'nPwn, by Rick Mark, mrarm, Aun-Ali Zaidi and h0m3us3r: jailbr
 render_with_liquid: false
 redirect_from:
   - /plugnpwn-connect-to-jailbreak/
+references:
+  - ipwndfu-checkm8
+  - checkra1n
+  - tps65986
 ---
 ---
 

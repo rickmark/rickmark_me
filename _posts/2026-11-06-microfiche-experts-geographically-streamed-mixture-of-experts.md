@@ -6,6 +6,23 @@ tags:
   - working draft
   - autonomous driving
 render_with_liquid: false
+references:
+  - drive-anywhere-2023
+  - local-enhancement-planner-2025
+  - llada-2024
+  - new-cities-2026
+  - disentangled-experts-2022
+  - geminus-2025
+  - soda-mpc-2024
+  - us11487296
+  - us12134405
+  - lora-2021
+  - {"title": "Constraint Pressure: What Grammar-Constrained Decoding Hides About Prompt Injection", "url": "/blog/constraint-pressure-grammar-constrained-decoding-prompt-injection/", "type": "post"}
+  - moe-2017
+  - switch-2021
+  - ewc-2017
+  - uniad-2022
+  - pilotnet-2016
 ---
 *Working draft (v0.1).* See [About 'WIP'](/blog/about-wip/). The draft is timestamped in a [public gist](https://gist.github.com/rickmark/1ecf3a17c79ad454790b85c82e252fd2). Constraint pressure, the signal it builds on, is introduced in the companion paper, [Constraint Pressure: What Grammar-Constrained Decoding Hides About Prompt Injection](/blog/constraint-pressure-grammar-constrained-decoding-prompt-injection/).
 
@@ -179,17 +196,3 @@ Proposed experiments:
 ## 10. Conclusion
 
 Treating geography as a streamed, bounded window of experts turns regional adaptation into a memory-management problem with verifiable transitions. Separating hard legal rules from soft local style keeps the law intact while letting the vehicle drive like a local. A single signal, constraint pressure, then serves as drift detector, update trigger and emergency switch. The design fits current hardware on paper; the experiments in Section 9 are the next step.
-
-## References
-
-1. Zhu, R., Huang, P., Ohn-Bar, E., Saligrama, V. Learning to Drive Anywhere. CoRL 2023.
-2. Dynamically Local-Enhancement Planner for Large-Scale Autonomous Driving. arXiv:2502.21134, 2025.
-3. Driving Everywhere with Large Language Model Policy Adaptation (LLaDA). arXiv:2402.05932, 2024.
-4. Learning to Drive in New Cities Without Human Demonstrations. arXiv:2602.15891, 2026.
-5. Learning Mixture of Domain-Specific Experts via Disentangled Factors for Autonomous Driving. AAAI 2022.
-6. GEMINUS: Dual-aware Global and Scene-Adaptive Mixture-of-Experts for End-to-End Autonomous Driving. arXiv:2507.14456, 2025.
-7. Safe, Out-of-Distribution-Adaptive MPC with Conformalized Neural Network Ensembles (SODA-MPC). arXiv:2406.02436, 2024.
-8. Method and system for deterministic trajectory selection based on uncertainty estimation for an autonomous agent. US Patent 11,487,296.
-9. Responding to unsupported or degraded conditions for autonomous vehicles. US Patent 12,134,405.
-10. Hu, E. et al. LoRA: Low-Rank Adaptation of Large Language Models. ICLR 2022.
-11. Author's companion paper on constraint pressure (pre-mask logits as a prompt-injection signal). Draft, 2026.

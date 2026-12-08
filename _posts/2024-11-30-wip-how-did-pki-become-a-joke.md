@@ -5,6 +5,10 @@ description: "If a system asks for your private key or hands you one with your C
 render_with_liquid: false
 redirect_from:
   - /wip-how-did-pki-become-a-joke/
+references:
+  - rfc5280
+  - rfc2986
+  - cabf-baseline
 ---
 ### tl;dr
 
