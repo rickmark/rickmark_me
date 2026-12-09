@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "rickmark-me",
-  "account_id": "63125877cfc4c4ba1d804b54adca5461",
+  "account_id": "e4b9a4b0519c2aa490b7fc65fb5dc62c",
   "main": "workers/site/src.js",
   "compatibility_date": "2026-10-22",
   "workers_dev": false,
@@ -31,14 +31,10 @@
     "TRANSLATE_MODEL": "@cf/openai/gpt-oss-120b",
     "TRANSLATE_PAGES_PER_RUN": "8"
   },
+  // Custom domains: wrangler creates the proxied DNS records for these hosts.
   "routes": [
-    {
-      "pattern": "rickmark.me/*",
-      "zone_name": "rickmark.me"
-    },
-    {
-      "pattern": "blog.rickmark.me/*",
-      "zone_name": "rickmark.me"
-    }
+    { "pattern": "rickmark.me", "custom_domain": true },
+    { "pattern": "www.rickmark.me", "custom_domain": true },
+    { "pattern": "blog.rickmark.me", "custom_domain": true }
   ]
 }
