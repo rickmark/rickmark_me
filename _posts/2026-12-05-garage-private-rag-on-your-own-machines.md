@@ -1,7 +1,7 @@
 ---
 title: "How Garage Searches Your Own Data on Your Own Machines"
 seo_title: "Garage: Local-First Personal RAG Over MCP | Rick Mark-Penwell"
-date: "2026-12-14 09:00:00 -0800"
+date: "2026-12-05 09:00:00 -0800"
 description: "How Garage, a local-first personal RAG, indexes your documents, code and messages in Postgres and pgvector on your own computer and serves them over MCP."
 tags:
   - AI security
