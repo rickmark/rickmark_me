@@ -18,7 +18,7 @@ Someone with access inside Apple's App Review process is acting to keep Velvet o
 - That competing app was approved quickly by an expedited, "express" path.
 - Velvet, submitted first, was then hit with a 4.3 spam finding that was later backed off.
 - Since then every review has been used to delay: long waits, minutes-long reviews, and shifting reasons.
-- On Dec 12 Apple rejected build 430394 because it "will not install", although Apple had installed and tested the same build on Nov 28. I hold that only an alteration of the build (for example its Info.plist `UIRequiredDeviceCapabilities`) between those two reviews could produce that result, and that Apple's records and emails have also been altered.
+- On Dec 12 Apple rejected build 430394 because it "will not install", although Apple had installed and tested the same build on Nov 28. I hold that only an alteration of the build (for example its Info.plist `UIRequiredDeviceCapabilities`) between those two reviews could produce that result, and that Apple's records have been altered.
 - According to Apple: 430394 was uploaded Nov 25 at 3:17 PM. But Apple's Nov 28 rejection email says the tvOS version was submitted "Nov 24, 01:15 AM PST", which is about 37 hours before the build existed.  This may be an internal re-submission of the tampered build.
 
 ## 2. Links with strong documentary support
