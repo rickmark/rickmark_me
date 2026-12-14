@@ -33,7 +33,7 @@ My questions:
 
 ## A phone number on my support case that isn't mine
 
-Today I asked Developer Support for a callback.  Apple's confirmation says Apple will call me at about 4:30 PM MST on December 14, at a Washington, DC (202) number.  That isn't my number, and I didn't give it.  Whose number is it, and how did it get onto my case?  Was anything else on my case or my account's contact details changed, and if so, by whom?  Please make sure Apple contacts me only at the numbers and addresses on my account, and keep the records of this case with the others above.
+Today I asked Developer Support for a callback.  Apple's confirmation says Apple will call me at about 4:30 PM MST on December 14, at a Washington, DC (202) number.  That isn't my number, and I didn't give it.  Whose number is it, and how did it get onto my case?  Was anything else on my case or my account's contact details changed, and if so, by whom?  Please make sure Apple contacts me only at the numbers and addresses on my account, and keep the records of this case with the others above.  (I've also asked Apple about this in [a separate open letter](/blog/open-letter-to-apple-callback/).)
 
 ## Ship what's waiting
 
