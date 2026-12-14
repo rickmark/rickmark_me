@@ -2,7 +2,7 @@
 title: "Sixty Days, Nine Rejections, and Why I Keep a Dated Record"
 seo_title: "Velvet, App Review and a Dated Record | Rick Mark-Penwell"
 date: "2026-12-12 13:00:00 -0700"
-description: "Velvet, the staff side of Hot Mess's \"I feel unsafe\" button, has spent 60 days in Apple's App Review with nine rejections. The dated timeline, and why I keep a public record of my work."
+description: "Updated Dec 14: Hot Mess 3.0 approved but not released.  Velvet, the staff side of Hot Mess's \"I feel unsafe\" button, has spent 60 days in Apple's App Review with nine rejections. The dated timeline, and why I keep a public record of my work."
 tags:
   - app review
   - hot mess
@@ -11,6 +11,32 @@ render_with_liquid: false
 I've been building Hot Mess since 2014.  It's a free app for queer nightlife (bars, drag shows, the club you didn't know was two blocks away) and it has never run ads or sold anyone's data.  Velvet is the other half of it: the app the staff at those bars use when a guest taps "I feel unsafe" in Hot Mess, so someone on shift can claim the alert and actually go help.  Staff also use it to moderate their venue's chat and run the door.
 
 Velvet first went to Apple's App Review on October 13.  Today is December 12.  That's 60 days, and in that time Apple has rejected it nine times across iPhone, iPad and Apple TV.  I want to lay out what happened, with dates, because I think it matters for every small developer.  I also want to explain why we've started keeping a public, dated record of our work in the first place.
+
+## Update, December 14: approved, and still not released
+
+This morning at 3:30 AM Mountain I submitted Hot Mess 3.0 for iPhone and for Mac, the same build (421016) on both.  At about 1:31 PM I got the notice that the iPhone version was In Review.  About five minutes later, at about 1:36 PM, Apple told me "Version 3.0 has been approved."
+
+![iPhone lock screen at 13:39 on Monday, December 14: "Hot Mess - LGBT Nightlife Submission: Version 3.0 has been approved" (3 minutes ago), and "The status of version 3.0 has changed to In Review" (8 minutes ago)](/assets/images/sixty-days-nine-rejections-dated-record/hot-mess-3-0-iphone-notifications.png)
+
+It still isn't on the App Store.  On App Store Connect's App Review page, the iOS 3.0 submission says Review Completed.  On the same page, the sidebar still says iOS 3.0 In Review.  The version is set to release automatically on approval, with no release date and no phased rollout, so nothing on our side is holding it.
+
+![App Store Connect, Hot Mess App Review page: the sidebar shows iOS 3.0 In Review, while the Submissions table shows the iOS 3.0 submission from today at 3:30 AM as Review Completed and macOS 3.0 as In Review](/assets/images/sixty-days-nine-rejections-dated-record/hot-mess-3-0-app-review-page.png)
+
+Compare that with this morning.  Focus and Soapbox 1.14 for Mac were approved at 9:38 and 9:39, and both went to Ready for Distribution within the same minute.  That's what approval normally looks like.  (To be fair to Apple, Focus and Soapbox are Mac-only, and Hot Mess has its Mac 3.0 still in review on the same app record, so they aren't exactly like for like.)
+
+![Mac notifications: Hot Mess iOS 3.0 changed to In Review (21 minutes ago) then approved (16 minutes ago), with no Ready for Distribution notice; Focus and Soapbox for Mac 1.14 approved and changed to Ready for Distribution at 9:38 and 9:39](/assets/images/sixty-days-nine-rejections-dated-record/mac-notifications-hot-mess-vs-focus-soapbox.png)
+
+I pulled Hot Mess 3.0's records through the App Store Connect API at 1:52 PM.  The submission reads COMPLETE, the item reads APPROVED, and the last change to it is credited to Apple.  The version itself still reads IN_REVIEW.  Nobody on our side has touched it since I submitted it at 3:30 this morning.
+
+So, some direct questions for Apple:
+
+1. Hot Mess iOS 3.0 was approved.  Why hasn't it moved to Ready for Distribution, when an app set to release on approval normally does that within a minute?
+2. Is something holding it after approval: a second review, a hold until the Mac version is done, or a flag on the app or on our account?  If so, who placed it, and why weren't we told?
+3. Has anything about the approved submission, its build or its review changed since the approval notice?  If so, what, when and by whom?
+4. Why does one page in App Store Connect say Review Completed while the same page says In Review?
+5. Does any of this have anything to do with this post, or with the questions we've asked about Velvet's review?
+
+I'm not saying I know the answer to any of those.  I'm saying an approved app that doesn't release is something Apple can explain in one sentence, and I'd like that sentence.
 
 ## What App Store Connect actually records
 
@@ -68,6 +94,7 @@ What I actually want to go after is the gatekeeping model itself.  When a single
 3. Have the re-review handled by people with no prior involvement in Velvet's decisions.
 4. Tell us which Apple TV the December 12 review used and what error it showed.
 5. Tell us whether Velvet or our account is flagged for anything that keeps it out of the normal queue.
+6. Release Hot Mess iOS 3.0, which you approved on December 14, or tell us what is holding it.
 
 If you run a venue, or you've had a review go sideways like this, I'd really like to hear from you.  And if you've ever been told someone else owns or speaks for Hot Mess, I'd like to hear about that too.
 
