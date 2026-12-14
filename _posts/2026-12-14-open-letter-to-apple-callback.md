@@ -10,7 +10,7 @@ render_with_liquid: false
 ---
 To Apple Developer Support, App Review, and whoever at Apple can answer this:
 
-Today, December 14, at 1:35 PM Mountain, App Store Connect emailed me that Hot Mess 3.0 had passed review.  It never went to distribution, and I said so publicly on Threads.  Apple saw it and opened a support case for me, and at 1:47 PM Apple set up a phone appointment for me: "As you requested, Apple will call you" at about 4:30 PM Mountain.  Then the phone number on that appointment changed to one that isn't mine, a 202 (Washington, DC) number.
+Today, December 14, around 12:30 PM Mountain, there was a Mac approval and an issue with it.  Then at 1:35 PM, App Store Connect emailed me that Hot Mess 3.0 had passed review.  It never went to distribution, and I said so publicly on Threads.  Apple saw it and opened a support case for me, and at 1:47 PM Apple set up a phone appointment for me: "As you requested, Apple will call you" at about 4:30 PM Mountain.  Then the phone number on that appointment changed to one that isn't mine, a 202 (Washington, DC) number.
 
 
 ![Mail inbox: App Store Connect "Review of your Hot Mess - LGBT Nightlife..." "Congratulations! Review of your submission..." at 13:35, then Apple Support "Your upcoming phone call with Apple" at 13:47 (case ID hidden)](/assets/images/sixty-days-nine-rejections-dated-record/hot-mess-3-0-approval-then-callback-emails.png)
