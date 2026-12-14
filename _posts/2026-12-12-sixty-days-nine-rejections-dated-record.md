@@ -71,6 +71,10 @@ What I actually want to go after is the gatekeeping model itself.  When a single
 
 If you run a venue, or you've had a review go sideways like this, I'd really like to hear from you.  And if you've ever been told someone else owns or speaks for Hot Mess, I'd like to hear about that too.
 
+## Update, December 14
+
+Today Apple support confirmed a phone callback on my case for about 4:30 PM Mountain - to a number that isn't mine.  It's a 202 (Washington, DC) number.  So the call I asked for was set up to go to someone else.  That's the man in the middle I expected to find somewhere in this, and now it has a date on it like everything else.  I'm asking Apple where that number came from, and I'll publish the answer.
+
 - Rick
 
 *The full, dated Velvet record: [hotmess.social/record/velvet](https://hotmess.social/record/velvet/).  Who owns Hot Mess: [hotmess.social/ip](https://hotmess.social/ip/).*
