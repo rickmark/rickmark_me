@@ -15,7 +15,7 @@ Today, December 14, started with something odd.  Around 12:30 PM Mountain, a Mac
 
 ![Mail inbox: App Store Connect "Review of your Hot Mess - LGBT Nightlife..." "Congratulations! Review of your submission..." at 13:35, then Apple Support "Your upcoming phone call with Apple" at 13:47 (case ID hidden)](/assets/images/sixty-days-nine-rejections-dated-record/hot-mess-3-0-approval-then-callback-emails.png)
 
-So the call Apple arranged for me, on the case about an approved app that wasn't distributed, was set up to go to someone else.
+So the call Apple arranged for me, on the case about an approved app that wasn't distributed, was set up to go to someone else.  And at 2:19 PM, Apple's own Support app, which lists calls, chats and reservations with Apple Support for the past 90 days, showed no case and no scheduled call at all.  (Hot Mess 3.0 itself showed up on the App Store at 2:22 PM.)
 
 I've spent the last 60 days writing down every step of Velvet's review with a date on it ([the dated record is here](/blog/sixty-days-nine-rejections-dated-record/)).  Nine rejections, one of them a twelve-second "spam" ruling, while the other apps on the same account keep getting approved.  I said in that post that I wasn't accusing anyone, and I'm still not.  But I've also said for a while that I expected to find someone in the middle of my conversations with Apple, and today there's a number on an Apple email that says exactly that.
 
@@ -23,7 +23,7 @@ I'm asking, publicly, because so far asking privately hasn't gotten answers:
 
 1. Where did that phone number come from, and who changed my appointment to it, and when?
 2. Who would have picked up that call, and what about my case or my account is visible to them?
-3. Has any other contact information on my developer account, or on my cases, been changed?
+3. Has any other contact information on my developer account, or on my cases, been changed?  And why doesn't the case show up in my Apple Support activity at all?
 4. Please correct it, and call me on my own number.
 
 I'll publish whatever Apple tells me, the same way I've published everything else.
