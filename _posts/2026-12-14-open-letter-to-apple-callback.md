@@ -10,9 +10,12 @@ render_with_liquid: false
 ---
 To Apple Developer Support, App Review, and whoever at Apple can answer this:
 
-Today, December 14, Apple set up a phone appointment for me on my support case: "As you requested, Apple will call you" at about 4:30 PM Mountain.  Then the phone number on that appointment changed to one that isn't mine, a 202 (Washington, DC) number.
+Today, December 14, at 1:35 PM Mountain, App Store Connect emailed me that Hot Mess 3.0 had passed review.  It never went to distribution, so I opened a support case about that.  At 1:47 PM Apple set up a phone appointment for me on that case: "As you requested, Apple will call you" at about 4:30 PM Mountain.  Then the phone number on that appointment changed to one that isn't mine, a 202 (Washington, DC) number.
 
-So the call Apple arranged for me, on the case about Velvet, was set up to go to someone else.
+
+![Mail inbox: App Store Connect "Review of your Hot Mess - LGBT Nightlife..." "Congratulations! Review of your submission..." at 13:35, then Apple Support "Your upcoming phone call with Apple" at 13:47 (case ID hidden)](/assets/images/sixty-days-nine-rejections-dated-record/hot-mess-3-0-approval-then-callback-emails.png)
+
+So the call Apple arranged for me, on the case about an approved app that wasn't distributed, was set up to go to someone else.
 
 I've spent the last 60 days writing down every step of Velvet's review with a date on it ([the dated record is here](/blog/sixty-days-nine-rejections-dated-record/)).  Nine rejections, one of them a twelve-second "spam" ruling, while the other apps on the same account keep getting approved.  I said in that post that I wasn't accusing anyone, and I'm still not.  But I've also said for a while that I expected to find someone in the middle of my conversations with Apple, and today there's a number on an Apple email that says exactly that.
 

@@ -33,7 +33,7 @@ My questions:
 
 ## A phone number on my support case that isn't mine
 
-Today Developer Support set up a callback appointment for me, for about 4:30 PM MST on December 14.  After that, the phone number on the appointment changed to a Washington, DC (202) number.  That isn't my number, and I didn't give it.  Whose number is it, who changed it, and when?  Was anything else on my case or my account's contact details changed, and if so, by whom?  Please make sure Apple contacts me only at the numbers and addresses on my account, and keep the records of this case with the others above.  (I've also asked Apple about this in [a separate open letter](/blog/open-letter-to-apple-callback/).)
+At 1:35 PM MST today App Store Connect emailed me that Hot Mess 3.0 had passed review.  Because it wasn't distributed, I opened a support case about that, and at 1:47 PM Developer Support set up a callback appointment for me, for about 4:30 PM MST on December 14.  After that, the phone number on the appointment changed to a Washington, DC (202) number.  That isn't my number, and I didn't give it.  Whose number is it, who changed it, and when?  Was anything else on my case or my account's contact details changed, and if so, by whom?  Please make sure Apple contacts me only at the numbers and addresses on my account, and keep the records of this case with the others above.  (I've also asked Apple about this in [a separate open letter](/blog/open-letter-to-apple-callback/).)
 
 ## Ship what's waiting
 
