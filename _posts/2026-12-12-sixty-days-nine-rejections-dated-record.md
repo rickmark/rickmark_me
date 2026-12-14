@@ -12,31 +12,32 @@ I've been building Hot Mess since 2014.  It's a free app for queer nightlife (ba
 
 Velvet first went to Apple's App Review on October 13.  Today is December 12.  That's 60 days, and in that time Apple has rejected it nine times across iPhone, iPad and Apple TV.  I want to lay out what happened, with dates, because I think it matters for every small developer.  I also want to explain why we've started keeping a public, dated record of our work in the first place.
 
-## Update, December 14: approved, and still not released
+## Update, December 14: approved, and still not distributed
 
-This morning at 3:30 AM Mountain I submitted Hot Mess 3.0 for iPhone and for Mac, the same build (421016) on both.  At about 1:31 PM I got the notice that the iPhone version was In Review.  About five minutes later, at about 1:36 PM, Apple told me "Version 3.0 has been approved."
+This morning at 3:30 AM Mountain I submitted Hot Mess 3.0 for iPhone.  This afternoon Apple told me "Version 3.0 has been approved."
 
-![iPhone lock screen at 13:39 on Monday, December 14: "Hot Mess - LGBT Nightlife Submission: Version 3.0 has been approved" (3 minutes ago), and "The status of version 3.0 has changed to In Review" (8 minutes ago)](/assets/images/sixty-days-nine-rejections-dated-record/hot-mess-3-0-iphone-notifications.png)
+![iPhone lock screen at 13:39 on Monday, December 14: "Hot Mess - LGBT Nightlife Submission: Version 3.0 has been approved"](/assets/images/sixty-days-nine-rejections-dated-record/hot-mess-3-0-iphone-notifications.png)
 
-It still isn't on the App Store.  On App Store Connect's App Review page, the iOS 3.0 submission says Review Completed.  On the same page, the sidebar still says iOS 3.0 In Review.  The version is set to release automatically on approval, with no release date and no phased rollout, so nothing on our side is holding it.
+It has not been distributed.  The version is set to release automatically on approval, with no release date and no phased rollout, so the next step should have been Ready for Distribution.  It never got there.
 
-![App Store Connect, Hot Mess App Review page: the sidebar shows iOS 3.0 In Review, while the Submissions table shows the iOS 3.0 submission from today at 3:30 AM as Review Completed and macOS 3.0 as In Review](/assets/images/sixty-days-nine-rejections-dated-record/hot-mess-3-0-app-review-page.png)
+App Store Connect's own App Review page shows both halves of that.  The iOS 3.0 submission says Review Completed, and on the same page the sidebar still says iOS 3.0 In Review.  The same page also shows who submitted Hot Mess: every version listed, 2.10 through 3.0, says "Submitted by Rick Mark."  Apple's own record credits Hot Mess to me.
 
-Compare that with this morning.  Focus and Soapbox 1.14 for Mac were approved at 9:38 and 9:39, and both went to Ready for Distribution within the same minute.  That's what approval normally looks like.  (To be fair to Apple, Focus and Soapbox are Mac-only, and Hot Mess has its Mac 3.0 still in review on the same app record, so they aren't exactly like for like.)
+![App Store Connect, Hot Mess App Review page: every submission from iOS 2.10 to 3.0 shows Submitted by Rick Mark; the iOS 3.0 submission shows Review Completed while the sidebar shows iOS 3.0 In Review](/assets/images/sixty-days-nine-rejections-dated-record/hot-mess-3-0-app-review-page.png)
 
-![Mac notifications: Hot Mess iOS 3.0 changed to In Review (21 minutes ago) then approved (16 minutes ago), with no Ready for Distribution notice; Focus and Soapbox for Mac 1.14 approved and changed to Ready for Distribution at 9:38 and 9:39](/assets/images/sixty-days-nine-rejections-dated-record/mac-notifications-hot-mess-vs-focus-soapbox.png)
+The App Store Connect API says the same thing.  At 1:52 PM the submission read COMPLETE and the item read APPROVED, with the last change credited to Apple, while the version still read IN_REVIEW.  Nobody on our side has touched it since I submitted it.
 
-I pulled Hot Mess 3.0's records through the App Store Connect API at 1:52 PM.  The submission reads COMPLETE, the item reads APPROVED, and the last change to it is credited to Apple.  The version itself still reads IN_REVIEW.  Nobody on our side has touched it since I submitted it at 3:30 this morning.
+That isn't what approval looks like.  This morning Focus and Soapbox 1.14 for Mac, on the same account, went from approved to Ready for Distribution within the same minute.
 
-So, some direct questions for Apple:
+![Mac notifications: Hot Mess iOS 3.0 approved, with no Ready for Distribution notice; Focus and Soapbox for Mac 1.14 approved and changed to Ready for Distribution at 9:38 and 9:39](/assets/images/sixty-days-nine-rejections-dated-record/mac-notifications-hot-mess-vs-focus-soapbox.png)
 
-1. Hot Mess iOS 3.0 was approved.  Why hasn't it moved to Ready for Distribution, when an app set to release on approval normally does that within a minute?
-2. Is something holding it after approval: a second review, a hold until the Mac version is done, or a flag on the app or on our account?  If so, who placed it, and why weren't we told?
-3. Has anything about the approved submission, its build or its review changed since the approval notice?  If so, what, when and by whom?
-4. Why does one page in App Store Connect say Review Completed while the same page says In Review?
-5. Does any of this have anything to do with this post, or with the questions we've asked about Velvet's review?
+So, direct questions for Apple:
 
-I'm not saying I know the answer to any of those.  I'm saying an approved app that doesn't release is something Apple can explain in one sentence, and I'd like that sentence.
+1. Hot Mess iOS 3.0 was approved.  What happened between that approval and distribution, and who or what stopped it?
+2. Has anything about the approved submission, its build or its review record changed since the approval notice?  If so, what, when and by whom?
+3. Is there a hold or flag on Hot Mess or on my account?  If so, who placed it, and why wasn't I told?
+4. Why does Apple's own page say Review Completed and In Review for the same version at the same time?
+
+An approved app that doesn't distribute is something Apple can explain in one sentence.  I'd like that sentence.
 
 ## What App Store Connect actually records
 

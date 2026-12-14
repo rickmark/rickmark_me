@@ -19,7 +19,7 @@ I'm the founder of Love Wins Media, Inc. and I hold the developer account that p
 ## Hot Mess iOS 3.0
 
 - Build 421016, submitted by me on December 14 at 10:30:33 UTC (submission 04a9fa03-f0f0-4b0a-b7d7-a79c883b352c).
-- At about 20:31 UTC App Store Connect told me version 3.0 was In Review, and at about 20:36 UTC that "Version 3.0 has been approved."
+- On the afternoon of December 14 (about 20:36 UTC) App Store Connect told me "Version 3.0 has been approved."
 - At 20:53 UTC the App Store Connect API showed the submission COMPLETE, the item APPROVED and last updated by Apple, but the version itself still IN_REVIEW.  It's set to release after approval, with no release date and no phased release.  Nobody on our side changed anything after I submitted it.
 - The same morning, on the same account, Focus and Soapbox 1.14 for Mac went from approved to Ready for Distribution within a minute.
 
