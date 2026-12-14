@@ -101,7 +101,7 @@ If you run a venue, or you've had a review go sideways like this, I'd really lik
 
 ## Update, December 14: a callback to someone else's number
 
-Today Apple support confirmed a phone callback on my case for about 4:30 PM Mountain - to a number that isn't mine.  It's a 202 (Washington, DC) number.  So the call I asked for was set up to go to someone else.  That's the man in the middle I expected to find somewhere in this, and now it has a date on it like everything else.  I'm asking Apple where that number came from, in [an open letter](/blog/open-letter-to-apple-callback/), and I'll publish the answer.
+Today Apple support set up a phone appointment for me on my case, a callback at about 4:30 PM Mountain.  Then the phone number on it changed to one that isn't mine, a 202 (Washington, DC) number.  So the call Apple arranged for me was set up to go to someone else.  That's the man in the middle I expected to find somewhere in this, and now it has a date on it like everything else.  I'm asking Apple where that number came from, in [an open letter](/blog/open-letter-to-apple-callback/), and I'll publish the answer.
 
 - Rick
 
