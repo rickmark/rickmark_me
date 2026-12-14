@@ -63,7 +63,7 @@ Six rejections on iPhone and iPad, three on Apple TV, every one answered within 
 
 Google approved Velvet for Android phones, tablets and Android TV, and it's been on Google Play since November.  Velvet for Mac has been downloadable from audiencekit.com since November 23, and every build passes Apple's own notarization.  Venues on iPhones and iPads run it through a TestFlight beta that Apple itself approved for external testing.
 
-And our other apps sail through.  Over the same weeks Apple approved Hot Mess 2.2 through 2.10, Focus, Backstage, Soapbox and Arbiter, two of those the same day they were submitted.  Same developer, same account, same codebase underneath (AudienceKit) - one app stuck for two months.
+And our other apps keep getting approved.  Over the same weeks Apple approved Hot Mess 2.2 through 2.10, Focus, Backstage, Soapbox and Arbiter.  Same developer, same account, same codebase underneath (AudienceKit) - one app stuck for two months.
 
 So the delay doesn't actually keep Velvet away from venues.  It keeps it out of the App Store, which means staff on Apple devices get a worse, slower path than staff on Android, and nobody is safer for it.  The holidays are the busiest weeks of the year in queer bars, and for a lot of LGBTQ+ people they're also some of the hardest.  Every week Velvet waits is a week some bartender answers an "I feel unsafe" alert on a beta, or without the app at all.
 
@@ -84,7 +84,7 @@ The full statement is at [hotmess.social/ip](https://hotmess.social/ip/) and [au
 
 ## Why those two things are in the same post
 
-Velvet sits in the same space as much bigger event and nightlife platforms.  I don't know why its review has gone the way it has, and I'm not accusing anyone at Apple of anything.  But when one app's review stalls for two months while the same developer's other apps are approved in a day, it's reasonable to ask who's involved.  So we've asked Apple to confirm that nobody taking part in Velvet's review has a competing commercial interest, or any connection to people whose conduct toward us has raised concerns of harassment, stalking or theft of our work.  That's a question.  If Apple answers it, I'll publish the answer.
+Velvet sits in the same space as much bigger event and nightlife platforms.  I don't know why its review has gone the way it has, and I'm not accusing anyone at Apple of anything.  But when one app's review stalls for two months while the same developer's other apps keep getting approved, it's reasonable to ask who's involved.  So we've asked Apple to confirm that nobody taking part in Velvet's review has a competing commercial interest, or any connection to people whose conduct toward us has raised concerns of harassment, stalking or theft of our work.  That's a question.  If Apple answers it, I'll publish the answer.
 
 What I actually want to go after is the gatekeeping model itself.  When a single review queue decides whether a safety tool reaches the people it's for, and that queue can call it spam in twelve seconds and then go quiet for weeks, small developers can't plan around it and the people the tool protects pay the price.  We've built AudienceKit specifically so venues and communities own their audience (no cut of their sales, no mining their data) and that only works if the apps can actually ship.
 

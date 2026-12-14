@@ -14,7 +14,7 @@ Today, December 14, Apple set up a phone appointment for me on my support case: 
 
 So the call Apple arranged for me, on the case about Velvet, was set up to go to someone else.
 
-I've spent the last 60 days writing down every step of Velvet's review with a date on it ([the dated record is here](/blog/sixty-days-nine-rejections-dated-record/)).  Nine rejections, one of them a twelve-second "spam" ruling, while every other app on the same account sails through.  I said in that post that I wasn't accusing anyone, and I'm still not.  But I've also said for a while that I expected to find someone in the middle of my conversations with Apple, and today there's a number on an Apple email that says exactly that.
+I've spent the last 60 days writing down every step of Velvet's review with a date on it ([the dated record is here](/blog/sixty-days-nine-rejections-dated-record/)).  Nine rejections, one of them a twelve-second "spam" ruling, while the other apps on the same account keep getting approved.  I said in that post that I wasn't accusing anyone, and I'm still not.  But I've also said for a while that I expected to find someone in the middle of my conversations with Apple, and today there's a number on an Apple email that says exactly that.
 
 I'm asking, publicly, because so far asking privately hasn't gotten answers:
 
