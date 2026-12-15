@@ -1,6 +1,6 @@
 ---
 title: "Why I’m Still Talking About It"
-date: "2026-12-15"
+date: "2026-12-15 00:28:00 -0700"
 description: "What does reversing an App Store decision give me back? A personal account of Hot Mess, AudienceKit, and the questions I still have for Apple."
 render_with_liquid: false
 ---
