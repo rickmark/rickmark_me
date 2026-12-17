@@ -4,7 +4,7 @@ seo_title: "NSA Warning, RH Proof & Bitcoin ECC | Rick Mark-Penwell"
 date: 2026-12-03 18:00:00 -0700
 description: "Connect the December 2026 NSA cryptography warning and Riemann Hypothesis proof to Bitcoin, secp256k1 and open ECC research—with sources and evidence limits."
 tags: [Bitcoin, cryptocurrency, ECC, secp256k1, P-256, NSA, CISA, Riemann Hypothesis, post-quantum cryptography, AI-assisted mathematics, research commentary]
-last_modified_at: 2026-12-05
+last_modified_at: 2026-12-17
 render_with_liquid: false
 curve_figure: true
 references:
@@ -46,13 +46,9 @@ The connection to this research is therefore by family, not identity: the adviso
 
 It is worth being precise about what the P-256 family's "verifiably random" generation actually guarantees, because the answer bears directly on how much comfort the r1 curves should give. Two gaps turn the procedure into an audit trail rather than a guarantee that the curve was not chosen.
 
-First, the procedure pins the coefficient **b** to an output of a hash—`b` must satisfy `r · b² ≡ a³ (mod p)` where `r` comes from `SHA-1(SEED)`—but it says nothing about where the seed came from. A designer who knew a class of weak curves could grind seeds, trying one 160-bit SEED after another, each producing a fresh SHA-1 output and hence a fresh `b`, until the derived curve landed in that class, and then publish the winning seed as an innocent "nothing-up-my-sleeve" constant. The hash makes `b` *checkable* against the seed; it does not make the seed *trustworthy*, and an unexplained 160-bit seed with no stated derivation is exactly what such a search produces. This is the standard rigidity critique of the NIST curves (Bernstein and Lange, [SafeCurves](https://safecurves.cr.yp.to/rigid.html)).
+The coefficient `b` satisfies `r · b² ≡ a³ (mod p)`, where `r` is assembled from SHA-1 hashes of the seed and successive increments, using truncation and concatenation as specified in [NIST SP 800-186, Appendix C.3.1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf). The published seed lets readers verify that relationship. The choice of seed and the derivation of the published base point `G` remain separate provenance questions.
 
-Second, the seed pins **only `b`**. The base point **G** is outside the procedure entirely—selected at will, with no published derivation from the seed or from anything else. So even taking the seed at face value, the "verifiable" story covers the curve coefficient and then stops; the generator, the very object this archive reconstructs for the k1 curves, is left undocumented on the r1 curves too. (In a prime-order group the choice of `G` is not itself a discrete-log trapdoor—a point this archive makes directly—so this is a provenance gap, not a demonstrated break.)
-
-Put together, an output of a hash whose input is unjustified, plus a generator chosen freely, leaves "verifiably random" verifying very little: it demonstrates that `b` follows from a seed, not that the seed, or the generator, was honest. That is the same question this archive raises for the k1 curves—what chose these exact values—arriving on the family that was supposed to already have an answer.
-
-I have taken that reasoning further—into a conjecture that the free choice of `G`, not the hashed `b`, is where an advantage would live, and into the asymmetry that the low-entropy Koblitz curves expose a shared 152-bit generator constant while the high-entropy r1 design could conceal the same structure—in a separate continuation paper: [Concealment, Not Security: the Free Generator and the Verifiably-Random Coefficient](/blog/concealment-not-security-free-generator/). The short version is that a verifiably-random coefficient paired with a freely-chosen generator can conceal structure but cannot secure against it. It stays a provenance argument, not a demonstrated break: in a prime-order group a chosen `G` is not itself a discrete-log trapdoor.
+The [continuation paper](/blog/concealment-not-security-free-generator/) compares this verification procedure with the shared 152-bit block found in the half-generator coordinates of four SEC 2 prime-field k1 curves. That observation concerns the provenance of those four curves. Connecting it to the reported P-256 claim would require evidence specific to P-256.
 
 ## The Riemann Hypothesis proof and independent verification
 
