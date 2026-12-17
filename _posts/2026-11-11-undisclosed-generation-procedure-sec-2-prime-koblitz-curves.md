@@ -5,6 +5,7 @@ description: "The four SEC 2 prime-field Koblitz curves, secp256k1 among them, s
 tags:
   - working draft
   - cryptography
+last_modified_at: 2026-12-17
 render_with_liquid: false
 curve_figure: true
 references:
@@ -23,7 +24,7 @@ references:
 ---
 *Working draft.* See [About 'WIP'](/blog/about-wip/).
 
-The four prime-field Koblitz curves in SEC 2 (secp160k1, secp192k1, secp224k1, secp256k1) carry regularities in their primes, their coefficients b, and their generators that the standard never states. This draft reconstructs as much of the generation procedure as the published parameters allow, checks several attack paths against the result, and marks what remains unexplained. The reconstructed rule is a fact about how the curves were made. It is not, on its own, a statement about their security: the properties behind the mod 7 regularity and the shared generator seed are not yet understood, and that is exactly why no security claim is made in either direction.
+The four prime-field Koblitz curves in SEC 2 (secp160k1, secp192k1, secp224k1, secp256k1) carry regularities in their primes, their coefficients b, and their generators that the standard never states. This draft reconstructs as much of the generation procedure as the published parameters allow, checks several attack paths against the result, and marks what remains unexplained. The reconstructed rule is a candidate explanation that can be checked against the published parameters. It is not, on its own, a statement about their security: the properties behind the mod 7 regularity and the shared generator seed are not yet understood, and that is exactly why no security claim is made in either direction.
 
 ## Background
 
@@ -59,11 +60,11 @@ secp256k1         3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c6 3
 secp160k1           48ce563f89a0ed9414f5aa28ad0d96d6795f9c6 2
 ```
 
-The middle 152 bits (ce563f89a0ed9414f5aa28ad0d96d6795f9c6) are common to all four. secp192k1 carries the full secp224k1/secp256k1 value with a 19-bit prefix (0x554123b78) above it. secp160k1 has 0x48 where the others have 0x3b78, so its top bits were altered, not merely truncated. The low hex digit is 2, 6, 3, 3.
+The middle 152 bits, `B = 0x8ce563f89a0ed9414f5aa28ad0d96d6795f9c6`, are common to all four. Write each coordinate as `A · 2¹⁵⁶ + B · 2⁴ + C`. In curve-size order, the high parts `A` are `0x4`, `0x554123b7`, `0x3b7`, and `0x3b7`. The low nibbles `C` are 2, 6, 3, and 3. In the alignment above, `0x55412` is the 19-bit prefix of secp192k1 before its longer overlap with the two larger curves.
 
-The shared low digits are intact across all four curves, so the per-curve values are not what a generic larger value would leave after reduction mod p or n: a random reduction scrambles the low-order digits, and these are unscrambled. The natural reading is a truncation: a string of at least 187 bits exists (secp192k1 shows the most of it), and the shorter values are its low-order part. This confirms the paper's claim of one shared value behind all four generators, and locates it as an integer, not a field element. No ASCII decoding of the core at any bit alignment produces text, and about 140,000 obvious hash inputs across SHA-1, MD5, SHA-256 and RIPEMD-160 reproduce none of it, so its origin is not recovered here.
+The shared block suggests a common construction. Its origin remains open. The draft's ASCII checks and approximately 140,000 candidate hash inputs produced no match.
 
-A reduction origin is not excluded on the mathematics, however. The curve primes are distinct and so pairwise coprime, so by the Chinese Remainder Theorem some larger integer has exactly the observed residues modulo each of them — a single larger value reduced per curve is possible, and the intact low digits only make truncation the simpler reading rather than refuting reduction. Whether the original procedure actually performed a modular reduction is a separate historical question the published parameters do not settle. That CRT guarantee is what gives the larger-field reading — one object defined over the integers, reduced into each curve's field — its footing: it is a live possibility, not something the shared block rules out.
+Since the field primes are pairwise coprime, the Chinese Remainder Theorem guarantees a larger integer with exactly these four residues. The same construction works for any four residue values. The patterns therefore motivate investigating how the points were selected, while residue matching alone supplies no evidence of historical modular reduction.
 
 *This Chinese Remainder Theorem framing — that pairwise-coprime moduli guarantee a larger integer with the specified residues, so possibility is established while historical use stays open — was contributed by Kevin M.*
 
@@ -118,9 +119,9 @@ The contrast is the substantive point. The binary curves follow a documented bas
 
 The reconstruction is partial by design, and several threads are live rather than closed.
 
-The generator offset is the narrowest gap. The shared core and the even-y convention are pinned, but two per-curve edges are not explained: secp192k1's 19-bit prefix 0x554123b78 above the shared value, and secp160k1's top bits 0x48 where the others read 0x3b78. The low hex digit (2, 6, 3, 3) is not the first valid offset on any curve, so a simple count-up search is ruled out. What determines these edges is unknown.
+The generator offset is the narrowest gap. The shared core and the even-y convention are pinned, but two per-curve edges are not explained: secp192k1's 31-bit high part 0x554123b7 above the shared block, and secp160k1's top bits 0x48 where the others read 0x3b78. The low hex digit (2, 6, 3, 3) is not the first valid offset on any curve, so a simple count-up search is ruled out. What determines these edges is unknown.
 
-The seed origin is unresolved. The 166-bit value is an integer, not a field element, and is not recovered as ASCII or as an obvious hash output. Whether it is a hash of some unpublished input, the low bits of a mathematical constant, or a chosen value with a property not yet identified, remains open. The question matters because a single integer standing above all four curves is the strongest sign of a procedure run once and reduced per curve.
+The seed origin is unresolved. The 166-bit value is an integer, not a field element, and is not recovered as ASCII or as an obvious hash output. Whether it is a hash of some unpublished input, the low bits of a mathematical constant, or a chosen value with a property not yet identified, remains open. The shared block motivates looking for a common input or selection procedure.
 
 The mod 7 regularity and the 1806 divisibility are patterns whose mechanism, if any, is not understood. They have been checked against the extension-field and smoothness models and act through neither. This does not mean they are meaningless; it means the model that would explain them has not been found. They are kept on the table as properties under investigation.
 
