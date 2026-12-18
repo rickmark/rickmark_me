@@ -84,61 +84,64 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 #family-map .k-tweak{position:relative;width:fit-content;margin:19px auto 0;color:var(--omitted)}
 #family-map .k-tweak:before{content:"";position:absolute;bottom:100%;left:50%;height:19px;border-left:2px dashed}
 #family-map .k-tweak b{display:block;border:2px dashed;border-radius:7px;padding:2px 10px;font:700 18px/24px var(--font-mono)}
-#family-map .k-tweak span{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);width:min(41vw,210px);font:600 14px/1.35 var(--font-sans);text-align:left}
+#family-map .k-tweak span{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);width:clamp(74px,28vw,192px);font:600 14px/1.35 var(--font-sans);text-align:left}
 #family-map .k-tweak small{display:block;font:400 13px/1.4 var(--font-sans);color:var(--ink-muted)}
-#family-map .factor-note{position:absolute;left:44%;width:55%;text-align:center;line-height:1.45;font-size:13px;color:var(--ink);text-decoration:none}
-#family-map .factor-note strong{display:block;margin:0 auto 4px;width:fit-content;background:light-dark(#ffe4e8,#50182a);border-radius:5px;padding:2px 8px;color:var(--omitted);font:700 17px/22px var(--font-mono)}
-#family-map .factor-note span{display:block;text-decoration:underline;text-underline-offset:2px}
-#family-map .origin{position:relative;width:30%;text-align:center;font-size:14px;color:var(--accent)}
+#family-map .fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;text-align:center;align-items:end}
+#family-map .fork .trace{font-size:14px;line-height:1.35;margin:0 auto 8px;text-wrap:balance}
+#family-map .origin{position:relative;text-align:center;font-size:14px;color:var(--accent);align-self:start}
+#family-map #map-tweak{color:var(--mark)}
+#family-map .upper-right{align-self:start}
+#family-map .upper-right .torus{color:light-dark(#6545a3,#c5acff)}
+#family-map .fork .torus{cursor:default}
 #family-map .origin:after{content:"";display:block;margin:auto;height:34px;width:0;border-left:2px dashed var(--omitted)}
 #family-map .origin:before{content:"";position:absolute;width:8px;height:8px;border:solid var(--omitted);border-width:0 2px 2px 0}
 #family-map .origin:before{left:calc(50% - 5px);bottom:4px;transform:rotate(45deg)}
-#family-map .roots{position:relative;--ring:min(20%,104px)}
-#family-layer:checked~.roots{grid-template-columns:30% 40% 30%;gap:0;padding-top:30px}
+#family-map .roots{position:relative}
+#family-layer:checked~.roots{padding-top:9px}
 #family-map .torus{width:min(66.666%,104px);height:auto;margin:0 auto;display:block;color:var(--accent)}
 #family-map .roots .node{height:auto;width:auto;background:none;border:none;color:var(--accent);font-size:22px;line-height:30px}
 #family-map .roots .known,#family-map .roots .known~.torus{color:var(--signal)}
 #family-map .roots .node{order:1}
 #family-map .cloud{display:block;width:min(94%,144px);height:auto;aspect-ratio:1;margin:5px auto;order:2;color:var(--accent);background:var(--surface);border-radius:6px}
 #family-map .roots .known~.cloud{color:var(--signal)}
-#family-map .roots .middle .cloud{width:min(70.5%,144px);color:light-dark(#6545a3,#c5acff)}
-#family-map .roots .middle{display:flex;flex-direction:column}
-#family-layer:not(:checked)~.roots .middle{display:none}
+#family-map .samples{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;font-size:13px}
+#family-map .samples>div{display:grid;justify-items:center;align-content:start}
+#family-map .samples>div:first-child .cloud{color:var(--signal)}
+#family-map .samples>div:nth-child(2) .cloud{color:light-dark(#6545a3,#c5acff)}
+#family-map .samples .cloud{order:0}
 #family-map .roots .count{order:2;font:500 12px/1.5 var(--font-mono);margin-bottom:6px;color:var(--ink-muted)}
-#family-map .roots .wind{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-#family-map .roots .sweep{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:14 86;animation:trace-winding 6s linear infinite paused}
-#family-map .moving .sweep{animation-play-state:running}
+#family-map .wind{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#family-map .sweep{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:14 86;animation:trace-winding 6s linear infinite paused}
+#family-map:has(.moving) .sweep{animation-play-state:running}
 @keyframes trace-winding{to{stroke-dashoffset:-100}}
 #family-map .roots .spot{fill:var(--ink);stroke:var(--surface);stroke-width:2}
-#family-map .roots .node,#family-map #map-tweak{min-height:40px}
-#family-map #map-tweak .torus{margin-bottom:0}
-#family-map #map-tweak .tweak-label{display:grid;align-content:center;min-height:40px;line-height:18px}
+#family-map .roots .node{min-height:40px}
 #family-map .roots .node{display:grid;align-items:center}
 #family-map .roots>div:first-child:after,#family-map .roots .path{order:3}
 #family-map #r1-model{flex-direction:column}
 #family-layer:checked~.roots #r1-model{display:flex}
-#family-map #map-tweak{display:block;font-size:13px;line-height:1.35}
-#family-map #map-tweak .torus{width:min(50%,104px);color:var(--mark)}
-#family-map .hop{position:absolute;top:30px;margin-top:min(6%,31.2px);height:0;border-top:2px dashed light-dark(#6545a3,#c5acff);color:light-dark(#6545a3,#c5acff);width:calc(35% - var(--ring) - 8px)}
-#family-map .hop:after{content:"";position:absolute;right:1px;top:-5px;width:6px;height:6px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
 #family-map .r1-source{stroke:light-dark(#6545a3,#c5acff);stroke-dasharray:5 5}
 #family-map .r1-source-tip{stroke:light-dark(#6545a3,#c5acff)}
-#family-map .r1-dot{position:absolute;left:0;top:0;width:12px;height:12px;border:2px solid var(--surface-raised);background:light-dark(#6545a3,#c5acff);border-radius:50%;pointer-events:none;animation:r1-route var(--cycle) linear infinite paused}
-#family-map .moving~.r1-dot{animation-play-state:running}
-@keyframes r1-route{0%{offset-distance:0%;opacity:0}3%,97%{opacity:1}100%{offset-distance:100%;opacity:0}}
-#family-map .hop.second{left:calc(50% + var(--ring)/2 + 4px)}
 #family-map .roots .path{font-size:13px}
-#family-map .origin .node{display:block;font:600 22px/30px var(--font-mono)}
 #family-map .roots .node{font-family:var(--font-mono);font-weight:600}
 #family-map .motion{display:block;margin:8px auto 14px;padding:8px 14px;min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--hairline);border-radius:8px;cursor:pointer;font:inherit}
-#family-map .traveler{position:absolute;left:0;top:0;pointer-events:none;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid var(--surface-raised);box-shadow:0 0 0 1px var(--ink);offset-rotate:0deg;animation:family-orbit var(--cycle) linear infinite paused}
-#family-map .moving .traveler{animation-play-state:running}
-@keyframes family-orbit{
-  0%{offset-distance:0%;opacity:0}
-  2%,97%{opacity:1}
+#family-map .branch-dot{position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;border:2px solid var(--surface-raised);background:var(--signal);box-shadow:0 0 0 1px var(--signal);pointer-events:none;offset-rotate:0deg;animation:split-route var(--cycle) linear infinite paused}
+#family-map .traveler{animation-name:split-route,pass-two}
+@keyframes pass-two{
+  0%,24%,59%,100%{transform:scale(1);background:var(--signal)}
+  31%,55%{transform:scale(1.7);background:transparent;border-color:transparent}
+}
+#family-map .r1-dot{width:9px;height:9px;background:light-dark(#6545a3,#c5acff);box-shadow:none;border-width:1px}
+#family-map .moving~.branch-dot{animation-play-state:running}
+@keyframes split-route{
+  0%,3%{offset-distance:0%;opacity:1}
+  16%{offset-distance:var(--split)}
+  34%{offset-distance:var(--via)}
+  55%{offset-distance:var(--exit)}
+  68%{offset-distance:var(--arrival)}
+  96%{opacity:1}
   100%{offset-distance:100%;opacity:0}
 }
-
 #family-map .path{color:var(--accent);font-weight:500;font-size:14px}
 #family-map .path:before,#family-map .path:after{content:"";display:block;height:18px;width:0;border-left:2px dashed;margin:4px auto}
 #family-map .branch{background:var(--surface);border-radius:6px;padding:12px 4px}
@@ -154,13 +157,12 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 #family-map .k1{position:relative}
 #family-map .k1 .names{position:relative;padding:12px 0 0 16px;margin-top:0}
 #family-map .k1 .names:before{content:"";position:absolute;top:0;bottom:16px;left:3px;right:50%;border-left:2px solid var(--signal);border-top:2px solid var(--signal);border-radius:6px 0 0}
-#family-map .roots{--double-height:108px}
+#family-map .roots{--double-height:82px}
 #family-map .doubling{order:1;height:var(--double-height);display:flex;align-items:center;flex-direction:column}
-#family-map .doubling .step{position:relative;height:64px;border-left:2px solid var(--signal);color:var(--signal)}
-#family-map .doubling .step b{position:absolute;left:6px;top:20px;font:600 14px/20px var(--font-mono);white-space:nowrap}
+#family-map .doubling .step{position:relative;height:40px;border-left:2px solid var(--signal);color:var(--signal)}
+#family-map .doubling .step b{position:absolute;left:6px;top:7px;font:600 14px/20px var(--font-mono);white-space:nowrap}
 #family-map .doubling .step:after{content:"";position:absolute;left:-6px;bottom:3px;width:9px;height:9px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
 #family-map .doubling .stage{display:grid;place-items:center;box-sizing:border-box;height:34px;padding:0 clamp(2px,1vw,10px);border:2px solid var(--signal);border-radius:6px;color:var(--signal);font:600 clamp(12px,2vw,17px)/1.2 var(--font-mono);white-space:nowrap}
-#family-map .roots :is(.middle,#r1-model) .cloud{margin-top:calc(5px + var(--double-height))}
 #family-layer:checked~.roots .known .plain{display:none}
 #family-map #k1-half-point{font-size:clamp(16px,3vw,22px);white-space:nowrap}
 #family-map .k1 .evidence a{color:inherit}
@@ -204,24 +206,14 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 #family-map .term{border-top:3px solid var(--mark)}
 #family-map .trace:is(:focus-visible,:target,:hover){outline:2px solid var(--mark);outline-offset:3px}
 #family-map:has(.one:is(:hover,:focus-visible)) .one,#family-map:has(.two:is(:hover,:focus-visible)) .two,#family-map:has(.three:is(:hover,:focus-visible)) .three{box-shadow:0 0 0 3px color-mix(in srgb,var(--mark) 30%,transparent)}
-#family-map .origin .trace{margin-bottom:6px;width:max(100%,130px);text-wrap:balance}
 #family-map #family-layer:not(:checked)~.corpus a{display:none}
 #family-layer:checked~.corpus .plain{display:none}
 #family-map{--cycle:10s;position:relative;padding-inline:clamp(15px,4vw,26px)}
-#family-map .moving-two{position:absolute;top:0;left:0;pointer-events:none;offset-rotate:0deg;opacity:0;color:var(--omitted);background:var(--surface-raised);border-radius:50%;width:1.18em;text-align:center;font:800 18px/1.18 var(--font-mono);animation:carry-two var(--cycle) linear infinite paused}
-#family-map .moving~.moving-two{animation-play-state:running}
-/* The numeral lands at 24%, while the point is still winding around H. */
-@keyframes carry-two{
-  0%{opacity:0;offset-distance:0%}
-  2%{opacity:1;offset-distance:0%}
-  24%{opacity:1;offset-distance:100%}
-  26%,100%{opacity:0;offset-distance:100%}
-}
 #family-layer:checked~.roots .doubling .stage{animation:generator-arrival var(--cycle) linear infinite paused}
 #family-layer:checked~.roots.moving .doubling .stage{animation-play-state:running}
 @keyframes generator-arrival{
-  0%,23.99%,37%,100%{background-color:transparent;box-shadow:none;color:var(--signal)}
-  24%,29%{background-color:var(--signal);color:var(--surface-raised);box-shadow:0 0 0 4px color-mix(in srgb,var(--signal) 20%,transparent),0 0 16px color-mix(in srgb,var(--signal) 46%,transparent)}
+  0%,67.99%,81%,100%{background-color:transparent;box-shadow:none;color:var(--signal)}
+  68%,73%{background-color:var(--signal);color:var(--surface-raised);box-shadow:0 0 0 4px color-mix(in srgb,var(--signal) 20%,transparent),0 0 16px color-mix(in srgb,var(--signal) 46%,transparent)}
 }
 #family-map .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #family-map .wires path{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -234,9 +226,14 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 <figcaption>Where does Bitcoin fit in the two-family conjecture?</figcaption>
 <input id="family-layer" type="checkbox" checked aria-controls="family-model family-roots corpus-questions"> <label for="family-layer">Show conjecture</label>
 <div id="family-model" class="proposal">
-<div class="note">Dashed arrows mark conjectures. The windings and dots illustrate three toy curves over 𝔽₂₀₀₃, not measurements of S′, the tweak or S″. Each panel shows 334 of 2,004 points.</div>
+<div class="note">Both points start on S. The dashed paths show the two proposed branches. The windings and dots illustrate three toy curves over 𝔽₂₀₀₃, not measurements of S′, the tweak or S″. Each panel shows 334 of 2,004 points.</div>
 <button type="button" class="motion" aria-controls="family-roots">Play animation</button>
-<div class="origin"><a class="trace two" id="map-source" href="#input-source"><span class="badge">1</span> Proposed government-held private key</a><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="node">S</span><div class="k-tweak"><b>2</b><span>Proposed k1 tweak<small>All four curves</small></span></div></div>
+<div class="fork">
+<a class="trace two" id="map-source" href="#input-source"><span class="badge">1</span> Proposed government-held private key<br><b style="font:600 21px var(--font-mono)">S</b></a>
+<a class="trace three" id="map-tweak" href="#input-tweak"><span class="badge">3</span> Unknown r1 tweak</a>
+<div class="origin"><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><div class="k-tweak"><b>2</b><span>k1 tweak<small>All four curves</small></span></div></div>
+<div class="upper-right"><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg></div>
+</div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="family-torus" viewBox="0 0 100 60">
@@ -249,11 +246,13 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 <div id="family-roots" class="pair roots" aria-label="Two proposed branches from S">
 <div><span class="node known" id="k1-half-point"><span class="proposal">S′ (H)</span><span class="plain">H</span></span>
 <div class="doubling"><span class="step"><b>× 2</b></span><span class="stage" aria-label="Published generator G equals H doubled">G = H × 2</span></div>
-<svg class="torus proposal" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
-<div class="proposal middle"><a class="trace three" id="map-tweak" href="#input-tweak"><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="tweak-label"><span><span class="badge">3</span> r1 tweak: unknown</span></span></a><span class="hop second" aria-hidden="true"></span><svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
-<div id="r1-model" class="proposal"><span class="node">S″</span><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span><div class="path">One adjustment<br>per r1 curve</div></div>
-<a class="factor-note proposal" href="/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2"><strong>b = 2</strong><span>secp224k1 · 5 chosen</span>Possible link to doubling</a>
-<span class="traveler proposal" hidden aria-hidden="true"></span>
+<svg class="torus proposal" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg></div>
+<div id="r1-model" class="proposal"><span class="node">S″</span><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><div class="path">One adjustment<br>per r1 curve</div></div>
+<div class="samples proposal">
+<div>S′ (H)<svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
+<div>r1 tweak<svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
+<div>S″<svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
+</div>
 </div>
 <div class="pair">
 <div class="branch k1">
@@ -282,12 +281,9 @@ P-256
 Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp224k1 and secp256k1. This comparison uses public points, without any signatures.
 </details>
 <svg class="wires proposal" aria-hidden="true"><path/><path/><path/><path class="r1-source"/><path class="r1-source-tip"/><path class="doubling-link" stroke="var(--signal)"/>
-<g stroke="var(--omitted)">
-<path class="factor-link" stroke-dasharray="5 5"/>
-<path class="factor-tip"/>
-</g></svg>
-<span class="r1-dot proposal" aria-hidden="true" hidden></span>
-<span class="moving-two proposal" aria-hidden="true">2</span>
+</svg>
+<span class="branch-dot traveler proposal" aria-hidden="true" hidden></span>
+<span class="branch-dot r1-dot proposal" aria-hidden="true" hidden></span>
 <script>
 (() => {
   const map = document.currentScript.closest('figure');
@@ -310,7 +306,7 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
     parent.append(el);
     return el;
   }
-  const panels = Array.from(roots.querySelectorAll('.torus'), (ring,i) => {
+  const panels = [get('.roots .torus'),get('.upper-right .torus'),get('#r1-model .torus')].map((ring,i) => {
     // Oblique projection of a torus. Start at the left edge and exit at the right.
     const turns = [1,2,6][i];
     const orbit = Array.from({length:241}, (_,j) => {
@@ -348,7 +344,7 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
   document.addEventListener('visibilitychange',sync);
   get('#family-layer').addEventListener('change',sync);
   function alignCycle() {
-    const animations = [point,get('.r1-dot'),get('.moving-two'),get('.doubling .stage')].map(el=>el.getAnimations()[0]);
+    const animations = [point,get('.r1-dot'),get('.doubling .stage')].map(el=>el.getAnimations()[0]);
     if (animations.every(Boolean)) {
       const time = animations[0].currentTime;
       for (const animation of animations) animation.currentTime = time;
@@ -366,67 +362,60 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
     const r = panel.ring.getBoundingClientRect();
     return panel.orbit.map(([x,y]) => [(r.left-frame.left+x*r.width/100).toFixed(2),(r.top-frame.top+y*r.height/60).toFixed(2)].join(' ')).join(' ');
   }
-  function trace(el,path) {
-    el.style.offsetPath = 'path("' + path + '")';
+  // Set the same milestones on paths of different lengths, even after a resize.
+  function trace(el,shared,via,exit,arrival,finish) {
+    const ruler = document.createElementNS('http://www.w3.org/2000/svg','path');
+    const path = shared+via+exit+arrival+finish;
+    ruler.setAttribute('d',path);
+    const length = ruler.getTotalLength();
+    let section = '';
+    for (const [name,part] of Object.entries({split:shared,via,exit,arrival})) {
+      section += part;
+      ruler.setAttribute('d',section);
+      el.style.setProperty('--'+name,100*ruler.getTotalLength()/length+'%');
+    }
+    el.style.offsetPath = 'path("'+path+'")';
     el.hidden = !el.style.offsetPath;
   }
   function draw() {
     const frame = svg.getBoundingClientRect();
     if (!frame.width) return;
-    trace(point,'M '+orbitPath(panels[0],roots.getBoundingClientRect()));
     const box = selector => {
       const r = get(selector).getBoundingClientRect();
       return {x:r.left-frame.left+r.width/2, y:r.top-frame.top+r.height/2,
         left:r.left-frame.left, top:r.top-frame.top, bottom:r.bottom-frame.top};
     };
-    const first = box('.roots .torus');
-    // From the generator to the k1 branch, bypassing the sample plot.
     const generator = box('.doubling .stage');
     const branch = box('.k1');
-    const lane = (first.x + box('#map-tweak .torus').x)/2;
-    // Trace the proposed relationship directly between the two numeral labels.
-    const factor = box('.doubling .step b');
-    const note = get('.factor-note');
-    note.style.top = (factor.y-box('.roots').top-get('.factor-note strong').offsetHeight/2)+'px';
-    const badge = box('.factor-note strong');
-    const tip = 2*factor.x-factor.left+4;
-    const link = 'M '+badge.left+' '+badge.y+' L '+tip+' '+factor.y;
-    // Measure the glyphs themselves so font changes and resizing keep the 2 aligned.
-    function numeral(selector) {
-      const text = get(selector).lastChild;
-      const range = document.createRange();
-      range.setStart(text,text.length-1);
-      range.setEnd(text,text.length);
-      const r = range.getBoundingClientRect();
-      return (r.left-frame.left+r.width/2)+' '+(r.top-frame.top+r.height/2);
-    }
-    const travel = 'M '+numeral('.factor-note strong')+' L '+badge.left+' '+badge.y+
-      ' H '+tip+' L '+numeral('.step b')+' L '+numeral('.doubling .stage');
-    get('.moving-two').style.offsetPath = 'path("'+travel+'")';
-    get('.factor-link').setAttribute('d',link);
-    get('.factor-tip').setAttribute('d','M '+(tip+5)+' '+(factor.y-5)+' l-5 5 5 5');
-    const elbow = branch.top-16;
-    const edge = 2*generator.x-generator.left;
-    get('.doubling-link').setAttribute('d','M '+edge+' '+generator.y+' H '+lane+' V '+elbow+' H '+branch.x+' V '+(branch.top+7));
+    const lane = box('.roots').left-5;
+    get('.doubling-link').setAttribute('d','M '+generator.left+' '+generator.y+' H '+lane+' V '+(branch.top-6)+' H '+branch.x+' V '+branch.top);
     const source = box('.origin .torus');
-    const tweak = box('#map-tweak');
+    const tweak = box('.upper-right .torus');
+    const k = box('.k-tweak b');
+    const h = box('.roots .torus');
+    const end = box('#r1-model .torus');
     const corpus = box('.corpus');
     const gutter = corpus.left / 2;
     const right = frame.width - gutter;
     const turn = corpus.bottom + 18;
-    const high = Math.min(tweak.top - 12, box('#r1-model .node').top - 12);
-    // The two branches share only the source. The purple path enters the tweak from above.
-    const startX = 2*source.x-source.left;
-    const turnX = box('#r1-model .torus').x;
-    const entry = tweak.top-8;
-    const r1 = 'M '+startX+' '+source.y+' H '+turnX+' V '+(entry-29)+' H '+tweak.x+' V '+entry;
-    get('.r1-source').setAttribute('d',r1);
-    get('.r1-source-tip').setAttribute('d','M '+(tweak.x-5)+' '+(entry-5)+' l5 5 5 -5');
-    trace(get('.r1-dot'),r1+' L '+orbitPath(panels[1],frame)+' L '+orbitPath(panels[2],frame));
+    const sx = 2*source.x-source.left;
+    const across = 'M '+sx+' '+source.y+' H '+(tweak.left-4);
+    const down = 'M '+tweak.x+' '+tweak.bottom+' V '+(end.top-4);
+    get('.r1-source').setAttribute('d',across+' '+down);
+    get('.r1-source-tip').setAttribute('d','M '+(tweak.left-10)+' '+(source.y-5)+' l6 5 -6 5 M '+(tweak.x-5)+' '+(end.top-10)+' l5 6 5 -6');
+    const rx = sx-source.x, ry = source.y-source.top;
+    const shared = 'M '+source.left+' '+source.y+' A '+rx+' '+ry+' 0 0 1 '+sx+' '+source.y;
+    const kStart = ' A '+rx+' '+ry+' 0 0 1 '+source.x+' '+source.bottom+' V '+k.y;
+    const kExit = ' V '+k.bottom;
+    const hEntry = ' L '+h.x+' '+h.top;
+    trace(point,shared,kStart,kExit,hEntry,' L '+orbitPath(panels[0],frame));
+    const rStart = ' H '+tweak.left;
+    const rExit = ' L '+orbitPath(panels[1],frame)+' Q '+(2*tweak.x-tweak.left)+' '+tweak.bottom+' '+tweak.x+' '+tweak.bottom;
+    trace(get('.r1-dot'),shared,rStart,rExit,' V '+end.top,' L '+orbitPath(panels[2],frame));
     const from = [
       'M '+source.left+' '+source.y+' H '+gutter+' V '+turn,
       'M '+corpus.x+' '+corpus.bottom+' V '+turn,
-      'M '+(tweak.x+18)+' '+(tweak.top+3)+' V '+high+' H '+right+' V '+turn
+      'M '+(2*tweak.x-tweak.left)+' '+tweak.y+' H '+right+' V '+turn
     ];
     get('.sum').querySelectorAll('.term').forEach((input,i) => {
       const target = box('#'+input.id);
@@ -435,7 +424,7 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
     });
   }
   const observer = new ResizeObserver(draw);
-  [map, svg, get('.roots'), get('.corpus'), get('.sum'), get('.origin'), get('.k-tweak'), get('.factor-note strong'), get('.doubling .step b'), get('.doubling .stage'), get('#k1-half-point')].forEach(el => observer.observe(el));
+  [map, svg, get('.roots'), get('.corpus'), get('.sum'), get('.origin'), get('.k-tweak'), get('.upper-right'), get('.doubling .stage'), get('#k1-half-point')].forEach(el => observer.observe(el));
   get('#family-layer').addEventListener('change',() => { draw(); alignCycle(); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
   document.fonts.ready.then(draw);
@@ -449,13 +438,13 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
 
 **S′ (H) → G = H × 2** is one step. On each k1 curve, S′ labels that curve’s H. Adding H to itself gives the published generator G. Read the same arrow backwards and the published G determines a unique H because the group has odd order. The 19 shared bytes occur in the [x-coordinates of those four half-points](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-shared-generator-seed).
 
-Whether the designers started with H and doubled it to obtain G remains an open historical question. The 2 on the solid arrow counts copies of H. The dashed 2 between S and S′ is the proposed shared tweak. The solid × 2 below H is ordinary point doubling. That identity holds regardless of how H was chosen.
+Whether the designers started with H and doubled it to obtain G remains an open historical question. The 2 on the solid arrow denotes ordinary point doubling. The dashed 2 between S and S′ is the proposed shared tweak. That identity holds regardless of how H was chosen.
 
 ### Is the tweak one of the tori?
 
 Compare the dashed **S → unknown r1 tweak → S″** sequence above with the [three tori in the isogeny chain](/research/interactives/shapes-of-secp256k1/#chain). Each torus represents a curve. Each arrow represents a map between curves. An [isogeny](https://math.mit.edu/classes/18.783/2021/LectureNotes5.pdf) is a nonconstant algebraic map that preserves the group law.
 
-The upper torus represents S, the hypothetical source. One point stays on S′ (H). A second point leaves S, passes through the middle torus representing the unknown r1 tweak, and continues to S″. The four shapes are a visual analogy. The left torus labels H as S′. The right torus represents the proposed S″. The diagram identifies neither a specific intermediate curve nor an isogeny connecting the two families.
+The upper-left torus represents S, the hypothetical source. Both points start together on S. The teal point passes through 2 on its way to S′ (H). The purple point crosses to the unknown tweak at upper right and then descends to S″. The four shapes are a visual analogy.  The diagram identifies neither a specific intermediate curve nor an isogeny connecting the two families.
 
 ### What disappears in the scatter?
 
@@ -465,9 +454,7 @@ The [isogeny chain](/research/interactives/shapes-of-secp256k1/#chain) supplies 
 
 A short orbit can also understate the size of a group. The **order of a point** counts the steps in its own cycle. The **order of the curve** counts all the points over the chosen field. A cycle can cover only part of that group. Neither the number of dots drawn nor the winding frequency measures the full order.
 
-### Is S′ the missing 2?
-
-In the revised diagram, **2 labels the proposed tweak on S**. S′ labels H. The [secp224k1 row](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2) raises a separate question. The coefficient b = 2 would also have given a prime-order curve, but the published choice was 5. The red line asks whether that choice and doubling were historically related. The table does not establish a connection.
+### Four factors of one group
 
 <figure id="four-rings" style="margin:1.5rem 0">
 <a href="/research/interactives/three-ways-a-key-falls/#smooth-order" style="display:block;color:var(--ink)" aria-label="Open the smooth-order panel of Three Ways a Key Falls">
@@ -488,7 +475,7 @@ In the revised diagram, **2 labels the proposed tweak on S**. S′ labels H. The
 <figcaption>One group of order 998,004. The four rings reproduce the middle panel of <a href="/research/interactives/three-ways-a-key-falls/#smooth-order">Three Ways a Key Falls</a>.</figcaption>
 </figure>
 
-Here 2 has a third meaning. It divides the group order, so the outer ring represents 2². The other rings represent 3, 7 and 109². Their product gives the full count. By contrast, the four SEC 2 prime-field Koblitz groups have odd order. Each point has exactly one half, and there is no ring for a factor of 2. The four rings and four tori therefore have no one-to-one correspondence.
+Here 2 is a prime factor. It divides the group order, so the outer ring represents 2². The other rings represent 3, 7 and 109². Their product gives the full count. By contrast, the four SEC 2 prime-field Koblitz groups have odd order. Each point has exactly one half, and there is no ring for a factor of 2. The four rings and four tori therefore have no one-to-one correspondence.
 
 ### Where the Sony analogy breaks down
 
