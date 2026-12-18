@@ -68,7 +68,7 @@ For P-256, I’d like to find a dated description of how the base point was sele
 
 I use **S′ (H)** to label the half-point H on each k1 curve in this conjecture. The [four half-point coordinates](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-shared-generator-seed) all have the same 19-byte B in the same position. For secp224k1 and secp256k1, even the entire 166-bit x(H) agrees across two different fields.
 
-**My conjecture is that S′ links signatures across all four k1 curves**, even when the signers, messages and nonces differ. The proposed tweak would serve only to accommodate each prime field. In particular, different fields needn’t produce different x(H) values. The coordinates establish the shared structure, but they don’t tell us how the designers chose it or whether that structure persists in signatures.
+**My conjecture is that the designers used the same tweak, 2, on S for all four k1 curves.** In this model S′ labels the resulting half-point H on each curve. I’m asking whether that shared choice could leave a recognizable pattern in a collection of signatures. The repeated bytes in x(H) are observable. I have no evidence that such a pattern carries over into signatures or that the designers used this procedure.
 
 I’m proposing a sequence. In this conjecture, **S** is a government-held private key that gives rise to **S′**. I have no evidence that such a key exists or that any government holds it. I’ll call the unknown part of the proposed transformation from **S′** to **S″** the **S′ → S″ tweak**. It applies to the transition between families. The separate adjustments within r1 would give each curve a distinct input. I have no independent evidence for that common source or the r1 construction.
 
@@ -81,16 +81,17 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-map .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:center}
 #family-model{position:relative}
 #family-map{--omitted:light-dark(#ad1731,#ff8798)}
-#family-map .omission{position:absolute;left:50%;bottom:26px;width:49%;max-width:210px;text-align:center;line-height:1.4;font-size:14px;text-decoration:none;color:var(--ink)}
-#family-map .omission{color:var(--omitted);font-weight:600;font-size:13px}
-#family-map .omission .half-point{display:block;font:600 clamp(14px,2vw,18px)/1.5 var(--font-mono);width:fit-content;margin:auto}
+#family-map .k-tweak{position:relative;width:fit-content;margin:19px auto 0;color:var(--omitted)}
+#family-map .k-tweak:before{content:"";position:absolute;bottom:100%;left:50%;height:19px;border-left:2px dashed}
+#family-map .k-tweak b{display:block;border:2px dashed;border-radius:7px;padding:2px 10px;font:700 18px/24px var(--font-mono)}
+#family-map .k-tweak span{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);width:min(52vw,230px);font:600 14px/1.35 var(--font-sans);text-align:left}
+#family-map .k-tweak small{display:block;font:400 13px/1.4 var(--font-sans);color:var(--ink-muted)}
 #family-map .factor-note{position:absolute;left:44%;width:55%;text-align:center;line-height:1.45;font-size:13px;color:var(--ink);text-decoration:none}
 #family-map .factor-note strong{display:block;margin:0 auto 4px;width:fit-content;background:light-dark(#ffe4e8,#50182a);border-radius:5px;padding:2px 8px;color:var(--omitted);font:700 17px/22px var(--font-mono)}
 #family-map .factor-note span{display:block;text-decoration:underline;text-underline-offset:2px}
-#family-map .omission-link{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;stroke:var(--omitted);stroke-width:2;stroke-dasharray:5 5;fill:none}
 #family-map .origin{position:relative;width:30%;text-align:center;font-size:14px;color:var(--accent)}
-#family-map .origin:after{content:"";display:block;margin:auto;height:26px;width:0;border-left:2px dashed}
-#family-map .origin:before{content:"";position:absolute;width:8px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0}
+#family-map .origin:after{content:"";display:block;margin:auto;height:34px;width:0;border-left:2px dashed var(--omitted)}
+#family-map .origin:before{content:"";position:absolute;width:8px;height:8px;border:solid var(--omitted);border-width:0 2px 2px 0}
 #family-map .origin:before{left:calc(50% - 5px);bottom:4px;transform:rotate(45deg)}
 #family-map .roots{position:relative;--ring:min(20%,104px)}
 #family-layer:checked~.roots{grid-template-columns:30% 40% 30%;gap:0;padding-top:30px}
@@ -170,6 +171,8 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-map .names .bitcoin{border:2px solid var(--signal);color:var(--signal);font-weight:600;margin-top:30px;position:relative}
 #family-map .bitcoin:after{content:"";position:absolute;top:100%;left:50%;height:42px;border-left:2px solid var(--signal)}
 #family-map .corpus{margin:16px 0 0;padding:9px;border:2px solid var(--signal);border-radius:6px;text-align:center;font-size:14px;color:var(--signal)}
+#family-map .corpus-question{margin:6px auto 0;max-width:48ch;font-size:13px;color:var(--ink)}
+#family-layer:not(:checked)~.corpus .corpus-question{display:none}
 #family-map .questions{margin:22px 0 16px;padding:16px 10px;background:var(--surface);border-radius:9px;text-align:center;container-type:inline-size}
 #family-map .questions small{display:block;letter-spacing:.08em;font:600 12px/1.5 var(--font-mono);color:var(--ink-muted)}
 #family-map .sum{display:grid;grid-template-columns:1fr 28px 1.2fr 28px 1fr;align-items:center;margin-top:12px}
@@ -230,9 +233,7 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 <div id="family-model" class="proposal">
 <div class="note">Dashed arrows mark conjectures. The windings and dots illustrate three toy curves over 𝔽₂₀₀₃, not measurements of S′, the tweak or S″. Each panel shows 334 of 2,004 points.</div>
 <button type="button" class="motion" aria-controls="family-roots">Play animation</button>
-<a class="omission" href="/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2"><span class="half-point">H = G/2</span><u>Proposed link to S′</u></a>
-<svg class="omission-link" aria-hidden="true"><path/><path stroke-dasharray="none"/></svg>
-<div class="origin"><a class="trace two" id="map-source" href="#input-source"><span class="badge">1</span> Proposed government-held private key</a><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="node">S</span></div>
+<div class="origin"><a class="trace two" id="map-source" href="#input-source"><span class="badge">1</span> Proposed government-held private key</a><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="node">S</span><div class="k-tweak"><b>2</b><span>Proposed k1 tweak<small>Same value for all four curves</small></span></div></div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="family-torus" viewBox="0 0 100 60">
@@ -246,9 +247,9 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 <div><span class="node known" id="k1-half-point"><span class="proposal">S′ (H)</span><span class="plain">H</span></span>
 <div class="doubling"><span class="step"><b>× 2</b></span><span class="stage" aria-label="Published generator G equals H doubled">G = H × 2</span></div>
 <svg class="torus proposal" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
-<div class="proposal middle"><span class="hop first" aria-hidden="true"></span><a class="trace three" id="map-tweak" href="#input-tweak"><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="tweak-label"><span><span class="badge">3</span> Proposed tweak</span></span></a><span class="hop second" aria-hidden="true"></span><svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
+<div class="proposal middle"><span class="hop first" aria-hidden="true"></span><a class="trace three" id="map-tweak" href="#input-tweak"><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="tweak-label"><span><span class="badge">3</span> r1 tweak: unknown</span></span></a><span class="hop second" aria-hidden="true"></span><svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
 <div id="r1-model" class="proposal"><span class="node">S″</span><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span><div class="path">One adjustment<br>per r1 curve</div></div>
-<a class="factor-note proposal" href="/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2"><strong>b = 2</strong><span>secp224k1 · 5 chosen</span>Proposed link to × 2</a>
+<a class="factor-note proposal" href="/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2"><strong>b = 2</strong><span>secp224k1 · 5 chosen</span>Possible link to doubling</a>
 <span class="traveler proposal" hidden aria-hidden="true"></span>
 </div>
 <div class="pair">
@@ -258,14 +259,14 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 <div class="stem"></div><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span class="bitcoin">secp256k1</span></div></div>
 <div class="branch"><strong>NIST · r1</strong><div class="evidence">P-256 comparison<br>Different first byte</div><div class="names"><span>P-192</span><span>P-224</span><span>P-256</span><span>P-384</span><span>P-521</span></div></div>
 </div>
-<div class="corpus"><a class="trace one" id="map-corpus" href="#input-corpus"><span class="badge">2</span> Bitcoin signature corpus</a><strong class="plain">Bitcoin signature corpus</strong><br>Public signatures and exposed public keys on secp256k1</div>
+<div class="corpus"><a class="trace one" id="map-corpus" href="#input-corpus"><span class="badge">2</span> Bitcoin signature corpus</a><strong class="plain">Bitcoin signature corpus</strong><br>Public signatures and exposed public keys on secp256k1<div class="corpus-question">Does the proposed k1 tweak leave a shared pattern? No such pattern has been demonstrated.</div></div>
 <div id="corpus-questions" class="proposal questions">
 <div class="sum">
 <a class="term trace two" id="input-source" href="#map-source"><span class="badge">1</span><b>S</b>Private key</a>
 <span class="plus">+</span>
 <a class="term trace one" id="input-corpus" href="#map-corpus"><span class="badge">2</span><b>Corpus</b>Bitcoin signatures</a>
 <span class="plus">+</span>
-<a class="term trace three" id="input-tweak" href="#map-tweak"><span class="badge">3</span><b>Tweak</b>S′ → S″</a>
+<a class="term trace three" id="input-tweak" href="#map-tweak"><span class="badge">3</span><b>Unknown tweak</b>S′ → S″</a>
 </div>
 <div class="arrow" aria-hidden="true"></div>
 <div class="claim"><small>CONJECTURE GIVEN ALL THREE INPUTS</small><strong>Private-key recovery on the NIST P-curves</strong>P-192 · P-224 · P-256 · P-384 · P-521</div>
@@ -383,17 +384,7 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
       return {x:r.left-frame.left+r.width/2, y:r.top-frame.top+r.height/2,
         left:r.left-frame.left, top:r.top-frame.top, bottom:r.bottom-frame.top};
     };
-    const origin = box('#family-model');
-    const label = box('.half-point');
     const first = box('.roots .torus');
-    const end = first.x + (first.x-first.left)*.55 - origin.left;
-    const top = first.top-origin.top+2;
-    const bend = origin.bottom-origin.top+6;
-    const start = label.left-origin.left-5;
-    const mid = box('.omission').left-origin.left-10;
-    const equationY = label.bottom-origin.top-parseFloat(getComputedStyle(get('.half-point')).lineHeight)/2;
-    get('.omission-link path').setAttribute('d','M '+start+' '+equationY+' H '+mid+' V '+bend+' H '+end+' V '+top);
-    get('.omission-link path:last-child').setAttribute('d','M '+(end-5)+' '+(top-5)+' l5 5 5 -5');
     // From the generator to the k1 branch, bypassing the sample plot.
     const generator = box('.doubling .stage');
     const branch = box('.k1');
@@ -441,7 +432,7 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
     });
   }
   const observer = new ResizeObserver(draw);
-  [map, svg, get('.roots'), get('.corpus'), get('.sum'), get('.origin'), get('.omission'), get('.factor-note strong'), get('.doubling .step b'), get('.doubling .stage'), get('#k1-half-point')].forEach(el => observer.observe(el));
+  [map, svg, get('.roots'), get('.corpus'), get('.sum'), get('.origin'), get('.k-tweak'), get('.factor-note strong'), get('.doubling .step b'), get('.doubling .stage'), get('#k1-half-point')].forEach(el => observer.observe(el));
   get('#family-layer').addEventListener('change',() => { draw(); alignCycle(); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
   document.fonts.ready.then(draw);
@@ -455,13 +446,13 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
 
 **S′ (H) → G = H × 2** is one step. On each k1 curve, S′ labels that curve’s H. Adding H to itself gives the published generator G. Read the same arrow backwards and the published G determines a unique H because the group has odd order. The 19 shared bytes occur in the [x-coordinates of those four half-points](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-shared-generator-seed).
 
-Whether the designers started with H and doubled it to obtain G remains an open historical question. The 2 on the solid arrow counts copies of H. The red 2 above S′ is a candidate curve coefficient. The doubling identity alone cannot connect those choices.
+Whether the designers started with H and doubled it to obtain G remains an open historical question. The 2 on the solid arrow counts copies of H. The dashed 2 between S and S′ is the proposed shared tweak. The solid × 2 below H is ordinary point doubling. That identity holds regardless of how H was chosen.
 
 ### Is the tweak one of the tori?
 
-Compare the dashed **S′ → proposed tweak → S″** sequence above with the [three tori in the isogeny chain](/research/interactives/shapes-of-secp256k1/#chain). Each torus represents a curve. Each arrow represents a map between curves. An [isogeny](https://math.mit.edu/classes/18.783/2021/LectureNotes5.pdf) is a nonconstant algebraic map that preserves the group law.
+Compare the dashed **S′ → unknown r1 tweak → S″** sequence above with the [three tori in the isogeny chain](/research/interactives/shapes-of-secp256k1/#chain). Each torus represents a curve. Each arrow represents a map between curves. An [isogeny](https://math.mit.edu/classes/18.783/2021/LectureNotes5.pdf) is a nonconstant algebraic map that preserves the group law.
 
-The upper torus represents S, the hypothetical source. The moving point follows the lower row, where the middle torus stands for the proposed tweak. The four shapes are a visual analogy. The left torus labels H as S′. The right torus represents the proposed S″. The diagram identifies neither a specific intermediate curve nor an isogeny connecting the two families.
+The upper torus represents S, the hypothetical source. The moving point follows the lower row, where the middle torus stands for the unknown r1 tweak. The four shapes are a visual analogy. The left torus labels H as S′. The right torus represents the proposed S″. The diagram identifies neither a specific intermediate curve nor an isogeny connecting the two families.
 
 ### What disappears in the scatter?
 
@@ -473,7 +464,7 @@ A short orbit can also understate the size of a group. The **order of a point** 
 
 ### Is S′ the missing 2?
 
-**S′ = the missing 2** is my shorthand for a conjecture about how the parameters were chosen. Follow the red dashed line to the [secp224k1 row](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2). The 2 is present among the workable coefficients and missing from the chosen ones. The designers chose 5. In the diagram, **G/b** uses the unchosen candidate **b = 2** as a scalar divisor. That gives **H = G/b = G/2**, the point with **2H = G**. The actual coefficient 5 plays no role in halving G. I don’t know whether the designers connected those choices.
+In the revised diagram, **2 labels the proposed tweak on S**. S′ labels H. The [secp224k1 row](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2) raises a separate question. The coefficient b = 2 would also have given a prime-order curve, but the published choice was 5. The red line asks whether that choice and doubling were historically related. The table does not establish a connection.
 
 <figure id="four-rings" style="margin:1.5rem 0">
 <a href="/research/interactives/three-ways-a-key-falls/#smooth-order" style="display:block;color:var(--ink)" aria-label="Open the smooth-order panel of Three Ways a Key Falls">
