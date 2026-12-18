@@ -1,7 +1,7 @@
 <style>
 #k1-projections{margin:1.5em 0;padding:clamp(8px,2vw,18px);scroll-margin-top:5rem;border-radius:14px;background:var(--surface-raised);border:1px solid var(--hairline);font:15px/1.5 system-ui;text-align:center}
 #k1-projections .origin-crt{background:#563884;color:white;display:inline-block;padding:7px 18px;border-radius:9px;font-weight:600}
-#k1-projections .stage-crt{position:relative;height:360px;font:600 clamp(12px,2.4vw,16px)/1.3 system-ui}
+#k1-projections .stage-crt{position:relative;height:400px;font:600 clamp(12px,2.4vw,16px)/1.3 system-ui}
 #k1-projections .stage-crt svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0}
 #k1-projections .crt-row{position:absolute;left:0;width:100%;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;transform:translateY(-50%)}
 #k1-projections .crt-row span{background:var(--surface-raised);justify-self:center;padding:3px}
@@ -37,12 +37,20 @@
 #k1-projections .plot-details code{display:block;text-align:left;font:12px/1.6 monospace;overflow-wrap:anywhere;white-space:pre-wrap;background:none;color:inherit}
 #k1-projections .origin-crt{display:block;max-width:440px;margin:auto;background:#231d37;padding:10px}
 #k1-projections .origin-crt samp{margin:5px auto 0;color:#ebddff;letter-spacing:.025em}
-#k1-projections .digit-a,#k1-projections .digit-b{display:block;font:bold clamp(11px,2.3vw,15px)/1.6 monospace;border-radius:4px;color:white;background:#066561}
+#k1-projections .bit-layout{display:grid;grid-template-columns:25fr 831fr 12fr 152fr 4fr;height:14px;border-radius:2px;overflow:hidden;margin:8px 0 3px}
+#k1-projections .bit-layout i:first-child{background:repeating-linear-gradient(135deg,#fff 0 2px,#65607b 2px 4px)}
+#k1-projections .bit-layout i:nth-child(2){background:#93a2c6}
+#k1-projections .bit-layout i:nth-child(3){background:#52e2cc}
+#k1-projections .bit-layout i:nth-child(4){background:#bb95ff}
+#k1-projections .bit-layout i:last-child{background:#71baff}
+#k1-projections .blocks{margin-top:9px;display:flex;align-items:center;justify-content:center;gap:6px;font:13px monospace}
+#k1-projections .blocks b{padding:1px 6px}
+#k1-projections .digit-a,#k1-projections .digit-b,#k1-projections .digit-c{display:block;font:bold clamp(11px,2.3vw,15px)/1.6 monospace;border-radius:4px;color:white;background:#066561}
 #k1-projections .digit-b{background:#563884;margin-top:2px}
-#k1-projections .origin-crt .digit-a{display:inline-block;padding:0 7px;margin-left:6px}
+#k1-projections .digit-c{background:#245485;margin-top:2px}
 #k1-projections .crt-row .digit-card{width:90%;padding:3px 0}
 #k1-projections .digit-card.active-crt{background:var(--surface-raised);color:inherit}
-#k1-projections .landed .digit-card:first-child .digit-a{background:#ffce70;color:#301d00}
+#k1-projections .landed .digit-card .changed{background:#ffce70;color:#301d00}
 #k1-projections .crt-strip span{flex-basis:100%;min-height:3em}
 @media(prefers-reduced-motion:no-preference){
 #k1-projections .landed .digit-card b{animation:crt-land .45s ease-out}
@@ -50,30 +58,34 @@
 }
 </style>
 <figure id="k1-projections">
-<figcaption><strong>996 bits to four k1 half-points</strong></figcaption>
-<div class="past-crt">Conjecture · Did the designers start with this integer?</div>
-<div class="crt-strip"><button type="button">Pause</button><button type="button">Replay</button><button type="button" class="align-now">Show A and B</button><span>Four exact reductions</span></div>
+<figcaption><strong>999 bits to four k1 half-points</strong></figcaption>
+<div class="past-crt">Conjecture · Did the designers use a private D to construct S?</div>
+<div class="crt-strip"><button type="button">Pause</button><button type="button">Replay</button><button type="button" class="align-now">Show A, B, C</button><span>Four exact reductions</span></div>
 <input type="range" min="0" max="1000" value="0" aria-label="Projection animation progress">
-<div class="origin-crt">S · 996 bits <b class="digit-a">A 3b7</b><samp>B · 19 bytes<br>8c e5 63 f8 9a 0e d9 41 4f 5a<br>a2 8a d0 d9 6d 67 95 f9 c6</samp></div>
+<div class="origin-crt">
+<strong>S · 999 of 1,024 bits</strong>
+<div class="bit-layout" role="img" aria-label="25 leading zeros, 831 bits of D, 12 of A, 152 of B and 4 of C"><i></i><i></i><i></i><i></i><i></i></div>
+<small>25 leading zeros · 999 significant bits</small>
+<div class="blocks"><b>D · 831 bits</b><b class="digit-a">A 3b7</b><b class="digit-c">C 3</b></div><samp>B · 19 bytes<br>8c e5 63 f8 9a 0e d9 41 4f 5a<br>a2 8a d0 d9 6d 67 95 f9 c6</samp></div>
 <div class="stage-crt">
-<svg viewBox="0 0 400 360" preserveAspectRatio="none" aria-hidden="true">
-<path d="M200 0 L50 40 V331" data-head="155.24174696260025" stroke="#9375c6" stroke-width="2" fill="none"/>
-<path d="M200 0 L150 40 V331" data-head="64.03124237432849" stroke="#9375c6" stroke-width="2" fill="none"/>
-<path d="M200 0 L250 40 V331" data-head="64.03124237432849" stroke="#9375c6" stroke-width="2" fill="none"/>
-<path d="M200 0 L350 40 V331" data-head="155.24174696260025" stroke="#9375c6" stroke-width="2" fill="none"/>
+<svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
+<path d="M200 0 L50 40 V371" data-head="155.24174696260025" stroke="#9375c6" stroke-width="2" fill="none"/>
+<path d="M200 0 L150 40 V371" data-head="64.03124237432849" stroke="#9375c6" stroke-width="2" fill="none"/>
+<path d="M200 0 L250 40 V371" data-head="64.03124237432849" stroke="#9375c6" stroke-width="2" fill="none"/>
+<path d="M200 0 L350 40 V371" data-head="155.24174696260025" stroke="#9375c6" stroke-width="2" fill="none"/>
 <circle cx="200" cy="0" r="5" fill="#ffbd54" stroke="#52376f"/>
 <circle cx="200" cy="0" r="5" fill="#ffbd54" stroke="#52376f"/>
 <circle cx="200" cy="0" r="5" fill="#ffbd54" stroke="#52376f"/>
 <circle cx="200" cy="0" r="5" fill="#ffbd54" stroke="#52376f"/>
 </svg>
 <div class="crt-row" style="top:54px"><span>mod p<sub>160</sub></span><span>mod p<sub>192</sub></span><span>mod p<sub>224</sub></span><span>mod p<sub>256</sub></span></div>
-<div class="crt-row" style="top:127px"><span class="digit-card">x(H)<b class="digit-a">A 3b7</b><b class="digit-b">B ✓</b></span><span class="digit-card">x(H)<b class="digit-a">A 3b7</b><b class="digit-b">B ✓</b></span><span class="digit-card">x(H)<b class="digit-a">A 3b7</b><b class="digit-b">B ✓</b></span><span class="digit-card">x(H)<b class="digit-a">A 3b7</b><b class="digit-b">B ✓</b></span></div>
-<div class="crt-row" style="top:201px"><span>even y</span><span>even y</span><span>even y</span><span>even y</span></div>
-<div class="crt-row" style="top:242px"><span class="node-crt">H<sub>160</sub></span><span class="node-crt">H<sub>192</sub></span><span class="node-crt">H<sub>224</sub></span><span class="node-crt">H<sub>256</sub></span></div>
-<div class="crt-row" style="top:285px"><span>× 2</span><span>× 2</span><span>× 2</span><span>× 2</span></div>
-<div class="crt-row" style="top:331px"><span class="node-crt">G<sub>160</sub></span><span class="node-crt">G<sub>192</sub></span><span class="node-crt">G<sub>224</sub></span><span class="node-crt">G<sub>256</sub></span></div>
+<div class="crt-row" style="top:147px"><span class="digit-card">x(H)<b class="digit-a">A 3b7</b><b class="digit-b">B ✓</b><b class="digit-c">C 3</b></span><span class="digit-card">x(H)<b class="digit-a">A 3b7</b><b class="digit-b">B ✓</b><b class="digit-c">C 3</b></span><span class="digit-card">x(H)<b class="digit-a">A 3b7</b><b class="digit-b">B ✓</b><b class="digit-c">C 3</b></span><span class="digit-card">x(H)<b class="digit-a">A 3b7</b><b class="digit-b">B ✓</b><b class="digit-c">C 3</b></span></div>
+<div class="crt-row" style="top:241px"><span>even y</span><span>even y</span><span>even y</span><span>even y</span></div>
+<div class="crt-row" style="top:282px"><span class="node-crt">H<sub>160</sub></span><span class="node-crt">H<sub>192</sub></span><span class="node-crt">H<sub>224</sub></span><span class="node-crt">H<sub>256</sub></span></div>
+<div class="crt-row" style="top:325px"><span>× 2</span><span>× 2</span><span>× 2</span><span>× 2</span></div>
+<div class="crt-row" style="top:371px"><span class="node-crt">G<sub>160</sub></span><span class="node-crt">G<sub>192</sub></span><span class="node-crt">G<sub>224</sub></span><span class="node-crt">G<sub>256</sub></span></div>
 </div>
-<small>Each purple B ✓ marks an exact match of all 19 bytes. Gold marks the change from 3b7 to 004 on the 160-bit branch. The dashed question concerns the order of design. Each column uses its own prime and curve.</small>
+<small>D here is the public reconstruction. Each purple B ✓ marks an exact match of all 19 bytes. Gold marks a changed digit. Both 224 and 256 retain the full A, B, C block. The dashed question concerns the order of design. Each column uses its own prime and curve.</small>
 <div class="nested-crt">
 <div class="select-crt" role="group" aria-label="Highlight one of the four k1 tubes"><button>160</button><button>192</button><button aria-pressed="true">224</button><button>256</button></div>
 <div style="position:relative;max-width:464px;margin:auto">
@@ -101,8 +113,8 @@
 <p>The four G positions do not lie on a line in this drawing. I fit a natural cubic spline to each of the two unwrapped torus angles as a function of tube radius. I extend the end tangents in those coordinates until the radius reaches the purple and yellow shells. Mapping back to the tubes gives the dashed curve. All four markers influence both endpoints. Many paths could fit four points. This display does not establish a common algebraic curve across fields. Only the endpoints represent the recorded coordinates.</p>
 </details>
 <details><summary>Inspect both integers, the modulus and all four point pairs</summary>
-<strong>S · 996 bits with A and B fixed</strong>
-<samp class="lift-value">e735bc2964dd8d31f6511ba2e67664f14a6cc3230527577b0edc30c7757cafd917e98d599def0120aff382cfa07455d032dd1017a73069a0d89128a9cebf13485fd9f583d76aaeb1852d8bd6fde1c4ff08cf15b3c474dc1207f7723a4e5274c3916534d58801cbf3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c6f</samp>
+<strong>S · 999 bits with A, B and C fixed · padded to 1,024 bits</strong>
+<samp class="lift-value">0000006f2abe8b6e28a8f56e0150eb0589775a3e79538dc9b7b53937339e7cf885d1561f8871aab60831ba220c7ea2a40716e8a5fd1714d11df9b5578466c6d5dd975caf7cfd13fa9e74ba8f5ce79461a6c80ab585bcf4b9cb248f7cd41e4fcffdcebe4534550730785fef3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63</samp>
 <strong>S<sub>CRT</sub> · 831 bits · least nonnegative representative</strong>
 <samp>5d4bf67cebe215ab644f44675484a43621cbd7ca780997ef2f15ef47bb605c8f4f9fd95ae444afd9649bf280bbfc643b19b15a18d789455ec16ef1060c818f55a7f010f6583408d3a4a71db74b65decefaa718bf73d142c09d9dffa523dfc8816aed42c1e2882780</samp>
 <strong>M · product of the four primes</strong>
@@ -139,8 +151,7 @@
   const reduced=fields.map((p,i)=>{
     const hex=(source%p).toString(16).padStart(42,'0')
     const same=hex.slice(-39,-1)===sourceHex.slice(-39,-1)
-    cards[i].querySelector('.digit-b').textContent=same?'B ✓':'B changed'
-    return hex.slice(-42,-39)
+    return {same,a:hex.slice(-42,-39),c:hex.slice(-1)}
   })
   let lastLanding
   let active=2,stage='H'
@@ -425,8 +436,8 @@
     if(msg)alignLabel.textContent=msg
   }
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
-  let running=!motion.matches, elapsed=0, previous=0, frame=0, visible=false
-  const stops=[0,54,127,201,242,285,331,331]
+  let running=!motion.matches, elapsed=motion.matches?2600:0, previous=0, frame=0, visible=false
+  const stops=[0,54,147,241,282,325,371,371]
   function draw() {
     const phase=elapsed>9500?6-2*(elapsed-9500)/1500:Math.min(6,elapsed/1300)
     const q=Math.max(0,Math.min(1,(elapsed-5200)/2600,(11000-elapsed)/1500))
@@ -439,8 +450,13 @@
       lastLanding=landed
       groups[1].classList.toggle('landed',landed)
       cards.forEach((card,i)=>{
-        card.querySelector('.digit-a').textContent='A '+(landed?reduced[i]:sourceHex.slice(-42,-39))
-        card.querySelector('.digit-b').style.visibility=landed?'visible':'hidden'
+        for(const [key,initial] of [['a',sourceHex.slice(-42,-39)],['c',sourceHex.slice(-1)]]){
+          const cell=card.querySelector('.digit-'+key)
+          const digit=landed?reduced[i][key]:initial
+          cell.textContent=key.toUpperCase()+' '+digit
+          cell.classList.toggle('changed',digit!==initial)
+        }
+        card.querySelector('.digit-b').textContent=landed?(reduced[i].same?'B ✓':'B changed'):'B'
         card.firstChild.data=landed?'x(H)':'S'
       })
     }
@@ -450,7 +466,7 @@
       dots[i].setAttribute('cy',point.y)
     })
     groups.forEach((g,i)=>g.querySelectorAll('span').forEach(el=>el.classList.toggle('active-crt',Math.abs(stops[i+1]-y)<16)))
-    status.textContent=['Split into four fields','Reduce modulo each prime','Only 160 changes A to 004. All four keep B.','Choose even y to recover H','H → double each point','Arrive at G','All four G points verified'][index]
+    status.textContent=['Split into four fields','Reduce modulo each prime','All keep B. C changes on 160 and 192.','Choose even y to recover H','H → double each point','Arrive at G','All four G points verified'][index]
     if(elapsed>9500)status.textContent="Returning to H for replay"
     slider.value=Math.round(elapsed/11)
     slider.setAttribute('aria-valuetext',status.textContent)

@@ -42,7 +42,7 @@ The 192-bit prefix `554123b7` ends with the same three digits as the 224- and 25
 
 ## One polynomial, different inputs?
 
-[Watch the 996-bit S project to all four k1 coordinates](#k1-projections).
+[Watch the 999-bit S project to all four k1 coordinates](#k1-projections).
 
 All **19 bytes** of B agree across secp160k1, secp192k1, secp224k1 and secp256k1. I can see that agreement by halving the published generators. What I’d like to know is whether I’m retracing a step their designers took.
 
@@ -96,7 +96,7 @@ There’s a third use of “polynomial” in the [factorization figure](/researc
 
 ## One integer for the four k1 half-points
 
-I started with the published generators and worked backwards to their half-points. Could one integer produce all four x-coordinates by reduction? The Chinese remainder theorem (CRT) guarantees it can. I use **S_CRT** for this public reconstruction. The hypothetical private S in the [family diagram](#family-map) has no established connection to it.
+I started with the published generators and worked backwards to their half-points. Could one integer produce all four x-coordinates by reduction? The Chinese remainder theorem (CRT) guarantees it can. I use **S_CRT** for this public reconstruction. The [family diagram](#family-map) asks whether the designers constructed S from a private prefix D.
 
 For each width i, let pᵢ be its field prime and write **Fᵢ(z) = Dᵢz⁴² + Aᵢz³⁹ + Bz + Cᵢ** with ordinary integer coefficients. The four rows share B. At z = 16 each polynomial evaluates to the integer x(Hᵢ). The same 166-bit value occurs twice, for 224 and 256 bits.
 
@@ -105,23 +105,27 @@ M = p₁₆₀ · p₁₉₂ · p₂₂₄ · p₂₅₆
 S_CRT mod pᵢ = Fᵢ(16) = x(Hᵢ)
 ```
 
-### Keeping A and B in the source
+### Keeping A, B and C in the source
 
-The smallest solution **S_CRT** takes 831 bits. I asked a stricter question. Can the source itself carry the same `3b7` and the same 19 bytes of B that appear together in three half-points?
+I chose **C = 3** so the last 168 bits of S would match the entire zero-padded x(H) of both secp224k1 and secp256k1. Reading from the left, that block contains A = `3b7`, the 19 shared bytes of B and the digit `3`.
 
-**The smallest such S takes 996 bits.** I kept the digit positions fixed and let C range from 0 to 15. For each C, I required the low 168 bits of S to read `3b7`, then B, then that final digit. Since M is odd, each choice gives one solution modulo M·2¹⁶⁸. The smallest of those 16 nonnegative representatives has **C = 15** (hex `f`).
+The four reductions alone give an 831-bit minimum, S_CRT. Fixing A and B while leaving C free gives a 996-bit minimum with C = 15. **Fixing all three gives a 999-bit minimum.** Because M is odd, specifying those last 168 bits selects one solution modulo M·2¹⁶⁸.
 
-That gives me **one digit polynomial for all four x(H) values**. Let D be the integer part of S divided by 2¹⁶⁸, and read A = `3b7` and the shared B as hexadecimal integers. The constant 15 is decimal.
+In a **1,024-bit** word, S has 25 leading zeros. The remaining bits divide into D (831), A (12), B (152) and C (4). Adding multiples of M·2¹⁶⁸ preserves all four projections and the final block. Exactly 16,777,216 nonnegative solutions fit in that width, including this smallest one.
+
+That gives me **one digit polynomial for all four x(H) values**. Let D be the integer part of S divided by 2¹⁶⁸, and read A = `3b7` and the shared B as hexadecimal integers.
 
 ```text
-P(z) = D z⁴² + A z³⁹ + B z + 15
+P(z) = D z⁴² + A z³⁹ + B z + 3
 P(16) = S
 P(16) mod pᵢ = x(Hᵢ)
 ```
 
+**What if D was the private input?** In this conjecture the designers chose a private D and appended A, B and C to form S. The unknown is which D, if any, they chose. The diagram uses the smallest compatible S, so anyone can read its 831-bit D by dropping the last 168 bits. The four projections cannot distinguish that D from the other compatible prefixes. Nothing here identifies a signing key.
+
 I fitted P to the four published coordinates. To recover each full H, I still have to choose the sign of y that gives 2H = G.
 
-Watch the four branches at x(H). Only secp160k1 changes A, from `3b7` to `004`. All four preserve B. D and C can change independently of that comparison. The extra digits come from a constraint I imposed after seeing the coordinates. The 996-bit S is a public reconstruction. Whether anyone used it to design the curves remains conjectural.
+Watch the four branches at x(H). **All four preserve B.** On 160, A changes to `004` and C to 2. On 192, A stays `3b7` and C changes to 6. On 224 and 256, all three blocks survive intact. I imposed the match after seeing the public coordinates. The fit alone cannot tell us whether the designers used a 1,024-bit source.
 
 {% include k1-projections.html %}
 
@@ -164,7 +168,7 @@ I use **S′ (H)** to label the half-point H on each k1 curve in this conjecture
 
 **My conjecture is that the designers used the same tweak, 2, on S for all four k1 curves.** In this model S′ labels the resulting half-point H on each curve. I’m asking whether that shared choice could leave a recognizable pattern in a collection of signatures. The repeated bytes in x(H) are observable. I have no evidence that such a pattern carries over into signatures or that the designers used this procedure.
 
-I’m proposing two branches from **S**. In this conjecture S is a government-held private key. I have no evidence that such a key exists or that any government holds it. The k1 branch uses the proposed shared value 2. The r1 branch runs **S → unknown tweak → S″**. It starts directly at S. The tweak and any per-curve adjustments remain unknown.
+I’m proposing two branches from **S**. In this conjecture D is the private input inside S. I have no evidence that a government chose or held such an input. The k1 branch uses the proposed shared value 2. The r1 branch runs **S → unknown tweak → S″**. It starts directly at S. The tweak and any per-curve adjustments remain unknown.
 
 <style>
 #family-map{margin:2rem 0;padding:clamp(10px,3vw,24px);background:var(--surface-raised);border:1px solid var(--hairline);border-radius:12px;font:15px/1.45 var(--font-sans);color:var(--ink)}
@@ -361,7 +365,7 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 </div>
 <div class="note">Each scatter plot shows 334 of 2,004 points on a toy curve over 𝔽₂₀₀₃.</div>
 <div class="fork">
-<a class="trace two" id="map-source" href="#input-source"><span class="badge">1</span> Proposed government-held private key<br><b style="font:600 21px var(--font-mono)">S</b></a>
+<a class="trace two" id="map-source" href="#input-source"><span class="badge">1</span> Proposed private D in<br><b style="font:600 21px var(--font-mono)">S</b></a>
 <a class="trace three" id="map-tweak" href="#input-tweak"><span class="badge">3</span> <span id="tweak-action">+ tweak</span><small>Proposed r1 operation</small></a>
 <div class="origin"><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><div class="k-tweak"><b>2</b><span>k1 tweak<small>All four curves</small></span></div></div>
 <div class="upper-right"><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg></div>
@@ -405,7 +409,7 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 <div class="corpus"><a class="trace one" id="map-corpus" href="#input-corpus"><span class="badge">2</span> Bitcoin signature corpus</a><strong class="plain">Bitcoin signature corpus</strong><br>Public signatures and exposed public keys on secp256k1<div class="corpus-question">Does the proposed k1 tweak leave a shared pattern? No such pattern has been demonstrated.</div></div>
 <div id="corpus-questions" class="proposal questions">
 <div class="sum">
-<a class="term trace two" id="input-source" href="#map-source"><span class="badge">1</span><b>S</b>Private key</a>
+<a class="term trace two" id="input-source" href="#map-source"><span class="badge">1</span><b>S</b>Private D?</a>
 <span class="plus">+</span>
 <a class="term trace one" id="input-corpus" href="#map-corpus"><span class="badge">2</span><b>Corpus</b>Bitcoin signatures</a>
 <span class="plus">+</span>
