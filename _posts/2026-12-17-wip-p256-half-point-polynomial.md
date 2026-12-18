@@ -92,6 +92,16 @@ S_CRT mod pᵢ = Fᵢ(16) = x(Hᵢ)
 
 {% include k1-projections.html %}
 
+### Verified CRT points on the purple torus
+
+The 831-bit integer supplies just one coordinate. To put a point on the combined curve I also need Y. I combined the four selected y(H) values by CRT, then repeated the calculation for the published generators.
+
+Each k1 equation has the form y² = x³ + b. In width order the coefficients are 7, 3, 5 and 7. Their CRT representative b₍CRT₎ gives **Y² ≡ X³ + b₍CRT₎ (mod M)**. I checked that the discriminant is a unit modulo M. The combined curve is defined over the product ring, and its points correspond to tuples of component points.
+
+The **16 pink dots** are a finite sample. I chose H or G independently in each component and combined the four x-coordinates and four y-coordinates separately. For example, HHGG uses H at 160 and 192 bits and G at 224 and 256 bits. Every displayed pair satisfies the equation. HHHH has X = S_CRT, and doubling that point gives GGGG.
+
+**Try the comparison.** Select GGGG, press Hold G and reverse the direction. The purple trace changes while the pink points stay fixed. I mapped X/M and Y/M to turns around the torus and around its tube. Those angles are a display choice. The spline uses changes in B and the illustrated windings. A crossing on screen cannot establish an algebraic match, and a gap cannot rule one out.
+
 **Why the y step matters.** The residue gives only x. The two candidate points have opposite signs. I used the published G on each curve to select the sign satisfying **H + H = G**. All four selected H points happen to have even y. The diagram doubles the full points.
 
 The four primes are pairwise coprime, so the solutions differ by multiples of M. The smallest nonnegative solution has **831 bits** and M has **832 bits**. A 512-bit integer cannot satisfy all four equalities. The common space is the residue ring ℤ/Mℤ. It has zero divisors and cannot serve as a single larger field.
