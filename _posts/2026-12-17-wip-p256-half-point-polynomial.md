@@ -70,7 +70,7 @@ I use **S′** for the common k1 construction. Part of it can be reconstructed f
 
 **My conjecture is that S′ links signatures across all four k1 curves**, even when the signers, messages and nonces differ. The proposed tweak would serve only to accommodate each prime field. In particular, different fields needn’t produce different x(H) values. The coordinates establish the shared structure, but they don’t tell us how the designers chose it or whether that structure persists in signatures.
 
-I’m proposing a sequence. An unknown source **S** gives rise to **S′**. I’ll call the unknown part of the proposed transformation from **S′** to **S″** the **S′ → S″ tweak**. It applies to the transition between families. The separate adjustments within r1 would give each curve a distinct input. I have no independent evidence for that common source or the r1 construction.
+I’m proposing a sequence. In this conjecture, **S** is a government-held private key that gives rise to **S′**. I have no evidence that such a key exists or that any government holds it. I’ll call the unknown part of the proposed transformation from **S′** to **S″** the **S′ → S″ tweak**. It applies to the transition between families. The separate adjustments within r1 would give each curve a distinct input. I have no independent evidence for that common source or the r1 construction.
 
 <style>
 #family-map{margin:2rem 0;padding:clamp(10px,3vw,24px);background:var(--surface-raised);border:1px solid var(--hairline);border-radius:12px;font:15px/1.45 var(--font-sans);color:var(--ink)}
@@ -111,7 +111,7 @@ I’m proposing a sequence. An unknown source **S** gives rise to **S′**. I’
 #family-map .questions{margin:22px 0 16px;padding:16px 10px;background:var(--surface);border-radius:9px;text-align:center;container-type:inline-size}
 #family-map .questions small{display:block;letter-spacing:.08em;font:600 12px/1.5 var(--font-mono);color:var(--ink-muted)}
 #family-map .sum{display:grid;grid-template-columns:1.2fr 28px 1fr 28px 1.15fr;align-items:center;margin-top:12px}
-#family-map .term{display:grid;align-content:center;gap:3px;align-self:stretch;background:var(--surface-raised);padding:12px 4px;border:1px solid var(--hairline);border-radius:6px;color:var(--ink-muted);font-size:14px}
+#family-map .term{display:grid;align-content:start;gap:3px;align-self:stretch;background:var(--surface-raised);padding:12px 4px;border:1px solid var(--hairline);border-radius:6px;color:var(--ink-muted);font-size:14px}
 #family-map .term b{font:600 20px/1.25 var(--font-mono);color:var(--ink)}
 #family-map .term:first-child b{color:var(--signal)}
 #family-map .plus{font:500 22px/1 var(--font-mono)}
@@ -120,11 +120,28 @@ I’m proposing a sequence. An unknown source **S** gives rise to **S′**. I’
 #family-map .claim{padding:12px 6px;background:var(--accent-tint);border-radius:6px;font-size:14px}
 #family-map .claim strong{display:block;color:var(--accent);font-size:19px;line-height:1.3;margin:3px 0 6px}
 @container (max-width:480px){
-#family-map .sum{grid-template-columns:1fr 17px .7fr 17px 1fr}
+#family-map .sum{grid-template-columns:1fr 16px 1.2fr 16px 1fr}
 #family-map .term{font-size:12px;line-height:1.3;padding:10px 1px}
 #family-map .term b{font-size:15px}
 #family-map .plus{font-size:17px}
 }
+#family-map .trace{scroll-margin-block:25vh;text-decoration:none}
+#family-map .trace.one{--mark:var(--signal)}
+#family-map .trace.two{--mark:var(--accent)}
+#family-map .trace.three{--mark:light-dark(#6545a3,#c5acff)}
+#family-map .badge{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--mark);color:var(--surface-raised);font:600 13px/1 var(--font-mono);vertical-align:middle}
+#family-map .term .badge{margin:0 auto 3px}
+#family-map .term b,#family-map .trace:not(.term){color:var(--mark)}
+#family-map .trace:not(.term){display:inline-block;font-weight:600;border-radius:4px}
+#family-map .term{border-top:3px solid var(--mark)}
+#family-map .trace:is(:focus-visible,:target,:hover){outline:2px solid var(--mark);outline-offset:3px}
+#family-map:has(.one:is(:hover,:focus-visible)) .one,#family-map:has(.two:is(:hover,:focus-visible)) .two,#family-map:has(.three:is(:hover,:focus-visible)) .three{box-shadow:0 0 0 3px color-mix(in srgb,var(--mark) 30%,transparent)}
+#family-map .transform{border-color:light-dark(#6545a3,#c5acff);color:light-dark(#6545a3,#c5acff);padding-top:8px}
+#family-map .transform:after{border-color:currentColor}
+#family-map .origin .trace{margin-bottom:6px}
+#family-map #family-layer:not(:checked)~.corpus a{display:none}
+#family-layer:checked~.corpus .plain{display:none}
+#family-map .hint{font-size:13px;color:var(--ink-muted);margin-top:4px}
 </style>
 
 <figure id="family-map">
@@ -132,25 +149,26 @@ I’m proposing a sequence. An unknown source **S** gives rise to **S′**. I’
 <input id="family-layer" type="checkbox" checked aria-controls="family-model r1-model corpus-questions"> <label for="family-layer">Show conjecture</label>
 <div id="family-model" class="proposal">
 <div class="note">Solid lines show observed connections. Dashed arrows show the proposed sequence.</div>
-<div class="origin">Unknown source<span class="node">S</span></div>
+<div class="origin"><a class="trace two" id="map-source" href="#input-source"><span class="badge">2</span> Proposed government-held private key</a><span class="node">S</span></div>
 </div>
 <div class="pair roots" aria-label="S prime to S double prime">
 <div><span class="node known">S′</span></div>
-<div id="r1-model" class="proposal"><span class="node">S″</span><div class="transform">Tweak</div><div class="path">One adjustment<br>per r1 curve</div></div>
+<div id="r1-model" class="proposal"><span class="node">S″</span><div class="transform"><a class="trace three" id="map-tweak" href="#input-tweak"><span class="badge">3</span> Tweak</a></div><div class="path">One adjustment<br>per r1 curve</div></div>
 </div>
 <div class="pair">
 <div class="branch k1"><strong>SEC 2 · k1</strong><div class="evidence">Shared block B<br>19 matching bytes</div><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span class="bitcoin">secp256k1</span></div></div>
 <div class="branch"><strong>NIST · r1</strong><div class="evidence">P-256 comparison<br>Different first byte</div><div class="names"><span>P-192</span><span>P-224</span><span>P-256</span><span>P-384</span><span>P-521</span></div></div>
 </div>
-<div class="corpus"><strong>Bitcoin signature corpus</strong><br>Public signatures and exposed public keys on secp256k1</div>
+<div class="corpus"><a class="trace one" id="map-corpus" href="#input-corpus"><span class="badge">1</span> Bitcoin signature corpus</a><strong class="plain">Bitcoin signature corpus</strong><br>Public signatures and exposed public keys on secp256k1</div>
 <div id="corpus-questions" class="proposal questions">
 <small>GIVEN ALL THREE INPUTS</small>
+<div class="hint">Select a number to jump between matching labels.</div>
 <div class="sum">
-<div class="term"><b>Corpus</b>Bitcoin signatures</div>
+<a class="term trace one" id="input-corpus" href="#map-corpus"><span class="badge">1</span><b>Corpus</b>Bitcoin signatures</a>
 <span class="plus">+</span>
-<div class="term"><b>S</b>Original source</div>
+<a class="term trace two" id="input-source" href="#map-source"><span class="badge">2</span><b>S</b>Private key</a>
 <span class="plus">+</span>
-<div class="term"><b>S′ → S″</b>Family tweak</div>
+<a class="term trace three" id="input-tweak" href="#map-tweak"><span class="badge">3</span><b>Tweak</b>S′ → S″</a>
 </div>
 <div class="arrow" aria-hidden="true"></div>
 <div class="claim"><small>CONJECTURED RESULT</small><strong>Private-key recovery on the NIST P-curves</strong>P-192 · P-224 · P-256 · P-384 · P-521</div>
