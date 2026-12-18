@@ -22,7 +22,11 @@
 #k1-projections .legend-crt{display:flex;justify-content:center;gap:5px 14px;flex-wrap:wrap;font-size:13px;font-weight:600;color:#bd98ff}
 #k1-projections .legend-crt span:nth-child(2){color:#5bd9d3}
 #k1-projections .legend-crt span:last-child{color:#ffcb65}
-#k1-projections .nested-crt mark{background:#ffcb65;color:#151928}
+#k1-projections .nested-crt mark{background:#563884;color:white}
+#k1-projections .residues-crt{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0}
+#k1-projections .residues-crt span{padding:5px 1px;border-radius:6px;background:#222a3e;font:600 13px/1.6 monospace;color:#76e4df}
+#k1-projections .residues-crt b{display:block;color:#ffcb65}
+#k1-projections .residues-crt .current{outline:2px solid #5bd9d3}
 #k1-projections .nested-crt samp{margin:12px auto}
 #k1-projections .arrived{color:#ffcb65}
 #k1-projections .picked{outline:2px solid #38b8ba;outline-offset:2px}
@@ -31,20 +35,21 @@
 <figcaption><strong>One CRT integer, four k1 projections</strong></figcaption>
 <div class="past-crt">Conjecture · Did the designers start with this integer?</div>
 <div class="nested-crt">
-<div class="select-crt" role="group" aria-label="Choose the middle k1 torus"><button>160</button><button>192</button><button aria-pressed="true">224</button><button>256</button></div>
+<div class="select-crt" role="group" aria-label="Highlight one of the four k1 tubes"><button>160</button><button>192</button><button aria-pressed="true">224</button><button>256</button></div>
 <div style="position:relative;max-width:464px;margin:auto">
 <canvas class="torus-grid" width="1260" height="876" style="display:block;width:100%;height:auto" aria-hidden="true"></canvas>
-<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-210 -146 420 292" role="img" aria-label="Three paths meet at H on the gold inner torus, then separate.">
+<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-210 -146 420 292" role="img" aria-label="Four nested teal k1 tubes between the purple CRT shell and gold GF(64) core. A light travels down and up a line through all four H markers.">
 </svg>
 </div>
 <div class="alignment" style="font-size:14px;margin-bottom:6px"></div>
-<div class="legend-crt"><span>CRT · 832 bits</span><span>k1-224 · H</span><span>B · 152 bits</span></div>
+<div class="legend-crt"><span>CRT · 832 bits</span><span>k1-224 · H</span><span>GF(64) · 6 bits</span></div>
+<div class="residues-crt" aria-label="Remainder for each k1 coordinate"></div>
 <samp class="torus-hex"></samp>
 <div class="rem-crt"></div>
 </div>
-<small>H is the meeting point on the gold inner shell. The three markers leave their winding paths and approach H from equally spaced directions, keeping H at their centroid during the final approach. This geometry illustrates the shared coordinate pattern. It does not identify points on different curves.</small>
+<small>Each teal tube represents a k1 field size. Select a size to trace its H marker. Gold represents GF(64), obtained by reducing the binary polynomial of x(H) modulo Φ₉. The return sweep retraces the illustration. It cannot recover H from six bits or map one curve to another.</small>
 
-<div class="crt-strip"><button type="button">Pause</button><button type="button">Replay</button><button type="button" class="align-now">Meet at H</button><span>Four exact reductions</span></div>
+<div class="crt-strip"><button type="button">Pause</button><button type="button">Replay</button><button type="button" class="align-now">Show reduced field</button><span>Four exact reductions</span></div>
 <input type="range" min="0" max="1000" value="0" aria-label="Projection animation progress">
 <div class="origin-crt">S<sub>CRT</sub> · 831 bits</div>
 <div class="stage-crt">
@@ -96,26 +101,39 @@
   const overlay=torus.querySelector('svg')
   const coords=Array.from(root.querySelectorAll('details mark'),m=>m.parentElement.firstChild.data.slice(7)+m.textContent+m.nextSibling.data)
   const options=torus.querySelectorAll('button')
+  const remainders=coords.map((x,i)=>{
+    let r=0
+    for(const bit of BigInt('0x'+x).toString(2))r=((r<<1)&63)^(r&32?9:0)^Number(bit)
+    const cell=document.createElement('span')
+    const number=document.createElement('b')
+    number.textContent='↓ '+r
+    cell.append('H'+options[i].textContent,number)
+    torus.querySelector('.residues-crt').append(cell)
+    return r
+  })
   function select(i) {
     options.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)))
     const x=coords[i]
     const central=document.createElement('mark')
     central.textContent=x.slice(-39,-1)
-    torus.querySelector('samp').replaceChildren('x(H) = ',x.slice(0,-39),central,x.slice(-1))
+    torus.querySelector('samp').replaceChildren('x(H) · B in purple · ',x.slice(0,-39),central,x.slice(-1))
     torus.querySelector('.legend-crt span:nth-child(2)').textContent='k1-'+options[i].textContent+' · H'
-    let r=0
-    for(const bit of BigInt('0x'+x).toString(2))r=((r<<1)&63)^(r&32?9:0)^Number(bit)
+    const r=remainders[i]
+    highlight(i)
+    torus.querySelectorAll('.residues-crt span').forEach((el,j)=>el.classList.toggle('current',i===j))
     torus.querySelector('.rem-crt').textContent='Full x(H) polynomial mod Φ₉ = '+r
     groups[3].querySelectorAll('span').forEach((el,j)=>el.classList.toggle('picked',i===j))
   }
   options.forEach((btn,i)=>btn.onclick=()=>select(i))
-  select(2)
-  // Three coaxial tori, viewed along (0, vertical, -tilt).
+  // Six coaxial tori, viewed along (0, vertical, -tilt).
   const R=125, tilt=.60, vertical=Math.sqrt(1-tilt*tilt), tau=2*Math.PI
   const layers=[
-    {r:68,color:'#bb95ff',opacity:.16,winding:2},
-    {r:45,color:'#53e0d4',opacity:.24,winding:-2},
-    {r:22,color:'#ffc361',opacity:.48,winding:1}
+    {r:68,color:'#bb95ff',opacity:.14},
+    {r:57,color:'#36a8b9',opacity:.08},
+    {r:46,color:'#45c9cc',opacity:.08},
+    {r:35,color:'#65e1d4',opacity:.08},
+    {r:24,color:'#9df9e2',opacity:.09},
+    {r:12,color:'#ffc361',opacity:.72}
   ]
   const surface=(a,v,r)=>{
     const d=R+r*Math.cos(v)
@@ -137,13 +155,13 @@
     }
     // The projected tube is a constant-radius sweep around the ellipse.
     curve(a=>surface(a,0,0),2*r,opacity)
-    for(let i=0;i<40;i++)curve(v=>surface(tau*i/40,v,r),.65,.23)
-    for(let i=0;i<12;i++)curve(a=>surface(a,tau*i/12,r),.65,.28)
+    for(let i=0;i<32;i++)curve(v=>surface(tau*i/32,v,r),.6,.16)
+    for(let i=0;i<6;i++)curve(a=>surface(a,tau*i/6,r),.6,.18)
     for(const sign of (r===68?[1]:[-1,1]))curve(a=>{
       const x=tilt*Math.cos(a),y=Math.sin(a)
       const scale=sign*r/Math.hypot(x,y)
       return [R*Math.cos(a)+scale*x,R*tilt*y+scale*y]
-    },1.35,.78)
+    },1.2,.68)
   }
   const namespace='http://www.w3.org/2000/svg'
   function svgItem(type,attrs){
@@ -151,62 +169,55 @@
     for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value)
     return el
   }
-  // H lies exactly on the innermost torus. A symmetric last segment
-  // keeps the 3D centroid at H while each trajectory crosses it.
-  const H=[0,R+layers[2].r,0]
-  const project=([x,y,z])=>[x,tilt*y+vertical*z]
-  function xyz(layer,turn) {
-    const index=layers.indexOf(layer)
-    const a=tau/4+turn, v=layer.winding*turn+index*tau/3
-    const d=R+layer.r*Math.cos(v)
-    const winding=[d*Math.cos(a),d*Math.sin(a),layer.r*Math.sin(v)]
-    const angle=tau*index/3-.25
-    const direction=[Math.cos(angle),.8*Math.sin(angle),.6*Math.sin(angle)]
-    const local=Math.atan2(Math.sin(turn),Math.cos(turn))
-    const q=Math.max(0,Math.min(1,(Math.abs(local)-.25)/.55))
-    const weight=q*q*(3-2*q)
-    return H.map((h,k)=>(1-weight)*(h-95*local*direction[k])+weight*winding[k])
-  }
-  const position=(layer,turn)=>project(xyz(layer,turn))
+  // Each H is on its own tube at the same cross-section. The scan is a
+  // visual comparison of four independent reductions, not a map of fields.
+  const spine=svgItem('line',{x1:0,x2:0,y1:R*tilt-68,y2:R*tilt-12,stroke:'#fff','stroke-width':2})
+  const scan=svgItem('line',{x1:0,x2:0,y1:R*tilt-68,stroke:'#ffdf91','stroke-width':3})
+  const pulse=svgItem('circle',{cx:0,r:6,fill:'white',stroke:'#ffb742','stroke-width':2})
+  const turn=tau/4
+  const angle=-Math.acos(-tilt)
+  // The section faces the viewer. Each guide follows one shell all around.
   for(const layer of layers){
-    const {color}=layer
-    const route=svgItem('polyline',{fill:'none',stroke:color,'stroke-opacity':.55,'stroke-width':1.3})
-    route.setAttribute('points',Array.from({length:361},(_,i)=>position(layer,tau*i/360).join(',')).join(' '))
-    layer.trail=svgItem('polyline',{fill:'none',stroke:color,'stroke-width':3.4,'stroke-linecap':'round'})
-    overlay.append(route,layer.trail)
+    const guide=svgItem('polyline',{fill:'none',stroke:layer.color,'stroke-opacity':.78,'stroke-width':1.25})
+    guide.setAttribute('points',Array.from({length:241},(_,i)=>surface(i*tau/240,angle,layer.r).join(',')).join(' '))
+    overlay.append(guide)
+    layer.guide=guide
   }
-  for(const [i,layer] of layers.entries()){
-    layer.dot=svgItem('g',{'class':'shell-marker'})
-    layer.dot.append(svgItem('circle',{r:13,fill:layer.color,opacity:.2}))
-    layer.core=svgItem('circle',{r:6,fill:layer.color,stroke:'#12172b','stroke-width':1.6})
-    layer.dot.append(layer.core)
-    overlay.append(layer.dot)
-  }
-  const [hx,hy]=project(H)
-  const anchor=svgItem('circle',{cx:hx,cy:hy,r:9,fill:'#151928',stroke:'#fff','stroke-width':1.6})
-  const tag=svgItem('text',{x:hx,y:hy+35,fill:'white',stroke:'#151928','stroke-width':4,'paint-order':'stroke','font-weight':700,'font-size':19,'text-anchor':'middle'})
-  tag.textContent='H'
-  overlay.append(anchor,tag)
-  const light=svgItem('circle',{cx:hx,cy:hy,r:3.5,fill:'white'})
-  overlay.append(light)
+  overlay.append(spine,scan)
+  layers.forEach((layer,i)=>{
+    const [x,y]=surface(turn,angle,layer.r)
+    const end=i===0||i===5
+    const side=i%2===0?-1:1
+    const dy=[-21,-13,-5,4,12,21][i]
+    const label=svgItem('text',{x:side*52,y:y+dy+5,fill:layer.color,stroke:'#101624','stroke-width':4,'paint-order':'stroke','font-size':15,'font-weight':700,'text-anchor':side<0?'end':'start'})
+    label.textContent=['CRT','H₂₅₆','H₂₂₄','H₁₉₂','H₁₆₀','GF(64)'][i]
+    const leader=svgItem('polyline',{points:'0,'+y+' '+side*33+','+(y+dy)+' '+side*48+','+(y+dy),stroke:layer.color,'stroke-width':1.5,fill:'none'})
+    const dot=svgItem('circle',{class:end?'endpoint':'h-marker',cx:x,cy:y,r:4.5,fill:layer.color,stroke:'#0d1524','stroke-width':1.5})
+    overlay.append(leader,label,dot)
+    layer.dot=dot
+    layer.label=label
+  })
+  overlay.append(pulse)
   const alignLabel=torus.querySelector('.alignment')
-  function wind(time) {
-    const start=4550,end=5850
-    const turn=tau*(time<start ? time-start : time>end ? time-end : 0)/(9000-end+start)
-    const aligned=time>=start && time<=end
-    layers.forEach((layer,i)=>{
-      const point=xyz(layer,turn)
-      const [x,y]=project(point)
-      layer.dot.dataset.xyz=point.join(',')
-      layer.dot.setAttribute('transform','translate('+x+' '+y+')')
-      layer.core.setAttribute('r',aligned?14-4*i:6)
-      layer.trail.setAttribute('points',Array.from({length:17},(_,j)=>position(layer,turn-.25*(1-j/16)).join(',')).join(' '))
+  function highlight(i){
+    layers.forEach((layer,j)=>{
+      const selected=j===4-i
+      layer.guide.setAttribute('stroke-width',selected?3:1.1)
+      layer.guide.setAttribute('stroke-opacity',selected?1:.58)
+      layer.dot.setAttribute('stroke',selected?'white':'#0d1524')
+      layer.label.setAttribute('fill',selected?'white':layer.color)
     })
-    anchor.setAttribute('opacity',aligned?0:1)
-    light.setAttribute('opacity',aligned?1:0)
-    const message=aligned?'Three paths meet at H':time<start?'Approaching H on the inner shell':'Moving away from H'
+  }
+  select(2)
+  function wind(time) {
+    const progress=(1-Math.cos(tau*time/9000))/2
+    const y=R*tilt-68+56*progress
+    scan.setAttribute('y2',y)
+    pulse.setAttribute('cy',y)
+    const inward=time<4500
+    const message=progress>.98?'GF(64) · coordinate remainders':inward?'↓ Inward through the four H markers':'↑ Back through the four H markers'
     if(alignLabel.textContent!==message)alignLabel.textContent=message
-    torus.querySelector('.rem-crt').classList.toggle('arrived',aligned)
+    torus.querySelector('.rem-crt').classList.toggle('arrived',progress>.9)
   }
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
   let running=!motion.matches, elapsed=0, previous=0, frame=0, visible=false
@@ -239,7 +250,7 @@
     draw()
     if(running&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
   }
-  root.querySelector('.align-now').onclick=()=>{elapsed=5200;running=false;sync()}
+  root.querySelector('.align-now').onclick=()=>{elapsed=4500;running=false;sync()}
   toggle.onclick=()=>{running=!running;sync()}
   replay.onclick=()=>{elapsed=0;running=true;sync()}
   slider.oninput=()=>{running=false;elapsed=Number(slider.value)*9;sync()}
