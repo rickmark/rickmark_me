@@ -348,6 +348,18 @@ for (const [from,to] of Object.entries(redirects)) {
 // standalone pages with a bar linking back to the site (see _data/interactives.yml).
 for (const item of site.data.interactives.items) {
   const url = `/research/interactives/${item.slug}/`;
+  if (item.local_include) {
+    const figure = (await readFile(`_includes/${item.local_include}`, 'utf8'))
+      .replaceAll('href="#r2-evidence"', 'href="/research/interactives/curve-evidence/"');
+    await emit(url, `<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escape(item.title)} · Rick Mark</title><meta name="description" content="${escape(item.summary)}">
+<link rel="canonical" href="${escape(absolute(url))}"><link rel="stylesheet" href="/assets/style.css">
+<style>main.figure-page{max-width:880px;margin:auto;padding:clamp(8px,3vw,30px)}.figure-page nav{display:flex;gap:6px 20px;flex-wrap:wrap;font:500 14px/1.6 system-ui}.figure-page h1{font-size:clamp(26px,5vw,42px);line-height:1.15;margin:24px 0 12px}.figure-page a{color:var(--accent)}</style>
+</head><body><main class="figure-page"><nav><a href="/research/#interactives">← All interactives</a><a href="/blog/wip-p256-half-point-polynomial/">k1 findings</a><a href="/blog/contrived-r2/">r2 experiment</a></nav>
+<h1>${escape(item.title)}</h1><p>${escape(item.summary)}</p>${figure}</main></body></html>`);
+    continue;
+  }
   const bar = `<nav style="position:sticky;top:0;z-index:1000;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:8px 16px;background:#1b1c1e;color:#ecebe6;font:500 14px/20px 'IBM Plex Sans',system-ui,sans-serif;border-bottom:2px solid #f0a53a"><a href="/research/#interactives" style="color:#f0a53a;text-decoration:none">← rickmark.me research</a><a href="/research/ecc-curve-research/" style="color:#ecebe6;text-decoration:none">ECC reading guide</a><a href="${escape(`${site.data.interactives.source}/${encodeURIComponent(item.source_file)}`.replace('/tree/', '/blob/'))}" rel="noopener" style="color:#9b9ea4;text-decoration:none">Source on GitHub ↗</a></nav>`;
   let html = await readFile(`research/interactives/${item.slug}.html`, 'utf8');
   if (!html.includes('<body>')) throw new Error(`Interactive without <body>: ${item.slug}`);

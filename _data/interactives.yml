@@ -5,6 +5,23 @@
 # `posts` lists the article URLs that show this figure in their "Interactive figures" strip.
 source: https://github.com/rickmark/ecc-curve-research/tree/main/artifacts
 items:
+  # Local figures share the exact same HTML as their article embeds.
+  - slug: curve-evidence
+    title: Follow the 19 bytes
+    kicker: Point comparison
+    summary: "Track the shared k1 block through five experimental curves. Apply and undo the multipliers, then examine the open r1 question."
+    local_include: curve-evidence.html
+    posts:
+      - /blog/wip-p256-half-point-polynomial/
+      - /blog/contrived-r2/
+  - slug: k1-projections
+    title: One integer, four half-points
+    kicker: CRT projections
+    summary: "Reduce a fitted 999-bit integer into four k1 fields. Follow the winding counters from H to G on the nested tori."
+    local_include: k1-projections.html
+    posts:
+      - /blog/wip-p256-half-point-polynomial/
+      - /blog/contrived-r2/
   - slug: shapes-of-secp256k1
     title: "Shapes of y² = x³ + 7"
     kicker: Curve shape

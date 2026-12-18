@@ -1,45 +1,34 @@
 ---
-title: "WIP: P-256, the missing nibble, and the polynomial for G/2"
+title: "The 19 bytes shared by four k1 half-points"
 date: "2026-12-17 12:00:00 -0700"
 last_modified_at: 2026-12-18
-description: "Did the k1 and r1 designers use the same polynomial to choose H before doubling it? The four k1 half-points share 19 bytes. Different inputs could leave no such match on r1."
+description: "Four k1 half-points share 19 bytes. A 999-bit integer reproduces their x-coordinates, but fitting it cannot establish the original design process."
 tags:
-  - working draft
   - cryptography
 ---
-*Working draft.* See [About 'WIP'](/blog/about-wip/).
+For each of the four SEC 2 k1 curves, I took the published generator G and found the point H that doubles to it. The same **19 bytes** appear in all four x(H) values, starting four bits from the right. On secp224k1 and secp256k1, the entire x-coordinate agrees.
 
-I wrote down `x(G/2) = A·2¹⁵² + B·2⁴ + C` for P-256. Then I went back to the [December comparison](/blog/concealment-not-security-free-generator/). I’d put one hexadecimal digit on the wrong side of the divider.
-
-The [November paper](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/) describes a run of bits shared by four SEC 2 Koblitz half-points. December gives that run a precise address. It starts four bits from the right and occupies **152 bits**. In the expression I wrote down, 152 is the position where A starts. That leaves just 148 bits for B.
+I can reproduce all four values by reducing [one 999-bit integer](#k1-projections) modulo four different primes. I fitted that integer to the points. The arithmetic leaves open how the designers chose G.
 
 ## Three parts of the theory
 
-**1. The k1 reconstruction.** Starting from the four public generators, I recovered H on each curve and fitted one 999-bit integer to their x-coordinates. That verifies a common representation. It leaves the designers’ starting point unknown.
+Follow B, the 19-byte block, from the k1 observation into [five curves I constructed](/blog/contrived-r2/). The last step asks whether a similar process could explain r1.
 
-**2. The contrived r2 experiment.** I ran the process forward on five curves of my own. I copied the k1 inputs and applied known multipliers. The shared 19 bytes were present in every input and the five outputs differed in that window.
+{% include curve-evidence.html %}
 
-**3. The r1 conjecture.** Could a related procedure explain the published r1 generators? The experiment shows how a byte comparison can miss a deliberately copied input. It gives me no evidence that the r1 designers used that procedure or that these relationships weaken a key.
+[Open the comparison full screen](/research/interactives/curve-evidence/) · [Explore the four projections](/research/interactives/k1-projections/)
 
-[Compare all three in the family diagram](#r2-evidence).
+<span id="where-the-f-goes"></span>
 
-## Where the f goes
+## Where the shared block starts
 
-Here’s the same [P-256](https://doi.org/10.6028/NIST.SP.800-186) half-point both ways. Read each row straight across in hex. Only the first divider moves.
-
-```text
-       A                          B                                        C
-2¹⁵²   2afa386b3f2bdcdb83f4d83f8f | a3874d7b74dcb454bd644fdd6bf3d1f2da8db | 6
-2¹⁵⁶   2afa386b3f2bdcdb83f4d83f8 | fa3874d7b74dcb454bd644fdd6bf3d1f2da8db | 6
-```
-
-With the December boundaries, the first byte of B on P-256 is `fa`. The shared Koblitz value begins with `8c`.
+In the [original comparison](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/), B occupies bits 155 through 4. Its width is 152 bits. The next block therefore starts at bit 156. Starting it at 152 would drop the first hexadecimal digit of B. On [P-256](https://doi.org/10.6028/NIST.SP.800-186), that digit is `f`. The first byte is `fa`, compared with `8c` on k1.
 
 <span id="shared-digits"></span>
 
 ## Which digits agree?
 
-In the [interactive comparison of H and G](/blog/contrived-r2/#r2-filters), I split the old A into D and three hex digits called A. That makes **x = D·2¹⁶⁸ + A·2¹⁵⁶ + B·2⁴ + C**. B stays at exactly the same offset.
+In the [interactive comparison of H and G](/blog/contrived-r2/#r2-filters), A takes the three hex digits immediately above B. D holds any higher digits. That makes **x = D·2¹⁶⁸ + A·2¹⁵⁶ + B·2⁴ + C**. B stays at exactly the same offset.
 
 | k1 half-point | D (hex) | A (hex) | B (hex) | C (decimal) |
 | --- | --- | --- | --- | ---: |
@@ -48,27 +37,11 @@ In the [interactive comparison of H and G](/blog/contrived-r2/#r2-filters), I sp
 | 224 | 0 | **3b7** | **8ce563f89a0ed9414f5aa28ad0d96d6795f9c6** | 3 |
 | 256 | 0 | **3b7** | **8ce563f89a0ed9414f5aa28ad0d96d6795f9c6** | 3 |
 
-The 192-bit prefix `554123b7` ends with the same three digits as the 224- and 256-bit prefixes. Could a different D bring 160 into the match? The old prefix equals 4096D + A. Taking its remainder modulo 4096 fixes A at `004` for 160, whatever integer D we choose. All four agree on B alone.
+The 192-bit prefix `554123b7` ends with the same three digits as the 224- and 256-bit prefixes. Could a different D bring 160 into the match? The prefix above B equals 4096D + A. Taking its remainder modulo 4096 fixes A at `004` for 160, whatever integer D we choose. All four agree on B. The fitted source A is `3b7` before reduction in every case.
 
 ## One polynomial, different inputs?
 
-[Watch the 999-bit S project to all four k1 coordinates](#k1-projections).
-
-All **19 bytes** of B agree across secp160k1, secp192k1, secp224k1 and secp256k1. I can see that agreement by halving the published generators. What I’d like to know is whether I’m retracing a step their designers took.
-
-**My hypothesis is that the designers deliberately constructed H first and published G = 2H.** Suppose they used one polynomial to choose B, adapted one shared input to the four k1 fields, and gave each r1 curve a different input. In that account, halving G exposes the repeated value on k1. On r1 it would still recover H, but if the outputs differed, comparing B for equality would give us no way to link the curves.
-
-That changes how I read the P-256 comparison. The first byte alone rules out reuse of the entire k1 block at this offset. It leaves open whether the same rule produced both values.
-
-The 19-byte match is evidence of a connection among the k1 choices. Copying a constant would explain it too. I don’t yet have evidence identifying a particular polynomial, tying the r1 choices to it, or showing that anyone chose inputs to hide a connection.
-
-### Deliberate structural concealment in r2
-
-In [five contrived r2 examples](/blog/contrived-r2/#r2-evidence) I chose the entire x-coordinate of H first, copying D, A, B and C from the k1 half-points. I selected a compatible curve coefficient b for each field and computed G = [t]H with t from 3 through 7. I could influence the output by choosing those inputs. Once I fixed the curve, H and t, the arithmetic determined G.
-
-Here **concealment** has a specific test. Compare the same 19 bytes in all five x(H) values and they agree. Compare those bytes in the five x(G) values and every block differs. Someone checking only G for identical blocks would miss a relationship I deliberately put there. I fitted the row polynomials afterwards.
-
-That result leaves [the r1 branch](#r2-evidence) conjectural. The demonstration establishes what this comparison can miss. It gives no measure of how difficult the relationship would be to discover by other means.
+The shared bytes could reflect a copied constant or a common selection rule. The [r2 experiment](/blog/contrived-r2/#r2-tweaks) shows that different output bytes can hide identical starting values. I have no independent evidence for that explanation on r1.
 
 ### Which polynomial defines a binary field?
 
@@ -78,11 +51,7 @@ I checked that **f(u) = u⁶ + u³ + 1** divides X(u) exactly. I also checked ev
 
 That gives a concrete binary field, **GF(2)[u] / (f) ≅ GF(64)**. Its elements are the 64 possible remainders of degree below six, including zero. The full X has f as a proper factor, so using X itself as the modulus would give a ring with zero divisors. The distinction matters when I ask what structure survives in [the r2 example](/blog/contrived-r2/#what-else-did-i-copy).
 
-### When does the choice of field affect security?
-
-For some elliptic curves defined over binary fields GF(2ᵐ) with composite extension degree m, [research on Weil descent](https://www.math.uwaterloo.ca/~ajmeneze/publications/publickey.pdf#page=23) describes a lower cost for the discrete logarithm problem than generic methods would suggest. [NIST SP 800-186](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf#page=12) also deprecates the binary curves it lists and recommends prime curves. That guidance alone does not establish a break of those curves.
-
-The k1, r1 and contrived r2 examples here all use prime fields. Reading the bits of one coordinate as polynomial coefficients leaves the curve’s arithmetic unchanged. The factor tells me something about the chosen integer. It supplies no evidence that a binary-field weakness carries over to these curves.
+Reading bits as a polynomial leaves the original curves over prime fields. The remainder describes a coordinate encoding and gives no reduction in key security.
 
 ## Which way does the equation run?
 
@@ -101,8 +70,6 @@ h⁴ − 4gh³ − 2ah² − (4ag + 8b)h + a² − 4bg ≡ 0  (mod p).
 Look at the coefficient of h³. It’s −4g. We’ve already supplied the x-coordinate of the generator whose origin we’re trying to explain.
 
 Imagine two sets of design notes. In one, the author picks G and computes H afterwards. In the other, the author picks H and doubles it to get G. Erase the dates and keep just the coordinates. The quartic checks out on both pages.
-
-There’s a third use of “polynomial” in the [factorization figure](/research/interactives/polynomial-collapse/). That figure starts with the factors of a known integer and builds a polynomial whose value at one is the integer. The question here runs in the opposite direction. What information did the designer have *before* there was a generator?
 
 ## One integer for the four k1 half-points
 
@@ -162,6 +129,8 @@ T = 0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63
 
 T also fits below the 192-bit prime, but the upper term contributes a nonzero remainder there. That’s why size alone cannot explain the match. The arithmetic follows from how I fitted S. The direction of construction remains conjectural.
 
+The two reductions answer different questions. Reading the 999-bit S as a binary polynomial gives **S(u) mod Φ₉(u) = u⁴ + u² = 20**. B alone gives 41. The four full x(H) values give 33, 27, 0 and 0 in increasing field width. Changing S while preserving those coordinates leaves their remainders unchanged. Even a zero remainder for S would describe its bit pattern and would give no evidence of reduced key security.
+
 {% include k1-projections.html %}
 
 ### Verified CRT points on the purple torus
@@ -199,13 +168,11 @@ For P-256, I’d like to find a dated description of how the base point was sele
 
 <div id="a-final-conjecture-about-s-s-and-bitcoins-signature-corpus"></div>
 
-## A final conjecture about S, S′, S″ and Bitcoin’s signature corpus
+## The proposed r1 connection
 
-I use **S′ (H)** to label the half-point H on each k1 curve in this conjecture. The [four half-point coordinates](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-shared-generator-seed) all have the same 19-byte B in the same position. For secp224k1 and secp256k1, even the entire 166-bit x(H) agrees across two different fields.
+The optional diagram sketches a possible design process. The solid doubling step is verifiable. The dashed branches, the proposed private input and any connection to signatures are conjectural. I have no evidence for a key recovery method.
 
-**My conjecture is that the designers used the same tweak, 2, on S for all four k1 curves.** In this model S′ labels the resulting half-point H on each curve. I’m asking whether that shared choice could leave a recognizable pattern in a collection of signatures. The repeated bytes in x(H) are observable. I have no evidence that such a pattern carries over into signatures or that the designers used this procedure.
-
-I’m proposing two branches from **S**. In this conjecture D is the private input inside S. I have no evidence that a government chose or held such an input. The k1 branch uses the proposed shared value 2. The r1 branch runs **S → unknown tweak → S″**. It starts directly at S. The tweak and any per-curve adjustments remain unknown.
+<details id="family-notes"><summary>Explore the earlier family model and signature comparison</summary>
 
 <style>
 #family-map{margin:2rem 0;padding:clamp(10px,3vw,24px);background:var(--surface-raised);border:1px solid var(--hairline);border-radius:12px;font:15px/1.45 var(--font-sans);color:var(--ink)}
@@ -370,19 +337,6 @@ I’m proposing two branches from **S**. In this conjecture D is the private inp
 #family-map .questions{margin-top:0;padding-top:0}
 #family-map .sum{margin-top:0}
 #family-map .corpus{margin-bottom:38px}
-#r2-evidence{scroll-margin-top:5rem;text-align:center;padding:16px 6px;margin:22px 0;border:1px solid var(--hairline);border-radius:12px;font:15px/1.5 system-ui}
-#r2-evidence .comparison-line{display:grid;grid-template-columns:15% 33% 19% 33%;align-items:center;margin:6px auto;max-width:560px;font:600 clamp(11px,2.4vw,15px)/1.6 monospace}
-#r2-evidence .comparison-line span{padding:4px 0}
-#r2-evidence .copied{color:white;background:#563884;border-radius:5px}
-#r2-evidence .result{color:white;background:#164958;border-radius:5px}
-#r2-evidence .experiment,#r2-evidence .guess{margin-top:16px;padding-top:16px;border-top:1px solid var(--hairline)}
-#r2-evidence .guess{border-top:2px dashed var(--ink-muted)}
-#r2-evidence .unknown{border:2px dashed currentColor;border-radius:5px}
-#r2-evidence .factor{display:flex;align-items:center;justify-content:center}
-#r2-evidence .factor:before,#r2-evidence .factor:after{content:"";border-top:2px solid;flex:1;margin:0 3px}
-#r2-evidence .guess .factor:before,#r2-evidence .guess .factor:after{border-top-style:dashed}
-#r2-evidence small{display:block;margin:8px auto;max-width:48ch;font:14px/1.5 system-ui}
-#family-layer:not(:checked)~#r2-evidence .guess{display:none}
 #signing-comparison{margin:24px 0 18px;border-top:1px solid var(--hairline);padding:18px 0 0;text-align:center;scroll-margin-top:5rem}
 #signing-comparison table{display:table;width:100%;table-layout:fixed;border-collapse:collapse;font:14px/1.4 var(--font-sans, sans-serif);margin:14px 0}
 #signing-comparison :is(th,td){padding:9px 4px;text-align:center;vertical-align:middle;white-space:normal;border:1px solid var(--hairline)}
@@ -396,7 +350,7 @@ I’m proposing two branches from **S**. In this conjecture D is the private inp
 
 <figure id="family-map">
 <figcaption>Where does Bitcoin fit in the two-family conjecture?</figcaption>
-<input id="family-layer" type="checkbox" checked aria-controls="family-model family-roots corpus-questions r2-guess"> <label for="family-layer">Show conjecture</label>
+<input id="family-layer" type="checkbox" checked aria-controls="family-model family-roots corpus-questions"> <label for="family-layer">Show conjecture</label>
 <div id="family-model" class="proposal">
 <div class="note" id="route-summary">Both points start on S. Dashed paths show the two conjectured branches.</div>
 <div class="playback">
@@ -457,7 +411,6 @@ I’m proposing two branches from **S**. In this conjecture D is the private inp
 <div class="arrow" aria-hidden="true"></div>
 <div class="claim"><small>CONJECTURE GIVEN ALL THREE INPUTS</small><strong>Private-key recovery on the NIST P-curves</strong>P-192 · P-224 · P-256 · P-384 · P-521</div>
 </div>
-{% include curve-evidence.html %}
 <section id="signing-comparison" aria-label="Comparing public points, signing nonces and ECDHE">
 <strong>Which value repeats?</strong>
 <small>Read each row from left to right. G denotes each curve’s public generator. The signing rows call it P.</small>
@@ -634,99 +587,21 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
 </script>
 </figure>
 
-### How H relates to G
+</details>
 
-**S′ (H) → G = H × 2** is one step. On each k1 curve, S′ labels that curve’s H. Adding H to itself gives the published generator G. Read the same arrow backwards and the published G determines a unique H because the group has odd order. The 19 shared bytes occur in the [x-coordinates of those four half-points](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-shared-generator-seed).
+Using the same public generator in many signatures is different from reusing a secret signing nonce. Neither the half-point identity nor the r2 experiment demonstrates nonce reuse.
 
-Whether the designers started with H and doubled it to obtain G remains an open historical question. The 2 on the solid arrow denotes ordinary point doubling. The dashed 2 between S and S′ is the proposed shared tweak. That identity holds regardless of how H was chosen.
-
-### What does reversing the tweak mean?
-
-The upper branch reads **S + tweak → S″**. Read the lower arrow from right to left, **S″ − tweak → S**. In this conjecture, undoing the same change would return the original value. The plus and minus signs stand for applying and undoing a proposed operation. They do not specify arithmetic on the published curve parameters.
-
-The operation is unknown. Returning to S is an assumption of the model. The diagram does not demonstrate that the public r1 parameters reveal S or that a private key can be recovered.
-
-Compare the dashed **S → unknown r1 tweak → S″** sequence above with the [three tori in the isogeny chain](/research/interactives/shapes-of-secp256k1/#chain). Each torus represents a curve. Each arrow represents a map between curves. An [isogeny](https://math.mit.edu/classes/18.783/2021/LectureNotes5.pdf) is a nonconstant algebraic map that preserves the group law.
-
-The upper-left torus represents S, the hypothetical source. Both points start together on S. The teal point passes through 2 on its way to S′ (H). The purple point crosses to the unknown tweak at upper right and then descends to S″. The lower panel shows the proposed return to S in the same animation. The four shapes are a visual analogy. The diagram identifies neither a specific intermediate curve nor an isogeny connecting the two families.
-
-### What disappears in the scatter?
-
-Follow the line across a torus, then look at the dots below it. The line makes it easy to see which position comes next. The scatter plot shows coordinates and leaves out the connecting path. **The picture loses the visible sequence. The curve keeps its group law.**
-
-The [isogeny chain](/research/interactives/shapes-of-secp256k1/#chain) supplies the three samples. Each example has 2,004 points over the field of 2,003 elements, including the point at infinity. Each panel plots 334 sampled coordinates. The moving highlights follow the sample lists. Their timing alone tells us nothing about which points correspond across curves.
-
-A short orbit can also understate the size of a group. The **order of a point** counts the steps in its own cycle. The **order of the curve** counts all the points over the chosen field. A cycle can cover only part of that group. Neither the number of dots drawn nor the winding frequency measures the full order.
-
-### Four factors of one group
-
-<figure id="four-rings" style="margin:1.5rem 0">
-<a href="/research/interactives/three-ways-a-key-falls/#smooth-order" style="display:block;color:var(--ink)" aria-label="Open the smooth-order panel of Three Ways a Key Falls">
-<svg viewBox="0 0 440 240" style="display:block;width:100%;max-width:560px;margin:auto" role="img" aria-labelledby="rings-title rings-desc">
-<title id="rings-title">Four rings for one group</title>
-<desc id="rings-desc">The outer ring represents 4, followed by 3, 7 and 11,881. Their product is 998,004.</desc>
-<g fill="none" stroke-width="3">
-<g stroke="light-dark(#c43c5a,#ff7593)"><circle cx="120" cy="120" r="104"/><path d="M194 47H278" stroke-width="1.5"/></g>
-<g stroke="light-dark(#a25d0c,#f0a657)"><circle cx="120" cy="120" r="84"/><path d="M199 92H278" stroke-width="1.5"/></g>
-<g stroke="light-dark(#3538b8,#8f92ff)"><circle cx="120" cy="120" r="64"/><path d="M181 139H278" stroke-width="1.5"/></g>
-<g stroke="light-dark(#1f7a4d,#4fd08a)"><circle cx="120" cy="120" r="44"/><path d="M151 151L188 188H278" stroke-width="1.5"/></g>
-</g>
-<g fill="currentColor" font-size="21" font-family="var(--font-mono)">
-<text x="292" y="54">4 = 2²</text><text x="292" y="99">3</text><text x="292" y="146">7</text><text x="292" y="195">11,881</text>
-</g>
-</svg>
-</a>
-<figcaption>One group of order 998,004. The four rings reproduce the middle panel of <a href="/research/interactives/three-ways-a-key-falls/#smooth-order">Three Ways a Key Falls</a>.</figcaption>
-</figure>
-
-Here 2 is a prime factor. It divides the group order, so the outer ring represents 2². The other rings represent 3, 7 and 109². Their product gives the full count. By contrast, the four SEC 2 prime-field Koblitz groups have odd order. Each point has exactly one half, and there is no ring for a factor of 2. The four rings and four tori therefore have no one-to-one correspondence.
-
-### Where the Sony analogy breaks down
-
-The [PlayStation 3 signing failure](https://www.schneier.com/blog/archives/2011/01/sony_ps3_securi.html/) raises a question about the [paths in the table](#signing-comparison). Which value did the signer repeat?
-
-I call **H → × 2 → G** the shared intermediate construction. On a given k1 curve, everyone starts with the same published point G. Since the group has odd order, I can work backwards to its unique half H. That gives me a way to describe G. It leaves open whether the designers actually started with H. A signer can use G without ever computing H.
-
-For each signature, [ECDSA](https://www.rfc-editor.org/rfc/rfc6979.html#section-2.4) uses a secret scalar k to form the ephemeral point **R = kG**. In the table, **P = G** is the public base point. The signer’s public key is **Q = dP**. The x-coordinate of R determines r. The signer combines the message hash, the private key, r and the nonce to compute s. The signature **(r, s)** is a pair of integers. Consider two different messages signed with one private key. Both signatures use G. Sony’s implementation also repeated k, so the same R appeared in both signing operations. That reuse exposed the signing key.
-
-The distinction is easiest to see by substituting **G = 2H**. Writing **R = kG = (2k)H** describes a single signing operation in two ways. It gives no second signature and no evidence that another message used either k or 2k as its nonce. The 19 shared bytes in x(H) tell us about public parameters. A claim about nonce reuse needs evidence from the signing operations themselves.
-
-### One multiplication further with ECDHE
-
-My question is whether a designer could deliberately choose related points that weaken security. To assess that idea, I first need to separate relationships that follow from the group arithmetic from evidence of a design choice. For every generator G in an odd prime-order group, there is a unique H with **2H = G**. Publishing **Q = dG** also gives us the description **Q = (2d)H**. Both expressions identify the same public point. The private scalar d remains unknown.
-
-Follow [Alice’s row](#ecdhe-path) one step further. Alice chooses a fresh secret a and sends **A = aG**. Bob chooses an independent fresh secret b and sends **B = bG**. Bob computes **bA** and Alice computes **aB**. Both arrive at **Z = (ab)G** without sending Z. In [TLS 1.3 with P-256](https://www.rfc-editor.org/rfc/rfc8446.html#section-7.4.2), the x-coordinate of that point supplies the shared secret for key derivation.
-
-The equality here holds between two participants in one exchange. Sony repeated a secret across different messages. Neither the public half-point nor agreement on Z establishes a comparable loss of security.
-
-### What would carry over from H to a signature?
-
-Suppose two people sign different messages on the same curve, each with their own key and a fresh nonce. They still use the same G. That’s the reuse I’m interested in. It happens even if the signers never see H or know how the designers chose G.
-
-**My conjecture is that the designers chose H for a mathematical property that survives doubling and leaves a recognizable relationship across signatures made with G.** By “translate,” I mean that the same relationship would still be visible when the signer, message and nonce all change.
-
-By “projectable,” I mean the possibility of recognizing the same underlying relationship in signatures made with different nonces. Sony’s case involved a repeated nonce. My conjecture asks whether a pattern could persist even when the nonces differ.
-
-There’s a gap between sharing a generator and sharing a recognizable pattern. Every G in an odd-order subgroup has a unique H in that subgroup with 2H = G. And the 19 bytes I can read from x(H) don’t have to appear in the [signature components](https://www.rfc-editor.org/rfc/rfc6979.html#section-2.4). I haven’t identified a property that makes that transition.
-
-**Would a pattern on secp256k1 carry over to secp160k1, secp192k1 and secp224k1?** That’s what I mean by translation across the k1 fields. My conjecture is that the adjustment for each field would preserve the proposed relationship. The shared bytes in the half-points alone don’t show that any such relationship holds across signatures.
-
-A shared source would not by itself establish a shared signature pattern across the two branches.
-
-### Bitcoin’s signature corpus
-
-Where does Bitcoin enter the conjecture? Consider what a transaction leaves behind. In a [pay-to-public-key-hash spend](https://developer.bitcoin.org/devguide/transactions.html#p2pkh-script-validation), the spender publishes a signature and a public key. The collection I have in mind is the **public record of signatures and exposed public keys on secp256k1**. Mining hashes play no part in this question.
-
-Even if the same pattern appeared across all four k1 fields, that would leave open whether the public signature record could serve as a lookup table. I haven’t demonstrated that it can.
-
-**Could someone who knew both S and the S → S″ tweak use the Bitcoin signature corpus to recover private keys from public keys on each NIST P-curve?** Even a pattern visible on both families would leave one more question. Does it reveal anything about a signer’s private key?
-
-I have no evidence that the corpus provides such an advantage. Even a design record confirming that both families used the same polynomial would leave the key-recovery conjecture unproven.
-
-## Why I keep publishing
-
-I love this country. If the NIST curves were deliberately designed to give the United States the capability I’ve described, its lawful use to protect our national security wouldn’t trouble me. What would trouble me deeply is anyone turning that power against a person to harass them.
-
-I keep publishing because of what I’ve experienced as harassment and the questions that keep coming up as I document it. I haven’t established that this capability exists or that it played a role in those experiences. I want people to be able to examine the record, challenge my conclusions, and point out what I’ve missed.
-
-For me, asking how my government uses its power is part of being an American. The people who defend this country deserve our respect, and the people they serve deserve answers.
+<script>
+(() => {
+  const notes=document.getElementById('family-notes')
+  function reveal(){
+    const target=document.getElementById(location.hash.slice(1))
+    if(target && notes.contains(target)){
+      notes.open=true
+      requestAnimationFrame(()=>target.scrollIntoView())
+    }
+  }
+  addEventListener('hashchange',reveal)
+  reveal()
+})()
+</script>

@@ -5,55 +5,30 @@ description: "Five experimental curves at 192, 224, 256, 384 and 521 bits. I cop
 tags:
   - cryptography
 ---
-I made five “random” curves and kept the design notes. That lets me answer a question I couldn’t settle in [the k1 comparison](/blog/wip-p256-half-point-polynomial/#one-polynomial-different-inputs). If a polynomial reproduces every published point, how much does that tell us about which point came first?
-
-I call this experiment **contrived r2**. The five field widths match the P-curves in [my family diagram](/blog/wip-p256-half-point-polynomial/#family-map). I chose the field moduli by a uniform rule. The 521-bit modulus coincides with P-521’s. The curve coefficients are my own. Everything here is deterministic.
-
-**For illustration only.** I checked curve membership and the point multiplications. Group orders, subgroup orders and security are unverified. For r2, G labels the output [t]H. I have not established that it generates the group. Do not use these examples for keys.
-
-[Watch the four k1 projections](#k1-projections), [explore the r2 residues](#r2-crt), [count the steps in both directions](#r2-walk) or [try the five known tweaks](#r2-tweaks) to watch a shared block disappear and return.
+I copied the k1 half-point x-coordinates into five experimental curves. All five inputs contain **the same 19 bytes**. After multiplying the points by 3 through 7, all five outputs differ in that window. I can restore the match because I saved the offsets.
 
 ## Three parts of the theory
 
-**1. Reconstruct k1.** I worked backward from four published generators. A single 999-bit integer recovers the four x(H) values by reduction. I fitted it after observing the points, so it cannot tell me what the designers chose first.
+The k1 match is observable. The r2 example is deliberate. The dashed r1 path asks a question about the designers’ choices that these examples cannot settle.
 
-**2. Construct r2.** Here I know what came first. I copied the k1 x(H) values, built five experimental curves and applied multipliers from 3 through 7. The common 19-byte block is visible at H. At G the same window has five distinct values.
+{% include curve-evidence.html %}
 
-**3. Test the r1 conjecture.** Did the r1 designers use a similar rule? My experiment shows why comparing output bytes alone cannot answer that question. A rule that predicts an independently withheld parameter would be stronger evidence than a fit to published values.
-
-[Compare the reconstruction, experiment and conjecture](#r2-evidence).
+[Open the comparison full screen](/research/interactives/curve-evidence/) · [Filter all 30 coordinates](#r2-filters) · [Inspect the five tweaks](#r2-tweaks)
 
 ## Deliberate structural concealment in r2
 
-I deliberately built the same 19-byte block into five starting points. If I showed you only the five output points and you looked for an exact match in that window, you would find none. That is the sense in which this experiment demonstrates **structural concealment**.
+I used the same field widths as the NIST P-curves and chose my own coefficients. The 521-bit field modulus coincides with P-521’s. Each curve has the form **y² = x³ − 3x + b** over a field with **p = 2ʷ − δ**.
 
-I could choose B and shape the output by selecting the curve parameters and multiplier. I could also require a small final digit in x(G) by rejecting candidates. Once the curve, H and multiplier were fixed, G was determined. I never chose an arbitrary G independently of H.
-
-The [r1 connection in the family diagram](/blog/wip-p256-half-point-polynomial/#r2-evidence) remains a conjecture. This comparison tests visible byte equality. It does not establish cryptographic indistinguishability or a security weakness.
+**For illustration only.** I verified membership and multiplication. I have not verified group orders, subgroup orders or security. G denotes the output [t]H in this experiment. Do not use these examples for keys.
 
 ## From H to G
 
-Each row is a different curve **y² = x³ − 3x + b** over a field with **p = 2ʷ − δ**. Read across to see how the same 152-bit window changes when I multiply H by t. The table shows the first eight hex digits of that window. The full values appear below.
-
-| Width w | δ | t | B of H | B of G |
-| ---: | ---: | ---: | --- | --- |
-| 192 | 237 | 3 | `8ce563f8` | `45b650cc` |
-| 224 | 63 | 4 | `8ce563f8` | `fbd039ff` |
-| 256 | 189 | 5 | `8ce563f8` | `52e7fabf` |
-| 384 | 317 | 6 | `8ce563f8` | `adb04f7f` |
-| 521 | 1 | 7 | `8ce563f8` | `7c088c44` |
-
 **I copied the entire x-coordinate of H.** For 192, 224 and 256 bits I used the k1 half-point of the same width. For 384 and 521 bits I reused secp256k1’s value. The 224- and 256-bit k1 values already coincide, so these five rows use just two distinct inputs.
-
-| r2 field width | D (hex) | A (hex) | B (hex) | C (decimal) |
-| --- | --- | --- | --- | ---: |
-| 192 | `55412` | `3b7` | `8ce563f89a0ed9414f5aa28ad0d96d6795f9c6` | 6 |
-| 224, 256, 384, 521 | `0` | `3b7` | `8ce563f89a0ed9414f5aa28ad0d96d6795f9c6` | 3 |
 
 **H has different roles here.** On the standard curves it means G/2. For r2 it is the starting point I chose, with **G = [t]H** for t from 3 through 7. The table and both animations use these same five pairs.
 
 <details><summary>How I rebuilt the experimental curves</summary>
-<p>I retained each field modulus p and the coefficient −3. For width w and trial j starting at zero, I read 80 bytes of SHAKE256 on the ASCII string <code>r2/w/abc/j</code> as an unsigned big-endian integer, replacing w and j with decimal digits. Reducing that integer modulo p gave y(H). With x(H) fixed, I set b = (y² − x³ + 3x) mod p and checked that the curve was nonsingular.</p>
+<p>For widths 192, 224, 256, 384 and 521, I used δ = 237, 63, 189, 317 and 1 respectively. I retained the coefficient −3. For width w and trial j starting at zero, I read 80 bytes of SHAKE256 on the ASCII string <code>r2/w/abc/j</code> as an unsigned big-endian integer, replacing w and j with decimal digits. Reducing that integer modulo p gave y(H). With x(H) fixed, I set b = (y² − x³ + 3x) mod p and checked that the curve was nonsingular.</p>
 <p>I kept the earlier small-C constraint by taking the first trial with C(G) below 8. The accepted trials were 1, 0, 1, 1 and 5 in increasing width. The small C values are deliberate.</p>
 </details>
 
@@ -66,6 +41,8 @@ F(z) = D z⁴² + A z³⁹ + B z + C
 F(16) = D·2¹⁶⁸ + A·2¹⁵⁶ + B·2⁴ + C
 ```
 
+<details><summary>How I fitted the two row polynomials</summary>
+
 For a single rule spanning all five rows, number them i = 1 through 5 in increasing width. Let Lᵢ be the Lagrange basis polynomial that equals one on row i and zero on the other four. For X equal to H or G, take the four blocks from each corresponding row below.
 
 ```text
@@ -76,6 +53,8 @@ Y_X(s)   = Σ Lᵢ(s) yᵢ
 
 The sums run over the five rows using exact rational arithmetic. **F_G(i,16)** gives the x-coordinate of the output point on row i. **Y_G(i)** supplies its y-coordinate, which distinguishes G from its negative. Using the H lines instead gives the original points in the same form.
 
+</details>
+
 <span id="the-five-sets-of-coefficients"></span>
 
 ## Compare k1, r1 and contrived r2
@@ -84,9 +63,7 @@ I grouped the curves by family, then by field width within each family. **k1-256
 
 For the [SEC 2 curves](https://www.secg.org/sec2-v2.pdf), I started with the public generator G and computed H = [(n + 1)/2]G using the generator order n. I checked that H + H = G in every case. For r2 I went in the opposite direction. Only the five r2 pairs enter the interpolation above.
 
-**Teal marks A = `3b7`. Purple marks the shared 19 bytes of B.** Select H alone to see where the matches overlap. Three k1 rows share A and all four share B. All five r2 rows share both because I copied their inputs. Select G to see which matches survive multiplication.
-
-**Could D make every A agree?** Changing D adds a multiple of 4,096 to the prefix. The remainder for k1-160 is `004`, so no integer D can turn it into `3b7`. Only four bits of A fit inside a 160-bit coordinate. The count under D shows bits used versus bits available above bit 167. Zero available bits means there is no D block.
+**Teal marks the source value of A. Purple marks the shared B.** In the k1 H rows the top line of A shows the fitted source `3b7`. The line below shows the actual coordinate digit block. Only 160 changes to `004`. The other rows show the observed values alone.
 
 <style>
 #r2-filters{border:1px solid var(--hairline);border-radius:12px;padding:12px;margin:16px 0;scroll-margin-top:5rem;font:15px/1.5 system-ui}
@@ -108,7 +85,9 @@ For the [SEC 2 curves](https://www.secg.org/sec2-v2.pdf), I started with the pub
 #r2-terms td.residue.zero{background:#ffcf65;color:#251a00;font-weight:800;box-shadow:inset 0 0 0 1px #aa7100}
 #r2-terms tr:not(.family)>:last-child{text-align:center;font-weight:600}
 #r2-terms thead th:nth-child(3){width:11%}
-#r2-terms td.shared-a{background:#066561;color:white;font-weight:700}
+#r2-terms td.source-a{padding-top:0}
+#r2-terms td.source-a:before{content:attr(data-source);display:block;background:#066561;color:white;font-weight:700;margin-bottom:4px;text-align:center}
+#r2-terms td.shared-a:not(.source-a){background:#066561;color:white;font-weight:700}
 #r2-terms thead th:nth-child(4){width:30%}
 #r2-terms td:nth-child(4){background:rgba(145,112,210,.09)}
 #r2-terms td.shared:nth-child(4){background:#563884;color:white}
@@ -133,16 +112,16 @@ For the [SEC 2 curves](https://www.secg.org/sec2-v2.pdf), I started with the pub
 </form>
 <table aria-describedby="phi-key" id="r2-terms" aria-label="k1, r1 and contrived r2 coordinate coefficients">
 <caption>x = D·z⁴² + A·z³⁹ + B·z + C at z = 16 · D, A and B in hex · C and remainder in decimal</caption>
-<thead><tr><th>Curve</th><th>D (hex)</th><th>A (hex)</th><th>B (hex)</th><th>C<br><small>dec</small></th><th>mod<br>Φ₉</th></tr></thead>
+<thead><tr><th>Curve</th><th>D (hex)</th><th>A (hex)</th><th>B (hex)</th><th>C<br><small>dec</small></th><th>x mod<br>Φ₉</th></tr></thead>
 <tbody>
 <tr class="family"><th colspan="6" scope="rowgroup">SEC 2 · k1</th></tr>
-<tr data-curve="k1-160" data-point="H"><th scope="row">k1-160<br>H</th><td>0<small>0 / 0 bits</small></td><td>004</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>2</td><td class="residue">33</td></tr>
+<tr data-curve="k1-160" data-point="H"><th scope="row">k1-160<br>H</th><td>0<small>0 / 0 bits</small></td><td class="source-a" data-source="3b7" title="Source A = 3b7. Observed A below.">004</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>2</td><td class="residue">33</td></tr>
 <tr data-curve="k1-160" data-point="G"><th scope="row">k1-160<br>G</th><td>0<small>0 / 0 bits</small></td><td>003</td><td><span class="bytes"><span>b4</span><span>c3</span><span>82</span><span>ce</span><span>37</span><span>aa</span><span>19</span><span>2a</span><span>40</span><span>19</span><span>e7</span><span>63</span><span>03</span><span>6f</span><span>4f</span><span>5d</span><span>d4</span><span>d7</span><span>eb</span></span></td><td>11</td><td class="residue">58</td></tr>
-<tr data-curve="k1-192" data-point="H"><th scope="row">k1-192<br>H</th><td>55412<small>19 / 24 bits</small></td><td class="shared-a">3b7</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>6</td><td class="residue">27</td></tr>
+<tr data-curve="k1-192" data-point="H"><th scope="row">k1-192<br>H</th><td>55412<small>19 / 24 bits</small></td><td class="source-a" data-source="3b7" title="Source A = 3b7. Observed A below.">3b7</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>6</td><td class="residue">27</td></tr>
 <tr data-curve="k1-192" data-point="G"><th scope="row">k1-192<br>G</th><td>db4ff1<small>24 / 24 bits</small></td><td>0ec</td><td><span class="bytes"><span>05</span><span>7e</span><span>9a</span><span>e2</span><span>6b</span><span>07</span><span>d0</span><span>28</span><span>0b</span><span>7f</span><span>43</span><span>41</span><span>da</span><span>5d</span><span>1b</span><span>1e</span><span>ae</span><span>06</span><span>c7</span></span></td><td>13</td><td class="residue">43</td></tr>
-<tr data-curve="k1-224" data-point="H"><th scope="row">k1-224<br>H</th><td>0<small>0 / 56 bits</small></td><td class="shared-a">3b7</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td><td class="residue zero">0</td></tr>
+<tr data-curve="k1-224" data-point="H"><th scope="row">k1-224<br>H</th><td>0<small>0 / 56 bits</small></td><td class="source-a" data-source="3b7" title="Source A = 3b7. Observed A below.">3b7</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td><td class="residue zero">0</td></tr>
 <tr data-curve="k1-224" data-point="G"><th scope="row">k1-224<br>G</th><td>a1455b334df099<small>56 / 56 bits</small></td><td>df3</td><td><span class="bytes"><span>0f</span><span>c2</span><span>8a</span><span>16</span><span>9a</span><span>46</span><span>7e</span><span>9e</span><span>47</span><span>07</span><span>5a</span><span>90</span><span>f7</span><span>e6</span><span>50</span><span>eb</span><span>6b</span><span>7a</span><span>45</span></span></td><td>12</td><td class="residue">9</td></tr>
-<tr data-curve="k1-256" data-point="H"><th scope="row">k1-256<br>H</th><td>0<small>0 / 88 bits</small></td><td class="shared-a">3b7</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td><td class="residue zero">0</td></tr>
+<tr data-curve="k1-256" data-point="H"><th scope="row">k1-256<br>H</th><td>0<small>0 / 88 bits</small></td><td class="source-a" data-source="3b7" title="Source A = 3b7. Observed A below.">3b7</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td><td class="residue zero">0</td></tr>
 <tr data-curve="k1-256" data-point="G"><th scope="row">k1-256<br>G</th><td>79be667ef9dcbbac55a062<small>87 / 88 bits</small></td><td>95c</td><td><span class="bytes"><span>e8</span><span>70</span><span>b0</span><span>70</span><span>29</span><span>bf</span><span>cd</span><span>b2</span><span>dc</span><span>e2</span><span>8d</span><span>95</span><span>9f</span><span>28</span><span>15</span><span>b1</span><span>6f</span><span>81</span><span>79</span></span></td><td>8</td><td class="residue">55</td></tr>
 </tbody>
 <tbody>
@@ -226,22 +205,6 @@ For the [SEC 2 curves](https://www.secg.org/sec2-v2.pdf), I started with the pub
 })()
 </script>
 
-<style>
-#r2-evidence{scroll-margin-top:5rem;text-align:center;padding:16px 6px;margin:22px 0;border:1px solid var(--hairline);border-radius:12px;font:15px/1.5 system-ui}
-#r2-evidence .comparison-line{display:grid;grid-template-columns:15% 33% 19% 33%;align-items:center;margin:6px auto;max-width:560px;font:600 clamp(11px,2.4vw,15px)/1.6 monospace}
-#r2-evidence .comparison-line span{padding:4px 0}
-#r2-evidence .copied{color:white;background:#563884;border-radius:5px}
-#r2-evidence .result{color:white;background:#164958;border-radius:5px}
-#r2-evidence .experiment,#r2-evidence .guess{margin-top:16px;padding-top:16px;border-top:1px solid var(--hairline)}
-#r2-evidence .guess{border-top:2px dashed var(--ink-muted)}
-#r2-evidence .unknown{border:2px dashed currentColor;border-radius:5px}
-#r2-evidence .factor{display:flex;align-items:center;justify-content:center}
-#r2-evidence .factor:before,#r2-evidence .factor:after{content:"";border-top:2px solid;flex:1;margin:0 3px}
-#r2-evidence .guess .factor:before,#r2-evidence .guess .factor:after{border-top-style:dashed}
-#r2-evidence small{display:block;margin:8px auto;max-width:48ch;font:14px/1.5 system-ui}
-#family-layer:not(:checked)~#r2-evidence .guess{display:none}
-</style>
-{% include curve-evidence.html %}
 
 ## A shared B under five known tweaks
 
@@ -441,90 +404,13 @@ Each panel supplies the y-coordinates, field modulus p and curve coefficient b i
 
 ## One integer for the four k1 half-points
 
-In r2 I deliberately copied entire x-coordinates from k1. Here I take the four original k1 coordinates and pack them into a single integer. This is the integer Chinese remainder theorem (CRT). The [r2 polynomial display](#r2-crt) below instead splits one coordinate into two polynomial residues.
+The [full k1 calculation](/blog/wip-p256-half-point-polynomial/#keeping-a-b-and-c-in-the-source) fits a **999-bit S** with C = 3. Its last 168 bits, T, match x(H) for both 224 and 256. Their primes are coprime, so the combined test is **S mod (p₂₂₄ · p₂₅₆) = T**. The upper part contributes zero for those two fields. On 192 a prefix survives, and on 160 the source A changes.
 
-For each width i, let pᵢ be its field prime and write **Fᵢ(z) = Dᵢz⁴² + Aᵢz³⁹ + Bz + Cᵢ** with ordinary integer coefficients. The four rows share B. At z = 16 each polynomial evaluates to the integer x(Hᵢ). The same 166-bit value occurs twice, for 224 and 256 bits.
-
-```text
-M = p₁₆₀ · p₁₉₂ · p₂₂₄ · p₂₅₆
-S_CRT mod pᵢ = Fᵢ(16) = x(Hᵢ)
-```
-
-### Keeping A, B and C in the source
-
-I chose **C = 3** so the last 168 bits of S would match the entire zero-padded x(H) of both secp224k1 and secp256k1. Reading from the left, that block contains A = `3b7`, the 19 shared bytes of B and the digit `3`.
-
-The four reductions alone give an 831-bit minimum, S_CRT. Fixing A and B while leaving C free gives a 996-bit minimum with C = 15. **Fixing all three gives a 999-bit minimum.** Because M is odd, specifying those last 168 bits selects one solution modulo M·2¹⁶⁸.
-
-In a **1,024-bit** word, S has 25 leading zeros. The remaining bits divide into D (831), A (12), B (152) and C (4). Adding multiples of M·2¹⁶⁸ preserves all four projections and the final block. Exactly 16,777,216 nonnegative solutions fit in that width, including this smallest one.
-
-That gives me **one digit polynomial for all four x(H) values**. Let D be the integer part of S divided by 2¹⁶⁸, and read A = `3b7` and the shared B as hexadecimal integers.
-
-```text
-P(z) = D z⁴² + A z³⁹ + B z + 3
-P(16) = S
-P(16) mod pᵢ = x(Hᵢ)
-```
-
-**What if D was the private input?** In this conjecture the designers chose a private D and appended A, B and C to form S. The unknown is which D, if any, they chose. The diagram uses the smallest compatible S, so anyone can read its 831-bit D by dropping the last 168 bits. The four projections cannot distinguish that D from the other compatible prefixes. Nothing here identifies a signing key.
-
-I fitted P to the four published coordinates. To recover each full H, I still have to choose the sign of y that gives 2H = G.
-
-### One reduction explains both exceptions
-
-I’m assuming one S came first. In this model the designers supply no separate prefix for 192 and no separate correction for 160. I write D for the source prefix and Dᵢ for the digits left above bit 167 **after** reduction. With Xᵢ = S mod pᵢ, I read both blocks from the same remainder.
-
-```text
-Dᵢ = floor(Xᵢ / 2¹⁶⁸)
-Aᵢ = floor(Xᵢ / 2¹⁵⁶) mod 4096
-```
-
-| k1 | Dᵢ (hex) | Aᵢ (hex) | B | Cᵢ |
-| --- | --- | --- | --- | ---: |
-| 160 | 0 | **004** | Same 19 bytes | 2 |
-| 192 | **55412** | 3b7 | Same 19 bytes | 6 |
-| 224 | 0 | 3b7 | Same 19 bytes | 3 |
-| 256 | 0 | 3b7 | Same 19 bytes | 3 |
-
-On 160 the change in A is 4 − 951 = −947. On 192 the high block reads `55412`. Both describe the result of reducing S by the respective prime. The prime alone does not determine either value.
-
-**Why do 224 and 256 agree?** Let T = S mod 2¹⁶⁸, the block containing A, B and C. T already fits below both primes. For this S, the upper term D·2¹⁶⁸ also vanishes modulo each prime. Since the two primes are coprime, their 480-bit product combines the two checks into one.
-
-```text
-S mod (p₂₂₄ · p₂₅₆) = T
-T = 0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63
-```
-
-T also fits below the 192-bit prime, but the upper term contributes a nonzero remainder there. That’s why size alone cannot explain the match. The arithmetic follows from how I fitted S. The direction of construction remains conjectural.
+The two reductions answer different questions. Reading the 999-bit S as a binary polynomial gives **S(u) mod Φ₉(u) = u⁴ + u² = 20**. B alone gives 41. The four full x(H) values give 33, 27, 0 and 0 in increasing field width. Changing S while preserving those coordinates leaves their remainders unchanged. Even a zero remainder for S would describe its bit pattern and would give no evidence of reduced key security.
 
 {% include k1-projections.html %}
 
-### Verified CRT points on the purple torus
-
-The pink overlay uses the four standard k1 curves. The five experimental r2 curves above are a separate construction. Here the comparison is between points verified by arithmetic and a path drawn by extending the animated spline.
-
-Each k1 equation has the form y² = x³ + b. In width order the coefficients are 7, 3, 5 and 7. Their CRT representative b₍CRT₎ gives **Y² ≡ X³ + b₍CRT₎ (mod M)**. I checked that the discriminant is a unit modulo M. The combined curve is defined over the product ring, and its points correspond to tuples of component points.
-
-The **two pink dots** show the endpoints of the same move on all four curves. HHHH combines the four half-points and has X = S_CRT. Doubling it gives GGGG, which combines the four generators. Both satisfy the equation above.
-
-**How the windings line up.** I start the four H markers together. On each tube I measure the shorter signed arc from y(H)/p to y(G)/p, with clockwise positive. Then I subtract one turn from each signed arc. That takes 192 the long way around and gives the other three an extra lap. All four move counterclockwise and arrive together at different speeds.
-
-| k1 field | Short arc (signed turns) | Counterclockwise turns to G |
-| --- | ---: | ---: |
-| 160 | −0.1613 | 1.1613 |
-| 192 | +0.0419 | 0.9581 |
-| 224 | −0.4758 | 1.4758 |
-| 256 | −0.4709 | 1.4709 |
-
-**Try the comparison.** Press Hold H to zero the counters and highlight HHHH. Press Play and watch the fractional turns accumulate. Hold G selects GGGG and freezes the final counts. The return trip unwinds the counters.
-
-The added turn changes the path but preserves each endpoint. I chose it for the animation. The pink points use X/M and Y/M as angles in turns. The dashed spline uses the illustrated windings, so its intersections with the purple and yellow shells depend on the drawing convention.
-
-**Why the y step matters.** The residue gives only x. The two candidate points have opposite signs. I used the published G on each curve to select the sign satisfying **H + H = G**. All four selected H points happen to have even y. The diagram doubles the full points.
-
-The four primes are pairwise coprime, so the solutions differ by multiples of M. Without the digit constraints, the smallest nonnegative solution has **831 bits** and M has **832 bits**. A 512-bit integer cannot satisfy all four equalities. The common space is the residue ring ℤ/Mℤ. It has zero divisors and cannot serve as a single larger field.
-
-**Which direction came first?** I reconstructed the integer from public coordinates. Any four residues would admit a CRT solution. The 831-bit size is close to the full range, and the calculation supplies no independent evidence that the designers started from S_CRT. Reading coordinate bits as coefficients over GF(2) is another operation entirely.
+[Open the projections full screen](/research/interactives/k1-projections/)
 
 ## Where does B go under CRT?
 
@@ -651,8 +537,10 @@ By copying all of x(H), I also copied a property of its bits. In the [binary pol
 
 | Bits interpreted as coefficients | Remainder |
 | --- | --- |
-| Shared 152-bit B alone | u⁵ + u³ + 1 |
-| Full x(H) for k1-192 and r2-192 | u⁴ + u³ + u + 1 |
+| 999-bit S | u⁴ + u² = 20 |
+| Shared 152-bit B alone | u⁵ + u³ + 1 = 41 |
+| Full x(H) for k1-160 | u⁵ + 1 = 33 |
+| Full x(H) for k1-192 and r2-192 | u⁴ + u³ + u + 1 = 27 |
 | Full x(H) for k1-224, k1-256 and r2-224 through r2-521 | 0 |
 
 Six of the 30 rows have zero remainder. All six are H rows, and all six contain the same 166-bit integer. The four r2 copies repeat the k1 observation. The different remainder at 192 bits shows why matching B alone is insufficient.
@@ -665,10 +553,10 @@ The irreducible factor f defines a 64-element binary field when used as a modulu
 
 I have no security estimate for the experimental r2 curves. I verified point membership and the displayed multiplications, but the group and subgroup orders remain unverified.
 
-## Which polynomial came first?
+## What the fit tells us
 
-I used the quadratic before any of the curves existed. I fitted the two row polynomials after I had every coordinate. Both fits reproduce all five points exactly because their coefficients encode those very observations. Neither predicts a sixth curve.
+I chose x(H) before building each experimental curve. I fitted the two row polynomials only after computing every coordinate. Both fits reproduce all five points exactly because their coefficients encode those very observations. Neither predicts a sixth curve.
 
-All four input coefficients match by design. After multiplication the five B values are distinct, so comparing the G rows alone misses the copied x-coordinates. The animation restores them using information I saved.
+Each r2 input copies all four blocks of its corresponding k1 coordinate. After multiplication the five B values are distinct, so comparing the G rows alone misses the copied x-coordinates. The animation restores them using information I saved.
 
 The same integer x can occur on different curves with different y-coordinates and group laws. This example demonstrates a shared input and the limits of a visual comparison. It establishes neither a shared group structure nor cryptographic concealment. It gives no evidence that the designers of r1 used this procedure.

@@ -182,7 +182,22 @@ function threeWays(w, h) {
   }).join('') + `<path class="c-axis" d="M${x0 - 10} ${base}H${w - x0 + 10}"/>`;
 }
 
+function sharedBlock() {
+  return ['k1', 'r2 × t', 'r2 undo', 'r1 ?'].map((name, row) => {
+    const y = 37 + row * 36;
+    const cells = Array.from({length: 19}, (_, i) => {
+      const height = row === 1 ? 4 + (i * 7) % 19 : 10 + (i * 5) % 12;
+      return `<rect x="${78 + i * 12}" y="${y - height / 2}" width="9" height="${height}" rx="2" class="${row === 1 ? 'c-signal-dot' : 'c-curve-dot'}"/>`;
+    }).join('');
+    return `<text x="10" y="${y + 4}" class="c-tick-strong">${name}</text>` +
+      (row === 3 ? `<path class="c-signal-line" stroke-dasharray="5 5" d="M78 ${y}H303"/>` : cells);
+  }).join('');
+}
+
 const thumbs = {
+  'curve-evidence': sharedBlock,
+  'k1-projections': (w, h) => torus(w, h) + [0,1,2,3].map(i =>
+    `<circle class="c-signal-dot" cx="${w/2}" cy="${h/2 + 28 + 10*i}" r="3.5"/>`).join(''),
   'shapes-of-secp256k1': torus,
   'polynomial-collapse': collapse,
   'three-ways-a-key-falls': threeWays,
