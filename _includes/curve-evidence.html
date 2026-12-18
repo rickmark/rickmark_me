@@ -9,10 +9,22 @@
 #r2-evidence .steps button{flex:1 0 auto}
 #r2-evidence .steps button:last-child{border-style:dashed}
 #r2-evidence .readout{display:block;min-height:3em;color:#e4e6f5;font:15px/1.5 system-ui}
-#r2-evidence .bitrow{display:grid;grid-template-columns:5.2em 1fr;gap:7px;align-items:center;margin-top:5px;font:600 clamp(11px,1.7vw,14px)/1.5 monospace}
+#r2-evidence .bitrow{display:grid;grid-template-columns:4.8em 3.1em minmax(0,1fr) 2.3em;gap:4px;align-items:center;margin-top:5px;font:600 clamp(11px,1.7vw,14px)/1.5 monospace}
 #r2-evidence .strip{display:grid;grid-template-columns:repeat(19,1fr);gap:2px}
 #r2-evidence .strip i{font-style:normal;background:#563e88;border-radius:3px;text-align:center;padding:3px 0;color:#f5eeff}
-#r2-evidence .different i{background:#174e57;color:#a6fff4}
+#r2-evidence .bitrow>b{text-align:center;padding:3px 0;border-radius:4px}
+#r2-evidence .term-a{background:#096258;color:#d4fff7}
+#r2-evidence .term-c{background:#245485;color:white}
+#r2-evidence .different i,#r2-evidence .bitrow>b.different{background:#30384c;color:#e1e4eb}
+#r2-evidence .source{padding:0 0 0 10px;border-left:3px solid #a6adc1}
+#r2-evidence .key{color:#ccd4e7;text-align:center}
+#r2-evidence .key span:first-child{text-align:left}
+#r2-evidence .term-count{display:block;margin-top:5px;font-variant-numeric:tabular-nums}
+#r2-evidence .bitrow .strip{min-width:0}
+#r2-evidence .source small{display:block;margin:6px 0}
+#r2-evidence .zone.original,#r2-evidence .zone.experiment{margin:10px 0}
+@media(max-width:480px){#r2-evidence .bitrow{grid-template-columns:4.1em 2.6em minmax(0,1fr) 1.9em;gap:3px}#r2-evidence .strip{gap:1px}}
+@media(max-width:370px){#r2-evidence .bitrow{font-size:10px;gap:2px}#r2-evidence .strip{gap:1px}}
 #r2-evidence .zone{border-left:3px solid #515976;padding:5px 0 5px 10px;margin:16px 0}
 #r2-evidence .zone.focus{border-color:var(--mint)}
 #r2-evidence .zone strong{color:var(--mint);display:block;font-size:14px}
@@ -24,24 +36,29 @@
 #r2-evidence small{color:#c3c8df;font:13px/1.4 system-ui}
 #r2-evidence a{color:var(--violet);font-size:13px}
 #r2-evidence footer{border-top:1px solid #474f65;padding-top:10px}
-@media(max-width:620px){#r2-evidence .strip{grid-template-columns:repeat(10,1fr)}#r2-evidence .strip i{padding:1px 0}#r2-evidence .readout{min-height:4.5em}}
+@media(max-width:640px){#r2-evidence .strip{grid-template-columns:repeat(10,1fr)}#r2-evidence .strip i{padding:1px 0}#r2-evidence .readout{min-height:4.5em}}
+@media(max-width:410px){#r2-evidence .strip{grid-template-columns:repeat(7,1fr)}}
 @media(prefers-reduced-motion:no-preference){
-#r2-evidence .sweep i{animation:byte-in .42s backwards;animation-delay:calc(var(--i)*28ms)}
+#r2-evidence .sweep i,#r2-evidence .sweep>b{animation:byte-in .42s backwards;animation-delay:calc(var(--i,0)*28ms)}
 #r2-evidence .focus .route i{animation:question-slide 2s ease-in-out both}
 @keyframes byte-in{from{opacity:.2;transform:translateY(-4px)}}
 @keyframes question-slide{from{left:10%}to{left:84%}}
 }
-#r2-evidence.paused i{animation-play-state:paused!important}
+#r2-evidence.paused i,#r2-evidence.paused .bitrow>b{animation-play-state:paused!important}
 </style>
 <section id="r2-evidence" aria-label="Follow the shared 19 bytes">
 <header><strong>Follow the 19 bytes</strong><button type="button" class="run">Play</button></header>
-<div class="steps" role="group" aria-label="Choose a step"><button>1 · k1</button><button>2 · Copy</button><button>3 · Apply</button><button>4 · Undo</button><button>5 · r1?</button></div>
+<div class="steps" role="group" aria-label="Choose a step"><button>1 · Project</button><button>2 · Copy</button><button>3 · Multiply</button><button>4 · Restore</button><button>5 · r1?</button></div>
 <output class="readout" aria-live="polite">B occupies bits 155 through 4 of the x-coordinate.</output>
-<div class="zone original"><strong>k1 · Verified in four half-points</strong>
-<div class="bitrow"><span>k1 · H</span><div class="strip">8ce563f89a0ed9414f5aa28ad0d96d6795f9c6</div></div>
-<small>160, 192, 224 and 256 bits · same B in x(H)</small></div>
-<div class="zone experiment"><strong>Contrived r2 · Five known multipliers</strong>
-<div class="tracks"></div><small class="matches">I copied the k1 x(H) values into five experimental curves.</small></div>
+<div class="source">
+<div class="bitrow key"><span>Source</span><span>A</span><span>B · 19 bytes</span><span>C</span></div>
+<div class="reference"></div>
+<small>Low 168 bits of the fitted S. Color marks a full match with S. Gray marks a changed term. A and B are hex, C is decimal.</small>
+</div>
+<div class="zone original"><strong>k1 · Four published curves</strong>
+<div class="krows"></div><small class="term-count"></small></div>
+<div class="zone experiment"><strong>Contrived r2 · Five copied inputs</strong>
+<div class="tracks"></div><small class="term-count"></small></div>
 <div class="zone guess" id="r2-guess"><strong>r1 · Conjecture</strong>
 <div class="route"><span>Shared rule?</span><b><i>?</i></b><span>Published G</span></div>
 <small>How did the designers choose G? No shared input or tweak has been established for r1.</small></div>
@@ -51,30 +68,65 @@
 (()=>{
  const root=document.getElementById('r2-evidence')
  const q=s=>root.querySelector(s)
- const shared=q('.original .strip').textContent
- const outputs=['45b650cc637a3efcb39f49a233222afb30cbe2','fbd039ff0620c4af3ec118435d063c40d7c295','52e7fabfec6138e480240b734ae157c18d7a35','adb04f7f9b559699daa269ba5b5cbf51bb1d77','7c088c442b6d35c23cddbe5ea7cd6cc258ad8d']
- function paint(el,value,sweep){
-   el.className='strip'+(value!==shared?' different':'')+(sweep?' sweep':'')
-   el.replaceChildren(...value.match(/../g).map((byte,i)=>{
-     const cell=document.createElement('i')
-     cell.style.setProperty('--i',i)
-     cell.textContent=byte
-     return cell
-   }))
+ // A (12 bits), B (152 bits) and C (4 bits) in the low 168 bits of each coordinate.
+ const source=["3b7", "8ce563f89a0ed9414f5aa28ad0d96d6795f9c6", 3]
+ const k1=[
+   [160, ["004", "8ce563f89a0ed9414f5aa28ad0d96d6795f9c6", 2], ["003", "b4c382ce37aa192a4019e763036f4f5dd4d7eb", 11]],
+   [192, ["3b7", "8ce563f89a0ed9414f5aa28ad0d96d6795f9c6", 6], ["0ec", "057e9ae26b07d0280b7f4341da5d1b1eae06c7", 13]],
+   [224, ["3b7", "8ce563f89a0ed9414f5aa28ad0d96d6795f9c6", 3], ["df3", "0fc28a169a467e9e47075a90f7e650eb6b7a45", 12]],
+   [256, ["3b7", "8ce563f89a0ed9414f5aa28ad0d96d6795f9c6", 3], ["95c", "e870b07029bfcdb2dce28d959f2815b16f8179", 8]]
+ ]
+ // r2 copies x(H) by width, reusing the 256-bit input for 384 and 521.
+ const r2=[
+   [192, ["0b2", "45b650cc637a3efcb39f49a233222afb30cbe2", 5]],
+   [224, ["652", "fbd039ff0620c4af3ec118435d063c40d7c295", 5]],
+   [256, ["5fa", "52e7fabfec6138e480240b734ae157c18d7a35", 0]],
+   [384, ["03c", "adb04f7f9b559699daa269ba5b5cbf51bb1d77", 6]],
+   [521, ["f0f", "7c088c442b6d35c23cddbe5ea7cd6cc258ad8d", 6]]
+ ].map(([width,g])=>[width,k1.find(([k])=>k===Math.min(width,256))[1],g])
+ function row(label,values,sweep){
+   const el=document.createElement('div')
+   el.className='bitrow'+(sweep?' sweep':'')
+   const name=document.createElement('span')
+   name.textContent=label
+   el.append(name)
+   values.forEach((value,i)=>{
+     const part=document.createElement(i===1?'div':'b')
+     const match=value===source[i]
+     part.className=['term-a','strip','term-c'][i]+(match?'':' different')
+     part.title='ABC'[i]+(match?' matches S':' differs from S')
+     if(i===1){
+       value.match(/../g).forEach((byte,j)=>{
+         const cell=document.createElement('i')
+         cell.style.setProperty('--i',j+1)
+         cell.textContent=byte
+         part.append(cell)
+       })
+     }else{
+       part.textContent=value
+       if(i===2)part.style.setProperty('--i',20)
+     }
+     el.append(part)
+   })
+   return el
  }
- const rows=[192,224,256,384,521].map((w,i)=>{
-   const row=document.createElement('div')
-   row.className='bitrow'
-   row.innerHTML='<span>'+w+' ×'+(i+3)+'</span><div></div>'
-   q('.tracks').append(row)
-   return row.lastChild
- })
+ q('.reference').append(row('S',source,false))
+ function render(group,records,isG,sweep){
+   const data=records.map(rec=>rec[isG?2:1])
+   const container=q(group)
+   container.replaceChildren(...records.map(([width],j)=>{
+     const multiplier=records===k1?2:j+3
+     return row(width+(isG?' ×'+multiplier:''),data[j],sweep)
+   }))
+   const counts=source.map((value,i)=>data.filter(terms=>terms[i]===value).length)
+   container.nextElementSibling.textContent='x('+(isG?'G':'H')+') matches S · '+counts.map((n,i)=>'ABC'[i]+' '+n+'/'+records.length).join(' · ')
+ }
  const captions=[
-  'Each public k1 generator gives a half-point H. All four x(H) values contain this same block B.',
-  'I used the k1 x(H) values as inputs on five experimental curves. Purple marks the complete match.',
-  'Multiplying H by 3 through 7 gives five outputs G. Each teal row shows the same 19 positions in x(G).',
-  'I subtract each saved offset from G. The original H returns in every row, along with all 19 bytes.',
-  'Could a similar choice explain r1? The r2 example shows what a byte comparison can miss. It cannot tell us how r1 was built.'
+  'Reduce S modulo each k1 prime. At H, all four keep B. Only 160 changes A. Both 160 and 192 change C.',
+  'I copied k1 x(H) into r2, using the 256-bit input again for 384 and 521. Only r2-192 differs from S in C.',
+  'Double H on k1 and multiply by 3 through 7 on r2. At G, none of the nine rows keeps a complete A, B or C from S.',
+  'Halving G restores H on k1. For r2 I use the saved offsets. All nine B blocks match again, with the original A and C differences.',
+  'The r2 experiment shows how shared inputs can disappear from view. Did anything similar happen on r1? That remains open.'
  ]
  const steps=Array.from(root.querySelectorAll('.steps button'))
  const run=q('.run')
@@ -83,11 +135,11 @@
    step=i
    steps.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
    q('.readout').textContent=captions[i]
-   root.querySelectorAll('.zone').forEach((z,j)=>z.classList.toggle('focus',j===(i===0?0:i===4?2:1)))
-   paint(q('.original .strip'),shared,i===0)
-   const data=i===2?outputs:rows.map(()=>shared)
-   rows.forEach((el,j)=>paint(el,data[j],i>0&&i<4))
-   q('.matches').textContent=data.filter(x=>x===shared).length+' / 5 match B in '+(i===2?'x(G)':i>=3?'restored x(H)':'x(H)')
+   q('.original').classList.toggle('focus',i===0||i===2||i===3)
+   q('.experiment').classList.toggle('focus',i>=1&&i<=3)
+   q('.guess').classList.toggle('focus',i===4)
+   render('.krows',k1,i===2,i!==1&&i!==4)
+   render('.tracks',r2,i===2,i>0&&i<4)
  }
  function schedule(){
    clearTimeout(timer)

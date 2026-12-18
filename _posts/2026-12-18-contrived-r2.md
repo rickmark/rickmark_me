@@ -9,7 +9,7 @@ I copied the k1 half-point x-coordinates into five experimental curves. All five
 
 ## Three parts of the theory
 
-The k1 match is observable. The r2 example is deliberate. The dashed r1 path asks a question about the designers’ choices that these examples cannot settle.
+The fitted source S ends in A = `3b7`, the 19 bytes of B and C = 3. Compare those three blocks at H, then select **Multiply** to see which survive at G. The k1 rows use reductions of S. The experimental r2 rows copy k1 starting coordinates. The dashed r1 path remains a conjecture.
 
 {% include curve-evidence.html %}
 

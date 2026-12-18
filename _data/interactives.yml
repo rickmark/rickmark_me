@@ -9,7 +9,7 @@ items:
   - slug: curve-evidence
     title: Follow the 19 bytes
     kicker: Point comparison
-    summary: "Track the shared k1 block through five experimental curves. Apply and undo the multipliers, then examine the open r1 question."
+    summary: "Track A, the 19 bytes of B and C from a fitted source through nine k1 and experimental r2 examples. Compare H and G, then restore the inputs."
     local_include: curve-evidence.html
     posts:
       - /blog/wip-p256-half-point-polynomial/

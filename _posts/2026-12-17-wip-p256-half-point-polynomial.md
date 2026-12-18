@@ -12,7 +12,7 @@ I can reproduce all four values by reducing [one 999-bit integer](#k1-projection
 
 ## Three parts of the theory
 
-Follow B, the 19-byte block, from the k1 observation into [five curves I constructed](/blog/contrived-r2/). The last step asks whether a similar process could explain r1.
+The fitted source S ends in A = `3b7`, the 19 bytes of B and C = 3. Compare those three blocks at H, then select **Multiply** to see which survive at G. The k1 rows use reductions of S. The experimental r2 rows copy k1 starting coordinates. The dashed r1 path remains a conjecture.
 
 {% include curve-evidence.html %}
 
