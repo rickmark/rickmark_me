@@ -147,7 +147,9 @@ I call the combined curve on the purple torus the **S curve**. The Chinese remai
 
 **Choose a green tube, then try Align H and Hold G.** The selected H residue on yellow, the green half-point and HHHH on purple share a starting line. Align G puts their G counterparts on the finishing line instead. The yellow scale rotates with the selection. Bright circles and diamonds identify the selected H and G residues. The other residues are dimmed.
 
-**Three points determine the fit.** I fit a quadratic in tube radius to each of the two drawing angles. It passes through yellow, the selected green tube and purple. On the other three tubes, open circles mark the fitted positions. Dotted lines connect them to the independently drawn markers. The two signed gaps are zero at the aligned end by construction. They measure the geometry of this display.
+**Follow the dashed line.** It joins the purple S marker to the four green markers in order of field width. Yellow stays separate. The line connects positions on the screen and makes no claim about an algebraic map.
+
+**Choose Show three-point fit for the earlier comparison.** I fit a quadratic in tube radius to each of the two drawing angles. It passes through yellow, the selected green tube and purple. On the other three tubes, open circles mark the fitted positions. Dotted lines connect them to the independently drawn markers. The two signed gaps are zero at the aligned end by construction. They measure the geometry of this display.
 
 {% include k1-projections.html %}
 

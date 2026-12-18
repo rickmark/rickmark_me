@@ -84,6 +84,13 @@
 #k1-projections .gold-target.muted:hover{opacity:.9}
 #k1-projections .gf-axis.muted{fill:#ac9980}
 #k1-projections .fit-note{display:block;color:#d8c6ff;margin:4px auto}
+#k1-projections .lift73{background:#111726;color:#f5f6ff;border-radius:12px;margin:18px auto 0;padding:14px 8px;text-align:center}
+#k1-projections .lift73 svg{display:block;width:100%;height:auto;max-width:580px;margin:0 auto;font:600 19px system-ui}
+#k1-projections .lift73 button,#k1-projections .detach{border-color:#656780}
+#k1-projections .lift73 small{display:block;max-width:58ch;margin:8px auto}
+#k1-projections .detached .end-gap{display:none}
+#k1-projections .chord-note:not([hidden]){display:block;margin:6px auto}
+#k1-projections .detach[aria-pressed=true]{color:#151928;background:#ffce70}
 </style>
 <figure id="k1-projections">
 <figcaption><strong>k1 · 999 bits to four half-points</strong><br><small>Verified reconstruction · <a href="#r2-evidence">Compare k1, contrived r2 and r1</a></small></figcaption>
@@ -114,17 +121,19 @@
 <div class="crt-row" style="top:411px"><span class="node-crt">G<sub>160</sub></span><span class="node-crt">G<sub>192</sub></span><span class="node-crt">G<sub>224</sub></span><span class="node-crt">G<sub>256</sub></span></div>
 </div>
 <small>D is the reconstructed source prefix. Gold marks a nonzero projected Dᵢ or a change in A or C. Each B ✓ matches all 19 bytes. Both 224 and 256 retain the full A, B, C block. The dashed question concerns the order of design. Each column uses its own prime and curve.</small>
-<div class="nested-crt">
+<div class="nested-crt detached">
 <div class="select-crt" role="group" aria-label="Highlight one of the four k1 tubes"><button>160</button><button>192</button><button>224</button><button aria-pressed="true">256</button></div>
 <div class="anchor-choice" role="group" aria-label="Align the yellow, selected green and purple S curve points"><button type="button" aria-pressed="true">Align H</button><button type="button" aria-pressed="false">Align G</button></div>
 <div class="end-gap"><strong></strong><small class="fit-note">Green marker minus fitted point · degrees</small><div class="fit-gaps"></div><small>– – Fit &nbsp; ○ Crossing &nbsp; ● Marker &nbsp; ··· Gap</small></div>
 <div style="position:relative;max-width:464px;margin:auto">
 <canvas class="torus-grid" width="1260" height="876" style="display:block;width:100%;height:auto" aria-hidden="true"></canvas>
-<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-210 -146 420 292" role="img" aria-label="Four nested teal k1 tubes between the purple S curve and gold GF(64) core. Pink dots mark HHHH and GGGG. Solid yellow circles mark H and diamonds mark G on 64 positions. A quadratic connects yellow, the selected green point and purple. Dotted lines show differences on the other three green tubes.">
+<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-210 -146 420 292" role="img" aria-label="Four nested teal k1 tubes between the purple S curve and gold GF(64) core. Pink dots mark HHHH and GGGG. Solid yellow circles mark H and diamonds mark G on 64 positions. A dashed line joins purple and all four green markers. Yellow is separate by default.">
 </svg>
 </div>
 <div class="gold-key">● H &nbsp; ◆ G &nbsp; <b></b> Yellow path</div>
 <div class="gold-pair"></div>
+<button type="button" class="detach" aria-pressed="false">Show three-point fit</button>
+<small class="chord-note">S → 256 → 224 → 192 → 160 · Yellow is independent.</small>
 <button type="button" class="gold-toggle" aria-pressed="false">Isolate GF(64)</button>
 <div class="outer-controls">
 <div style="font-size:14px;margin-top:8px"><span style="color:#ff98b5">● HHHH and GGGG</span> · <span style="color:#dbbaff">━ Outer trace</span></div>
@@ -143,13 +152,37 @@
 </div>
 <small>The purple torus represents the S curve, formed by combining the four k1 equations with the Chinese remainder theorem (CRT). Each teal tube stands for a prime field. Its winding line sketches the k1 curve over that field. Align H puts HHHH on the common start. Align G puts GGGG on the common finish. Hold H and Hold G control time independently. The dashed fit runs from the selected yellow residue through the selected green tube to the purple S curve. The other three green markers move independently.</small>
 
+<section class="lift73" aria-label="Zero lift comparison">
+<strong>Φ₉(2) = 73 · Two integers, one remainder</strong>
+<svg viewBox="0 0 520 300" role="img" aria-label="Gold GF(64) and blue F₇₃ curve schematics. A dashed question mark link is conjectural. S CRT and T both reduce to 71 modulo 73 with no lift." text-anchor="middle" fill="#eef3ff">
+<text x="116" y="30" fill="#ffcf65">GF(64)</text><text x="404" y="30" fill="#87cdff">F₇₃ curve</text>
+<text x="116" y="56" font-size="17">u⁶ + u³ + 1</text><text x="404" y="56" font-size="17">y² = x³ + 7</text>
+<g class="shells73"></g>
+<path d="M220 136H300" stroke="#d2bdff" stroke-width="2.5" stroke-dasharray="5 5"/>
+<text x="260" y="124" fill="#d2bdff">?</text>
+<text x="116" y="219" fill="#ffcf65" font-size="17">64 remainders</text>
+<text x="404" y="142" fill="#87cdff">x = 71</text>
+<text x="20" y="252" text-anchor="start" fill="#cfafff">S<tspan dy="4" font-size="14">CRT</tspan></text>
+<text x="20" y="289" text-anchor="start" fill="#67e4cd">T</text>
+<g fill="none" stroke-width="2">
+<path stroke="#cfafff" d="M79 246 H330 Q362 246 382 227 L404 188"/>
+<path stroke="#67e4cd" d="M79 283 H396 Q483 283 457 227 L404 188"/>
+</g>
+<g class="travel73"></g>
+<circle class="landing73" cx="404" cy="188" r="8" stroke="#fff" stroke-width="2" fill="#87cdff"/>
+<rect x="158" y="249" width="131" height="31" rx="8" fill="#202c42"/>
+<text x="223" y="270" font-size="16">mod 73 · k = 0</text>
+</svg>
+<button type="button">Replay zero lift</button>
+<small>Each blue tick marks a field value. The two paths meet at x = 71 without adding M. Both tori are schematic. The dashed link to GF(64) is conjectural.</small>
+</section>
 <details><summary>Φ₉(2) = 73 · Why is the lift zero?</summary>
 <p>Over the integers, Φ₉(2) = 64 + 8 + 1 = 73. Compare the 831-bit CRT representative for HHHH with T, the 166-bit x(H) shared by k1-224 and k1-256.</p>
 <samp>S<sub>CRT</sub> mod 73 = 71<br>T mod 73 = 71</samp>
 <p>The match holds at <strong>k = 0</strong> in S<sub>CRT</sub> + kM. The yellow ticks show polynomial remainders over GF(2) modulo Φ₉(u). The proposed algebraic correspondence remains conjectural. The integer 71 is not a yellow tick.</p>
 </details>
 
-<details><summary>How to read the three gaps</summary>
+<details><summary>How to read the optional three-point fit</summary>
 <p>Choose a width. Align H sets the common origin at its yellow H residue, the green H and purple HHHH. Align G uses the corresponding G points. The yellow scale rotates as a unit. The two purple points receive a common shift. Neither change alters the underlying values.</p>
 <p>Hold the opposite endpoint to see the three comparisons. Each open circle marks where the fit crosses a green tube. The dotted line shows the gap on screen. The readout subtracts the fitted angles from the green marker’s angles and wraps the differences to ±180°. Positive ring angles run clockwise. Positive tube angles follow the drawing’s cross-section parameter.</p>
 <p>The aligned gaps are zero by construction. Intermediate positions illustrate motion between endpoints. These are geometric comparisons, not distances in a finite field.</p>
@@ -516,7 +549,18 @@
     gapBox.querySelector('.fit-gaps').prepend(cell)
     return {group,shadow,line,dot,cell,values:cell.querySelectorAll('span')}
   })
-  let sampled,showSkins=true
+  const detach=torus.querySelector('.detach')
+  let disconnected=true
+  detach.onclick=()=>{
+    disconnected=!disconnected
+    detach.textContent=disconnected?'Show three-point fit':'Show S and all four k1 markers'
+    detach.setAttribute('aria-pressed',String(!disconnected))
+    torus.classList.toggle('detached',disconnected)
+    torus.querySelector('.chord-note').hidden=!disconnected
+    calibrate()
+    draw()
+  }
+  let sampled,skinEndpoints,showSkins=true
   const at=([a,v,r],s)=>surface(turn+a*s,angle+v*s,r)
   function calibrate(){
     const layer=layers[4-active]
@@ -524,7 +568,10 @@
     const green=[direction,direction*layer.turns,layer.r]
     const near=(d,k)=>d+tau*Math.round((green[k]-d)/tau)
     const yellow=[near(tau*(residues.G[active]-residues.H[active])/64,0),near(0,1),core.r]
-    const purple=[0,1].map(k=>near(crtAngles[1][k]-crtAngles[0][k],k)).concat(layers[0].r)
+    const purple=[0,1].map(k=>{
+      const d=crtAngles[1][k]-crtAngles[0][k]
+      return disconnected?d:near(d,k)
+    }).concat(layers[0].r)
     points.forEach((dot,i)=>{
       const [x,y]=at(purple,i-anchor)
       dot.setAttribute('cx',x)
@@ -543,7 +590,11 @@
         el.setAttribute('cy',y)
       }
     }
-    sampled=Array.from({length:321},(_,j)=>{
+    skinEndpoints=[purple,yellow]
+    sampled=disconnected?[purple,...fieldLayers.map((layer,i)=>{
+      const d=directions[3-i]
+      return [d,d*layer.turns,layer.r]
+    })]:Array.from({length:321},(_,j)=>{
       const k=Math.min(4,Math.floor(j/64)),f=j/64-k
       return fitAngles([yellow,green,purple],layers[k].r*(1-f)+layers[k+1].r*f)
     })
@@ -570,9 +621,10 @@
     fitOutline.setAttribute('d',path)
     skins.forEach(({track,tip},i)=>{
       const visible=t!==0&&showSkins
-      for(const el of [track,tip])el.style.display=visible?'':'none'
-      if(!visible)return
-      const endpoint=sampled[i===0?0:320]
+      track.style.display=visible?'':'none'
+      tip.style.display=visible||(disconnected&&i===0&&t!==0)?'':'none'
+      if(!visible&&!(disconnected&&i===0&&t!==0))return
+      const endpoint=skinEndpoints[i]
       const trace=Array.from({length:161},(_,j)=>at(endpoint,t*j/160))
       const [x,y]=trace[160]
       track.setAttribute('points',trace.map(p=>p.join(',')).join(' '))
@@ -582,8 +634,8 @@
   }
   function showGap(i,phase,x,y,delta){
     const {group,shadow,line,dot,values}=comparisons[i]
-    group.style.display=phase===0||i===3-active?'none':''
-    if(i===3-active)return
+    group.style.display=disconnected||phase===0||i===3-active?'none':''
+    if(disconnected||i===3-active)return
     const fit=sampled[(i+1)*64]
     const [fx,fy]=at(fit,phase)
     dot.setAttribute('cx',fx)
@@ -609,7 +661,7 @@
   function moveToG(t) {
     const phase=t-anchor
     drawConnector(phase)
-    for(const el of [spine,scan,pulse])el.style.opacity=phase===0?1:0
+    for(const el of [spine,scan,pulse])el.style.opacity=phase===0&&!disconnected?1:0
     for(const outer of [layers[0],layers[5]])for(const el of [outer.label,outer.dot,outer.leader])el.style.opacity=phase===0?1:0
     fieldLayers.forEach((layer,i)=>{
       const delta=phase*directions[3-i]
@@ -641,7 +693,8 @@
   function draw() {
     const phase=elapsed>9500?6-2*(elapsed-9500)/1500:Math.min(6,elapsed/1300)
     const q=Math.max(0,Math.min(1,(elapsed-5200)/2600,(11000-elapsed)/1500))
-    if(!anchor&&!q)wind(elapsed*9000/5200)
+    if(disconnected)alignLabel.textContent='S and four k1 markers'
+    else if(!anchor&&!q)wind(elapsed*9000/5200)
     else if(anchor)wind(q===1?4500:0)
     moveToG(q*q*(3-2*q))
     const index=Math.floor(phase)
@@ -698,6 +751,47 @@
   localPlay.onclick=toggle.onclick=()=>{running=!running;sync()}
   replay.onclick=()=>{elapsed=0;running=true;sync()}
   slider.oninput=()=>{running=false;elapsed=Number(slider.value)*11;sync()}
+  const lift=root.querySelector('.lift73')
+  const mesh=lift.querySelector('.shells73')
+  for(const [cx,count,ink] of [[116,64,'#ffcf65'],[404,73,'#87cdff']]){
+    const band=svgItem('g',{stroke:ink,fill:'none'})
+    mesh.append(band)
+    for(const [width,opacity] of [[46,.12],[2,.65]]){
+      band.append(svgItem('ellipse',{cx,cy:136,rx:78,ry:36,'stroke-width':width,opacity}))
+    }
+    for(let j=0;j<count;j++){
+      const a=Math.PI/2+2*Math.PI*(j-(count===73?71:0))/count
+      const x=Math.cos(a),y=Math.sin(a)
+      if(j%4===0)band.append(svgItem('ellipse',{cx:cx+78*x,cy:136+36*y,rx:22,ry:17,opacity:.28}))
+      band.append(svgItem('circle',{cx:cx+96*x,cy:136+52*y,r:1.7,fill:ink,stroke:'none'}))
+    }
+  }
+  const landing=lift.querySelector('.landing73')
+  const travelers=Array.from(lift.querySelectorAll('g[stroke-width] path'),path=>{
+    const dot=svgItem('circle',{r:6,fill:path.getAttribute('stroke'),stroke:'#111726','stroke-width':2})
+    lift.querySelector('.travel73').append(dot)
+    return {path,dot,length:path.getTotalLength()}
+  })
+  let liftFrame
+  function replayLift(){
+    cancelAnimationFrame(liftFrame)
+    const start=performance.now()
+    function tick(now){
+      const t=motion.matches?1:Math.max(0,Math.min(1,(now-start)/2200))
+      for(const {path,dot,length} of travelers){
+        const p=path.getPointAtLength(length*t*t*(3-2*t))
+        dot.setAttribute('cx',p.x)
+        dot.setAttribute('cy',p.y)
+      }
+      landing.setAttribute('fill',t===1?'#87cdff':'#111726')
+      if(t<1)liftFrame=requestAnimationFrame(tick)
+    }
+    tick(start)
+  }
+  lift.querySelector('button').onclick=replayLift
+  new IntersectionObserver(([entry],observer)=>{
+    if(entry.isIntersecting){observer.disconnect();replayLift()}
+  }).observe(lift)
   document.addEventListener('visibilitychange',sync)
   motion.addEventListener('change',()=>{if(motion.matches){running=false;sync()}})
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(root)
