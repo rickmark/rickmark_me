@@ -143,6 +143,12 @@
 </div>
 <small>The purple torus represents the S curve, formed by combining the four k1 equations with the Chinese remainder theorem (CRT). Each teal tube stands for a prime field. Its winding line sketches the k1 curve over that field. Align H puts HHHH on the common start. Align G puts GGGG on the common finish. Hold H and Hold G control time independently. The dashed fit runs from the selected yellow residue through the selected green tube to the purple S curve. The other three green markers move independently.</small>
 
+<details><summary>Φ₉(2) = 73 · Why is the lift zero?</summary>
+<p>Over the integers, Φ₉(2) = 64 + 8 + 1 = 73. Compare the 831-bit CRT representative for HHHH with T, the 166-bit x(H) shared by k1-224 and k1-256.</p>
+<samp>S<sub>CRT</sub> mod 73 = 71<br>T mod 73 = 71</samp>
+<p>The match holds at <strong>k = 0</strong> in S<sub>CRT</sub> + kM. The yellow ticks show polynomial remainders over GF(2) modulo Φ₉(u). The proposed algebraic correspondence remains conjectural. The integer 71 is not a yellow tick.</p>
+</details>
+
 <details><summary>How to read the three gaps</summary>
 <p>Choose a width. Align H sets the common origin at its yellow H residue, the green H and purple HHHH. Align G uses the corresponding G points. The yellow scale rotates as a unit. The two purple points receive a common shift. Neither change alters the underlying values.</p>
 <p>Hold the opposite endpoint to see the three comparisons. Each open circle marks where the fit crosses a green tube. The dotted line shows the gap on screen. The readout subtracts the fitted angles from the green marker’s angles and wraps the differences to ±180°. Positive ring angles run clockwise. Positive tube angles follow the drawing’s cross-section parameter.</p>

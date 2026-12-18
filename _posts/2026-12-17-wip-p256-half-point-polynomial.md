@@ -131,6 +131,16 @@ T = 0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63
 
 T also fits below the 192-bit prime, but the upper term contributes a nonzero remainder there. That’s why size alone cannot explain the match. The arithmetic follows from how I fitted S₀. The direction of construction remains conjectural.
 
+### Why no lift is needed modulo 73
+
+Evaluating the ninth cyclotomic polynomial over the integers gives **Φ₉(2) = 2⁶ + 2³ + 1 = 73**. I took the least nonnegative CRT solution and the 166-bit value T shared by the 224- and 256-bit half-points. Both leave the same remainder.
+
+```text
+S_CRT ≡ T ≡ 71 (mod 73)
+```
+
+For a representative S_CRT + kM, **k = 0** already gives the match. That’s what I mean by *zero lift*. The remainder is 71. Whether this match reflects an algebraic correspondence with the binary field on the yellow torus remains conjectural.
+
 The two reductions answer different questions. Reading the original S₀ as a binary polynomial gives **S₀(u) mod Φ₉(u) = u⁴ + u² = 20**. The working S gives **52** and the 1,804-bit version gives **9**. B alone gives 41. The four full x(H) values give 33, 27, 0 and 0 in increasing field width. Changing the integer while preserving those coordinates leaves their remainders unchanged. Even a zero remainder for either 999-bit integer would describe its bit pattern and would give no evidence of reduced key security.
 
 I call the combined curve on the purple torus the **S curve**. The Chinese remainder theorem combines the four k1 equations over the ring of integers modulo M. The integer S gives the x-coordinate of HHHH after reduction modulo M.

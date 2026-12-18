@@ -408,6 +408,8 @@ Each panel supplies the y-coordinates, field modulus p and curve coefficient b i
 
 The [full k1 calculation](/blog/wip-p256-half-point-polynomial/#keeping-a-b-and-c-in-the-source) fits a **999-bit S₀** with C = 3. Its last 168 bits, T, match x(H) for both 224 and 256. Their primes are coprime, so the combined test is **S₀ mod (p₂₂₄ · p₂₅₆) = T**. The upper part contributes zero for those two fields. On 192 a prefix survives, and on 160 the source A changes.
 
+**A zero lift in the k1 comparison.** Evaluating Φ₉ over the integers gives **Φ₉(2) = 2⁶ + 2³ + 1 = 73**. The [least nonnegative k1 solution](/blog/wip-p256-half-point-polynomial/#why-no-lift-is-needed-modulo-73) and the 166-bit value T both leave remainder 71 modulo 73. In S_CRT + kM, the match already holds at **k = 0**. Copying T into a contrived r2 row copies its remainder too, so those rows give no independent evidence for the conjectured correspondence with GF(64).
+
 The two reductions answer different questions. Reading the original S₀ as a binary polynomial gives **S₀(u) mod Φ₉(u) = u⁴ + u² = 20**. The working S gives **52** and the 1,804-bit version gives **9**. B alone gives 41. The four full x(H) values give 33, 27, 0 and 0 in increasing field width. Changing the integer while preserving those coordinates leaves their remainders unchanged. Even a zero remainder for either 999-bit integer would describe its bit pattern and would give no evidence of reduced key security.
 
 I call the combined curve on the purple torus the **S curve**. The Chinese remainder theorem combines the four k1 equations over the ring of integers modulo M. The integer S gives the x-coordinate of HHHH after reduction modulo M.
