@@ -79,6 +79,11 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-layer{accent-color:var(--accent);width:18px;height:18px;margin:0 6px 0 0;vertical-align:middle;cursor:pointer}
 #family-layer:not(:checked)~.proposal,#family-layer:not(:checked)~.roots .proposal{display:none}
 #family-map .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:center}
+#family-model{position:relative;--omitted:light-dark(#ad1731,#ff8798)}
+#family-map .omission{position:absolute;left:50%;bottom:26px;width:49%;max-width:210px;text-align:center;line-height:1.4;font-size:14px;text-decoration:none;color:var(--ink)}
+#family-map .omission strong{display:inline-block;background:light-dark(#ffe4e8,#50182a);border-radius:5px;padding:2px 8px;color:var(--omitted);font:700 18px var(--font-mono)}
+#family-map .omission span{display:block;color:var(--omitted);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#family-map .omission-link{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;stroke:var(--omitted);stroke-width:2;stroke-dasharray:5 5;fill:none}
 #family-map .origin{position:relative;width:30%;text-align:center;font-size:14px;color:var(--accent)}
 #family-map .origin:after{content:"";display:block;margin:auto;height:26px;width:0;border-left:2px dashed}
 #family-map .origin:before{content:"";position:absolute;width:8px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0}
@@ -191,6 +196,8 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 <div id="family-model" class="proposal">
 <div class="note">Dashed arrows mark conjectures. The windings and dots illustrate three toy curves over 𝔽₂₀₀₃, not measurements of S′, the tweak or S″. Each panel shows 334 of 2,004 points.</div>
 <button type="button" class="motion" aria-controls="family-roots">Play animation</button>
+<a class="omission" href="/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2">secp224k1<br><strong>b = 2</strong><br>5 chosen<span>Proposed link to S′</span></a>
+<svg class="omission-link" aria-hidden="true"><path/></svg>
 <div class="origin"><a class="trace two" id="map-source" href="#input-source"><span class="badge">1</span> Proposed government-held private key</a><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="node">S</span></div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -317,6 +324,15 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
       return {x:r.left-frame.left+r.width/2, y:r.top-frame.top+r.height/2,
         left:r.left-frame.left, top:r.top-frame.top, bottom:r.bottom-frame.top};
     };
+    const origin = box('#family-model');
+    const label = box('.omission strong');
+    const first = box('.roots .torus');
+    const end = first.x + (first.x-first.left)*.55 - origin.left;
+    const top = first.top-origin.top;
+    const bend = origin.bottom-origin.top+6;
+    const start = label.left-origin.left-5;
+    const mid = box('.omission').left-origin.left-10;
+    get('.omission-link path').setAttribute('d','M '+start+' '+(label.y-origin.top)+' H '+mid+' V '+bend+' H '+end+' V '+top);
     const source = box('.origin .torus');
     const tweak = box('#map-tweak');
     const corpus = box('.corpus');
@@ -336,7 +352,7 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
     });
   }
   const observer = new ResizeObserver(draw);
-  [map, svg, get('.roots'), get('.corpus'), get('.sum'), get('.origin')].forEach(el => observer.observe(el));
+  [map, svg, get('.roots'), get('.corpus'), get('.sum'), get('.origin'), get('.omission')].forEach(el => observer.observe(el));
   get('#family-layer').addEventListener('change',draw);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
   document.fonts.ready.then(draw);
@@ -361,7 +377,7 @@ A short orbit can also understate the size of a group. The **order of a point** 
 
 ### Is S′ the missing 2?
 
-**S′ = the missing 2** is my shorthand for a conjecture about how the parameters were chosen. The [reconstructed coefficient list](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-missing-2) starts at 3. The 2 in G/2 describes doubling a point. I don’t know whether the designers connected those choices.
+**S′ = the missing 2** is my shorthand for a conjecture about how the parameters were chosen. Follow the red dashed line to the [secp224k1 row](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2). The 2 is present among the workable coefficients and missing from the chosen ones. The designers chose 5. The 2 in G/2 describes doubling a point. I don’t know whether the designers connected those choices.
 
 <figure id="four-rings" style="margin:1.5rem 0">
 <a href="/research/interactives/three-ways-a-key-falls/#smooth-order" style="display:block;color:var(--ink)" aria-label="Open the smooth-order panel of Three Ways a Key Falls">

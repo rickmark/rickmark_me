@@ -76,12 +76,14 @@ One rule reproduces every prime and every b across all four curves: among primes
 | --- | --- | --- | --- | --- |
 | secp160k1 | 21389 | 7, 12, 15, 19 | 7 | 5th (4 skipped) |
 | secp192k1 | 4553 | 3, 11, 14, 20, 24, 26 | 3 | 1st |
-| secp224k1 | 6803 | 2, 5, 6, 15, 18 | 5 | 1st |
+| secp224k1 | 6803 | <a id="skipped-2" href="/blog/wip-p256-half-point-polynomial/#family-map" aria-label="2, a valid coefficient. See the proposed link to S prime" style="scroll-margin-top:30vh;color:light-dark(#ad1731,#ff8798);background:light-dark(#ffe4e8,#50182a);font-weight:800;border-radius:4px;padding:1px 5px">2</a>, 5, 6, 15, 18 | 5 | 1st |
 | secp256k1 | 977 | 7, 12, 20, 23, 26 | 7 | 1st |
+
+**Read across the secp224k1 row.** The smallest workable coefficient is **2**, yet SEC 2 specifies **5**. Each of the other three rows uses its smallest workable coefficient. The [dashed link to S′ in the family diagram](/blog/wip-p256-half-point-polynomial/#family-map) marks my conjecture about that exception. The table alone cannot tell us which coefficients the designers tried.
 
 The three larger curves use the first workable prime of their form. secp160k1 is the only curve that skips: with b widened to any value, four earlier primes (c = 3929, 16919, 18293, 20309) have a prime-order curve, but none for b in {3, 5, 7}, so under the {3, 5, 7} rule they are rejected and 21389 is the fifth candidate and the first that qualifies.
 
-Two parts of the rule are explained. The prime p ≡ 1 (mod 3) is the documented endomorphism requirement; a preference for small b is ordinary. Two parts are not. The restriction to {3, 5, 7} excludes b = 2, which gives a prime-order curve at secp160k1's c = 18293 and at secp224k1's prime, and was passed over both times. And every prime is ≡ 1 (mod 7), treated separately below.
+Two parts of the rule are explained. The prime p ≡ 1 (mod 3) is the documented endomorphism requirement; a preference for small b is ordinary. Two parts are not. The restriction to {3, 5, 7} excludes b = 2, which gives a prime-order curve at secp160k1's c = 18293 and at secp224k1's prime, and appears in neither published choice. And every prime is ≡ 1 (mod 7), treated separately below.
 
 A generator convention also holds across all four curves and secp160k1 included: given x(H), the y-coordinate chosen is the even one of the two square roots. This matches the base-point convention NIST states for the binary Koblitz curves (minimal x, even y), and is the one piece of the generator rule that is documented elsewhere.
 
