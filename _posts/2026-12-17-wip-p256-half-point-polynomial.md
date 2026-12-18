@@ -79,7 +79,8 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-layer{accent-color:var(--accent);width:18px;height:18px;margin:0 6px 0 0;vertical-align:middle;cursor:pointer}
 #family-layer:not(:checked)~.proposal,#family-layer:not(:checked)~.roots .proposal{display:none}
 #family-map .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:center}
-#family-model{position:relative;--omitted:light-dark(#ad1731,#ff8798)}
+#family-model{position:relative}
+#family-map{--omitted:light-dark(#ad1731,#ff8798)}
 #family-map .omission{position:absolute;left:50%;bottom:26px;width:49%;max-width:210px;text-align:center;line-height:1.4;font-size:14px;text-decoration:none;color:var(--ink)}
 #family-map .omission strong{display:inline-block;background:light-dark(#ffe4e8,#50182a);border-radius:5px;padding:2px 8px;color:var(--omitted);font:700 18px var(--font-mono)}
 #family-map .omission span{display:block;color:var(--omitted);font-weight:600;text-decoration:underline;text-underline-offset:3px}
@@ -214,7 +215,7 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 <div id="family-model" class="proposal">
 <div class="note">Dashed arrows mark conjectures. The windings and dots illustrate three toy curves over 𝔽₂₀₀₃, not measurements of S′, the tweak or S″. Each panel shows 334 of 2,004 points.</div>
 <button type="button" class="motion" aria-controls="family-roots">Play animation</button>
-<a class="omission" href="/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2">secp224k1 · 5 chosen<br><strong>b = 2</strong><span class="half-point">H = G/b = G/2</span><span>Proposed link to S′</span></a>
+<a class="omission" href="/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2">secp224k1 · 5 chosen<br><strong>b = 2</strong><span class="half-point">H = G/b = G/2</span><span>Proposed links to S′ and × 2</span></a>
 <svg class="omission-link" aria-hidden="true"><path/><path stroke-dasharray="none"/></svg>
 <div class="origin"><a class="trace two" id="map-source" href="#input-source"><span class="badge">1</span> Proposed government-held private key</a><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="node">S</span></div>
 </div>
@@ -260,7 +261,12 @@ P-256
 <samp><b>fa</b> 38 74 d7 b7 4d cb 45 4b d6 44 fd d6 bf 3d 1f 2d a8 db</samp>
 Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp224k1 and secp256k1. This comparison uses public points, without any signatures.
 </details>
-<svg class="wires proposal" aria-hidden="true"><path/><path/><path/><path class="doubling-link" stroke="var(--signal)"/></svg>
+<svg class="wires proposal" aria-hidden="true"><path/><path/><path/><path class="doubling-link" stroke="var(--signal)"/>
+<g stroke="var(--omitted)">
+<path class="factor-underlay" stroke="var(--surface-raised)" style="stroke-width:7"/>
+<path class="factor-link" stroke-dasharray="5 5"/>
+<path class="factor-tip"/>
+</g></svg>
 <script>
 (() => {
   const map = document.currentScript.closest('figure');
@@ -362,6 +368,17 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
     const generator = box('.doubling .stage');
     const branch = box('.k1');
     const lane = (first.x + box('#map-tweak .torus').x)/2;
+    // Trace the proposed relationship directly between the two numeral labels.
+    const badge = box('.omission strong');
+    const factor = box('.doubling .step b');
+    const tip = 2*factor.x-factor.left+4;
+    const caption = box('#map-source');
+    const clear = Math.max(lane,2*caption.x-caption.left+6);
+    const turnY = Math.max(badge.y,caption.bottom+4);
+    const link = 'M '+badge.left+' '+badge.y+' H '+clear+' V '+turnY+' H '+lane+' V '+factor.y+' H '+tip;
+    get('.factor-underlay').setAttribute('d',link);
+    get('.factor-link').setAttribute('d',link);
+    get('.factor-tip').setAttribute('d','M '+(tip+5)+' '+(factor.y-5)+' l-5 5 5 5');
     const elbow = branch.top-16;
     const edge = 2*generator.x-generator.left;
     get('.doubling-link').setAttribute('d','M '+edge+' '+generator.y+' H '+lane+' V '+elbow+' H '+branch.x+' V '+(branch.top+7));
@@ -384,7 +401,7 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
     });
   }
   const observer = new ResizeObserver(draw);
-  [map, svg, get('.roots'), get('.corpus'), get('.sum'), get('.origin'), get('.omission'), get('.doubling .stage'), get('#k1-half-point')].forEach(el => observer.observe(el));
+  [map, svg, get('.roots'), get('.corpus'), get('.sum'), get('.origin'), get('.omission'), get('.omission strong'), get('.doubling .step b'), get('.doubling .stage'), get('#k1-half-point')].forEach(el => observer.observe(el));
   get('#family-layer').addEventListener('change',draw);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
   document.fonts.ready.then(draw);
