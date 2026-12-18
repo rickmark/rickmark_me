@@ -25,6 +25,21 @@ Here’s the same [P-256](https://doi.org/10.6028/NIST.SP.800-186) half-point bo
 
 With the December boundaries, the first byte of B on P-256 is `fa`. The shared Koblitz value begins with `8c`.
 
+<span id="shared-digits"></span>
+
+## Which digits agree?
+
+In the [interactive comparison of H and G](/blog/contrived-r2/#r2-filters), I split the old A into D and three hex digits called A. That makes **x = D·2¹⁶⁸ + A·2¹⁵⁶ + B·2⁴ + C**. B stays at exactly the same offset.
+
+| k1 half-point | D (hex) | A (hex) | B (hex) | C (decimal) |
+| --- | --- | --- | --- | ---: |
+| 160 | 0 | `004` | **8ce563f89a0ed9414f5aa28ad0d96d6795f9c6** | 2 |
+| 192 | 55412 | **3b7** | **8ce563f89a0ed9414f5aa28ad0d96d6795f9c6** | 6 |
+| 224 | 0 | **3b7** | **8ce563f89a0ed9414f5aa28ad0d96d6795f9c6** | 3 |
+| 256 | 0 | **3b7** | **8ce563f89a0ed9414f5aa28ad0d96d6795f9c6** | 3 |
+
+The 192-bit prefix `554123b7` ends with the same three digits as the 224- and 256-bit prefixes. Could a different D bring 160 into the match? The old prefix equals 4096D + A. Taking its remainder modulo 4096 fixes A at `004` for 160, whatever integer D we choose. All four agree on B alone.
+
 ## One polynomial, different inputs?
 
 [Watch one 831-bit integer project to all four k1 coordinates](#k1-projections).
@@ -39,7 +54,7 @@ The 19-byte match is evidence of a connection among the k1 choices. Copying a co
 
 ### Deliberate structural concealment in r2
 
-In [five contrived r2 examples](/blog/contrived-r2/#r2-evidence) I chose the entire x-coordinate of H first, copying A, B and C from the k1 half-points. I selected a compatible curve coefficient b for each field and computed G = [t]H with t from 3 through 7. I could influence the output by choosing those inputs. Once I fixed the curve, H and t, the arithmetic determined G.
+In [five contrived r2 examples](/blog/contrived-r2/#r2-evidence) I chose the entire x-coordinate of H first, copying D, A, B and C from the k1 half-points. I selected a compatible curve coefficient b for each field and computed G = [t]H with t from 3 through 7. I could influence the output by choosing those inputs. Once I fixed the curve, H and t, the arithmetic determined G.
 
 Here **concealment** has a specific test. Compare the same 19 bytes in all five x(H) values and they agree. Compare those bytes in the five x(G) values and every block differs. Someone checking only G for identical blocks would miss a relationship I deliberately put there. I fitted the row polynomials afterwards.
 
@@ -83,7 +98,7 @@ There’s a third use of “polynomial” in the [factorization figure](/researc
 
 I started with the published generators and worked backwards to their half-points. Could one integer produce all four x-coordinates by reduction? The Chinese remainder theorem (CRT) guarantees it can. I use **S_CRT** for this public reconstruction. The hypothetical private S in the [family diagram](#family-map) has no established connection to it.
 
-For each width i, let pᵢ be its field prime and write **Fᵢ(z) = Aᵢz³⁹ + Bz + Cᵢ** with ordinary integer coefficients. The four rows share B. At z = 16 each polynomial evaluates to the integer x(Hᵢ). The same 166-bit value occurs twice, for 224 and 256 bits.
+For each width i, let pᵢ be its field prime and write **Fᵢ(z) = Dᵢz⁴² + Aᵢz³⁹ + Bz + Cᵢ** with ordinary integer coefficients. The four rows share B. At z = 16 each polynomial evaluates to the integer x(Hᵢ). The same 166-bit value occurs twice, for 224 and 256 bits.
 
 ```text
 M = p₁₆₀ · p₁₉₂ · p₂₂₄ · p₂₅₆
@@ -99,6 +114,8 @@ The 831-bit integer supplies just one coordinate. To put a point on the combined
 Each k1 equation has the form y² = x³ + b. In width order the coefficients are 7, 3, 5 and 7. Their CRT representative b₍CRT₎ gives **Y² ≡ X³ + b₍CRT₎ (mod M)**. I checked that the discriminant is a unit modulo M. The combined curve is defined over the product ring, and its points correspond to tuples of component points.
 
 The **16 pink dots** are a finite sample. I chose H or G independently in each component and combined the four x-coordinates and four y-coordinates separately. For example, HHGG uses H at 160 and 192 bits and G at 224 and 256 bits. Every displayed pair satisfies the equation. HHHH has X = S_CRT, and doubling that point gives GGGG.
+
+**Why does yellow turn back?** The four teal points travel in the same direction. In the forward view the final two angular displacements fall from 1.66 to 0.49 radians. Extending the spline’s end tangent to the yellow surface gives −1.15 radians. The reversal comes from extrapolating beyond the four samples. It tells us nothing about the direction of a field operation.
 
 **Try the comparison.** Select GGGG, press Hold G and reverse the direction. The purple trace changes while the pink points stay fixed. I mapped X/M and Y/M to turns around the torus and around its tube. Those angles are a display choice. The spline uses changes in B and the illustrated windings. A crossing on screen cannot establish an algebraic match, and a gap cannot rule one out.
 

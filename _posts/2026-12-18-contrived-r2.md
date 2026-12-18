@@ -35,10 +35,10 @@ Each row is a different curve **y² = x³ − 3x + b** over a field with **p = 2
 
 **I copied the entire x-coordinate of H.** For 192, 224 and 256 bits I used the k1 half-point of the same width. For 384 and 521 bits I reused secp256k1’s value. The 224- and 256-bit k1 values already coincide, so these five rows use just two distinct inputs.
 
-| r2 field width | A (hex) | B (hex) | C (decimal) |
-| --- | --- | --- | ---: |
-| 192 | `554123b7` | `8ce563f89a0ed9414f5aa28ad0d96d6795f9c6` | 6 |
-| 224, 256, 384, 521 | `3b7` | `8ce563f89a0ed9414f5aa28ad0d96d6795f9c6` | 3 |
+| r2 field width | D (hex) | A (hex) | B (hex) | C (decimal) |
+| --- | --- | --- | --- | ---: |
+| 192 | `55412` | `3b7` | `8ce563f89a0ed9414f5aa28ad0d96d6795f9c6` | 6 |
+| 224, 256, 384, 521 | `0` | `3b7` | `8ce563f89a0ed9414f5aa28ad0d96d6795f9c6` | 3 |
 
 **H has different roles here.** On the standard curves it means G/2. For r2 it is the starting point I chose, with **G = [t]H** for t from 3 through 7. The table and both animations use these same five pairs.
 
@@ -49,18 +49,18 @@ Each row is a different curve **y² = x³ − 3x + b** over a field with **p = 2
 
 ## A second polynomial for G
 
-I kept the [same digit boundaries](/blog/wip-p256-half-point-polynomial/#where-the-f-goes) for H and G. In each x-coordinate, C is the final hex digit, B is the preceding 38 digits and A contains everything to their left. Writing the radix as z gives a polynomial with three terms.
+I read both x-coordinates from the right. C takes one hex digit, B takes the next 38 and A takes the next three, padded on the left with zeros. D holds everything else. This splits the [old prefix](/blog/wip-p256-half-point-polynomial/#shared-digits) into 4096D + A while leaving B and C in place.
 
 ```text
-F(z) = A z³⁹ + B z + C
-F(16) = A·2¹⁵⁶ + B·2⁴ + C
+F(z) = D z⁴² + A z³⁹ + B z + C
+F(16) = D·2¹⁶⁸ + A·2¹⁵⁶ + B·2⁴ + C
 ```
 
-For a single rule spanning all five rows, number them i = 1 through 5 in increasing width. Let Lᵢ be the Lagrange basis polynomial that equals one on row i and zero on the other four. For X equal to H or G, take the three blocks from each corresponding row below.
+For a single rule spanning all five rows, number them i = 1 through 5 in increasing width. Let Lᵢ be the Lagrange basis polynomial that equals one on row i and zero on the other four. For X equal to H or G, take the four blocks from each corresponding row below.
 
 ```text
 Lᵢ(s)   = ∏ (s − j)/(i − j)     for j in {1,…,5} except i
-F_X(s,z) = Σ Lᵢ(s) (Aᵢ z³⁹ + Bᵢ z + Cᵢ)
+F_X(s,z) = Σ Lᵢ(s) (Dᵢ z⁴² + Aᵢ z³⁹ + Bᵢ z + Cᵢ)
 Y_X(s)   = Σ Lᵢ(s) yᵢ
 ```
 
@@ -74,11 +74,9 @@ I grouped the curves by family, then by field width within each family. **k1-256
 
 For the [SEC 2 curves](https://www.secg.org/sec2-v2.pdf), I started with the public generator G and computed H = [(n + 1)/2]G using the generator order n. I checked that H + H = G in every case. For r2 I went in the opposite direction. Only the five r2 pairs enter the interpolation above.
 
-Read each pair of rows together. H comes first and G follows it. A and B are hexadecimal. C is the low four bits shown as a decimal integer from 0 to 15. To recover x in hex, append B to A, then append C as one hex digit (for example, 12 becomes `c`). B always contains exactly 19 bytes, bits 155 through 4. Purple marks the identical B in the four k1 half-points and the five deliberately matched r2 starting points.
+**Teal marks A = `3b7`. Purple marks the shared 19 bytes of B.** Select H alone to see where the matches overlap. Three k1 rows share A and all four share B. All five r2 rows share both because I copied their inputs. Select G to see which matches survive multiplication.
 
-**How small is A?** The count under A shows its bit length out of the available field width minus 156 bits. At 160 bits, even the largest possible A fits in four bits. At 256 bits there is room for 100.
-
-Look at H for k1-224 and k1-256. Both have A = `3b7`, just 10 bits. I copied that prefix into r2-224 through r2-521. On the 521-bit curve it fills just 10 of 365 available bits. The short prefix is a consequence of the input I chose.
+**Could D make every A agree?** Changing D adds a multiple of 4,096 to the prefix. The remainder for k1-160 is `004`, so no integer D can turn it into `3b7`. Only four bits of A fit inside a 160-bit coordinate. The count under D shows bits used versus bits available above bit 167. Zero available bits means there is no D block.
 
 <style>
 #r2-filters{border:1px solid var(--hairline);border-radius:12px;padding:12px;margin:16px 0;scroll-margin-top:5rem;font:15px/1.5 system-ui}
@@ -94,26 +92,28 @@ Look at H for k1-224 and k1-256. Both have A = `3b7`, just 10 bits. I copied tha
 #r2-terms{scroll-margin-top:min(65vh,28rem);display:table;width:100%;table-layout:fixed;border-collapse:collapse}
 #r2-terms :is(td,th){padding:8px 4px;text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere;font:13px/1.5 var(--font-mono);font-variant-numeric:tabular-nums}
 #r2-terms th:first-child{width:18%}
-#r2-terms thead th:nth-child(4){width:10%}
+#r2-terms thead th:nth-child(5){width:10%}
 #r2-terms thead th:last-child{width:13%}
-#r2-terms tr>:nth-child(4){text-align:center}
+#r2-terms tr>:nth-child(5){text-align:center}
 #r2-terms td.residue.zero{background:#ffcf65;color:#251a00;font-weight:800;box-shadow:inset 0 0 0 1px #aa7100}
 #r2-terms tr:not(.family)>:last-child{text-align:center;font-weight:600}
-#r2-terms thead th:nth-child(3){width:34%}
-#r2-terms td:nth-child(3){background:rgba(145,112,210,.09)}
-#r2-terms td.shared:nth-child(3){background:#563884;color:white}
+#r2-terms thead th:nth-child(3){width:11%}
+#r2-terms td.shared-a{background:#066561;color:white;font-weight:700}
+#r2-terms thead th:nth-child(4){width:30%}
+#r2-terms td:nth-child(4){background:rgba(145,112,210,.09)}
+#r2-terms td.shared:nth-child(4){background:#563884;color:white}
 #r2-terms .bytes{display:grid;grid-template-columns:repeat(auto-fit, minmax(2.35ch,1fr));font-family:monospace;white-space:nowrap}
 #r2-terms caption{padding:8px 0;font-size:14px}
 #r2-terms td small{display:block;margin-top:4px;font:600 12px/1.4 monospace;color:var(--ink-muted)}
 #r2-terms .family th{background:#164958;color:white;letter-spacing:.05em;padding:9px}
 #r2-terms tbody tr:nth-child(even){border-top:2px solid var(--ink-muted)}
 #r2-terms tbody th{font-weight:bold}
-@media(max-width:540px){#r2-terms :is(td,th){font-size:11px;padding:6px 2px}#r2-terms th:first-child{width:22%}}
+@media(max-width:540px){#r2-terms :is(td,th){font-size:11px;padding:6px 2px}#r2-terms th:first-child{width:19%}}
 .r2-data{margin:10px 0;border:1px solid var(--hairline);border-radius:8px;padding:10px}
 .r2-data summary{cursor:pointer;font-weight:600}
 .r2-data samp{display:block;overflow-wrap:anywhere;white-space:normal;font:14px/1.55 var(--font-mono);padding:6px 0}
 </style>
-<div id="phi-key"><strong>Gold marks a zero remainder.</strong> The last column uses every bit of x, including A and C. Bit i is the coefficient of uⁱ. Divide by Φ₉(u) = u⁶ + u³ + 1 over GF(2) and read the six remainder bits as a decimal value from 0 to 63. For example, 27 represents u⁴ + u³ + u + 1. <a href="#what-else-did-i-copy">How to read the result</a></div>
+<div id="phi-key"><strong>Gold marks a zero remainder.</strong> The last column uses every bit of x, including D, A and C. Bit i is the coefficient of uⁱ. Divide by Φ₉(u) = u⁶ + u³ + 1 over GF(2) and read the six remainder bits as a decimal value from 0 to 63. For example, 27 represents u⁴ + u³ + u + 1. <a href="#what-else-did-i-copy">How to read the result</a></div>
 <form id="r2-filters" hidden aria-label="Filter curve coordinates">
 <fieldset id="r2-width"><legend>Field size in bits</legend></fieldset>
 <fieldset id="r2-family"><legend>Curve family</legend></fieldset>
@@ -122,46 +122,46 @@ Look at H for k1-224 and k1-256. Both have A = `3b7`, just 10 bits. I copied tha
 <div class="results"><output aria-live="polite"></output><button type="reset">Show all</button></div>
 </form>
 <table aria-describedby="phi-key" id="r2-terms" aria-label="k1, r1 and contrived r2 coordinate coefficients">
-<caption>x = A·z³⁹ + B·z + C at z = 16 · A and B in hex · C and remainder in decimal</caption>
-<thead><tr><th>Curve</th><th>A (hex)</th><th>B (hex)</th><th>C<br><small>dec</small></th><th>mod<br>Φ₉</th></tr></thead>
+<caption>x = D·z⁴² + A·z³⁹ + B·z + C at z = 16 · D, A and B in hex · C and remainder in decimal</caption>
+<thead><tr><th>Curve</th><th>D (hex)</th><th>A (hex)</th><th>B (hex)</th><th>C<br><small>dec</small></th><th>mod<br>Φ₉</th></tr></thead>
 <tbody>
-<tr class="family"><th colspan="5" scope="rowgroup">SEC 2 · k1</th></tr>
-<tr data-curve="k1-160" data-point="H"><th scope="row">k1-160<br>H</th><td>4<small>3 / 4 bits</small></td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>2</td><td class="residue">33</td></tr>
-<tr data-curve="k1-160" data-point="G"><th scope="row">k1-160<br>G</th><td>3<small>2 / 4 bits</small></td><td><span class="bytes"><span>b4</span><span>c3</span><span>82</span><span>ce</span><span>37</span><span>aa</span><span>19</span><span>2a</span><span>40</span><span>19</span><span>e7</span><span>63</span><span>03</span><span>6f</span><span>4f</span><span>5d</span><span>d4</span><span>d7</span><span>eb</span></span></td><td>11</td><td class="residue">58</td></tr>
-<tr data-curve="k1-192" data-point="H"><th scope="row">k1-192<br>H</th><td>554123b7<small>31 / 36 bits</small></td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>6</td><td class="residue">27</td></tr>
-<tr data-curve="k1-192" data-point="G"><th scope="row">k1-192<br>G</th><td>db4ff10ec<small>36 / 36 bits</small></td><td><span class="bytes"><span>05</span><span>7e</span><span>9a</span><span>e2</span><span>6b</span><span>07</span><span>d0</span><span>28</span><span>0b</span><span>7f</span><span>43</span><span>41</span><span>da</span><span>5d</span><span>1b</span><span>1e</span><span>ae</span><span>06</span><span>c7</span></span></td><td>13</td><td class="residue">43</td></tr>
-<tr data-curve="k1-224" data-point="H"><th scope="row">k1-224<br>H</th><td>3b7<small>10 / 68 bits</small></td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td><td class="residue zero">0</td></tr>
-<tr data-curve="k1-224" data-point="G"><th scope="row">k1-224<br>G</th><td>a1455b334df099df3<small>68 / 68 bits</small></td><td><span class="bytes"><span>0f</span><span>c2</span><span>8a</span><span>16</span><span>9a</span><span>46</span><span>7e</span><span>9e</span><span>47</span><span>07</span><span>5a</span><span>90</span><span>f7</span><span>e6</span><span>50</span><span>eb</span><span>6b</span><span>7a</span><span>45</span></span></td><td>12</td><td class="residue">9</td></tr>
-<tr data-curve="k1-256" data-point="H"><th scope="row">k1-256<br>H</th><td>3b7<small>10 / 100 bits</small></td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td><td class="residue zero">0</td></tr>
-<tr data-curve="k1-256" data-point="G"><th scope="row">k1-256<br>G</th><td>79be667ef9dcbbac55a06295c<small>99 / 100 bits</small></td><td><span class="bytes"><span>e8</span><span>70</span><span>b0</span><span>70</span><span>29</span><span>bf</span><span>cd</span><span>b2</span><span>dc</span><span>e2</span><span>8d</span><span>95</span><span>9f</span><span>28</span><span>15</span><span>b1</span><span>6f</span><span>81</span><span>79</span></span></td><td>8</td><td class="residue">55</td></tr>
+<tr class="family"><th colspan="6" scope="rowgroup">SEC 2 · k1</th></tr>
+<tr data-curve="k1-160" data-point="H"><th scope="row">k1-160<br>H</th><td>0<small>0 / 0 bits</small></td><td>004</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>2</td><td class="residue">33</td></tr>
+<tr data-curve="k1-160" data-point="G"><th scope="row">k1-160<br>G</th><td>0<small>0 / 0 bits</small></td><td>003</td><td><span class="bytes"><span>b4</span><span>c3</span><span>82</span><span>ce</span><span>37</span><span>aa</span><span>19</span><span>2a</span><span>40</span><span>19</span><span>e7</span><span>63</span><span>03</span><span>6f</span><span>4f</span><span>5d</span><span>d4</span><span>d7</span><span>eb</span></span></td><td>11</td><td class="residue">58</td></tr>
+<tr data-curve="k1-192" data-point="H"><th scope="row">k1-192<br>H</th><td>55412<small>19 / 24 bits</small></td><td class="shared-a">3b7</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>6</td><td class="residue">27</td></tr>
+<tr data-curve="k1-192" data-point="G"><th scope="row">k1-192<br>G</th><td>db4ff1<small>24 / 24 bits</small></td><td>0ec</td><td><span class="bytes"><span>05</span><span>7e</span><span>9a</span><span>e2</span><span>6b</span><span>07</span><span>d0</span><span>28</span><span>0b</span><span>7f</span><span>43</span><span>41</span><span>da</span><span>5d</span><span>1b</span><span>1e</span><span>ae</span><span>06</span><span>c7</span></span></td><td>13</td><td class="residue">43</td></tr>
+<tr data-curve="k1-224" data-point="H"><th scope="row">k1-224<br>H</th><td>0<small>0 / 56 bits</small></td><td class="shared-a">3b7</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td><td class="residue zero">0</td></tr>
+<tr data-curve="k1-224" data-point="G"><th scope="row">k1-224<br>G</th><td>a1455b334df099<small>56 / 56 bits</small></td><td>df3</td><td><span class="bytes"><span>0f</span><span>c2</span><span>8a</span><span>16</span><span>9a</span><span>46</span><span>7e</span><span>9e</span><span>47</span><span>07</span><span>5a</span><span>90</span><span>f7</span><span>e6</span><span>50</span><span>eb</span><span>6b</span><span>7a</span><span>45</span></span></td><td>12</td><td class="residue">9</td></tr>
+<tr data-curve="k1-256" data-point="H"><th scope="row">k1-256<br>H</th><td>0<small>0 / 88 bits</small></td><td class="shared-a">3b7</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td><td class="residue zero">0</td></tr>
+<tr data-curve="k1-256" data-point="G"><th scope="row">k1-256<br>G</th><td>79be667ef9dcbbac55a062<small>87 / 88 bits</small></td><td>95c</td><td><span class="bytes"><span>e8</span><span>70</span><span>b0</span><span>70</span><span>29</span><span>bf</span><span>cd</span><span>b2</span><span>dc</span><span>e2</span><span>8d</span><span>95</span><span>9f</span><span>28</span><span>15</span><span>b1</span><span>6f</span><span>81</span><span>79</span></span></td><td>8</td><td class="residue">55</td></tr>
 </tbody>
 <tbody>
-<tr class="family"><th colspan="5" scope="rowgroup">SEC 2 · r1</th></tr>
-<tr data-curve="r1-160" data-point="H"><th scope="row">r1-160<br>H</th><td>1<small>1 / 4 bits</small></td><td><span class="bytes"><span>00</span><span>95</span><span>f0</span><span>5b</span><span>8f</span><span>95</span><span>92</span><span>0f</span><span>d7</span><span>85</span><span>d5</span><span>c6</span><span>00</span><span>3e</span><span>e2</span><span>a7</span><span>f0</span><span>ca</span><span>3d</span></span></td><td>1</td><td class="residue">55</td></tr>
-<tr data-curve="r1-160" data-point="G"><th scope="row">r1-160<br>G</th><td>4<small>3 / 4 bits</small></td><td><span class="bytes"><span>a9</span><span>6b</span><span>56</span><span>88</span><span>ef</span><span>57</span><span>32</span><span>84</span><span>66</span><span>46</span><span>98</span><span>96</span><span>8c</span><span>38</span><span>bb</span><span>91</span><span>3c</span><span>bf</span><span>c8</span></span></td><td>2</td><td class="residue">21</td></tr>
-<tr data-curve="r1-192" data-point="H"><th scope="row">r1-192<br>H</th><td>7b4603cc4<small>35 / 36 bits</small></td><td><span class="bytes"><span>ac</span><span>84</span><span>72</span><span>64</span><span>02</span><span>2b</span><span>07</span><span>14</span><span>4c</span><span>25</span><span>27</span><span>7f</span><span>2a</span><span>d8</span><span>fb</span><span>e9</span><span>22</span><span>47</span><span>28</span></span></td><td>15</td><td class="residue">46</td></tr>
-<tr data-curve="r1-192" data-point="G"><th scope="row">r1-192<br>G</th><td>188da80eb<small>33 / 36 bits</small></td><td><span class="bytes"><span>03</span><span>09</span><span>0f</span><span>67</span><span>cb</span><span>f2</span><span>0e</span><span>b4</span><span>3a</span><span>18</span><span>80</span><span>0f</span><span>4f</span><span>f0</span><span>af</span><span>d8</span><span>2f</span><span>f1</span><span>01</span></span></td><td>2</td><td class="residue">24</td></tr>
-<tr data-curve="r1-224" data-point="H"><th scope="row">r1-224<br>H</th><td>e7f240285c2d03a7e<small>68 / 68 bits</small></td><td><span class="bytes"><span>e5</span><span>19</span><span>ef</span><span>b8</span><span>da</span><span>70</span><span>f8</span><span>ff</span><span>72</span><span>92</span><span>c0</span><span>df</span><span>5e</span><span>20</span><span>b8</span><span>96</span><span>68</span><span>cd</span><span>dd</span></span></td><td>10</td><td class="residue">36</td></tr>
-<tr data-curve="r1-224" data-point="G"><th scope="row">r1-224<br>G</th><td>b70e0cbd6bb4bf7f3<small>68 / 68 bits</small></td><td><span class="bytes"><span>21</span><span>39</span><span>0b</span><span>94</span><span>a0</span><span>3c</span><span>1d</span><span>35</span><span>6c</span><span>21</span><span>12</span><span>23</span><span>43</span><span>28</span><span>0d</span><span>61</span><span>15</span><span>c1</span><span>d2</span></span></td><td>1</td><td class="residue">61</td></tr>
-<tr data-curve="r1-256" data-point="H"><th scope="row">r1-256<br>H</th><td>2afa386b3f2bdcdb83f4d83f8<small>98 / 100 bits</small></td><td><span class="bytes"><span>fa</span><span>38</span><span>74</span><span>d7</span><span>b7</span><span>4d</span><span>cb</span><span>45</span><span>4b</span><span>d6</span><span>44</span><span>fd</span><span>d6</span><span>bf</span><span>3d</span><span>1f</span><span>2d</span><span>a8</span><span>db</span></span></td><td>6</td><td class="residue">46</td></tr>
-<tr data-curve="r1-256" data-point="G"><th scope="row">r1-256<br>G</th><td>6b17d1f2e12c4247f8bce6e56<small>99 / 100 bits</small></td><td><span class="bytes"><span>3a</span><span>44</span><span>0f</span><span>27</span><span>70</span><span>37</span><span>d8</span><span>12</span><span>de</span><span>b3</span><span>3a</span><span>0f</span><span>4a</span><span>13</span><span>94</span><span>5d</span><span>89</span><span>8c</span><span>29</span></span></td><td>6</td><td class="residue">60</td></tr>
-<tr data-curve="r1-384" data-point="H"><th scope="row">r1-384<br>H</th><td>d36fed39ca71063a5163e8119a37aff10f6b86d50f02f1d324238d2b0<small>228 / 228 bits</small></td><td><span class="bytes"><span>90</span><span>d8</span><span>06</span><span>70</span><span>84</span><span>95</span><span>50</span><span>56</span><span>63</span><span>96</span><span>ff</span><span>57</span><span>78</span><span>73</span><span>8c</span><span>0b</span><span>39</span><span>b1</span><span>07</span></span></td><td>10</td><td class="residue">9</td></tr>
-<tr data-curve="r1-384" data-point="G"><th scope="row">r1-384<br>G</th><td>aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e08<small>228 / 228 bits</small></td><td><span class="bytes"><span>25</span><span>42</span><span>a3</span><span>85</span><span>50</span><span>2f</span><span>25</span><span>db</span><span>f5</span><span>52</span><span>96</span><span>c3</span><span>a5</span><span>45</span><span>e3</span><span>87</span><span>27</span><span>60</span><span>ab</span></span></td><td>7</td><td class="residue">61</td></tr>
-<tr data-curve="r1-521" data-point="H"><th scope="row">r1-521<br>H</th><td>7c1bb67bc4f1a47a2cab98f6832fd9681fd803a639451943b35eeb82b705fd41327338840f7b531313f188de7e4<small>363 / 365 bits</small></td><td><span class="bytes"><span>2b</span><span>b4</span><span>6b</span><span>68</span><span>e0</span><span>fa</span><span>5c</span><span>b0</span><span>5b</span><span>53</span><span>55</span><span>8c</span><span>1c</span><span>a8</span><span>e3</span><span>1d</span><span>78</span><span>32</span><span>23</span></span></td><td>15</td><td class="residue">13</td></tr>
-<tr data-curve="r1-521" data-point="G"><th scope="row">r1-521<br>G</th><td>c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc127a<small>364 / 365 bits</small></td><td><span class="bytes"><span>2f</span><span>fa</span><span>8d</span><span>e3</span><span>34</span><span>8b</span><span>3c</span><span>18</span><span>56</span><span>a4</span><span>29</span><span>bf</span><span>97</span><span>e7</span><span>e3</span><span>1c</span><span>2e</span><span>5b</span><span>d6</span></span></td><td>6</td><td class="residue">33</td></tr>
+<tr class="family"><th colspan="6" scope="rowgroup">SEC 2 · r1</th></tr>
+<tr data-curve="r1-160" data-point="H"><th scope="row">r1-160<br>H</th><td>0<small>0 / 0 bits</small></td><td>001</td><td><span class="bytes"><span>00</span><span>95</span><span>f0</span><span>5b</span><span>8f</span><span>95</span><span>92</span><span>0f</span><span>d7</span><span>85</span><span>d5</span><span>c6</span><span>00</span><span>3e</span><span>e2</span><span>a7</span><span>f0</span><span>ca</span><span>3d</span></span></td><td>1</td><td class="residue">55</td></tr>
+<tr data-curve="r1-160" data-point="G"><th scope="row">r1-160<br>G</th><td>0<small>0 / 0 bits</small></td><td>004</td><td><span class="bytes"><span>a9</span><span>6b</span><span>56</span><span>88</span><span>ef</span><span>57</span><span>32</span><span>84</span><span>66</span><span>46</span><span>98</span><span>96</span><span>8c</span><span>38</span><span>bb</span><span>91</span><span>3c</span><span>bf</span><span>c8</span></span></td><td>2</td><td class="residue">21</td></tr>
+<tr data-curve="r1-192" data-point="H"><th scope="row">r1-192<br>H</th><td>7b4603<small>23 / 24 bits</small></td><td>cc4</td><td><span class="bytes"><span>ac</span><span>84</span><span>72</span><span>64</span><span>02</span><span>2b</span><span>07</span><span>14</span><span>4c</span><span>25</span><span>27</span><span>7f</span><span>2a</span><span>d8</span><span>fb</span><span>e9</span><span>22</span><span>47</span><span>28</span></span></td><td>15</td><td class="residue">46</td></tr>
+<tr data-curve="r1-192" data-point="G"><th scope="row">r1-192<br>G</th><td>188da8<small>21 / 24 bits</small></td><td>0eb</td><td><span class="bytes"><span>03</span><span>09</span><span>0f</span><span>67</span><span>cb</span><span>f2</span><span>0e</span><span>b4</span><span>3a</span><span>18</span><span>80</span><span>0f</span><span>4f</span><span>f0</span><span>af</span><span>d8</span><span>2f</span><span>f1</span><span>01</span></span></td><td>2</td><td class="residue">24</td></tr>
+<tr data-curve="r1-224" data-point="H"><th scope="row">r1-224<br>H</th><td>e7f240285c2d03<small>56 / 56 bits</small></td><td>a7e</td><td><span class="bytes"><span>e5</span><span>19</span><span>ef</span><span>b8</span><span>da</span><span>70</span><span>f8</span><span>ff</span><span>72</span><span>92</span><span>c0</span><span>df</span><span>5e</span><span>20</span><span>b8</span><span>96</span><span>68</span><span>cd</span><span>dd</span></span></td><td>10</td><td class="residue">36</td></tr>
+<tr data-curve="r1-224" data-point="G"><th scope="row">r1-224<br>G</th><td>b70e0cbd6bb4bf<small>56 / 56 bits</small></td><td>7f3</td><td><span class="bytes"><span>21</span><span>39</span><span>0b</span><span>94</span><span>a0</span><span>3c</span><span>1d</span><span>35</span><span>6c</span><span>21</span><span>12</span><span>23</span><span>43</span><span>28</span><span>0d</span><span>61</span><span>15</span><span>c1</span><span>d2</span></span></td><td>1</td><td class="residue">61</td></tr>
+<tr data-curve="r1-256" data-point="H"><th scope="row">r1-256<br>H</th><td>2afa386b3f2bdcdb83f4d8<small>86 / 88 bits</small></td><td>3f8</td><td><span class="bytes"><span>fa</span><span>38</span><span>74</span><span>d7</span><span>b7</span><span>4d</span><span>cb</span><span>45</span><span>4b</span><span>d6</span><span>44</span><span>fd</span><span>d6</span><span>bf</span><span>3d</span><span>1f</span><span>2d</span><span>a8</span><span>db</span></span></td><td>6</td><td class="residue">46</td></tr>
+<tr data-curve="r1-256" data-point="G"><th scope="row">r1-256<br>G</th><td>6b17d1f2e12c4247f8bce6<small>87 / 88 bits</small></td><td>e56</td><td><span class="bytes"><span>3a</span><span>44</span><span>0f</span><span>27</span><span>70</span><span>37</span><span>d8</span><span>12</span><span>de</span><span>b3</span><span>3a</span><span>0f</span><span>4a</span><span>13</span><span>94</span><span>5d</span><span>89</span><span>8c</span><span>29</span></span></td><td>6</td><td class="residue">60</td></tr>
+<tr data-curve="r1-384" data-point="H"><th scope="row">r1-384<br>H</th><td>d36fed39ca71063a5163e8119a37aff10f6b86d50f02f1d324238d<small>216 / 216 bits</small></td><td>2b0</td><td><span class="bytes"><span>90</span><span>d8</span><span>06</span><span>70</span><span>84</span><span>95</span><span>50</span><span>56</span><span>63</span><span>96</span><span>ff</span><span>57</span><span>78</span><span>73</span><span>8c</span><span>0b</span><span>39</span><span>b1</span><span>07</span></span></td><td>10</td><td class="residue">9</td></tr>
+<tr data-curve="r1-384" data-point="G"><th scope="row">r1-384<br>G</th><td>aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741<small>216 / 216 bits</small></td><td>e08</td><td><span class="bytes"><span>25</span><span>42</span><span>a3</span><span>85</span><span>50</span><span>2f</span><span>25</span><span>db</span><span>f5</span><span>52</span><span>96</span><span>c3</span><span>a5</span><span>45</span><span>e3</span><span>87</span><span>27</span><span>60</span><span>ab</span></span></td><td>7</td><td class="residue">61</td></tr>
+<tr data-curve="r1-521" data-point="H"><th scope="row">r1-521<br>H</th><td>7c1bb67bc4f1a47a2cab98f6832fd9681fd803a639451943b35eeb82b705fd41327338840f7b531313f188de<small>351 / 353 bits</small></td><td>7e4</td><td><span class="bytes"><span>2b</span><span>b4</span><span>6b</span><span>68</span><span>e0</span><span>fa</span><span>5c</span><span>b0</span><span>5b</span><span>53</span><span>55</span><span>8c</span><span>1c</span><span>a8</span><span>e3</span><span>1d</span><span>78</span><span>32</span><span>23</span></span></td><td>15</td><td class="residue">13</td></tr>
+<tr data-curve="r1-521" data-point="G"><th scope="row">r1-521<br>G</th><td>c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc1<small>352 / 353 bits</small></td><td>27a</td><td><span class="bytes"><span>2f</span><span>fa</span><span>8d</span><span>e3</span><span>34</span><span>8b</span><span>3c</span><span>18</span><span>56</span><span>a4</span><span>29</span><span>bf</span><span>97</span><span>e7</span><span>e3</span><span>1c</span><span>2e</span><span>5b</span><span>d6</span></span></td><td>6</td><td class="residue">33</td></tr>
 </tbody>
 <tbody>
-<tr class="family"><th colspan="5" scope="rowgroup">Contrived · r2</th></tr>
-<tr data-curve="r2-192" data-point="H"><th scope="row">r2-192<br>H</th><td>554123b7<small>31 / 36 bits</small></td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>6</td><td class="residue">27</td></tr>
-<tr data-curve="r2-192" data-point="G"><th scope="row">r2-192<br>G</th><td>e69b650b2<small>36 / 36 bits</small></td><td><span class="bytes"><span>45</span><span>b6</span><span>50</span><span>cc</span><span>63</span><span>7a</span><span>3e</span><span>fc</span><span>b3</span><span>9f</span><span>49</span><span>a2</span><span>33</span><span>22</span><span>2a</span><span>fb</span><span>30</span><span>cb</span><span>e2</span></span></td><td>5</td><td class="residue">2</td></tr>
-<tr data-curve="r2-224" data-point="H"><th scope="row">r2-224<br>H</th><td>3b7<small>10 / 68 bits</small></td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td><td class="residue zero">0</td></tr>
-<tr data-curve="r2-224" data-point="G"><th scope="row">r2-224<br>G</th><td>96b4c91d5a92bc652<small>68 / 68 bits</small></td><td><span class="bytes"><span>fb</span><span>d0</span><span>39</span><span>ff</span><span>06</span><span>20</span><span>c4</span><span>af</span><span>3e</span><span>c1</span><span>18</span><span>43</span><span>5d</span><span>06</span><span>3c</span><span>40</span><span>d7</span><span>c2</span><span>95</span></span></td><td>5</td><td class="residue">46</td></tr>
-<tr data-curve="r2-256" data-point="H"><th scope="row">r2-256<br>H</th><td>3b7<small>10 / 100 bits</small></td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td><td class="residue zero">0</td></tr>
-<tr data-curve="r2-256" data-point="G"><th scope="row">r2-256<br>G</th><td>63bcd440f8a6f56eafe11a5fa<small>99 / 100 bits</small></td><td><span class="bytes"><span>52</span><span>e7</span><span>fa</span><span>bf</span><span>ec</span><span>61</span><span>38</span><span>e4</span><span>80</span><span>24</span><span>0b</span><span>73</span><span>4a</span><span>e1</span><span>57</span><span>c1</span><span>8d</span><span>7a</span><span>35</span></span></td><td>0</td><td class="residue">14</td></tr>
-<tr data-curve="r2-384" data-point="H"><th scope="row">r2-384<br>H</th><td>3b7<small>10 / 228 bits</small></td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td><td class="residue zero">0</td></tr>
-<tr data-curve="r2-384" data-point="G"><th scope="row">r2-384<br>G</th><td>ab3b81794148be0fa236815705dd991355ee2702fe81290acacae303c<small>228 / 228 bits</small></td><td><span class="bytes"><span>ad</span><span>b0</span><span>4f</span><span>7f</span><span>9b</span><span>55</span><span>96</span><span>99</span><span>da</span><span>a2</span><span>69</span><span>ba</span><span>5b</span><span>5c</span><span>bf</span><span>51</span><span>bb</span><span>1d</span><span>77</span></span></td><td>6</td><td class="residue">28</td></tr>
-<tr data-curve="r2-521" data-point="H"><th scope="row">r2-521<br>H</th><td>3b7<small>10 / 365 bits</small></td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td><td class="residue zero">0</td></tr>
-<tr data-curve="r2-521" data-point="G"><th scope="row">r2-521<br>G</th><td>43935f6dc2c72652c8b8e4b1bf0ed152aaf19bbd4a3bf1863d8f815bcf4c78da590b4682f5e5bb1922ed3c51f0f<small>363 / 365 bits</small></td><td><span class="bytes"><span>7c</span><span>08</span><span>8c</span><span>44</span><span>2b</span><span>6d</span><span>35</span><span>c2</span><span>3c</span><span>dd</span><span>be</span><span>5e</span><span>a7</span><span>cd</span><span>6c</span><span>c2</span><span>58</span><span>ad</span><span>8d</span></span></td><td>6</td><td class="residue">40</td></tr>
+<tr class="family"><th colspan="6" scope="rowgroup">Contrived · r2</th></tr>
+<tr data-curve="r2-192" data-point="H"><th scope="row">r2-192<br>H</th><td>55412<small>19 / 24 bits</small></td><td class="shared-a">3b7</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>6</td><td class="residue">27</td></tr>
+<tr data-curve="r2-192" data-point="G"><th scope="row">r2-192<br>G</th><td>e69b65<small>24 / 24 bits</small></td><td>0b2</td><td><span class="bytes"><span>45</span><span>b6</span><span>50</span><span>cc</span><span>63</span><span>7a</span><span>3e</span><span>fc</span><span>b3</span><span>9f</span><span>49</span><span>a2</span><span>33</span><span>22</span><span>2a</span><span>fb</span><span>30</span><span>cb</span><span>e2</span></span></td><td>5</td><td class="residue">2</td></tr>
+<tr data-curve="r2-224" data-point="H"><th scope="row">r2-224<br>H</th><td>0<small>0 / 56 bits</small></td><td class="shared-a">3b7</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td><td class="residue zero">0</td></tr>
+<tr data-curve="r2-224" data-point="G"><th scope="row">r2-224<br>G</th><td>96b4c91d5a92bc<small>56 / 56 bits</small></td><td>652</td><td><span class="bytes"><span>fb</span><span>d0</span><span>39</span><span>ff</span><span>06</span><span>20</span><span>c4</span><span>af</span><span>3e</span><span>c1</span><span>18</span><span>43</span><span>5d</span><span>06</span><span>3c</span><span>40</span><span>d7</span><span>c2</span><span>95</span></span></td><td>5</td><td class="residue">46</td></tr>
+<tr data-curve="r2-256" data-point="H"><th scope="row">r2-256<br>H</th><td>0<small>0 / 88 bits</small></td><td class="shared-a">3b7</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td><td class="residue zero">0</td></tr>
+<tr data-curve="r2-256" data-point="G"><th scope="row">r2-256<br>G</th><td>63bcd440f8a6f56eafe11a<small>87 / 88 bits</small></td><td>5fa</td><td><span class="bytes"><span>52</span><span>e7</span><span>fa</span><span>bf</span><span>ec</span><span>61</span><span>38</span><span>e4</span><span>80</span><span>24</span><span>0b</span><span>73</span><span>4a</span><span>e1</span><span>57</span><span>c1</span><span>8d</span><span>7a</span><span>35</span></span></td><td>0</td><td class="residue">14</td></tr>
+<tr data-curve="r2-384" data-point="H"><th scope="row">r2-384<br>H</th><td>0<small>0 / 216 bits</small></td><td class="shared-a">3b7</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td><td class="residue zero">0</td></tr>
+<tr data-curve="r2-384" data-point="G"><th scope="row">r2-384<br>G</th><td>ab3b81794148be0fa236815705dd991355ee2702fe81290acacae3<small>216 / 216 bits</small></td><td>03c</td><td><span class="bytes"><span>ad</span><span>b0</span><span>4f</span><span>7f</span><span>9b</span><span>55</span><span>96</span><span>99</span><span>da</span><span>a2</span><span>69</span><span>ba</span><span>5b</span><span>5c</span><span>bf</span><span>51</span><span>bb</span><span>1d</span><span>77</span></span></td><td>6</td><td class="residue">28</td></tr>
+<tr data-curve="r2-521" data-point="H"><th scope="row">r2-521<br>H</th><td>0<small>0 / 353 bits</small></td><td class="shared-a">3b7</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td><td class="residue zero">0</td></tr>
+<tr data-curve="r2-521" data-point="G"><th scope="row">r2-521<br>G</th><td>43935f6dc2c72652c8b8e4b1bf0ed152aaf19bbd4a3bf1863d8f815bcf4c78da590b4682f5e5bb1922ed3c51<small>351 / 353 bits</small></td><td>f0f</td><td><span class="bytes"><span>7c</span><span>08</span><span>8c</span><span>44</span><span>2b</span><span>6d</span><span>35</span><span>c2</span><span>3c</span><span>dd</span><span>be</span><span>5e</span><span>a7</span><span>cd</span><span>6c</span><span>c2</span><span>58</span><span>ad</span><span>8d</span></span></td><td>6</td><td class="residue">40</td></tr>
 </tbody>
 </table>
 <script>
@@ -248,7 +248,7 @@ Look at H for k1-224 and k1-256. Both have A = `3b7`, just 10 bits. I copied tha
 
 ## A shared B under five known tweaks
 
-Use Original to see the copied A, B and C in each r2 H. Apply moves to G. Undo uses a saved offset to return to H.
+Use Original to see the copied D, A, B and C in each r2 H. Apply moves to G. Undo uses a saved offset to return to H.
 
 <style>
 #r2-tweaks{scroll-margin-top:5rem;padding:clamp(9px,2vw,20px);border:1px solid var(--hairline);border-radius:14px;margin:18px 0;font:15px/1.5 system-ui}
@@ -269,7 +269,7 @@ Use Original to see the copied A, B and C in each r2 H. Apply moves to G. Undo u
 <div class="controls"><button type="button" aria-pressed="true">1 · Original</button><button type="button" aria-pressed="false">2 · Apply</button><button type="button" aria-pressed="false">3 · Undo</button><button type="button" class="play">▶ Play</button></div>
 <output aria-live="polite"></output>
 <div class="samples"></div>
-<small>Purple marks a complete match with the original 19 bytes. The byte strip is B. A is hexadecimal and C is decimal.</small>
+<small>Purple marks a complete match with the original 19 bytes. The byte strip is B. D and A are hexadecimal and C is decimal.</small>
 </section>
 <script>
 (() => {
@@ -281,7 +281,7 @@ Use Original to see the copied A, B and C in each r2 H. Apply moves to G. Undo u
   const samples = records.map(([width,t,...values]) => {
     const [p,b,x,y,dx,dy,u,v,slope] = values.map(hex => BigInt('0x'+hex))
     const mod = n => (n % p + p) % p
-    // The saved slope joins G and the reflection of the offset D.
+    // The saved slope joins G and the reflection of the offset Δ.
     const restoredX = mod(slope*slope - u - dx)
     const restoredY = mod(slope*(u-restoredX) - v)
     if (mod(slope*(u-dx)-v-dy) || restoredX !== x || restoredY !== y || mod(y*y-x*x*x+3n*x-b)) throw Error('Invalid r2 example')
@@ -304,7 +304,7 @@ Use Original to see the copied A, B and C in each r2 H. Apply moves to G. Undo u
     let matches = 0
     stages.forEach((button,i) => button.setAttribute('aria-pressed',String(index === i)))
     for (const {bytes,edges,xs,blocks} of samples) {
-      edges.textContent = 'A = '+(xs[index] >> 156n).toString(16)+' · C = '+Number(xs[index] & 15n)
+      edges.textContent = 'D = '+(xs[index] >> 168n).toString(16)+' · A = '+((xs[index] >> 156n) & 4095n).toString(16).padStart(3,'0')+' · C = '+Number(xs[index] & 15n)
       const same = blocks[index] === target
       if (same) matches++
       bytes.className = same ? 'block match' : 'block'
@@ -314,7 +314,7 @@ Use Original to see the copied A, B and C in each r2 H. Apply moves to G. Undo u
         return span
       }))
     }
-    panel.querySelector('output').textContent = ['H','G = [t]H','G − D = H'][index]+' · '+matches+' of 5 match B'
+    panel.querySelector('output').textContent = ['H','G = [t]H','G − Δ = H'][index]+' · '+matches+' of 5 match B'
   }
   function stop() {
     clearInterval(timer)
@@ -336,7 +336,7 @@ Use Original to see the copied A, B and C in each r2 H. Apply moves to G. Undo u
 })()
 </script>
 
-**Apply** shows G = [t]H for the multiplier t printed beside each curve. **Undo** subtracts the saved offset D = [t − 1]H. I saved D and the slope of the line through G and −D when I made the examples. The browser uses those values to compute G − D and checks both coordinates against H.
+**Apply** shows G = [t]H for the multiplier t printed beside each curve. **Undo** subtracts the saved offset Δ = [t − 1]H. I saved Δ and the slope of the line through G and −Δ when I made the examples. The browser uses those values to compute G − Δ and checks both coordinates against H.
 
 The return of B depends on that saved information. This experiment demonstrates a reversible change in the displayed bytes. It does not establish that an unknown tweak can be inferred from a published point.
 
@@ -446,7 +446,7 @@ Each panel supplies the y-coordinates, field modulus p and curve coefficient b i
 
 In r2 I deliberately copied entire x-coordinates from k1. Here I take the four original k1 coordinates and pack them into a single integer. This is the integer Chinese remainder theorem (CRT). The [r2 polynomial display](#r2-crt) below instead splits one coordinate into two polynomial residues.
 
-For each width i, let pᵢ be its field prime and write **Fᵢ(z) = Aᵢz³⁹ + Bz + Cᵢ** with ordinary integer coefficients. The four rows share B. At z = 16 each polynomial evaluates to the integer x(Hᵢ). The same 166-bit value occurs twice, for 224 and 256 bits.
+For each width i, let pᵢ be its field prime and write **Fᵢ(z) = Dᵢz⁴² + Aᵢz³⁹ + Bz + Cᵢ** with ordinary integer coefficients. The four rows share B. At z = 16 each polynomial evaluates to the integer x(Hᵢ). The same 166-bit value occurs twice, for 224 and 256 bits.
 
 ```text
 M = p₁₆₀ · p₁₉₂ · p₂₂₄ · p₂₅₆
@@ -462,6 +462,8 @@ The pink overlay uses the four standard k1 curves. The five experimental r2 curv
 Each k1 equation has the form y² = x³ + b. In width order the coefficients are 7, 3, 5 and 7. Their CRT representative b₍CRT₎ gives **Y² ≡ X³ + b₍CRT₎ (mod M)**. I checked that the discriminant is a unit modulo M. The combined curve is defined over the product ring, and its points correspond to tuples of component points.
 
 The **16 pink dots** are a finite sample. I chose H or G independently in each component and combined the four x-coordinates and four y-coordinates separately. For example, HHGG uses H at 160 and 192 bits and G at 224 and 256 bits. Every displayed pair satisfies the equation. HHHH has X = S_CRT, and doubling that point gives GGGG.
+
+**Why does yellow turn back?** The four teal points travel in the same direction. In the forward view the final two angular displacements fall from 1.66 to 0.49 radians. Extending the spline’s end tangent to the yellow surface gives −1.15 radians. The reversal comes from extrapolating beyond the four samples. It tells us nothing about the direction of a field operation.
 
 **Try the comparison.** Select GGGG, press Hold G and reverse the direction. The purple trace changes while the pink points stay fixed. I mapped X/M and Y/M to turns around the torus and around its tube. Those angles are a display choice. The spline uses changes in B and the illustrated windings. A crossing on screen cannot establish an algebraic match, and a gap cannot rule one out.
 
@@ -516,8 +518,8 @@ The Chinese remainder theorem lets me display a coordinate two ways without losi
   const root = document.getElementById('r2-crt')
   const get = s => root.querySelector(s)
   const data = Array.from(document.querySelectorAll('#r2-terms tr[data-curve^="r2-"]'), row => {
-    const [,a,b,c] = row.cells
-    const hex = a.firstChild.data + b.textContent + Number(c.textContent).toString(16)
+    const [,d,a,b,c] = row.cells
+    const hex = d.firstChild.data + a.textContent + b.textContent + Number(c.textContent).toString(16)
     return {width:row.dataset.curve.slice(3), point:row.dataset.point, x:BigInt('0x'+hex)}
   })
   const limit = (1n<<156n)-1n
@@ -580,14 +582,14 @@ The Chinese remainder theorem lets me display a coordinate two ways without losi
 I chose the coprime moduli **u¹⁵⁶** and **u³⁶⁵ + 1**. Their product has degree 521, enough to reconstruct every coordinate polynomial here since each has degree at most 520. The first residue retains B and C because I chose the split at bit 156. In the second residue, u³⁶⁵ equals 1, so higher bits fold back by XOR. These are factors of a display modulus I chose. The demonstration decomposes a polynomial residue ring and makes no claim about factoring the curve group.
 
 <details><summary>Why recombination works</summary>
-<p>Write X = A(u)u¹⁵⁶ + R. In the second residue ring, S + R equals A(u)u¹⁵⁶. Multiply by u²⁰⁹ to undo the shift because 156 + 209 = 365. That recovers A exactly since its degree is below 365. Append the 156 bits of R to reconstruct X. Recombining a G row returns G’s coordinate. It does not reverse the point multiplication.</p>
+<p>Combine the upper blocks as U(u) = D(u)u¹² + A(u). Write X = U(u)u¹⁵⁶ + R. In the second residue ring, S + R equals U(u)u¹⁵⁶. Multiply by u²⁰⁹ to undo the shift because 156 + 209 = 365. That recovers U exactly since its degree is below 365. Append the 156 bits of R to reconstruct X. Recombining a G row returns G’s coordinate. It does not reverse the point multiplication.</p>
 </details>
 
 ### Why adding Φ₉ leaves the factor check unchanged
 
 The separate check uses **f = Φ₉(u) = u⁶ + u³ + 1**. Over GF(2), addition and subtraction both toggle the same three bits. For any X, dividing X + f by f leaves the same remainder as dividing X by f. Consequently **gcd(X + f, f) = gcd(X, f)**. Since f is irreducible, the only monic possibilities are 1 and f.
 
-The k1-224 and k1-256 inputs agree in A, B and C. The four r2 copies therefore repeat the same zero remainder. The r2-192 input shares B but has a different A and C, and its remainder is 27. These differences were already present in the coordinates I chose. The field widths alone cannot explain them.
+The k1-224 and k1-256 inputs agree in D, A, B and C. The four r2 copies therefore repeat the same zero remainder. The r2-192 input shares A and B but differs in D and C, and its remainder is 27. These differences were already present in the coordinates I chose. The field widths alone cannot explain them.
 
 
 ## What else did I copy?
@@ -614,6 +616,6 @@ I have no security estimate for the experimental r2 curves. I verified point mem
 
 I used the quadratic before any of the curves existed. I fitted the two row polynomials after I had every coordinate. Both fits reproduce all five points exactly because their coefficients encode those very observations. Neither predicts a sixth curve.
 
-All three input coefficients match by design. After multiplication the five B values are distinct, so comparing the G rows alone misses the copied x-coordinates. The animation restores them using information I saved.
+All four input coefficients match by design. After multiplication the five B values are distinct, so comparing the G rows alone misses the copied x-coordinates. The animation restores them using information I saved.
 
 The same integer x can occur on different curves with different y-coordinates and group laws. This example demonstrates a shared input and the limits of a visual comparison. It establishes neither a shared group structure nor cryptographic concealment. It gives no evidence that the designers of r1 used this procedure.
