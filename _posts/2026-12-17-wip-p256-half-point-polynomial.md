@@ -291,6 +291,31 @@ Compare the dashed **S′ → proposed tweak → S″** sequence above with the 
 
 The upper torus represents S, the hypothetical source. The moving point follows the lower row, where the middle torus stands for the proposed tweak. The four shapes are a visual analogy. S′ and S″ stand for conjectured construction rules. The diagram identifies neither a specific intermediate curve nor an isogeny connecting the two families.
 
+### Is S′ the missing 2?
+
+**S′ = the missing 2** is my shorthand for a conjecture about how the parameters were chosen. The [reconstructed coefficient list](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-missing-2) starts at 3. The 2 in G/2 describes doubling a point. I don’t know whether the designers connected those choices.
+
+<figure id="four-rings" style="margin:1.5rem 0">
+<a href="/research/interactives/three-ways-a-key-falls/#smooth-order" style="display:block;color:var(--ink)" aria-label="Open the smooth-order panel of Three Ways a Key Falls">
+<svg viewBox="0 0 440 240" style="display:block;width:100%;max-width:560px;margin:auto" role="img" aria-labelledby="rings-title rings-desc">
+<title id="rings-title">Four rings for one group</title>
+<desc id="rings-desc">The outer ring represents 4, followed by 3, 7 and 11,881. Their product is 998,004.</desc>
+<g fill="none" stroke-width="3">
+<g stroke="light-dark(#c43c5a,#ff7593)"><circle cx="120" cy="120" r="104"/><path d="M194 47H278" stroke-width="1.5"/></g>
+<g stroke="light-dark(#a25d0c,#f0a657)"><circle cx="120" cy="120" r="84"/><path d="M199 92H278" stroke-width="1.5"/></g>
+<g stroke="light-dark(#3538b8,#8f92ff)"><circle cx="120" cy="120" r="64"/><path d="M181 139H278" stroke-width="1.5"/></g>
+<g stroke="light-dark(#1f7a4d,#4fd08a)"><circle cx="120" cy="120" r="44"/><path d="M151 151L188 188H278" stroke-width="1.5"/></g>
+</g>
+<g fill="currentColor" font-size="21" font-family="var(--font-mono)">
+<text x="292" y="54">4 = 2²</text><text x="292" y="99">3</text><text x="292" y="146">7</text><text x="292" y="195">11,881</text>
+</g>
+</svg>
+</a>
+<figcaption>One group of order 998,004. The four rings reproduce the middle panel of <a href="/research/interactives/three-ways-a-key-falls/#smooth-order">Three Ways a Key Falls</a>.</figcaption>
+</figure>
+
+Here 2 has a third meaning. It divides the group order, so the outer ring represents 2². The other rings represent 3, 7 and 109². Their product gives the full count. By contrast, the four SEC 2 prime-field Koblitz groups have odd order. Each point has exactly one half, and there is no ring for a factor of 2. The four rings and four tori therefore have no one-to-one correspondence.
+
 ### Where the Sony analogy breaks down
 
 The [PlayStation 3 signing failure](https://arstechnica.com/gaming/2010/12/ps3-hacked-through-poor-implementation-of-cryptography/) raises a useful question here. Which value repeats, and when was it supposed to change?
