@@ -12,7 +12,7 @@ I call this experiment **contrived r2**. The five field widths match the P-curve
 
 **For illustration only.** I checked the curve equations and point doubling. Group orders, subgroup orders and security are unverified. G labels the doubled point throughout. I have not established that it generates the group. Do not use these examples for keys.
 
-[Try the five known tweaks](#r2-tweaks) to watch a shared block disappear and return.
+[Count the steps in both directions](#r2-walk) or [try the five known tweaks](#r2-tweaks) to watch a shared block disappear and return.
 
 ## From H to G
 
@@ -295,6 +295,94 @@ The return of B depends on that saved information. This experiment demonstrates 
 <details><summary>How I chose the five points</summary>
 <p>I took the first 19 bytes of SHAKE256 on the ASCII string <code>r2/shared</code> as B. For each curve I kept A from its original H, then tried C from 0 through 15 in order. I used the first x = A·2¹⁵⁶ + B·16 + C on the curve and the smaller of the two y values. In increasing field width, C was 2, 2, 3, 4, 1. The tweaks were 3, 4, 5, 6, 7.</p>
 </details>
+
+### Count the steps in both directions
+
+Start at Q = [t]P on each experimental curve. Each tick moves one marker back by P and the other forward by P. The numbers count steps from Q. Both markers stop on that row when the backward marker reaches the original B.
+
+<style>
+#r2-walk{scroll-margin-top:5rem;border:1px solid var(--hairline);padding:clamp(8px,2vw,18px);border-radius:14px;font:15px/1.5 system-ui}
+#r2-walk .toolbar,#r2-walk .heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+#r2-walk button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--hairline);border-radius:7px;padding:7px 11px}
+#r2-walk button:first-child{background:#164958;color:white;min-width:6em}
+#r2-walk input{width:100%;accent-color:#7956ae;margin:12px 0}
+#r2-walk article{padding:10px 0;border-top:1px solid var(--hairline);margin:0}
+#r2-walk .rail{position:relative;margin:17px 11px;height:3px;background:linear-gradient(90deg,#8868c4 50%,#289596 50%)}
+#r2-walk .rail:before{content:"";position:absolute;inset:-4px 49.8%;background:currentColor}
+#r2-walk i{position:absolute;top:50%;height:14px;width:14px;border-radius:50%;background:#7956ae;border:2px solid white;transform:translate(-50%,-50%);transition:left .48s ease}
+#r2-walk i:last-child{background:#147878}
+#r2-walk .sides{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#r2-walk .sides div{min-width:0;padding:5px;border-radius:5px;background:rgba(132,103,186,.1)}
+#r2-walk .sides div:last-child{background:rgba(40,149,150,.12)}
+#r2-walk .sides .hit{background:#563884;color:white}
+#r2-walk samp{display:block;font:13px/1.45 monospace;overflow-wrap:anywhere;color:inherit;white-space:normal}
+#r2-walk .target{margin:12px 0}
+@media(prefers-reduced-motion:reduce){#r2-walk i{transition:none}}
+</style>
+<section id="r2-walk" aria-label="Step through five saved r2 examples">
+<div class="toolbar"><button type="button">▶ Play</button><button type="button">Reset</button><output aria-live="polite"></output></div>
+<input type="range" min="0" max="6" value="0" step="1" aria-label="Steps from Q">
+<div class="target">Shared B<samp></samp></div>
+<div class="lanes"></div>
+<small>Left subtracts P. Right adds P. Purple marks all 19 bytes matching. Each track spans six steps either side of Q.</small>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('r2-walk')
+  const frames = [[192, 3, ["3cf7ca34d112a850ff768a803cb61b0a65cde6", "e44c9a5094e7b9844b7535a14b112ffdc8020a", "237bd08b16a313ee950790045dba005516ea82", "8a20e4f3cff9eea7439fb2dc4e64196cf9bfc2", "4b5d9336e7c80d88225e6ed4aea15847f34b36"]], [224, 4, ["3cf7ca34d112a850ff768a803cb61b0a65cde6", "88a6da41b421fad89b10240324073115f9cdaa", "cc5e8ce6a0547f0acde941f4a487afb3119544", "947baed0cd660632437d6ba500676e2df6936b", "22cca940202e7591ae6eff3ec9996dff609640", "69076cc44e873dbe04a2f27668007cee42d25f", "31a140f6d59385fcb8d4c24c63fbdf67a423e5"]], [256, 5, ["3cf7ca34d112a850ff768a803cb61b0a65cde6", "2bbce7360cc8c2919270f79d5961eaae6af457", "665808048bf9dcb2edbf9939465deae0405df8", "7aa7ebf5a4763c949c51ee9a51183b3fee444b", "9663a4e441405d21837b0b7f8f439843d01e69", "5191fc3ad3fc0966b55169f5986130557f3618", "c1f6d10ca2f383e4b6b7694b247e9fbc163942", "5f4a02b196d1d3f4dba33717dd4c1403b48fee", "5bb7e80427d99de5e883989c57a23e10228dd7"]], [384, 6, ["3cf7ca34d112a850ff768a803cb61b0a65cde6", "a952d674781973925dff8e4e3e8cfc5f57df91", "1d80311b8542c2f2e5bf16d6d7db1c828b9b6c", "c9061f76d457470cebd37f813306211c641254", "8bf0bb605ff9b2c5dd4475627f9ee3eb604f38", "93ed4321d0a0ab8b885d47630259b8c08e07a2", "e191472ca791d6cf1ce9a11387788c5f7581bb", "6f7a5fad7ddbc5fa2931edb442fad01f7dd6fb", "a527610ba3a027957b96f24a379a5a22a2d913", "666cc5d6af365153115aef4dc59eaab0535ef5", "d30c9d06d9599d4687f126c35e8f2ff6f12484"]], [521, 7, ["3cf7ca34d112a850ff768a803cb61b0a65cde6", "3ce0fa84fb6687c6739cc5d1cf85f678afe61c", "4d3bb6fcee86756b212b14f88a091c2e894102", "457a9e1a547b7f9127d6a709c15f1bb8e80442", "994103d3a9e68f770e3a50dada16201ad8f998", "53a8df887229c693ecd0eab65e44ea1dacdb62", "311dcd7e0265de47a5093af63d9719f706d5bb", "4075449c4074da24d82299d736e3af74762833", "cbf814106ba3e71794d2b18952050fd27a044f", "1fdfebce52ec3ace9afb873452abeedff80843", "e39627bf0a724be87c116bdbd40f34029905e8", "b50982131dee00d623d1a11201de9316cc7ee5", "7b3a89c474e2f9f4c7a56fba1fcba9b6a27856"]]]
+  const [play,reset] = root.querySelectorAll('button')
+  const slider = root.querySelector('input')
+  const target = frames[0][2][0]
+  root.querySelector('.target samp').textContent = target
+  const lanes = frames.map(([width,t,blocks]) => {
+    const lane = document.createElement('article')
+    lane.innerHTML = '<div class="heading"><b></b><strong></strong></div><div class="rail" aria-hidden="true"><i></i><i></i></div><div class="sides"><div><span></span><samp></samp></div><div><span></span><samp></samp></div></div>'
+    lane.querySelector('b').textContent = 'r2-'+width+' · Q = '+t+'P'
+    root.querySelector('.lanes').append(lane)
+    return {lane,t,blocks}
+  })
+  let timer
+  function draw(step) {
+    slider.value = step
+    let hits = 0
+    for (const {lane,t,blocks} of lanes) {
+      const distance = Math.min(step,t-1)
+      const match = blocks[t-1-distance] === target
+      if (match) hits++
+      lane.querySelector('strong').textContent = match ? 'B matched in '+distance+' steps' : distance+' / 6 steps'
+      lane.querySelectorAll('.sides div').forEach((side,index) => {
+        const offset = index ? distance : -distance
+        const value = blocks[t-1+offset]
+        lane.querySelectorAll('i')[index].style.left = (50+offset*50/6)+'%'
+        side.querySelector('span').textContent = 'Q '+(index ? '+ ' : '− ')+distance+'P'
+        side.querySelector('samp').textContent = value
+        side.classList.toggle('hit',value === target)
+      })
+    }
+    root.querySelector('output').textContent = 'Step '+step+' · '+hits+' of 5 matched'
+  }
+  function pause() {
+    clearInterval(timer)
+    timer = null
+    play.textContent = slider.value === '6' ? '↻ Replay' : '▶ Play'
+  }
+  slider.oninput = () => { pause(); draw(+slider.value) }
+  reset.onclick = () => { draw(0); pause() }
+  play.onclick = () => {
+    if (timer) return pause()
+    if (slider.value === '6') draw(0)
+    play.textContent = 'Ⅱ Pause'
+    timer = setInterval(() => {
+      draw(+slider.value+1)
+      if (slider.value === '6') pause()
+    },1100)
+  }
+  draw(0)
+})()
+</script>
+
+The five tracks replay fixed multiples of the points I chose. For example, r2-256 starts at 5P. Four backward steps land on P while four forward steps land on 9P. I supplied P in advance, so the return time is t − 1 by construction. The forward trace ends at the same tick for comparison.
+
 
 ### Contrived r2 point and field parameters
 
