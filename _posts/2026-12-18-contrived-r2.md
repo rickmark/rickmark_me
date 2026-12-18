@@ -412,9 +412,9 @@ The two reductions answer different questions. Reading the original S₀ as a bi
 
 I call the combined curve on the purple torus the **S curve**. The Chinese remainder theorem combines the four k1 equations over the ring of integers modulo M. The integer S gives the x-coordinate of HHHH after reduction modulo M.
 
-**Try both alignments.** Select Align H, then Hold G. The dotted segment connects the spline’s prediction to GGGG. Switch to Align G and Hold H to inspect the gap at HHHH. The two angles measure the difference around the ring and around the tube. The chosen endpoint agrees by construction. Reversing the reference reverses the signs of the gaps.
+**Choose a green tube, then try Align H and Hold G.** The selected H residue on yellow, the green half-point and HHHH on purple share a starting line. Align G puts their G counterparts on the finishing line instead. The yellow scale rotates with the selection. Bright circles and diamonds identify the selected H and G residues. The other residues are dimmed.
 
-**Select Isolate GF(64), then Hold G.** The solid yellow circles mark H and the diamonds mark G. Eight values occupy seven positions because H₂₂₄ and H₂₅₆ share zero. The dashed yellow trace extends the teal markers’ motion. The clockwise ordering comes from reading each six-bit remainder as an integer. A visual crossing alone has no algebraic significance.
+**Three points determine the fit.** I fit a quadratic in tube radius to each of the two drawing angles. It passes through yellow, the selected green tube and purple. On the other three tubes, open circles mark the fitted positions. Dotted lines connect them to the independently drawn markers. The two signed gaps are zero at the aligned end by construction. They measure the geometry of this display.
 
 {% include k1-projections.html %}
 

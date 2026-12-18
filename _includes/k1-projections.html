@@ -75,6 +75,15 @@
 #k1-projections .end-gap output{display:block;font:600 14px/1.6 monospace;color:#efdfff}
 #k1-projections .end-gap small{color:#ded6f5}
 #k1-projections .gold-only .end-gap{display:none}
+#k1-projections .fit-gaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0;gap:4px}
+#k1-projections .fit-gaps output{background:#171a2d;border-radius:5px;color:#f2edf9;font:600 clamp(11px,1.5vw,14px)/1.5 monospace;padding:4px 0}
+#k1-projections .fit-gaps [hidden]{display:none}
+#k1-projections .fit-gaps b{display:block;color:#80e4db}
+#k1-projections .fit-gaps span{display:block;font-variant-numeric:tabular-nums}
+#k1-projections .gold-target.muted{opacity:.32}
+#k1-projections .gold-target.muted:hover{opacity:.9}
+#k1-projections .gf-axis.muted{fill:#ac9980}
+#k1-projections .fit-note{display:block;color:#d8c6ff;margin:4px auto}
 </style>
 <figure id="k1-projections">
 <figcaption><strong>k1 · 999 bits to four half-points</strong><br><small>Verified reconstruction · <a href="#r2-evidence">Compare k1, contrived r2 and r1</a></small></figcaption>
@@ -107,14 +116,14 @@
 <small>D is the reconstructed source prefix. Gold marks a nonzero projected Dᵢ or a change in A or C. Each B ✓ matches all 19 bytes. Both 224 and 256 retain the full A, B, C block. The dashed question concerns the order of design. Each column uses its own prime and curve.</small>
 <div class="nested-crt">
 <div class="select-crt" role="group" aria-label="Highlight one of the four k1 tubes"><button>160</button><button>192</button><button>224</button><button aria-pressed="true">256</button></div>
-<div class="anchor-choice" role="group" aria-label="Calibrate the S curve on the purple torus"><button type="button" aria-pressed="true">Align H</button><button type="button" aria-pressed="false">Align G</button></div>
-<div class="end-gap" aria-live="polite"><strong></strong><output></output><small>○ Spline endpoint · ● S curve point · dotted gap</small></div>
+<div class="anchor-choice" role="group" aria-label="Align the yellow, selected green and purple S curve points"><button type="button" aria-pressed="true">Align H</button><button type="button" aria-pressed="false">Align G</button></div>
+<div class="end-gap"><strong></strong><small class="fit-note">Green marker minus fitted point · degrees</small><div class="fit-gaps"></div><small>– – Fit &nbsp; ○ Crossing &nbsp; ● Marker &nbsp; ··· Gap</small></div>
 <div style="position:relative;max-width:464px;margin:auto">
 <canvas class="torus-grid" width="1260" height="876" style="display:block;width:100%;height:auto" aria-hidden="true"></canvas>
-<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-210 -146 420 292" role="img" aria-label="Four nested teal k1 tubes between the purple S curve and gold GF(64) core. Pink dots mark HHHH and GGGG. Solid yellow circles mark H and diamonds mark G on 64 positions. The gold dashed trace is extrapolated. The purple path follows the extrapolated spline.">
+<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-210 -146 420 292" role="img" aria-label="Four nested teal k1 tubes between the purple S curve and gold GF(64) core. Pink dots mark HHHH and GGGG. Solid yellow circles mark H and diamonds mark G on 64 positions. A quadratic connects yellow, the selected green point and purple. Dotted lines show differences on the other three green tubes.">
 </svg>
 </div>
-<div class="gold-key">● H &nbsp; ◆ G &nbsp; <b></b> Extrapolated path</div>
+<div class="gold-key">● H &nbsp; ◆ G &nbsp; <b></b> Yellow path</div>
 <div class="gold-pair"></div>
 <button type="button" class="gold-toggle" aria-pressed="false">Isolate GF(64)</button>
 <div class="outer-controls">
@@ -130,13 +139,14 @@
 <div class="residues-crt" aria-label="Coordinate remainders and live winding counts"></div>
 <samp class="torus-hex"></samp>
 <div class="rem-crt"></div>
-<small style="display:block;color:#dfdfed;margin-top:5px">The 64 ticks run clockwise from 0 at the top. Solid points show full x-coordinate remainders modulo Φ₉. H₂₂₄ and H₂₅₆ share 0. White rings highlight the selected pair. The dashed gold line follows the spline.</small>
+<small style="display:block;color:#dfdfed;margin-top:5px">The 64 ticks run clockwise from the selected H or G residue at the alignment line. Solid points show full x-coordinate remainders modulo Φ₉. H₂₂₄ and H₂₅₆ share 0. White rings highlight the selected pair. The dimmer points belong to the other curves.</small>
 </div>
-<small>The purple torus represents the S curve, formed by combining the four k1 equations with the Chinese remainder theorem (CRT). Each teal tube stands for a prime field. Its winding line sketches the k1 curve over that field. Align H puts HHHH on the common start. Align G puts GGGG on the common finish. Hold H and Hold G control time independently. Follow the dashed curve through all four moving markers. Its two ends meet the purple and yellow surfaces. As the markers advance to G, those intersections draw the colored paths. The paths depend on the chosen geometry.</small>
+<small>The purple torus represents the S curve, formed by combining the four k1 equations with the Chinese remainder theorem (CRT). Each teal tube stands for a prime field. Its winding line sketches the k1 curve over that field. Align H puts HHHH on the common start. Align G puts GGGG on the common finish. Hold H and Hold G control time independently. The dashed fit runs from the selected yellow residue through the selected green tube to the purple S curve. The other three green markers move independently.</small>
 
-<details><summary>How to read the gap</summary>
-<p>I set the chosen endpoint to zero on each teal tube. On the purple torus I shift both CRT points by the same two angular offsets so the selected one meets the spline. At the opposite endpoint, the dotted segment joins the two screen positions. The readout subtracts the spline angles from the CRT angles and wraps each difference to the shortest signed angle. Positive runs clockwise around the ring and follows increasing tube angle around its cross-section.</p>
-<p>Changing the anchor reverses the signs. The gap measures the fit of this drawing. It does not test an elliptic-curve identity. The GF(64) residue positions stay fixed.</p>
+<details><summary>How to read the three gaps</summary>
+<p>Choose a width. Align H sets the common origin at its yellow H residue, the green H and purple HHHH. Align G uses the corresponding G points. The yellow scale rotates as a unit. The two purple points receive a common shift. Neither change alters the underlying values.</p>
+<p>Hold the opposite endpoint to see the three comparisons. Each open circle marks where the fit crosses a green tube. The dotted line shows the gap on screen. The readout subtracts the fitted angles from the green marker’s angles and wraps the differences to ±180°. Positive ring angles run clockwise. Positive tube angles follow the drawing’s cross-section parameter.</p>
+<p>The aligned gaps are zero by construction. Intermediate positions illustrate motion between endpoints. These are geometric comparisons, not distances in a finite field.</p>
 </details>
 <details class="field-cycles"><summary>How many field turns fit in one purple turn?</summary>
 <p>Let one purple turn advance an integer from 0 to M. A field wraps every pᵢ steps, so its exact turn count is M / pᵢ, the product of the other three primes. The smaller the field, the more often it wraps.</p>
@@ -145,7 +155,7 @@
 </details>
 <details><summary>How does alignment change the comparison?</summary>
 <p>I line up the chosen endpoint on all four tubes. On each one, I measure y as a fraction of its own field prime p. I subtract y(H)/p from y(G)/p and take the shorter signed arc. I then add a full counterclockwise revolution to each arc. All four markers now travel counterclockwise on the way to G. The counters include fractional turns and run back to zero on replay. The extra turn is a display choice.</p>
-<p>At the opposite endpoint the four positions spread apart. I fit a natural cubic spline to each of the two unwrapped torus angles as a function of tube radius. I extend the end tangents in those coordinates until the radius reaches the purple and yellow shells. Mapping back to the tubes gives the dashed curve. All four markers influence both endpoints. Many paths could fit four points. This display does not establish a common algebraic curve across fields. Only the endpoints represent the recorded coordinates.</p>
+<p>For each angle I fit a quadratic in tube radius through the yellow, selected green and purple positions. I choose whole turns for the two outer inputs so their angular displacements are closest to the selected green winding. The other three green markers play no part in the fit. Changing the winding convention can change their gaps.</p>
 </details>
 <details><summary>Inspect both integers, the modulus and all four point pairs</summary>
 <strong>S₀ · 999 bits with A, B and C fixed · padded to 1,024 bits</strong>
@@ -227,7 +237,7 @@
     torus.querySelector('.rem-crt').textContent='Full x('+stage+') polynomial mod Φ₉ = '+r
     for(const k of [3,5])groups[k].querySelectorAll('span').forEach((el,j)=>el.classList.toggle('picked',i===j && k===(stage==='G'?5:3)))
   }
-  options.forEach((btn,i)=>btn.onclick=()=>select(i))
+  options.forEach((btn,i)=>btn.onclick=()=>chooseCurve(i))
   // Six coaxial tori, viewed along (0, vertical, -tilt).
   const R=125, tilt=.60, vertical=Math.sqrt(1-tilt*tilt), tau=2*Math.PI
   const layers=[
@@ -328,21 +338,16 @@
     if(alignLabel.textContent!==message)alignLabel.textContent=message
     torus.querySelector('.rem-crt').classList.toggle('arrived',progress>.9)
   }
-  const connector=svgItem('path',{class:'g-connector',fill:'none',stroke:'#fff','stroke-opacity':.55,'stroke-width':1.6,'stroke-dasharray':'5 4'})
+  const connector=svgItem('path',{class:'g-connector',fill:'none',stroke:'#fff','stroke-width':2.2,'stroke-dasharray':'6 3'})
+  const fitOutline=svgItem('path',{fill:'none',stroke:'#151225','stroke-opacity':.8,'stroke-width':4.4})
+  overlay.insertBefore(fitOutline,spine)
   overlay.insertBefore(connector,spine)
   const fieldLayers=layers.slice(1,5)
-  // Interpolate unwrapped torus angles against tube radius. The four teal
-  // radii are uniformly spaced. Continue both terminal tangents to the skins.
-  function naturalSpline([a,b,c,d]){
-    const y=[a,b,c,d]
-    const p=6*(a-2*b+c),q=6*(b-2*c+d)
-    const m=[0,(4*p-q)/15,(4*q-p)/15,0]
-    return u=>{
-      if(u<0)return a+u*(b-a-m[1]/6)
-      if(u>3)return d+(u-3)*(d-c+m[2]/6)
-      const i=Math.min(2,Math.floor(u)),f=u-i,g=1-f
-      return g*y[i]+f*y[i+1]+((g*g*g-g)*m[i]+(f*f*f-f)*m[i+1])/6
-    }
+  // Quadratic Lagrange interpolation on the three distinct tube radii.
+  function fitAngles(nodes,r){
+    const weights=nodes.map((node,i)=>nodes.reduce((w,other,j)=>
+      i===j?w:w*(r-other[2])/(node[2]-other[2]),1))
+    return [0,1].map(k=>nodes.reduce((sum,node,i)=>sum+weights[i]*node[k],0)).concat(r)
   }
   const skins=[layers[0],layers[5]].map((shell,i)=>{
     const ink=i===0?'#dbbaff':'#ffcf65'
@@ -356,7 +361,7 @@
       tip.setAttribute('fill','none')
       tip.setAttribute('stroke',ink)
     }
-    overlay.insertBefore(track,connector)
+    overlay.insertBefore(track,fitOutline)
     overlay.append(tip)
     return {shell,track,tip}
   })
@@ -427,17 +432,17 @@
     visibility.textContent=show?'Hide S curve points':'Show S curve points'
     cloud.style.display=show?'':'none'
     picker.disabled=!show
-    gapVisibility()
   }
   pick()
-  // Place each six-bit integer on the outside equator of the yellow tube.
+  // The selected residue uses the same angular origin as the green and purple markers.
   const core=layers[5]
   const ring=svgItem('g',{class:'gf-ring'})
   const band=svgItem('ellipse',{class:'gf-band',cx:0,cy:0,rx:R,ry:R*tilt,fill:'none',stroke:'#e8ad41','stroke-width':2*core.r})
   overlay.insertBefore(band,overlay.firstChild)
   band.classList.add('gf-ring')
   overlay.append(ring)
-  const slot=n=>surface(tau*n/64-turn,0,core.r)
+  let anchor=0
+  const slot=n=>surface(turn+tau*(n-residues[anchor?'G':'H'][active])/64,angle,core.r)
   const gold='#ffdb54'
   const occupied=new Map()
   for(const kind of ['H','G'])residues[kind].forEach((n,i)=>{
@@ -448,7 +453,7 @@
     const [x,y]=slot(n)
     ring.append(svgItem('circle',{class:'gf-slot','data-residue':n,cx:x,cy:y,r:n%4?1.65:2.25,fill:'#ffdf87',stroke:'#251b12','stroke-width':1}))
     if(occupied.has(n)){
-      const label=svgItem('text',{class:'gf-axis',x:x*1.22,y:y*1.28+4,'text-anchor':'middle','font-size':16,fill:'#ffe8af'})
+      const label=svgItem('text',{class:'gf-axis','data-residue':n,x:x*1.22,y:y*1.28+4,'text-anchor':'middle','font-size':16,fill:'#ffe8af'})
       label.textContent=n
       ring.append(label)
     }
@@ -465,13 +470,18 @@
     group.append(title,halo,marker)
     group.onclick=()=>{
       const next=(entries.findIndex(e=>e.i===active)+1)%entries.length
-      select(entries[next].i)
+      chooseCurve(entries[next].i)
     }
     ring.append(group)
-    marks.push({entries,halo})
+    marks.push({entries,halo,group,n})
   }
   function showPair(i){
-    for(const mark of marks)mark.halo.style.display=mark.entries.some(e=>e.i===i)?'':'none'
+    for(const mark of marks){
+      const chosen=mark.entries.some(e=>e.i===i)
+      mark.halo.style.display=chosen?'':'none'
+      mark.group.classList.toggle('muted',!chosen)
+      if(chosen)ring.append(mark.group)
+    }
     torus.querySelector('.gold-pair').textContent='k1-'+options[i].textContent+' · H = '+residues.H[i]+' · G = '+residues.G[i]
   }
   const isolate=torus.querySelector('.gold-toggle')
@@ -482,73 +492,76 @@
     picker.disabled=only||visibility.getAttribute('aria-pressed')==='false'
     visibility.disabled=only
   }
-  select(active)
-  // Both CRT points use one common translation in the two angular coordinates.
   const anchorButtons=torus.querySelectorAll('.anchor-choice button')
   const gapBox=torus.querySelector('.end-gap')
-  const gap=svgItem('g',{class:'crt-gap','pointer-events':'none'})
-  const gapLine=svgItem('line',{stroke:'#fff','stroke-width':2.3,'stroke-dasharray':'1 5','stroke-linecap':'round'})
-  const gapShadow=svgItem('line',{stroke:'#14152a','stroke-width':4,'stroke-opacity':.85})
-  const gapEnd=svgItem('circle',{r:8,fill:'none',stroke:'#e0caff','stroke-width':2.6})
-  const anchorEnd=svgItem('circle',{cx:0,cy:R*tilt-layers[0].r,r:10.5,fill:'none',stroke:'#caa7ff','stroke-width':2.5})
-  gap.append(gapShadow,gapLine,gapEnd,anchorEnd)
-  overlay.insertBefore(gap,cloud)
   const crtAngles=examples.map(([,x,y])=>[scale(BigInt('0x'+x)),scale(BigInt('0x'+y))])
-  let anchor=0,sampled
-  function gapVisibility(){
-    const enabled=showSkins&&visibility.getAttribute('aria-pressed')==='true'
-    gap.style.display=enabled?'':'none'
-    gapBox.querySelector('small').textContent=enabled?'○ Spline endpoint · ● S curve point · dotted gap':'Show S curve points and traces to see the gap.'
-  }
+  const comparisons=fieldLayers.map((layer,j)=>{
+    const width=options[3-j].textContent
+    const group=svgItem('g',{class:'fit-gap','data-width':width,'pointer-events':'none'})
+    const shadow=svgItem('line',{stroke:'#101326','stroke-width':3.6,'stroke-opacity':.82})
+    const line=svgItem('line',{stroke:layer.color,'stroke-width':2.2,'stroke-dasharray':'1 4','stroke-linecap':'round'})
+    const dot=svgItem('circle',{r:5.6,fill:'#16192c',stroke:layer.color,'stroke-width':2.3})
+    group.append(shadow,line,dot)
+    overlay.insertBefore(group,spine)
+    const cell=document.createElement('output')
+    cell.dataset.width=width
+    cell.setAttribute('aria-live','off')
+    cell.innerHTML='<b>k1-'+width+'</b><span></span><span></span>'
+    gapBox.querySelector('.fit-gaps').prepend(cell)
+    return {group,shadow,line,dot,cell,values:cell.querySelectorAll('span')}
+  })
+  let sampled,showSkins=true
+  const at=([a,v,r],s)=>surface(turn+a*s,angle+v*s,r)
   function calibrate(){
-    const other=1-anchor
-    const [a,v,r]=sampled[0]
-    const offsets=crtAngles.map(pair=>pair.map((value,k)=>value-crtAngles[anchor][k]))
-    const locations=offsets.map(([u,w])=>surface(turn+u,angle+w,r))
-    locations.forEach(([x,y],i)=>{
-      points[i].setAttribute('cx',x)
-      points[i].setAttribute('cy',y)
+    const layer=layers[4-active]
+    const direction=directions[active]
+    const green=[direction,direction*layer.turns,layer.r]
+    const near=(d,k)=>d+tau*Math.round((green[k]-d)/tau)
+    const yellow=[near(tau*(residues.G[active]-residues.H[active])/64,0),near(0,1),core.r]
+    const purple=[0,1].map(k=>near(crtAngles[1][k]-crtAngles[0][k],k)).concat(layers[0].r)
+    points.forEach((dot,i)=>{
+      const [x,y]=at(purple,i-anchor)
+      dot.setAttribute('cx',x)
+      dot.setAttribute('cy',y)
     })
-    const sign=other-anchor
-    const [x,y]=surface(turn+sign*a,angle+sign*v,r)
-    gapEnd.setAttribute('cx',x)
-    gapEnd.setAttribute('cy',y)
-    for(const [key,val] of Object.entries({x1:x,y1:y,x2:locations[other][0],y2:locations[other][1]})){
-      gapLine.setAttribute(key,val)
-      gapShadow.setAttribute(key,val)
+    for(const el of ring.querySelectorAll('[data-residue]')){
+      const n=Number(el.dataset.residue)
+      const [x,y]=slot(n)
+      if(el.classList.contains('gold-target'))el.setAttribute('transform','translate('+x+' '+y+')')
+      else if(el.classList.contains('gf-axis')){
+        el.setAttribute('x',x*1.32)
+        el.setAttribute('y',(y+vertical*core.r*Math.sin(-angle))*1.55+5)
+        el.classList.toggle('muted',n!==residues.H[active]&&n!==residues.G[active])
+      }else{
+        el.setAttribute('cx',x)
+        el.setAttribute('cy',y)
+      }
     }
-    const degrees=d=>(Math.atan2(Math.sin(d),Math.cos(d))*360/tau).toFixed(2)
-    const [ringGap,tubeGap]=offsets[other].map((d,k)=>degrees(d-sign*sampled[0][k]))
-    const fmt=n=>(Number(n)>0?'+':'')+n+'°'
-    gapBox.querySelector('strong').textContent=examples[anchor][0]+' aligned · gap at '+examples[other][0]
-    gapBox.querySelector('output').textContent='Ring '+fmt(ringGap)+' · Tube '+fmt(tubeGap)
+    sampled=Array.from({length:321},(_,j)=>{
+      const k=Math.min(4,Math.floor(j/64)),f=j/64-k
+      return fitAngles([yellow,green,purple],layers[k].r*(1-f)+layers[k+1].r*f)
+    })
+    comparisons.forEach(({cell},i)=>cell.hidden=i===3-active)
+    gapBox.querySelector('strong').textContent='Fit · GF(64) → k1-'+options[active].textContent+' → S curve'
     anchorButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===anchor)))
     layers[0].label.textContent='S curve'
-    gapVisibility()
+  }
+  function chooseCurve(i){
+    select(i)
+    calibrate()
+    draw()
   }
   anchorButtons.forEach((button,i)=>button.onclick=()=>{
     anchor=i
     calibrate()
     draw()
   })
+  select(active)
+  calibrate()
   function drawConnector(t){
-    if(!sampled){
-      const angles=fieldLayers.map((l,i)=>directions[3-i])
-      const around=naturalSpline(angles)
-      const across=naturalSpline(angles.map((a,i)=>a*fieldLayers[i].turns))
-      const step=fieldLayers[0].r-fieldLayers[1].r
-      sampled=Array.from({length:321},(_,j)=>{
-        const k=Math.min(4,Math.floor(j/64)),f=j/64-k
-        const radius=layers[k].r*(1-f)+layers[k+1].r*f
-        const u=(fieldLayers[0].r-radius)/step
-        return [around(u),across(u),radius]
-      })
-      calibrate()
-    }
-    const at=([a,v,r],s)=>surface(turn+a*s,angle+v*s,r)
-    const points=showSkins?sampled:sampled.slice(64,257)
-    const path=t===0?'':'M'+points.map(p=>at(p,t).map(n=>n.toFixed(3)).join(',')).join(' L')
+    const path='M'+sampled.map(p=>at(p,t).map(n=>n.toFixed(3)).join(',')).join(' L')
     connector.setAttribute('d',path)
+    fitOutline.setAttribute('d',path)
     skins.forEach(({track,tip},i)=>{
       const visible=t!==0&&showSkins
       for(const el of [track,tip])el.style.display=visible?'':'none'
@@ -561,11 +574,28 @@
       tip.setAttribute('cy',y)
     })
   }
-  let showSkins=true
+  function showGap(i,phase,x,y,delta){
+    const {group,shadow,line,dot,values}=comparisons[i]
+    group.style.display=phase===0||i===3-active?'none':''
+    if(i===3-active)return
+    const fit=sampled[(i+1)*64]
+    const [fx,fy]=at(fit,phase)
+    dot.setAttribute('cx',fx)
+    dot.setAttribute('cy',fy)
+    for(const [key,value] of Object.entries({x1:fx,y1:fy,x2:x,y2:y})){
+      line.setAttribute(key,value)
+      shadow.setAttribute(key,value)
+    }
+    const offsets=[delta-phase*fit[0],delta*fieldLayers[i].turns-phase*fit[1]]
+    offsets.forEach((d,j)=>{
+      const n=Number((Math.atan2(Math.sin(d),Math.cos(d))*360/tau).toFixed(1))
+      const text=(j?'Tube ':'Ring ')+(n>0?'+':'')+n+'°'
+      if(values[j].textContent!==text)values[j].textContent=text
+    })
+  }
   const skinsButton=torus.querySelector('.skins-toggle')
   skinsButton.onclick=()=>{
     showSkins=!showSkins
-    gapVisibility()
     skinsButton.setAttribute('aria-pressed',String(showSkins))
     skinsButton.textContent=showSkins?'Hide traces':'Show traces'
     draw()
@@ -581,6 +611,7 @@
       const count=(t*Math.abs(directions[3-i])/tau).toFixed(4)
       if(counter.textContent!==count)counter.textContent=count
       const [x,y]=surface(turn+delta,angle+layer.turns*delta,layer.r)
+      showGap(i,phase,x,y,delta)
       layer.dot.setAttribute('cx',x)
       layer.dot.setAttribute('cy',y)
       const side=i%2?-1:1

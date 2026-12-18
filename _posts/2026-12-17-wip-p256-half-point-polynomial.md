@@ -135,9 +135,9 @@ The two reductions answer different questions. Reading the original S₀ as a bi
 
 I call the combined curve on the purple torus the **S curve**. The Chinese remainder theorem combines the four k1 equations over the ring of integers modulo M. The integer S gives the x-coordinate of HHHH after reduction modulo M.
 
-**Try both alignments.** Select Align H, then Hold G. The dotted segment connects the spline’s prediction to GGGG. Switch to Align G and Hold H to inspect the gap at HHHH. The two angles measure the difference around the ring and around the tube. The chosen endpoint agrees by construction. Reversing the reference reverses the signs of the gaps.
+**Choose a green tube, then try Align H and Hold G.** The selected H residue on yellow, the green half-point and HHHH on purple share a starting line. Align G puts their G counterparts on the finishing line instead. The yellow scale rotates with the selection. Bright circles and diamonds identify the selected H and G residues. The other residues are dimmed.
 
-**Select Isolate GF(64), then Hold G.** The solid yellow circles mark H and the diamonds mark G. Eight values occupy seven positions because H₂₂₄ and H₂₅₆ share zero. The dashed yellow trace extends the teal markers’ motion. The clockwise ordering comes from reading each six-bit remainder as an integer. A visual crossing alone has no algebraic significance.
+**Three points determine the fit.** I fit a quadratic in tube radius to each of the two drawing angles. It passes through yellow, the selected green tube and purple. On the other three tubes, open circles mark the fitted positions. Dotted lines connect them to the independently drawn markers. The two signed gaps are zero at the aligned end by construction. They measure the geometry of this display.
 
 {% include k1-projections.html %}
 
@@ -151,7 +151,7 @@ Each k1 equation has the form y² = x³ + b. In width order the coefficients are
 
 The **two pink dots** show the endpoints of the same move on all four curves. HHHH combines the four half-points and has X = S_CRT. Doubling it gives GGGG, which combines the four generators. Both satisfy the equation above.
 
-**How the windings line up.** I start the four H markers together. On each tube I measure the shorter signed arc from y(H)/p to y(G)/p, with clockwise positive. Then I subtract one turn from each signed arc. That takes 192 the long way around and gives the other three an extra lap. All four move counterclockwise and arrive together at different speeds.
+**How the windings line up.** With Align H, I start the four H markers together. On each tube I measure the shorter signed arc from y(H)/p to y(G)/p, with clockwise positive. Then I subtract one turn from each signed arc. That takes 192 the long way around and gives the other three an extra lap. All four move counterclockwise and arrive together at different speeds.
 
 | k1 field | Short arc (signed turns) | Counterclockwise turns to G |
 | --- | ---: | ---: |
@@ -162,7 +162,7 @@ The **two pink dots** show the endpoints of the same move on all four curves. HH
 
 **Try the comparison.** Press Hold H to zero the counters and highlight HHHH. Press Play and watch the fractional turns accumulate. Hold G selects GGGG and freezes the final counts. The return trip unwinds the counters.
 
-The added turn changes the path but preserves each endpoint. I chose it for the animation. The pink points use X/M and Y/M as angles in turns, with one common shift for the selected alignment. The dashed spline uses the illustrated windings, so its intersections with the purple and yellow shells depend on the drawing convention.
+The added turn changes the path but preserves each endpoint. I chose it for the animation. The pink points use X/M and Y/M as angles in turns, with one common shift for the selected alignment. The winding convention influences the three intermediate comparisons.
 
 **Why the y step matters.** The residue gives only x. The two candidate points have opposite signs. I used the published G on each curve to select the sign satisfying **H + H = G**. All four selected H points happen to have even y. The diagram doubles the full points.
 
