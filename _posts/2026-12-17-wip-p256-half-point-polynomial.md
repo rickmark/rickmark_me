@@ -160,18 +160,20 @@ Both integers supply the same x-coordinate modulo M. To put a point on the combi
 
 Each k1 equation has the form y² = x³ + b. In width order the coefficients are 7, 3, 5 and 7. Their CRT representative b₍CRT₎ gives **Y² ≡ X³ + b₍CRT₎ (mod M)**. I checked that the discriminant is a unit modulo M. The combined curve is defined over the product ring, and its points correspond to tuples of component points.
 
-The **16 pink dots** are a finite sample. I chose H or G independently in each component and combined the four x-coordinates and four y-coordinates separately. For example, HHGG uses H at 160 and 192 bits and G at 224 and 256 bits. Every displayed pair satisfies the equation. HHHH has X = S_CRT, and doubling that point gives GGGG.
+The **two pink dots** show the endpoints of the same move on all four curves. HHHH combines the four half-points and has X = S_CRT. Doubling it gives GGGG, which combines the four generators. Both satisfy the equation above.
 
-**Why does 192 go the other way?** I align the four H markers, then measure each move in turns as (y(G) − y(H)) / p using that curve’s own prime. I add or subtract one turn if needed to take the shorter arc. Positive turns run clockwise in this view. The coordinates fix the endpoints. The shorter arc is a drawing convention.
+**How the windings line up.** I start the four H markers together. On each tube I measure the shorter signed arc from y(H)/p to y(G)/p, with clockwise positive. Then I subtract one turn from each signed arc. That takes 192 the long way around and gives the other three an extra lap. All four move counterclockwise and arrive together at different speeds.
 
-| k1 field | H → G in turns | Direction |
-| --- | ---: | --- |
-| 160 | −0.1613 | Counterclockwise |
-| 192 | +0.0419 | Clockwise |
-| 224 | −0.4758 | Counterclockwise |
-| 256 | −0.4709 | Counterclockwise |
+| k1 field | Short arc (signed turns) | Counterclockwise turns to G |
+| --- | ---: | ---: |
+| 160 | −0.1613 | 1.1613 |
+| 192 | +0.0419 | 0.9581 |
+| 224 | −0.4758 | 1.4758 |
+| 256 | −0.4709 | 1.4709 |
 
-**Try the comparison.** Select GGGG and press Hold G. Use Hide traces to isolate the pink CRT samples, then Show traces to bring back the extrapolated paths. I use X/M and Y/M as the two angles in turns for each pink point. The dashed spline uses the four signed movements and the illustrated windings. Its purple and yellow endpoints depend on that geometry. A crossing on screen cannot establish an algebraic match, and a gap cannot rule one out.
+**Try the comparison.** Press Hold H to zero the counters and highlight HHHH. Press Play and watch the fractional turns accumulate. Hold G selects GGGG and freezes the final counts. The return trip unwinds the counters.
+
+The added turn changes the path but preserves each endpoint. I chose it for the animation. The pink points use X/M and Y/M as angles in turns. The dashed spline uses the illustrated windings, so its intersections with the purple and yellow shells depend on the drawing convention.
 
 **Why the y step matters.** The residue gives only x. The two candidate points have opposite signs. I used the published G on each curve to select the sign satisfying **H + H = G**. All four selected H points happen to have even y. The diagram doubles the full points.
 
