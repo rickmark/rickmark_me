@@ -32,17 +32,19 @@
 <div class="past-crt">Conjecture · Did the designers start with this integer?</div>
 <div class="nested-crt">
 <div class="select-crt" role="group" aria-label="Choose the middle k1 torus"><button>160</button><button>192</button><button aria-pressed="true">224</button><button>256</button></div>
-<svg viewBox="-210 -146 420 292" role="img" aria-label="A marker winds from the outer CRT ring to the selected k1 curve and then the shared B window">
-<g class="torus-grid" fill="none"></g>
+<div style="position:relative;max-width:464px;margin:auto">
+<canvas class="torus-grid" width="1260" height="876" style="display:block;width:100%;height:auto" aria-hidden="true"></canvas>
+<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-210 -146 420 292" role="img" aria-label="Cutaway of a shared circular tube. The purple CRT shell encloses the teal k1 shell, which encloses the gold B core.">
 <polyline class="torus-route" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.8"/>
 <circle class="torus-point" r="6" fill="#ffcb65" stroke="#0e1622" stroke-width="2"/>
-<text x="0" y="6" fill="#fff" text-anchor="middle" font-size="17" font-weight="bold">B</text>
+
 </svg>
+</div>
 <div class="legend-crt"><span>CRT · 832 bits</span><span>k1-224 · H</span><span>B · 152 bits</span></div>
 <samp class="torus-hex"></samp>
 <div class="rem-crt"></div>
 </div>
-<small>Visual analogy · The outer torus represents the CRT residue ring, the middle one a k1 curve and the inner one the shared B polynomial. These shapes show how I read the data. The nested shapes imply no field inclusion or map between curves.</small>
+<small>Cutaway · All three tubes follow the same circle. The CRT shell encloses the k1 shell, which encloses the B core. I cut away the front to show the layers. This is a visual analogy for reading coordinates, with no implied field inclusion.</small>
 
 <div class="crt-strip"><button type="button">Pause</button><button type="button">Replay</button><span>Four exact reductions</span></div>
 <input type="range" min="0" max="1000" value="0" aria-label="Projection animation progress">
@@ -110,27 +112,75 @@
   }
   options.forEach((btn,i)=>btn.onclick=()=>select(i))
   select(2)
+  // Orthographic view of tubes about the very same circle. Increasing
+  // cutaways expose the inner surfaces without moving their centerlines.
+  const R=125, tilt=.58, vertical=Math.sqrt(1-tilt*tilt), pi=Math.PI
+  const layers=[[68,.26,[177,137,245]],[45,.85,[65,207,201]],[22,pi/2,[255,191,79]]]
+  const surface=(a,v,r)=>{
+    const d=R+r*Math.cos(v)
+    return [d*Math.cos(a),tilt*d*Math.sin(a)+vertical*r*Math.sin(v),vertical*d*Math.sin(a)-tilt*r*Math.sin(v)]
+  }
+  const ctx=grid.getContext('2d')
+  ctx.setTransform(3,0,0,3,630,438)
+  const faces=[]
+  const tone=(color,k)=>'rgb('+color.map(c=>Math.min(255,Math.round(c*k))).join(',')+')'
+  for(const [layer,[r,cut,color]] of layers.entries()){
+    const lo=layer===0 ? -pi : layers[layer-1][1]
+    const hi=cut
+    const segments=Math.ceil((hi-lo)*40)
+    const aStep=(hi-lo)/segments
+    const sides=64
+    for(let i=0;i<segments;i++){
+      for(let j=0;j<sides;j++){
+        const a=lo+i*aStep,v=2*pi*j/sides, dv=2*pi/sides
+        const points=[[a,v],[a+aStep,v],[a+aStep,v+dv],[a,v+dv]].map(([u,w])=>surface(u,w,r))
+        const mid=a+aStep/2,angle=v+dv/2
+        const nx=Math.cos(mid)*Math.cos(angle),ny=Math.sin(mid)*Math.cos(angle),nz=Math.sin(angle)
+        const front=vertical*ny-tilt*nz
+        if(front<-.06)continue
+        const light=Math.max(0,-.32*nx+.15*ny-.92*nz)
+        const k=.38+.47*light+.27*front+.12*Math.pow(light,14)
+        faces.push({points,color:tone(color,k),z:surface(mid,angle,r)[2],wire:i%6===0||j%6===0})
+      }
+    }
+    if(layer<2){
+      const inner=layers[layer+1][0]
+      for(let j=0;j<sides;j++){
+        const v=2*pi*j/sides,dv=2*pi/sides
+        const points=[surface(cut,v,r),surface(cut,v+dv,r),surface(cut,v+dv,inner),surface(cut,v,inner)]
+        faces.push({points,color:tone(color,.56-.12*Math.sin(v)),z:surface(cut,v,(inner+r)/2)[2],wire:false})
+      }
+    }
+  }
+  // Mirror the front cut on the left. The rear half already spans both sides.
+  const shapes=faces.slice()
+  for(const face of faces)if(face.points.every(p=>p[1]*tilt+p[2]*vertical>=-1e-6))shapes.push({...face,points:face.points.map(([x,y,z])=>[-x,y,z])})
+  for(const {points,color,wire} of shapes.sort((a,b)=>a.z-b.z)){
+    ctx.beginPath()
+    for(const [x,y] of points)ctx.lineTo(x,y)
+    ctx.closePath()
+    ctx.fillStyle=color
+    ctx.strokeStyle=color
+    ctx.lineWidth=.65
+    ctx.fill()
+    ctx.stroke()
+    if(wire){
+      ctx.strokeStyle='rgba(15,18,40,.22)'
+      ctx.lineWidth=.44
+      ctx.beginPath()
+      ctx.moveTo(...points[0].slice(0,2))
+      ctx.lineTo(...points[3].slice(0,2))
+      ctx.stroke()
+    }
+  }
   const route=[]
-  const tau=2*Math.PI
-  for(const [layer,[radius,tube,color]] of [[173,21,'#bd98ff'],[112,18,'#5bd9d3'],[54,14,'#ffcb65']].entries()) {
-    const point=(a,v)=>[(radius+tube*Math.cos(v))*Math.cos(a),.62*(radius+tube*Math.cos(v))*Math.sin(a)+.785*tube*Math.sin(v)]
-    function line(n,fn,opacity) {
-      const el=document.createElementNS('http://www.w3.org/2000/svg','polyline')
-      const points=Array.from({length:n+1},(_,i)=>fn(i/n).map(v=>v.toFixed(2)).join(','))
-      el.setAttribute('points',points.join(' '))
-      el.setAttribute('stroke',color)
-      el.setAttribute('stroke-opacity',opacity)
-      grid.append(el)
+  const pathNodes=[[-.86,68],[.26,68],[.26,45],[.85,45],[.85,22],[pi/2,22]]
+  for(let n=0;n<5;n++){
+    const [a,r]=pathNodes[n],[b,s]=pathNodes[n+1]
+    for(let j=0;j<60;j++){
+      const t=j/60
+      route.push(surface(pi-(a+(b-a)*t),-1.42+.16*Math.sin((n+t)*pi),r+(s-r)*t).slice(0,2))
     }
-    for(let i=0;i<10;i++)line(108,t=>point(tau*t,tau*i/10),.38)
-    for(let i=0;i<36;i++)line(30,t=>point(tau*i/36,tau*t),.46)
-    const start=-Math.PI/2+layer*Math.PI
-    const arc=t=>point(start+1.5*tau*t,3*tau*t)
-    if(route.length){
-      const last=route[route.length-1],next=arc(0)
-      for(let j=1;j<20;j++)route.push(last.map((v,k)=>v+(next[k]-v)*j/20))
-    }
-    for(let j=0;j<=240;j++)route.push(arc(j/240))
   }
   torus.querySelector('.torus-route').setAttribute('points',route.map(p=>p.join(',')).join(' '))
   function wind(phase) {
