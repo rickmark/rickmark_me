@@ -68,7 +68,7 @@ For P-256, I’d like to find a dated description of how the base point was sele
 
 Suppose both families trace back to one unknown parameter, **S**. I’ll call the two values derived from it **S′** for k1 and **S″** for r1. The primes label two branches of the same conjecture.
 
-On the k1 branch, I’m proposing that the designers reused **S′** as the polynomial input for all four curves. On the r1 branch, I’m proposing that they used **S″** to produce a different input for each curve.
+On the k1 branch, I’m proposing that the designers reused **S′** as the polynomial input for all four curves. On the r1 branch, I’m proposing that they applied a curve-specific **tweak** to **S″** to produce each input. I’m using “tweak” as a name for the proposed variation. I don’t know its value or how it would have been applied.
 
 What I can read off the four k1 half-points is **B**, the shared 19-byte block. That observation alone can’t tell me whether S, S′ or S″ ever existed.
 
@@ -104,7 +104,7 @@ What I can read off the four k1 half-points is **B**, the shared 19-byte block. 
 <div class="note">Dashed lines show the proposed relationships.</div>
 <div class="origin">Unknown common source<span class="node">S</span></div>
 <div class="pair roots"><span class="node">S′</span><span class="node">S″</span></div>
-<div class="pair"><div class="path">Same input for<br>all four k1 curves</div><div class="path">Distinct inputs for<br>each r1 curve</div></div>
+<div class="pair"><div class="path">Same input for<br>all four k1 curves</div><div class="path">A different tweak<br>for each r1 curve</div></div>
 </div>
 <div class="pair">
 <div class="branch"><strong>SEC 2 · k1</strong><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span>secp256k1</span></div></div>
@@ -122,6 +122,16 @@ P-256
 Both rows use bits 155 through 4 of x(G/2). These bytes are observable. The proposed inputs remain unknown.
 </details>
 </figure>
+
+### Where the Sony analogy breaks down
+
+The [PlayStation 3 signing failure](https://arstechnica.com/gaming/2010/12/ps3-hacked-through-poor-implementation-of-cryptography/) raises a useful question here. Which value repeats, and when was it supposed to change?
+
+In [ECDSA](https://www.rfc-editor.org/rfc/rfc6979.html#section-2.4), the public key Q = dG can verify many signatures. The signer uses a separate scalar k, the nonce, to form the point R = kG. Sony reused that nonce across different messages.
+
+In this figure, H = G/2 is fixed as soon as the curve’s generator is fixed. The 19 bytes shared across k1 belong to the x-coordinates of those half-points. They tell me nothing about the nonce a signer chose for a particular message. Seeing the same public key on two transactions is consistent with two completely different nonces.
+
+### Bitcoin’s signature corpus
 
 Where does Bitcoin enter the conjecture? Consider what a transaction leaves behind. In a [pay-to-public-key-hash spend](https://developer.bitcoin.org/devguide/transactions.html#p2pkh-script-validation), the spender publishes a signature and a public key. The collection I have in mind is the **public record of signatures and exposed public keys on secp256k1**. Mining hashes play no part in this question.
 
