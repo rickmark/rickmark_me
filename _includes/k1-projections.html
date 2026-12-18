@@ -46,8 +46,9 @@
 <div class="residues-crt" aria-label="Remainder for each k1 coordinate"></div>
 <samp class="torus-hex"></samp>
 <div class="rem-crt"></div>
+<small style="display:block;color:#dfdfed;margin-top:5px">Gold shows the full x(H) polynomial reduced modulo Φ₉ in GF(64). The upward sweep simply retraces the display.</small>
 </div>
-<small>Each teal tube represents a k1 field size. Select a size to trace its H marker. Gold represents GF(64), obtained by reducing the binary polynomial of x(H) modulo Φ₉. The return sweep retraces the illustration. It cannot recover H from six bits or map one curve to another.</small>
+<small>Each teal tube stands for a prime field. Its winding line sketches the k1 curve over that field. The four H markers line up because I aligned their shared 152-bit B blocks. Their full coordinates can differ. The winding shapes are illustrative, and the reason for the shared bytes remains unknown.</small>
 
 <div class="crt-strip"><button type="button">Pause</button><button type="button">Replay</button><button type="button" class="align-now">Show reduced field</button><span>Four exact reductions</span></div>
 <input type="range" min="0" max="1000" value="0" aria-label="Projection animation progress">
@@ -177,9 +178,14 @@
   const turn=tau/4
   const angle=-Math.acos(-tilt)
   // The section faces the viewer. Each guide follows one shell all around.
-  for(const layer of layers){
+  for(const [i,layer] of layers.entries()){
     const guide=svgItem('polyline',{fill:'none',stroke:layer.color,'stroke-opacity':.78,'stroke-width':1.25})
-    guide.setAttribute('points',Array.from({length:241},(_,i)=>surface(i*tau/240,angle,layer.r).join(',')).join(' '))
+    const turns=[0,2,-1,1,-2,0][i]
+    guide.setAttribute('points',Array.from({length:241},(_,j)=>{
+      const a=j*tau/240
+      return surface(a,angle+turns*(a-turn),layer.r).join(',')
+    }).join(' '))
+    if(turns)guide.classList.add('curve-trace')
     overlay.append(guide)
     layer.guide=guide
   }
@@ -202,8 +208,8 @@
   function highlight(i){
     layers.forEach((layer,j)=>{
       const selected=j===4-i
-      layer.guide.setAttribute('stroke-width',selected?3:1.1)
-      layer.guide.setAttribute('stroke-opacity',selected?1:.58)
+      layer.guide.setAttribute('stroke-width',selected?3.2:1.4)
+      layer.guide.setAttribute('stroke-opacity',selected?1:.63)
       layer.dot.setAttribute('stroke',selected?'white':'#0d1524')
       layer.label.setAttribute('fill',selected?'white':layer.color)
     })
