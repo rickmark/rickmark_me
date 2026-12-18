@@ -12,7 +12,7 @@ I call this experiment **contrived r2**. The five field widths match the P-curve
 
 **For illustration only.** I checked curve membership and the point multiplications. Group orders, subgroup orders and security are unverified. For r2, G labels the output [t]H. I have not established that it generates the group. Do not use these examples for keys.
 
-[Count the steps in both directions](#r2-walk) or [try the five known tweaks](#r2-tweaks) to watch a shared block disappear and return.
+[Explore the CRT residues](#r2-crt), [count the steps in both directions](#r2-walk) or [try the five known tweaks](#r2-tweaks) to watch a shared block disappear and return.
 
 ## Deliberate structural concealment in r2
 
@@ -442,6 +442,125 @@ Each panel supplies the y-coordinates, field modulus p and curve coefficient b i
 <details class="r2-data"><summary>Row 3 · Contrived r2-256</summary><samp>y(H) = 5d2eb1db51905eeae0a633806c01ac94077e9a3a6103ea0ba43ed0253e5e347f</samp><samp>y(G) = 2dcadc2a03186e22ddf1dcfdd90fedc7b12d2b3350022e5cfc7075a296a3665f</samp><samp>p = ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff43</samp><samp>b = ca32aa1a6d90b1363ceed4b09a96a7d500a16b7dd491db68fe33950c3a3b189</samp></details>
 <details class="r2-data"><summary>Row 4 · Contrived r2-384</summary><samp>y(H) = 6f3bde788c19c69374801e941a7d98535f88f59d48d5db41690c803f23b73798403b205807e61c042378f7667c4972d9</samp><samp>y(G) = dc83478e8c489bbd81e5af30eda95d98a9fc5ddabef7adb29a797f9afb52f7d1d8a5a59e3fd996d452f443296179bd9d</samp><samp>p = fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec3</samp><samp>b = 367fbbfb11e0f4c2b275a4346e6de22fccd394ab7395eff8aff43cdcade5b1757895818fd19ea9833b85cf52770afc5d</samp></details>
 <details class="r2-data"><summary>Row 5 · Contrived r2-521</summary><samp>y(H) = 11d5470f817362f527ab293343fc6fb041c273b05b1387ca5084eedad2369348cd132ea4ba24b72e516b9967c1c87e3298c6de6231f2f21970fb4a33a1e24b05be2</samp><samp>y(G) = 1d2a9bb8ab3cd6d203338bfdabc9a34044d79fa3421106f897ccc1d5528943b8cf0fdace0baff5cfbed3515475898749945242aed3ff44b3dbb695a6f07a7646ea4</samp><samp>p = 1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff</samp><samp>b = 688fe3e123b4388154c5decac6d315a7dc8e192153bf4361c6ad36e6639767a58edc0cd5bb7ad79e0153990ccf05513d56501294007c7137a551e448ef7808a68b</samp></details>
+
+## Where does B go under CRT?
+
+The Chinese remainder theorem lets me display a coordinate two ways without losing any bits. Pick an r2 row, then switch between H and G. Purple marks the original 19 bytes. Teal marks a different block. The last hex digit, in gold, is C.
+
+<style>
+#r2-crt{scroll-margin-top:5rem;border:1px solid var(--hairline);border-radius:12px;padding:clamp(10px,3vw,20px);font:15px/1.5 system-ui;margin:16px 0}
+#r2-crt .choices{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+#r2-crt button{font:inherit;color:inherit;background:transparent;border:1px solid var(--hairline);border-radius:7px;padding:7px 10px;cursor:pointer}
+#r2-crt button[aria-pressed=true]{background:#164958;color:white}
+#r2-crt samp{display:block;font:14px/1.65 monospace;overflow-wrap:anywhere;white-space:normal;min-width:0;margin:6px 0 10px}
+#r2-crt .box{background:rgba(123,119,140,.09);border-radius:8px;margin:8px 0;padding:10px}
+#r2-crt mark{background:#164958;color:white;padding:1px 0}
+#r2-crt .original{background:#563884}
+#r2-crt .nibble{background:#ffcf65;color:#251a00}
+#r2-crt summary{cursor:pointer;font-weight:bold}
+#r2-crt .join{text-align:center;font-weight:600}
+#r2-crt .checks{display:block;font-weight:600;margin:10px 0}
+#r2-crt table{width:100%;display:table;table-layout:fixed;font-size:13px}
+#r2-crt :is(td,th){text-align:center;white-space:normal;overflow-wrap:anywhere;padding:6px 2px}
+#r2-crt tr.active{background:rgba(132,103,186,.18)}
+#r2-crt label{display:flex;align-items:center;gap:8px;cursor:pointer;margin:10px 0}
+#r2-crt input{width:18px;height:18px;flex-shrink:0}
+</style>
+<section id="r2-crt" aria-label="CRT of the ten experimental coordinate polynomials">
+<div class="choices" role="group" aria-label="Experimental curve width"><strong>r2</strong><button>192</button><button>224</button><button>256</button><button>384</button><button>521</button></div>
+<div class="choices" role="group" aria-label="Coordinate"><button>H</button><button>G</button></div>
+<div class="box"><strong class="source"></strong><samp class="value"></samp></div>
+<div class="join">↓ Two polynomial residues</div>
+<div class="box"><strong>R · modulo u¹⁵⁶</strong><samp class="low"></samp></div>
+<div class="box"><strong>S · modulo u³⁶⁵ + 1</strong><samp class="fold"></samp></div>
+<div class="join">↓ Recombine R and S</div>
+<output class="checks" aria-live="polite"></output>
+<details><summary>Show reconstructed coordinate</summary><samp class="restored"></samp></details>
+<hr>
+<strong>Factor check · H only</strong>
+<label><input type="checkbox">Add or subtract Φ₉ from every H polynomial</label>
+<small class="change"></small>
+<table aria-label="Common factors of the five H coordinate polynomials with Phi nine"><thead><tr><th>r2</th><th>Input</th><th>mod Φ₉</th><th>GCD with Φ₉</th></tr></thead><tbody></tbody></table>
+<small>Remainders use decimal encoding. The shaded row follows the selected width. This check always uses H.</small>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('r2-crt')
+  const get = s => root.querySelector(s)
+  const data = Array.from(document.querySelectorAll('#r2-terms tr[data-curve^="r2-"]'), row => {
+    const [,a,b,c] = row.cells
+    const hex = a.firstChild.data + b.textContent + Number(c.textContent).toString(16)
+    return {width:row.dataset.curve.slice(3), point:row.dataset.point, x:BigInt('0x'+hex)}
+  })
+  const limit = (1n<<156n)-1n
+  const foldMask = (1n<<365n)-1n
+  const target = (data[0].x & limit)>>4n
+  let width = '256', point = 'H'
+  function print(node,x) {
+    const hex=x.toString(16).padStart(39,'0')
+    const mid=document.createElement('mark')
+    mid.textContent=hex.slice(-39,-1)
+    if (((x&limit)>>4n)===target) mid.className='original'
+    const end=document.createElement('mark')
+    end.textContent=hex.slice(-1)
+    end.className='nibble'
+    node.replaceChildren(hex.slice(0,-39),mid,end)
+  }
+  function factors() {
+    const shifted=get('input').checked
+    const body=get('tbody')
+    body.replaceChildren()
+    for (const h of data.filter(d=>d.point==='H')) {
+      const input=h.x^(shifted ? 73n : 0n)
+      let rem=0
+      for (const bit of input.toString(2)) rem=((rem<<1)&63)^(rem&32?9:0)^Number(bit)
+      const row=body.insertRow()
+      if(h.width===width) {
+        row.className='active'
+        get('.change').textContent='r2-'+width+' · Final hex byte · '+(input&255n).toString(16).padStart(2,'0')
+      }
+      for (const value of [h.width,shifted?'X + Φ₉':'X',rem,rem===0?'Φ₉':'1']) row.insertCell().textContent=value
+    }
+  }
+  function draw() {
+    for(const btn of root.querySelectorAll('button')) btn.setAttribute('aria-pressed',String([width,point].includes(btn.textContent)))
+    const {x}=data.find(d=>d.width===width && d.point===point)
+    const r=x&limit
+    const s=(x&foldMask)^(x>>365n)
+    // Rotate S + R back by 156 places modulo u^365 + 1.
+    const delta=s^r
+    const a=(delta>>156n)|((delta&limit)<<209n)
+    const restored=(a<<156n)^r
+    get('.source').textContent='r2-'+width+' · x('+point+') in hex'
+    print(get('.value'),x)
+    print(get('.low'),r)
+    get('.fold').textContent=s.toString(16)
+    print(get('.restored'),restored)
+    get('output').textContent=(restored===x?'Exact reconstruction':'Mismatch')+' · '+((r>>4n)===target?'B matches k1':'B differs from k1')
+    factors()
+  }
+  for(const btn of root.querySelectorAll('button')) btn.onclick=()=>{
+    if (['H','G'].includes(btn.textContent)) point=btn.textContent
+    else width=btn.textContent
+    draw()
+  }
+  get('input').onchange=factors
+  draw()
+})()
+</script>
+
+I chose the coprime moduli **u¹⁵⁶** and **u³⁶⁵ + 1**. Their product has degree 521, enough to reconstruct every coordinate polynomial here since each has degree at most 520. The first residue retains B and C because I chose the split at bit 156. In the second residue, u³⁶⁵ equals 1, so higher bits fold back by XOR. These are factors of a display modulus I chose. The demonstration decomposes a polynomial residue ring and makes no claim about factoring the curve group.
+
+<details><summary>Why recombination works</summary>
+<p>Write X = A(u)u¹⁵⁶ + R. In the second residue ring, S + R equals A(u)u¹⁵⁶. Multiply by u²⁰⁹ to undo the shift because 156 + 209 = 365. That recovers A exactly since its degree is below 365. Append the 156 bits of R to reconstruct X. Recombining a G row returns G’s coordinate. It does not reverse the point multiplication.</p>
+</details>
+
+### Why adding Φ₉ leaves the factor check unchanged
+
+The separate check uses **f = Φ₉(u) = u⁶ + u³ + 1**. Over GF(2), addition and subtraction both toggle the same three bits. For any X, dividing X + f by f leaves the same remainder as dividing X by f. Consequently **gcd(X + f, f) = gcd(X, f)**. Since f is irreducible, the only monic possibilities are 1 and f.
+
+The k1-224 and k1-256 inputs agree in A, B and C. The four r2 copies therefore repeat the same zero remainder. The r2-192 input shares B but has a different A and C, and its remainder is 27. These differences were already present in the coordinates I chose. The field widths alone cannot explain them.
+
 
 ## What else did I copy?
 
