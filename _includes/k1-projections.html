@@ -34,19 +34,17 @@
 <div class="select-crt" role="group" aria-label="Choose the middle k1 torus"><button>160</button><button>192</button><button aria-pressed="true">224</button><button>256</button></div>
 <div style="position:relative;max-width:464px;margin:auto">
 <canvas class="torus-grid" width="1260" height="876" style="display:block;width:100%;height:auto" aria-hidden="true"></canvas>
-<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-210 -146 420 292" role="img" aria-label="Cutaway of a shared circular tube. The purple CRT shell encloses the teal k1 shell, which encloses the gold B core.">
-<polyline class="torus-route" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.8"/>
-<circle class="torus-point" r="6" fill="#ffcb65" stroke="#0e1622" stroke-width="2"/>
-
+<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-210 -146 420 292" role="img" aria-label="Three paths meet at H on the gold inner torus, then separate.">
 </svg>
 </div>
+<div class="alignment" style="font-size:14px;margin-bottom:6px"></div>
 <div class="legend-crt"><span>CRT · 832 bits</span><span>k1-224 · H</span><span>B · 152 bits</span></div>
 <samp class="torus-hex"></samp>
 <div class="rem-crt"></div>
 </div>
-<small>Cutaway · All three tubes follow the same circle. The CRT shell encloses the k1 shell, which encloses the B core. I cut away the front to show the layers. This is a visual analogy for reading coordinates, with no implied field inclusion.</small>
+<small>H is the meeting point on the gold inner shell. The three markers leave their winding paths and approach H from equally spaced directions, keeping H at their centroid during the final approach. This geometry illustrates the shared coordinate pattern. It does not identify points on different curves.</small>
 
-<div class="crt-strip"><button type="button">Pause</button><button type="button">Replay</button><span>Four exact reductions</span></div>
+<div class="crt-strip"><button type="button">Pause</button><button type="button">Replay</button><button type="button" class="align-now">Meet at H</button><span>Four exact reductions</span></div>
 <input type="range" min="0" max="1000" value="0" aria-label="Projection animation progress">
 <div class="origin-crt">S<sub>CRT</sub> · 831 bits</div>
 <div class="stage-crt">
@@ -95,7 +93,7 @@
   const groups=Array.from(root.querySelectorAll('.crt-row'))
   const torus=root.querySelector('.nested-crt')
   const grid=torus.querySelector('.torus-grid')
-  const marker=torus.querySelector('.torus-point')
+  const overlay=torus.querySelector('svg')
   const coords=Array.from(root.querySelectorAll('details mark'),m=>m.parentElement.firstChild.data.slice(7)+m.textContent+m.nextSibling.data)
   const options=torus.querySelectorAll('button')
   function select(i) {
@@ -112,90 +110,110 @@
   }
   options.forEach((btn,i)=>btn.onclick=()=>select(i))
   select(2)
-  // Orthographic view of tubes about the very same circle. Increasing
-  // cutaways expose the inner surfaces without moving their centerlines.
-  const R=125, tilt=.58, vertical=Math.sqrt(1-tilt*tilt), pi=Math.PI
-  const layers=[[68,.26,[177,137,245]],[45,.85,[65,207,201]],[22,pi/2,[255,191,79]]]
+  // Three coaxial tori, viewed along (0, vertical, -tilt).
+  const R=125, tilt=.60, vertical=Math.sqrt(1-tilt*tilt), tau=2*Math.PI
+  const layers=[
+    {r:68,color:'#bb95ff',opacity:.16,winding:2},
+    {r:45,color:'#53e0d4',opacity:.24,winding:-2},
+    {r:22,color:'#ffc361',opacity:.48,winding:1}
+  ]
   const surface=(a,v,r)=>{
     const d=R+r*Math.cos(v)
-    return [d*Math.cos(a),tilt*d*Math.sin(a)+vertical*r*Math.sin(v),vertical*d*Math.sin(a)-tilt*r*Math.sin(v)]
+    return [d*Math.cos(a),tilt*d*Math.sin(a)+vertical*r*Math.sin(v)]
   }
   const ctx=grid.getContext('2d')
   ctx.setTransform(3,0,0,3,630,438)
-  const faces=[]
-  const tone=(color,k)=>'rgb('+color.map(c=>Math.min(255,Math.round(c*k))).join(',')+')'
-  for(const [layer,[r,cut,color]] of layers.entries()){
-    const lo=layer===0 ? -pi : layers[layer-1][1]
-    const hi=cut
-    const segments=Math.ceil((hi-lo)*40)
-    const aStep=(hi-lo)/segments
-    const sides=64
-    for(let i=0;i<segments;i++){
-      for(let j=0;j<sides;j++){
-        const a=lo+i*aStep,v=2*pi*j/sides, dv=2*pi/sides
-        const points=[[a,v],[a+aStep,v],[a+aStep,v+dv],[a,v+dv]].map(([u,w])=>surface(u,w,r))
-        const mid=a+aStep/2,angle=v+dv/2
-        const nx=Math.cos(mid)*Math.cos(angle),ny=Math.sin(mid)*Math.cos(angle),nz=Math.sin(angle)
-        const front=vertical*ny-tilt*nz
-        if(front<-.06)continue
-        const light=Math.max(0,-.32*nx+.15*ny-.92*nz)
-        const k=.38+.47*light+.27*front+.12*Math.pow(light,14)
-        faces.push({points,color:tone(color,k),z:surface(mid,angle,r)[2],wire:i%6===0||j%6===0})
-      }
-    }
-    if(layer<2){
-      const inner=layers[layer+1][0]
-      for(let j=0;j<sides;j++){
-        const v=2*pi*j/sides,dv=2*pi/sides
-        const points=[surface(cut,v,r),surface(cut,v+dv,r),surface(cut,v+dv,inner),surface(cut,v,inner)]
-        faces.push({points,color:tone(color,.56-.12*Math.sin(v)),z:surface(cut,v,(inner+r)/2)[2],wire:false})
-      }
-    }
-  }
-  // Mirror the front cut on the left. The rear half already spans both sides.
-  const shapes=faces.slice()
-  for(const face of faces)if(face.points.every(p=>p[1]*tilt+p[2]*vertical>=-1e-6))shapes.push({...face,points:face.points.map(([x,y,z])=>[-x,y,z])})
-  for(const {points,color,wire} of shapes.sort((a,b)=>a.z-b.z)){
-    ctx.beginPath()
-    for(const [x,y] of points)ctx.lineTo(x,y)
-    ctx.closePath()
-    ctx.fillStyle=color
+  // Each layer is drawn once. The markers and their trails move in SVG.
+  for(const {r,color,opacity} of layers.slice().reverse()){
     ctx.strokeStyle=color
-    ctx.lineWidth=.65
-    ctx.fill()
-    ctx.stroke()
-    if(wire){
-      ctx.strokeStyle='rgba(15,18,40,.22)'
-      ctx.lineWidth=.44
+    ctx.lineJoin='round'
+    function curve(sample,width,alpha) {
+      ctx.globalAlpha=alpha
+      ctx.lineWidth=width
       ctx.beginPath()
-      ctx.moveTo(...points[0].slice(0,2))
-      ctx.lineTo(...points[3].slice(0,2))
+      for(let j=0;j<=180;j++)ctx.lineTo(...sample(tau*j/180))
+      ctx.closePath()
       ctx.stroke()
     }
+    // The projected tube is a constant-radius sweep around the ellipse.
+    curve(a=>surface(a,0,0),2*r,opacity)
+    for(let i=0;i<40;i++)curve(v=>surface(tau*i/40,v,r),.65,.23)
+    for(let i=0;i<12;i++)curve(a=>surface(a,tau*i/12,r),.65,.28)
+    for(const sign of (r===68?[1]:[-1,1]))curve(a=>{
+      const x=tilt*Math.cos(a),y=Math.sin(a)
+      const scale=sign*r/Math.hypot(x,y)
+      return [R*Math.cos(a)+scale*x,R*tilt*y+scale*y]
+    },1.35,.78)
   }
-  const route=[]
-  const pathNodes=[[-.86,68],[.26,68],[.26,45],[.85,45],[.85,22],[pi/2,22]]
-  for(let n=0;n<5;n++){
-    const [a,r]=pathNodes[n],[b,s]=pathNodes[n+1]
-    for(let j=0;j<60;j++){
-      const t=j/60
-      route.push(surface(pi-(a+(b-a)*t),-1.42+.16*Math.sin((n+t)*pi),r+(s-r)*t).slice(0,2))
-    }
+  const namespace='http://www.w3.org/2000/svg'
+  function svgItem(type,attrs){
+    const el=document.createElementNS(namespace,type)
+    for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value)
+    return el
   }
-  torus.querySelector('.torus-route').setAttribute('points',route.map(p=>p.join(',')).join(' '))
-  function wind(phase) {
-    const t=Math.min(1,phase/5)
-    const [x,y]=route[Math.round(t*(route.length-1))]
-    marker.setAttribute('cx',x)
-    marker.setAttribute('cy',y)
-    torus.querySelector('.rem-crt').classList.toggle('arrived',phase>=4)
+  // H lies exactly on the innermost torus. A symmetric last segment
+  // keeps the 3D centroid at H while each trajectory crosses it.
+  const H=[0,R+layers[2].r,0]
+  const project=([x,y,z])=>[x,tilt*y+vertical*z]
+  function xyz(layer,turn) {
+    const index=layers.indexOf(layer)
+    const a=tau/4+turn, v=layer.winding*turn+index*tau/3
+    const d=R+layer.r*Math.cos(v)
+    const winding=[d*Math.cos(a),d*Math.sin(a),layer.r*Math.sin(v)]
+    const angle=tau*index/3-.25
+    const direction=[Math.cos(angle),.8*Math.sin(angle),.6*Math.sin(angle)]
+    const local=Math.atan2(Math.sin(turn),Math.cos(turn))
+    const q=Math.max(0,Math.min(1,(Math.abs(local)-.25)/.55))
+    const weight=q*q*(3-2*q)
+    return H.map((h,k)=>(1-weight)*(h-95*local*direction[k])+weight*winding[k])
+  }
+  const position=(layer,turn)=>project(xyz(layer,turn))
+  for(const layer of layers){
+    const {color}=layer
+    const route=svgItem('polyline',{fill:'none',stroke:color,'stroke-opacity':.55,'stroke-width':1.3})
+    route.setAttribute('points',Array.from({length:361},(_,i)=>position(layer,tau*i/360).join(',')).join(' '))
+    layer.trail=svgItem('polyline',{fill:'none',stroke:color,'stroke-width':3.4,'stroke-linecap':'round'})
+    overlay.append(route,layer.trail)
+  }
+  for(const [i,layer] of layers.entries()){
+    layer.dot=svgItem('g',{'class':'shell-marker'})
+    layer.dot.append(svgItem('circle',{r:13,fill:layer.color,opacity:.2}))
+    layer.core=svgItem('circle',{r:6,fill:layer.color,stroke:'#12172b','stroke-width':1.6})
+    layer.dot.append(layer.core)
+    overlay.append(layer.dot)
+  }
+  const [hx,hy]=project(H)
+  const anchor=svgItem('circle',{cx:hx,cy:hy,r:9,fill:'#151928',stroke:'#fff','stroke-width':1.6})
+  const tag=svgItem('text',{x:hx,y:hy+35,fill:'white',stroke:'#151928','stroke-width':4,'paint-order':'stroke','font-weight':700,'font-size':19,'text-anchor':'middle'})
+  tag.textContent='H'
+  overlay.append(anchor,tag)
+  const light=svgItem('circle',{cx:hx,cy:hy,r:3.5,fill:'white'})
+  overlay.append(light)
+  const alignLabel=torus.querySelector('.alignment')
+  function wind(time) {
+    const start=4550,end=5850
+    const turn=tau*(time<start ? time-start : time>end ? time-end : 0)/(9000-end+start)
+    const aligned=time>=start && time<=end
+    layers.forEach((layer,i)=>{
+      const point=xyz(layer,turn)
+      const [x,y]=project(point)
+      layer.dot.dataset.xyz=point.join(',')
+      layer.dot.setAttribute('transform','translate('+x+' '+y+')')
+      layer.core.setAttribute('r',aligned?14-4*i:6)
+      layer.trail.setAttribute('points',Array.from({length:17},(_,j)=>position(layer,turn-.25*(1-j/16)).join(',')).join(' '))
+    })
+    anchor.setAttribute('opacity',aligned?0:1)
+    light.setAttribute('opacity',aligned?1:0)
+    const message=aligned?'Three paths meet at H':time<start?'Approaching H on the inner shell':'Moving away from H'
+    if(alignLabel.textContent!==message)alignLabel.textContent=message
+    torus.querySelector('.rem-crt').classList.toggle('arrived',aligned)
   }
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
   let running=!motion.matches, elapsed=0, previous=0, frame=0, visible=false
   const stops=[0,54,100,141,182,225,271,271]
   function draw() {
     const phase=Math.min(6,elapsed/1300)
-    wind(phase)
+    wind(elapsed)
     const index=Math.floor(phase)
     const y=stops[index]+(stops[index+1]-stops[index])*(phase-index)
     paths.forEach((p,i)=>{
@@ -204,7 +222,7 @@
       dots[i].setAttribute('cy',point.y)
     })
     groups.forEach((g,i)=>g.querySelectorAll('span').forEach(el=>el.classList.toggle('active-crt',Math.abs(stops[i+1]-y)<16)))
-    status.textContent=['Split into four fields','Reduce modulo each prime','Select y using G','H is now fixed','Double each point','Arrive at G','All four G points verified'][index]
+    status.textContent=['Split into four fields','Reduce modulo each prime','Select y using G','H is now fixed','H → double each point','Arrive at G','All four G points verified'][index]
     slider.value=Math.round(elapsed/9)
     slider.setAttribute('aria-valuetext',status.textContent)
     toggle.textContent=running?'Pause':'Play'
@@ -221,6 +239,7 @@
     draw()
     if(running&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
   }
+  root.querySelector('.align-now').onclick=()=>{elapsed=5200;running=false;sync()}
   toggle.onclick=()=>{running=!running;sync()}
   replay.onclick=()=>{elapsed=0;running=true;sync()}
   slider.oninput=()=>{running=false;elapsed=Number(slider.value)*9;sync()}
