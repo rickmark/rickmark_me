@@ -453,6 +453,24 @@ M = p₁₆₀ · p₁₉₂ · p₂₂₄ · p₂₅₆
 S_CRT mod pᵢ = Fᵢ(16) = x(Hᵢ)
 ```
 
+### Keeping A and B in the source
+
+The smallest solution **S_CRT** takes 831 bits. I asked a stricter question. Can the source itself carry the same `3b7` and the same 19 bytes of B that appear together in three half-points?
+
+**The smallest such S takes 996 bits.** I kept the digit positions fixed and let C range from 0 to 15. For each C, I required the low 168 bits of S to read `3b7`, then B, then that final digit. Since M is odd, each choice gives one solution modulo M·2¹⁶⁸. The smallest of those 16 nonnegative representatives has **C = 15** (hex `f`).
+
+That gives me **one digit polynomial for all four x(H) values**. Let D be the integer part of S divided by 2¹⁶⁸, and read A = `3b7` and the shared B as hexadecimal integers. The constant 15 is decimal.
+
+```text
+P(z) = D z⁴² + A z³⁹ + B z + 15
+P(16) = S
+P(16) mod pᵢ = x(Hᵢ)
+```
+
+I fitted P to the four published coordinates. To recover each full H, I still have to choose the sign of y that gives 2H = G.
+
+Watch the four branches at x(H). Only secp160k1 changes A, from `3b7` to `004`. All four preserve B. D and C can change independently of that comparison. The extra digits come from a constraint I imposed after seeing the coordinates. The 996-bit S is a public reconstruction. Whether anyone used it to design the curves remains conjectural.
+
 {% include k1-projections.html %}
 
 ### Verified CRT points on the purple torus
@@ -469,7 +487,7 @@ The **16 pink dots** are a finite sample. I chose H or G independently in each c
 
 **Why the y step matters.** The residue gives only x. The two candidate points have opposite signs. I used the published G on each curve to select the sign satisfying **H + H = G**. All four selected H points happen to have even y. The diagram doubles the full points.
 
-The four primes are pairwise coprime, so the solutions differ by multiples of M. The smallest nonnegative solution has **831 bits** and M has **832 bits**. A 512-bit integer cannot satisfy all four equalities. The common space is the residue ring ℤ/Mℤ. It has zero divisors and cannot serve as a single larger field.
+The four primes are pairwise coprime, so the solutions differ by multiples of M. Without the digit constraints, the smallest nonnegative solution has **831 bits** and M has **832 bits**. A 512-bit integer cannot satisfy all four equalities. The common space is the residue ring ℤ/Mℤ. It has zero divisors and cannot serve as a single larger field.
 
 **Which direction came first?** I reconstructed the integer from public coordinates. Any four residues would admit a CRT solution. The 831-bit size is close to the full range, and the calculation supplies no independent evidence that the designers started from S_CRT. Reading coordinate bits as coefficients over GF(2) is another operation entirely.
 
