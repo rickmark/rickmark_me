@@ -54,7 +54,7 @@ On [December 4, 2026, I wrote on Threads](https://www.threads.com/@rickmark/post
 
 > Don't laugh, but 2 isn't prime...
 
-Taken literally, I was wrong. Two has exactly two positive divisors, 1 and 2. What makes it stand out is that it’s the only even prime. So the question here is narrower. Why does the list below start with 3?
+Two is prime. Its only positive divisors are 1 and 2. It’s also the only even prime, which gives me a more precise question. Why does the list below start with 3?
 
 The first four primes are 2, 3, 5 and 7. The proposed rule for choosing the curve coefficient b uses only the last three. The 2 appears again when we write the published generator as twice a point H.
 
