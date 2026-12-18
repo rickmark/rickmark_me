@@ -66,11 +66,11 @@ For P-256, I’d like to find a dated description of how the base point was sele
 
 ## A final conjecture about S, S′, S″ and Bitcoin’s signature corpus
 
-Suppose both families trace back to one unknown parameter, **S**. I’ll call the two values derived from it **S′** for k1 and **S″** for r1. The primes label two branches of the same conjecture.
+I use **S′** for the common k1 construction. Part of it can be reconstructed from the published points. The [four half-point coordinates](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-shared-generator-seed) all have the same 19-byte B in the same position. For secp224k1 and secp256k1, even the entire 166-bit x(H) agrees across two different fields.
 
-On the k1 branch, I’m proposing that all four curves share **S′**. The only purpose I’m assigning to the **tweak** is to accommodate the different prime fields. On the r1 branch, I’m proposing that a curve-specific tweak to **S″** supplies a distinct input for each curve. I don’t know the values of either family’s tweaks or how the designers would have applied them.
+**My conjecture is that S′ links signatures across all four k1 curves**, even when the signers, messages and nonces differ. The proposed tweak would serve only to accommodate each prime field. In particular, different fields needn’t produce different x(H) values. The coordinates establish the shared structure, but they don’t tell us how the designers chose it or whether that structure persists in signatures.
 
-What I can read off the four k1 half-points is **B**, the shared 19-byte block. That observation alone can’t tell me whether S, S′ or S″ ever existed.
+I’m also proposing that **S′** and a second construction **S″** for r1 trace back to one unknown source **S**. On the r1 branch, a curve-specific tweak would give each curve a distinct input. I have no independent evidence for that common source or the r1 construction.
 
 <style>
 #family-map{margin:2rem 0;padding:clamp(10px,3vw,24px);background:var(--surface-raised);border:1px solid var(--hairline);border-radius:12px;font:15px/1.45 var(--font-sans);color:var(--ink)}
@@ -90,7 +90,7 @@ What I can read off the four k1 half-points is **B**, the shared 19-byte block. 
 #family-map .names{display:grid;gap:5px;margin:10px auto;font:13px/1.55 var(--font-mono)}
 #family-map .names span{background:var(--surface-raised);border:1px solid var(--hairline);border-radius:4px;padding:3px}
 #family-map .fact{align-self:stretch;border-top:3px solid var(--signal);padding:10px 3px;color:var(--signal);font-size:14px}
-#family-map .facts{margin-top:10px}
+#family-map .evidence{margin:8px 0;padding:7px 0;border-top:2px solid var(--signal);color:var(--signal);font:600 13px/1.4 var(--font-sans)}
 #family-map details{border-top:1px solid var(--hairline);padding-top:12px;color:var(--ink-muted);font-size:14px}
 #family-map summary{color:var(--signal);font-weight:600;cursor:pointer;padding:6px 0}
 #family-map samp{display:block;font:13px/1.6 var(--font-mono);overflow-wrap:anywhere;color:var(--ink);margin:4px 0 10px}
@@ -112,34 +112,30 @@ What I can read off the four k1 half-points is **B**, the shared 19-byte block. 
 <figcaption>Where does Bitcoin fit in the two-family conjecture?</figcaption>
 <input id="family-layer" type="checkbox" checked aria-controls="family-model corpus-questions"> <label for="family-layer">Show conjecture</label>
 <div id="family-model" class="proposal">
-<div class="note">Dashed lines show the proposed relationships.</div>
+<div class="note">Dashed lines show the proposed origin and tweaks.</div>
 <div class="origin">Unknown common source<span class="node">S</span></div>
 <div class="pair roots"><span class="node">S′</span><span class="node">S″</span></div>
 <div class="pair"><div class="path">Tweak only for<br>the prime field</div><div class="path">A different tweak<br>for each r1 curve</div></div>
 </div>
 <div class="pair">
-<div class="branch"><strong>SEC 2 · k1</strong><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span class="bitcoin">secp256k1</span></div></div>
-<div class="branch"><strong>NIST · r1</strong><div class="names"><span>P-192</span><span>P-224</span><span>P-256</span><span>P-384</span><span>P-521</span></div></div>
+<div class="branch"><strong>SEC 2 · k1</strong><div class="evidence">S′ · Shared structure<br>19 matching bytes</div><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span class="bitcoin">secp256k1</span></div></div>
+<div class="branch"><strong>NIST · r1</strong><div class="evidence">P-256 comparison<br>Different first byte</div><div class="names"><span>P-192</span><span>P-224</span><span>P-256</span><span>P-384</span><span>P-521</span></div></div>
 </div>
 <div class="corpus"><strong>Bitcoin signature corpus</strong>Public signatures and exposed public keys from secp256k1 transactions.</div>
 <div id="corpus-questions" class="proposal questions">
-<div class="note">Open question · Would a pattern on secp256k1 carry over to all three other k1 fields?</div>
+<div class="note"><strong>k1 conjecture</strong> · Could S′ link signatures across all four k1 curves?</div>
 <div class="plus" aria-label="plus">+</div>
 <div class="source-key"><strong>Knowledge of S</strong><br>The proposed common source of S′ and S″</div>
 <div class="plus" aria-hidden="true">↓</div>
 <div class="claim"><small>UNPROVEN CONJECTURE</small><strong>Could the corpus and S together enable private-key recovery on the NIST P-curves?</strong>P-192 · P-224 · P-256 · P-384 · P-521</div>
 <div class="note">No such recovery has been demonstrated. A shared generator construction alone would not establish it.</div>
 </div>
-<div class="pair facts">
-<div class="fact"><strong>All four k1 curves</strong><br>Same 19 bytes of B</div>
-<div class="fact"><strong>P-256 example</strong><br>Different first byte of B</div>
-</div>
 <details><summary>Compare the 19 bytes</summary>
 Shared k1 block
 <samp><b>8c</b> e5 63 f8 9a 0e d9 41 4f 5a a2 8a d0 d9 6d 67 95 f9 c6</samp>
 P-256
 <samp><b>fa</b> 38 74 d7 b7 4d cb 45 4b d6 44 fd d6 bf 3d 1f 2d a8 db</samp>
-Both rows use bits 155 through 4 of x(G/2). These bytes are observable. The proposed inputs remain unknown.
+Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp224k1 and secp256k1. This comparison uses public points, without any signatures.
 </details>
 </figure>
 
