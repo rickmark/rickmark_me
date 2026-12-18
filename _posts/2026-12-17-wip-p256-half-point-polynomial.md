@@ -95,11 +95,19 @@ What I can read off the four k1 half-points is **B**, the shared 19-byte block. 
 #family-map summary{color:var(--signal);font-weight:600;cursor:pointer;padding:6px 0}
 #family-map samp{display:block;font:13px/1.6 var(--font-mono);overflow-wrap:anywhere;color:var(--ink);margin:4px 0 10px}
 #family-map .note{font-size:14px;text-align:center;color:var(--ink-muted);margin:0 0 12px}
+#family-map .names .bitcoin{border:2px solid var(--signal);color:var(--signal);font-weight:600;margin-top:30px;position:relative}
+#family-map .bitcoin:after{content:"";position:absolute;top:100%;left:50%;height:42px;border-left:2px solid var(--signal)}
+#family-map .corpus{margin:16px 0 0;padding:12px;border:2px solid var(--signal);border-radius:6px;text-align:center;font-size:14px}
+#family-map .corpus strong{display:block;color:var(--signal);font-size:16px}
+#family-map .questions{font-size:14px;margin-bottom:18px}
+#family-map .questions strong{color:var(--accent);display:block}
+#family-map .questions .pair>div:before{content:"";display:block;width:0;height:18px;border-left:2px dashed var(--accent);margin:0 auto 5px}
+#family-map .questions .note{margin:12px 0 0}
 </style>
 
 <figure id="family-map">
-<figcaption>Could the two families share a construction?</figcaption>
-<input id="family-layer" type="checkbox" checked aria-controls="family-model"> <label for="family-layer">Show conjectured inputs</label>
+<figcaption>Where does Bitcoin fit in the two-family conjecture?</figcaption>
+<input id="family-layer" type="checkbox" checked aria-controls="family-model corpus-questions"> <label for="family-layer">Show conjecture</label>
 <div id="family-model" class="proposal">
 <div class="note">Dashed lines show the proposed relationships.</div>
 <div class="origin">Unknown common source<span class="node">S</span></div>
@@ -107,8 +115,16 @@ What I can read off the four k1 half-points is **B**, the shared 19-byte block. 
 <div class="pair"><div class="path">No tweak across<br>the four k1 curves</div><div class="path">A different tweak<br>for each r1 curve</div></div>
 </div>
 <div class="pair">
-<div class="branch"><strong>SEC 2 · k1</strong><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span>secp256k1</span></div></div>
+<div class="branch"><strong>SEC 2 · k1</strong><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span class="bitcoin">secp256k1</span></div></div>
 <div class="branch"><strong>NIST · r1</strong><div class="names"><span>P-192</span><span>P-224</span><span>P-256</span><span>P-384</span><span>P-521</span></div></div>
+</div>
+<div class="corpus"><strong>Bitcoin signature corpus</strong>Public signatures and exposed public keys from secp256k1 transactions.</div>
+<div id="corpus-questions" class="proposal questions">
+<div class="pair">
+<div><strong>S′ · k1</strong>Could an untweaked input leave a shared pattern across signatures?</div>
+<div><strong>S″ · r1</strong>Would that pattern carry over to curves with different tweaks?</div>
+</div>
+<div class="note">Both questions are open. No cross-curve lookup table has been demonstrated.</div>
 </div>
 <div class="pair facts">
 <div class="fact"><strong>All four k1 curves</strong><br>Same 19 bytes of B</div>
@@ -136,6 +152,8 @@ In this figure, H = G/2 is fixed as soon as the curve’s generator is fixed. Th
 Suppose two people sign different messages on the same curve, each with their own key and a fresh nonce. They still use the same G. That’s the reuse I’m interested in. It happens even if the signers never see H or know how the designers chose G.
 
 **My conjecture is that the designers chose H for a mathematical property that survives doubling and leaves a recognizable relationship across signatures made with G.** By “translate,” I mean that the same relationship would still be visible when the signer, message and nonce all change.
+
+By “projectable,” I mean the possibility of recognizing the same underlying relationship in signatures made with different nonces. That’s where I see an analogy to Sony. The distinction is that 2H is the public generator G. It tells us nothing by itself about whether two signers’ nonces are related or predictable.
 
 There’s a gap between sharing a generator and sharing a recognizable pattern. Every G in an odd-order subgroup has a unique H in that subgroup with 2H = G. And the 19 bytes I can read from x(H) don’t have to appear in the [signature components](https://www.rfc-editor.org/rfc/rfc6979.html#section-2.4). I haven’t identified a property that makes that transition.
 
