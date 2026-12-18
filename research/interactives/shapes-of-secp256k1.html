@@ -70,7 +70,7 @@ dl.facts dd{margin:0;font-family:var(--font-mono);font-variant-numeric:tabular-n
     <a href="#torus" data-view="torus">Complex torus</a>
     <a href="#riemann" data-view="riemann">Two sheets over ℂ</a>
     <a href="#fourd" data-view="fourd">In 4D</a>
-    <a href="#chain" data-view="chain">Double torus</a>
+    <a href="#chain" data-view="chain">Isogeny chain</a>
     <a href="#cofactor" data-view="cofactor">Cofactor nesting</a>
     <a href="#finite" data-view="finite">Finite fields</a>
   </nav>
@@ -100,9 +100,14 @@ dl.facts dd{margin:0;font-family:var(--font-mono);font-variant-numeric:tabular-n
       <dl class="facts">
         <dt>Same order</dt><dd>#E = #E&prime; = #E&Prime;</dd>
         <dt>Same trace t</dt><dd>preserved by every isogeny</dd>
-        <dt>So: same security</dt><dd>no hop is secretly weaker</dd>
       </dl>
-      <p class="note">Tate's theorem: over F_p, isogenous curves have identical point counts. Every security invariant (order, trace, embedding degree) is shared across the whole chain. That is why a <em>secret</em> isogeny to a weak curve — Teske's trapdoor — cannot create a prime-field weakness the public can't already see: the weakness would show up in E's own order.</p>
+      <p class="note">An isogeny defined over the base field preserves the number of points over that field. Equal counts alone do not settle every security question.</p>
+    </div>
+    <div class="panel" style="grid-column:1/-1">
+      <h2>Three tori, four rings and the missing 2</h2>
+      <p>Here the arrows connect three curves. The four rings in <a style="color:var(--accent)" href="/research/interactives/three-ways-a-key-falls/#smooth-order">the smooth-order example</a> show factors of one group’s order. Doubling in an odd-order group does something different again. It rearranges points on the same ring.</p>
+      <img src="/assets/images/chain-and-rings.png" width="560" height="364" style="height:auto;align-self:center" loading="lazy" alt="Three curves connected in sequence above four factors of 998,004."/>
+      <p>See <a style="color:var(--accent)" href="/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-missing-2">The missing 2</a> for the separate question of why the proposed coefficient list starts at 3.</p>
     </div>
   </section>
 

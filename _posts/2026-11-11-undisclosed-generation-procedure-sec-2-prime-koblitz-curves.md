@@ -89,7 +89,9 @@ A generator convention also holds across all four curves and secp160k1 included:
 
 Did the designers leave 2 out of the coefficient list because they used it to double a point? The question turns on what we can infer about the order of their decisions.
 
-![The reconstructed coefficient list omits 2 and includes 3, 5 and 7. Doubling the point H gives G.](/assets/images/koblitz-two.png)
+![The reconstructed coefficient list omits 2 and includes 3, 5 and 7. Doubling the point H gives G.](/assets/images/koblitz-doubling.png)
+
+Read the bottom row as positions on a five-point ring. Counting twice as far wraps 3 around to 1, since 6 lands one step past 5. Every position appears exactly once. That is what halving means here. Find the point above a given output. The ring stays whole.
 
 Consider secp224k1. The published coefficient is 5, even though 2 also gives a prime-order curve over that field. The proposed list explains that choice. The published result alone cannot tell us whether the designers ever tested 2.
 

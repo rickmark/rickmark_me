@@ -61,7 +61,7 @@ td.mono{font-family:var(--fm)}
 <p class="sub mono" id="e-safe"></p><div class="lw"><canvas id="c-safe" width="600" height="600"></canvas></div>
 <dl class="counter"><dt>Keyframes</dt><dd id="safe-kf">—</dd><dt>Walk steps</dt><dd id="safe-w">—</dd><dt>Total ops</dt><dd class="big s" id="safe-o">—</dd></dl>
 <div class="result" id="safe-r">Press Run.</div></section>
-<section class="card bad"><h2>Smooth order <span class="tag b">backdoor</span></h2>
+<section class="card bad" id="smooth-order" style="scroll-margin-top:90px"><h2>Smooth order <span class="tag b">backdoor</span></h2>
 <p class="sub mono" id="e-bad"></p><div class="lw"><canvas id="c-bad" width="600" height="600"></canvas></div>
 <dl class="counter"><dt>Split into</dt><dd id="bad-s">—</dd><dt>Walk (all loops)</dt><dd id="bad-w">—</dd><dt>Total ops</dt><dd class="big b" id="bad-o">—</dd></dl>
 <div class="result" id="bad-r">Press Run.</div></section>
@@ -80,6 +80,12 @@ td.mono{font-family:var(--fm)}
 </tbody></table></div>
 <p class="note">All three weaknesses live in the order <span class="mono">n</span>, which is fixed by the field <span class="mono">p</span> and the constant <span class="mono">b</span>. The generator G never matters. secp256k1 is immune because its n is a certified prime that equals neither p nor a smooth number.</p>
 </div>
+<section class="card" style="gap:12px">
+<h2 class="sec">Does G/2 split a ring?</h2>
+<p class="note">The four rings above represent factors of one group’s order. The <a href="/research/interactives/shapes-of-secp256k1/#chain" style="color:var(--accent)">three tori</a> represent different curves with the same point count. For G/2 on the SEC 2 prime-order examples, imagine just one ring with an odd number of points.</p>
+<img src="/assets/images/koblitz-doubling.png" width="560" height="472" style="height:auto;align-self:center" loading="lazy" alt="The proposed coefficient list omits 2. Doubling positions 0 through 4 on a five-point ring yields 0, 2, 4, 1, 3."/>
+<p class="note">Every position still appears once. The 2 in G/2 describes an operation. Whether it influenced the choice of coefficients is <a href="/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-missing-2" style="color:var(--accent)">an open historical question</a>.</p>
+</section>
 <h2 class="sec">The torus as an I/Q signal</h2>
 <p class="note">Read each multiple k·G as one complex sample. On the smooth torus, successive multiples are a point advancing at a constant rate — a <strong>pure tone</strong> whose frequency is the key. Over F_p the same multiples scatter, so the signal is <strong>broadband noise</strong> and the tone is hidden. An FFT shows the difference at a glance.</p>
 <div class="fftgrid">

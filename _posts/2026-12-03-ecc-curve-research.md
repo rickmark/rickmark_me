@@ -52,7 +52,9 @@ Follow the arrows in [Shapes of secp256k1](/research/interactives/shapes-of-secp
 
 The first four primes are 2, 3, 5 and 7. The proposed rule for choosing the curve coefficient b uses only the last three. The 2 appears again when we write the published generator as twice a point H.
 
-![The reconstructed coefficient list omits 2 and includes 3, 5 and 7. Doubling the point H gives G.](/assets/images/koblitz-two.png)
+![The reconstructed coefficient list omits 2 and includes 3, 5 and 7. Doubling the point H gives G.](/assets/images/koblitz-doubling.png)
+
+Read the bottom row as positions on a five-point ring. Counting twice as far wraps 3 around to 1, since 6 lands one step past 5. Every position appears exactly once. That is what halving means here. Find the point above a given output. The ring stays whole.
 
 Did the designers make those choices together? The [SEC 2 working draft](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-missing-2) explains why the coordinates of H make that question interesting and why doubling alone cannot answer it.
 
