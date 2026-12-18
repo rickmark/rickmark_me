@@ -1,7 +1,7 @@
 <style>
 #k1-projections{margin:1.5em 0;padding:clamp(8px,2vw,18px);scroll-margin-top:5rem;border-radius:14px;background:var(--surface-raised);border:1px solid var(--hairline);font:15px/1.5 system-ui;text-align:center}
 #k1-projections .origin-crt{background:#563884;color:white;display:inline-block;padding:7px 18px;border-radius:9px;font-weight:600}
-#k1-projections .stage-crt{position:relative;height:400px;font:600 clamp(12px,2.4vw,16px)/1.3 system-ui}
+#k1-projections .stage-crt{position:relative;height:440px;font:600 clamp(12px,2.4vw,16px)/1.3 system-ui}
 #k1-projections .stage-crt svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0}
 #k1-projections .crt-row{position:absolute;left:0;width:100%;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;transform:translateY(-50%)}
 #k1-projections .crt-row span{background:var(--surface-raised);justify-self:center;padding:3px}
@@ -45,12 +45,13 @@
 #k1-projections .bit-layout i:last-child{background:#71baff}
 #k1-projections .blocks{margin-top:9px;display:flex;align-items:center;justify-content:center;gap:6px;font:13px monospace}
 #k1-projections .blocks b{padding:1px 6px}
-#k1-projections .digit-a,#k1-projections .digit-b,#k1-projections .digit-c{display:block;font:bold clamp(11px,2.3vw,15px)/1.6 monospace;border-radius:4px;color:white;background:#066561}
+#k1-projections .digit-d,#k1-projections .digit-a,#k1-projections .digit-b,#k1-projections .digit-c{display:block;font:bold clamp(11px,2.3vw,15px)/1.6 monospace;border-radius:4px;color:white;background:#066561}
 #k1-projections .digit-b{background:#563884;margin-top:2px}
+#k1-projections .digit-d{background:#465572;margin-bottom:2px}
 #k1-projections .digit-c{background:#245485;margin-top:2px}
 #k1-projections .crt-row .digit-card{width:90%;padding:3px 0}
 #k1-projections .digit-card.active-crt{background:var(--surface-raised);color:inherit}
-#k1-projections .landed .digit-card .changed{background:#ffce70;color:#301d00}
+#k1-projections .landed .digit-card .nonzero,#k1-projections .landed .digit-card .changed{background:#ffce70;color:#301d00}
 #k1-projections .crt-strip span{flex-basis:100%;min-height:3em}
 @media(prefers-reduced-motion:no-preference){
 #k1-projections .landed .digit-card b{animation:crt-land .45s ease-out}
@@ -60,7 +61,7 @@
 <figure id="k1-projections">
 <figcaption><strong>999 bits to four k1 half-points</strong></figcaption>
 <div class="past-crt">Conjecture · Did the designers use a private D to construct S?</div>
-<div class="crt-strip"><button type="button">Pause</button><button type="button">Replay</button><button type="button" class="align-now">Show A, B, C</button><span>Four exact reductions</span></div>
+<div class="crt-strip"><button type="button">Pause</button><button type="button">Replay</button><button type="button" class="align-now">Show blocks</button><span>Four exact reductions</span></div>
 <input type="range" min="0" max="1000" value="0" aria-label="Projection animation progress">
 <div class="origin-crt">
 <strong>S · 999 of 1,024 bits</strong>
@@ -68,24 +69,24 @@
 <small>25 leading zeros · 999 significant bits</small>
 <div class="blocks"><b>D · 831 bits</b><b class="digit-a">A 3b7</b><b class="digit-c">C 3</b></div><samp>B · 19 bytes<br>8c e5 63 f8 9a 0e d9 41 4f 5a<br>a2 8a d0 d9 6d 67 95 f9 c6</samp></div>
 <div class="stage-crt">
-<svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
-<path d="M200 0 L50 40 V371" data-head="155.24174696260025" stroke="#9375c6" stroke-width="2" fill="none"/>
-<path d="M200 0 L150 40 V371" data-head="64.03124237432849" stroke="#9375c6" stroke-width="2" fill="none"/>
-<path d="M200 0 L250 40 V371" data-head="64.03124237432849" stroke="#9375c6" stroke-width="2" fill="none"/>
-<path d="M200 0 L350 40 V371" data-head="155.24174696260025" stroke="#9375c6" stroke-width="2" fill="none"/>
+<svg viewBox="0 0 400 440" preserveAspectRatio="none" aria-hidden="true">
+<path d="M200 0 L50 40 V411" data-head="155.24174696260025" stroke="#9375c6" stroke-width="2" fill="none"/>
+<path d="M200 0 L150 40 V411" data-head="64.03124237432849" stroke="#9375c6" stroke-width="2" fill="none"/>
+<path d="M200 0 L250 40 V411" data-head="64.03124237432849" stroke="#9375c6" stroke-width="2" fill="none"/>
+<path d="M200 0 L350 40 V411" data-head="155.24174696260025" stroke="#9375c6" stroke-width="2" fill="none"/>
 <circle cx="200" cy="0" r="5" fill="#ffbd54" stroke="#52376f"/>
 <circle cx="200" cy="0" r="5" fill="#ffbd54" stroke="#52376f"/>
 <circle cx="200" cy="0" r="5" fill="#ffbd54" stroke="#52376f"/>
 <circle cx="200" cy="0" r="5" fill="#ffbd54" stroke="#52376f"/>
 </svg>
 <div class="crt-row" style="top:54px"><span>mod p<sub>160</sub></span><span>mod p<sub>192</sub></span><span>mod p<sub>224</sub></span><span>mod p<sub>256</sub></span></div>
-<div class="crt-row" style="top:147px"><span class="digit-card">x(H)<b class="digit-a">A 3b7</b><b class="digit-b">B ✓</b><b class="digit-c">C 3</b></span><span class="digit-card">x(H)<b class="digit-a">A 3b7</b><b class="digit-b">B ✓</b><b class="digit-c">C 3</b></span><span class="digit-card">x(H)<b class="digit-a">A 3b7</b><b class="digit-b">B ✓</b><b class="digit-c">C 3</b></span><span class="digit-card">x(H)<b class="digit-a">A 3b7</b><b class="digit-b">B ✓</b><b class="digit-c">C 3</b></span></div>
-<div class="crt-row" style="top:241px"><span>even y</span><span>even y</span><span>even y</span><span>even y</span></div>
-<div class="crt-row" style="top:282px"><span class="node-crt">H<sub>160</sub></span><span class="node-crt">H<sub>192</sub></span><span class="node-crt">H<sub>224</sub></span><span class="node-crt">H<sub>256</sub></span></div>
-<div class="crt-row" style="top:325px"><span>× 2</span><span>× 2</span><span>× 2</span><span>× 2</span></div>
-<div class="crt-row" style="top:371px"><span class="node-crt">G<sub>160</sub></span><span class="node-crt">G<sub>192</sub></span><span class="node-crt">G<sub>224</sub></span><span class="node-crt">G<sub>256</sub></span></div>
+<div class="crt-row" style="top:167px"><span class="digit-card">x(H)<b class="digit-d">Dᵢ</b><b class="digit-a">A 3b7</b><b class="digit-b">B ✓</b><b class="digit-c">C 3</b></span><span class="digit-card">x(H)<b class="digit-d">Dᵢ</b><b class="digit-a">A 3b7</b><b class="digit-b">B ✓</b><b class="digit-c">C 3</b></span><span class="digit-card">x(H)<b class="digit-d">Dᵢ</b><b class="digit-a">A 3b7</b><b class="digit-b">B ✓</b><b class="digit-c">C 3</b></span><span class="digit-card">x(H)<b class="digit-d">Dᵢ</b><b class="digit-a">A 3b7</b><b class="digit-b">B ✓</b><b class="digit-c">C 3</b></span></div>
+<div class="crt-row" style="top:281px"><span>even y</span><span>even y</span><span>even y</span><span>even y</span></div>
+<div class="crt-row" style="top:322px"><span class="node-crt">H<sub>160</sub></span><span class="node-crt">H<sub>192</sub></span><span class="node-crt">H<sub>224</sub></span><span class="node-crt">H<sub>256</sub></span></div>
+<div class="crt-row" style="top:365px"><span>× 2</span><span>× 2</span><span>× 2</span><span>× 2</span></div>
+<div class="crt-row" style="top:411px"><span class="node-crt">G<sub>160</sub></span><span class="node-crt">G<sub>192</sub></span><span class="node-crt">G<sub>224</sub></span><span class="node-crt">G<sub>256</sub></span></div>
 </div>
-<small>D here is the public reconstruction. Each purple B ✓ marks an exact match of all 19 bytes. Gold marks a changed digit. Both 224 and 256 retain the full A, B, C block. The dashed question concerns the order of design. Each column uses its own prime and curve.</small>
+<small>D is the reconstructed source prefix. Gold marks a nonzero projected Dᵢ or a change in A or C. Each B ✓ matches all 19 bytes. Both 224 and 256 retain the full A, B, C block. The dashed question concerns the order of design. Each column uses its own prime and curve.</small>
 <div class="nested-crt">
 <div class="select-crt" role="group" aria-label="Highlight one of the four k1 tubes"><button>160</button><button>192</button><button aria-pressed="true">224</button><button>256</button></div>
 <div style="position:relative;max-width:464px;margin:auto">
@@ -151,7 +152,7 @@
   const reduced=fields.map((p,i)=>{
     const hex=(source%p).toString(16).padStart(42,'0')
     const same=hex.slice(-39,-1)===sourceHex.slice(-39,-1)
-    return {same,a:hex.slice(-42,-39),c:hex.slice(-1)}
+    return {same,d:(BigInt('0x'+hex)>>168n).toString(16),a:hex.slice(-42,-39),c:hex.slice(-1)}
   })
   let lastLanding
   let active=2,stage='H'
@@ -437,7 +438,7 @@
   }
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
   let running=!motion.matches, elapsed=motion.matches?2600:0, previous=0, frame=0, visible=false
-  const stops=[0,54,147,241,282,325,371,371]
+  const stops=[0,54,167,281,322,365,411,411]
   function draw() {
     const phase=elapsed>9500?6-2*(elapsed-9500)/1500:Math.min(6,elapsed/1300)
     const q=Math.max(0,Math.min(1,(elapsed-5200)/2600,(11000-elapsed)/1500))
@@ -456,6 +457,9 @@
           cell.textContent=key.toUpperCase()+' '+digit
           cell.classList.toggle('changed',digit!==initial)
         }
+        const prefix=card.querySelector('.digit-d')
+        prefix.textContent=landed?'Dᵢ '+reduced[i].d:'D 831b'
+        prefix.classList.toggle('nonzero',landed&&reduced[i].d!=='0')
         card.querySelector('.digit-b').textContent=landed?(reduced[i].same?'B ✓':'B changed'):'B'
         card.firstChild.data=landed?'x(H)':'S'
       })
@@ -466,7 +470,7 @@
       dots[i].setAttribute('cy',point.y)
     })
     groups.forEach((g,i)=>g.querySelectorAll('span').forEach(el=>el.classList.toggle('active-crt',Math.abs(stops[i+1]-y)<16)))
-    status.textContent=['Split into four fields','Reduce modulo each prime','All keep B. C changes on 160 and 192.','Choose even y to recover H','H → double each point','Arrive at G','All four G points verified'][index]
+    status.textContent=['Split into four fields','Reduce modulo each prime','160 changes A. Only 192 retains a high block.','Choose even y to recover H','H → double each point','Arrive at G','All four G points verified'][index]
     if(elapsed>9500)status.textContent="Returning to H for replay"
     slider.value=Math.round(elapsed/11)
     slider.setAttribute('aria-valuetext',status.textContent)

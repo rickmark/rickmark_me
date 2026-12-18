@@ -125,7 +125,32 @@ P(16) mod pᵢ = x(Hᵢ)
 
 I fitted P to the four published coordinates. To recover each full H, I still have to choose the sign of y that gives 2H = G.
 
-Watch the four branches at x(H). **All four preserve B.** On 160, A changes to `004` and C to 2. On 192, A stays `3b7` and C changes to 6. On 224 and 256, all three blocks survive intact. I imposed the match after seeing the public coordinates. The fit alone cannot tell us whether the designers used a 1,024-bit source.
+### One reduction explains both exceptions
+
+I’m assuming one S came first. In this model the designers supply no separate prefix for 192 and no separate correction for 160. I write D for the source prefix and Dᵢ for the digits left above bit 167 **after** reduction. With Xᵢ = S mod pᵢ, I read both blocks from the same remainder.
+
+```text
+Dᵢ = floor(Xᵢ / 2¹⁶⁸)
+Aᵢ = floor(Xᵢ / 2¹⁵⁶) mod 4096
+```
+
+| k1 | Dᵢ (hex) | Aᵢ (hex) | B | Cᵢ |
+| --- | --- | --- | --- | ---: |
+| 160 | 0 | **004** | Same 19 bytes | 2 |
+| 192 | **55412** | 3b7 | Same 19 bytes | 6 |
+| 224 | 0 | 3b7 | Same 19 bytes | 3 |
+| 256 | 0 | 3b7 | Same 19 bytes | 3 |
+
+On 160 the change in A is 4 − 951 = −947. On 192 the high block reads `55412`. Both describe the result of reducing S by the respective prime. The prime alone does not determine either value.
+
+**Why do 224 and 256 agree?** Let T = S mod 2¹⁶⁸, the block containing A, B and C. T already fits below both primes. For this S, the upper term D·2¹⁶⁸ also vanishes modulo each prime. Since the two primes are coprime, their 480-bit product combines the two checks into one.
+
+```text
+S mod (p₂₂₄ · p₂₅₆) = T
+T = 0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63
+```
+
+T also fits below the 192-bit prime, but the upper term contributes a nonzero remainder there. That’s why size alone cannot explain the match. The arithmetic follows from how I fitted S. The direction of construction remains conjectural.
 
 {% include k1-projections.html %}
 
