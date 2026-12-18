@@ -236,14 +236,13 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 #family-map .sum{margin-top:0}
 #family-map .corpus{margin-bottom:38px}
 #signing-comparison{margin:24px 0 18px;border-top:1px solid var(--hairline);padding:18px 0 0;text-align:center;scroll-margin-top:5rem}
-#signing-comparison .public-flow{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto;color:var(--signal);font:600 19px/1.5 var(--font-mono)}
-#signing-comparison .public-flow b{padding:3px 12px;border:2px solid;border-radius:6px}
-#signing-comparison .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;margin:12px 0}
-#signing-comparison .case{padding:12px 8px;background:var(--surface);border-radius:8px;border-top:3px solid var(--signal)}
-#signing-comparison .case:last-child{border-color:var(--omitted)}
-#signing-comparison .message{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;margin:9px auto;max-width:255px}
-#signing-comparison .message span{font:600 14px/1.6 var(--font-mono);color:var(--signal);white-space:nowrap}
-#signing-comparison .message b{color:var(--omitted);border-bottom:2px solid}
+#signing-comparison table{display:table;width:100%;table-layout:fixed;border-collapse:collapse;font:14px/1.4 var(--font-sans, sans-serif);margin:14px 0}
+#signing-comparison :is(th,td){padding:9px 4px;text-align:center;vertical-align:middle;white-space:normal;border:1px solid var(--hairline)}
+#signing-comparison th:first-child{text-align:left;width:28%}
+#signing-comparison td{font-family:var(--font-mono);color:var(--signal)}
+#signing-comparison .repeat{color:var(--omitted);font-weight:bold}
+#ecdhe-path{scroll-margin-top:6rem}
+@media(max-width:500px){#signing-comparison table{font-size:12px}#signing-comparison :is(th,td){padding:7px 1px}}
 #signing-comparison small{display:block;font-size:13px;color:var(--ink-muted)}
 </style>
 
@@ -310,25 +309,22 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 <div class="arrow" aria-hidden="true"></div>
 <div class="claim"><small>CONJECTURE GIVEN ALL THREE INPUTS</small><strong>Private-key recovery on the NIST P-curves</strong>P-192 · P-224 · P-256 · P-384 · P-521</div>
 </div>
-<section id="signing-comparison" aria-label="Generator reuse and Sony PS3 nonce reuse">
-<strong>Shared intermediate construction</strong>
-<div class="public-flow" aria-label="Double H to obtain the public generator G"><b>H</b> → × 2 → <b>G</b></div>
-<small>Fixed public points on one k1 curve. Signing starts with G already known.</small>
-<div class="cases">
-<div class="case">
-<strong>Distinct signing nonces</strong>
-<div class="message">Message A <span>G × k₁ → R₁</span></div>
-<div class="message">Message B <span>G × k₂ → R₂</span></div>
-<small>Same G, different nonces.</small>
-</div>
-<div class="case">
-<strong>Sony PS3 failure</strong>
-<div class="message">Message A <span>G × <b>k</b> → R</span></div>
-<div class="message">Message B <span>G × <b>k</b> → R</span></div>
-<small>Same G, same secret nonce and same R.</small>
-</div>
-</div>
-<small>Each example uses one signing key and two different messages. G denotes each system’s own generator. <a href="#where-the-sony-analogy-breaks-down">Why the distinction matters</a></small>
+<section id="signing-comparison" aria-label="Comparing public points, signing nonces and ECDHE">
+<strong>Which value repeats?</strong>
+<small>Read each row from left to right. G denotes each curve’s public generator. The signing rows call it P.</small>
+<table aria-label="Point multiplication by stage">
+<thead><tr><th scope="col">Path</th><th scope="col">Public base</th><th scope="col">Point</th><th scope="col">Output</th></tr></thead>
+<tbody>
+<tr><th scope="row">k1 key</th><td>H</td><td>2H = G</td><td>dG = Q</td></tr>
+<tr><th scope="row">Sign A</th><td>P</td><td>k₁P = R₁</td><td>(r₁, s₁)</td></tr>
+<tr><th scope="row">Sign B</th><td>P</td><td>k₂P = R₂</td><td>(r₂, s₂)</td></tr>
+<tr><th scope="row">Sony A</th><td>P</td><td class="repeat">kP = R</td><td>(r, s₁)</td></tr>
+<tr><th scope="row">Sony B</th><td>P</td><td class="repeat">kP = R</td><td>(r, s₂)</td></tr>
+<tr id="ecdhe-path"><th scope="row">ECDHE<br>Alice</th><td>G</td><td>aG = A</td><td>bA = Z<br><small>at Bob</small></td></tr>
+<tr><th scope="row">ECDHE<br>Bob</th><td>G</td><td>bG = B</td><td>aB = Z<br><small>at Alice</small></td></tr>
+</tbody>
+</table>
+<small>Red marks Sony’s reused nonce k and repeated point R. The signatures share r even though the messages differ. The last two rows follow the public shares A and B across one exchange. <a href="#where-the-sony-analogy-breaks-down">Compare the relationships</a></small>
 </section>
 <details><summary>Compare the 19 bytes</summary>
 Shared k1 block
@@ -538,13 +534,21 @@ Here 2 is a prime factor. It divides the group order, so the outer ring represen
 
 ### Where the Sony analogy breaks down
 
-The [PlayStation 3 signing failure](https://www.schneier.com/blog/archives/2011/01/sony_ps3_securi.html/) raises a question about the [two stages in the diagram](#signing-comparison). Which value did the signer repeat?
+The [PlayStation 3 signing failure](https://www.schneier.com/blog/archives/2011/01/sony_ps3_securi.html/) raises a question about the [paths in the table](#signing-comparison). Which value did the signer repeat?
 
 I call **H → × 2 → G** the shared intermediate construction. On a given k1 curve, everyone starts with the same published point G. Since the group has odd order, I can work backwards to its unique half H. That gives me a way to describe G. It leaves open whether the designers actually started with H. A signer can use G without ever computing H.
 
-For each signature, [ECDSA](https://www.rfc-editor.org/rfc/rfc6979.html#section-2.4) uses a secret scalar k to form the ephemeral point **R = kG**. Consider two different messages signed with one private key. Both signatures use G. Sony’s implementation also repeated k, so the same R appeared in both signing operations. That reuse exposed the signing key.
+For each signature, [ECDSA](https://www.rfc-editor.org/rfc/rfc6979.html#section-2.4) uses a secret scalar k to form the ephemeral point **R = kG**. In the table, **P = G** is the public base point. The signer’s public key is **Q = dP**. The x-coordinate of R determines r. The signer combines the message hash, the private key, r and the nonce to compute s. The signature **(r, s)** is a pair of integers. Consider two different messages signed with one private key. Both signatures use G. Sony’s implementation also repeated k, so the same R appeared in both signing operations. That reuse exposed the signing key.
 
 The distinction is easiest to see by substituting **G = 2H**. Writing **R = kG = (2k)H** describes a single signing operation in two ways. It gives no second signature and no evidence that another message used either k or 2k as its nonce. The 19 shared bytes in x(H) tell us about public parameters. A claim about nonce reuse needs evidence from the signing operations themselves.
+
+### One multiplication further with ECDHE
+
+My question is whether a designer could deliberately choose related points that weaken security. To assess that idea, I first need to separate relationships that follow from the group arithmetic from evidence of a design choice. For every generator G in an odd prime-order group, there is a unique H with **2H = G**. Publishing **Q = dG** also gives us the description **Q = (2d)H**. Both expressions identify the same public point. The private scalar d remains unknown.
+
+Follow [Alice’s row](#ecdhe-path) one step further. Alice chooses a fresh secret a and sends **A = aG**. Bob chooses an independent fresh secret b and sends **B = bG**. Bob computes **bA** and Alice computes **aB**. Both arrive at **Z = (ab)G** without sending Z. In [TLS 1.3 with P-256](https://www.rfc-editor.org/rfc/rfc8446.html#section-7.4.2), the x-coordinate of that point supplies the shared secret for key derivation.
+
+The equality here holds between two participants in one exchange. Sony repeated a secret across different messages. Neither the public half-point nor agreement on Z establishes a comparable loss of security.
 
 ### What would carry over from H to a signature?
 
