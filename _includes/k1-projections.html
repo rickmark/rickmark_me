@@ -41,7 +41,7 @@
 <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-210 -146 420 292" role="img" aria-label="Four nested teal k1 tubes between the purple CRT shell and gold GF(64) core. The aligned H markers move to four G positions linked by a dashed cubic guide.">
 </svg>
 </div>
-<div class="point-switch"><button type="button">Hold H</button> <button type="button">Hold G</button></div>
+<div class="point-switch"><button type="button">Hold H</button> <button type="button">Hold G</button> <button class="skins-toggle" type="button" aria-pressed="true">Hide traces</button></div>
 <div style="margin:8px 0"><label for="k1-directions">Direction order · 160, 192, 224, 256</label><br><select id="k1-directions" class="direction-choice" style="max-width:100%;font:14px monospace;color:#fff;background:#232b44;border:1px solid #697597;border-radius:6px;padding:8px"></select> <button class="best-line" type="button">Closest line</button></div>
 <div class="alignment" style="font-size:14px;margin-bottom:6px"></div>
 <div class="legend-crt"><span>CRT · 832 bits</span><span>k1-224 · H</span><span>GF(64) · 6 bits</span></div>
@@ -50,7 +50,7 @@
 <div class="rem-crt"></div>
 <small style="display:block;color:#dfdfed;margin-top:5px">Gold shows the selected endpoint’s x-coordinate polynomial modulo Φ₉ in GF(64). The upward sweep retraces the display.</small>
 </div>
-<small>Each teal tube stands for a prime field. Its winding line sketches the k1 curve over that field. The four H markers line up because I aligned their shared 152-bit B blocks. Their full coordinates can differ. The winding shapes are illustrative, and the reason for the shared bytes remains unknown.</small>
+<small>Each teal tube stands for a prime field. Its winding line sketches the k1 curve over that field. The four H markers line up because I aligned their shared 152-bit B blocks. Their full coordinates can differ. As H moves to G, the purple shell follows the adjacent 256-bit winding and the yellow shell follows the 160-bit winding. The two traces use the same angles at different radii. They illustrate motion on this model. No curve on the CRT ring or GF(64) has been inferred.</small>
 
 <div class="crt-strip"><button type="button">Pause</button><button type="button">Replay</button><button type="button" class="align-now">Show reduced field</button><span>Four exact reductions</span></div>
 <input type="range" min="0" max="1000" value="0" aria-label="Projection animation progress">
@@ -78,7 +78,7 @@
 <p>On each tube I place H at the same angle because all four B blocks agree. For G I shift the angle by half a turn times the signed change in B divided by 2¹⁵². The winding on each tube is illustrative. With the original directions, the 160- and 256-bit markers move left and the other two move right.</p>
 <p>Choose any of the 16 sign patterns to change the direction of travel while preserving each angular distance. Positive angles move left in this view. The gold line minimizes the sum of squared perpendicular distances. The percentage compares the root mean square spread across that line with the spread along it. Zero would mean exact alignment.</p>
 <p>The closest pattern in this view is − + + − at 7.87%. The original + − − + gives 9.90%. The ranking depends on the camera angle and the illustrated windings. Reversing a display direction leaves the actual point and its remainder unchanged.</p>
-<p>The four G positions do not lie on a line in this drawing. A dashed piecewise cubic spline joins them in field-size order. Many paths could fit four points. This display does not establish a common algebraic curve across fields. Only the endpoints represent the recorded coordinates.</p>
+<p>The two surface traces extend the outermost and innermost teal paths. Changing either boundary sign reverses its trace. The two middle signs change the dashed connector. The four G positions do not lie on a line in this drawing. A dashed piecewise cubic spline joins them in field-size order. Many paths could fit four points. This display does not establish a common algebraic curve across fields. Only the endpoints represent the recorded coordinates.</p>
 </details>
 <details><summary>Inspect S, the modulus and all four point pairs</summary>
 <strong>S<sub>CRT</sub> · least nonnegative representative</strong>
@@ -283,7 +283,47 @@
   choose(ranked.find(row=>row.mask===9))
   chooser.onchange=()=>{choose(ranked.find(row=>row.mask===Number(chooser.value)));holdG.click()}
   torus.querySelector('.best-line').onclick=()=>{choose(ranked[0]);holdG.click()}
+  // Continue the two boundary windings at the radii of the adjacent shells.
+  const skins=[0,5].map((index,i)=>{
+    const shell=layers[index],guide=layers[i===0?1:4]
+    const ink=i===0?'#d2afff':'#ffca52'
+    const track=svgItem('polyline',{class:'skin-trace',fill:'none',stroke:ink,'stroke-width':3.5,'stroke-linecap':'round','stroke-linejoin':'round'})
+    const link=svgItem('line',{stroke:ink,'stroke-width':2,'stroke-dasharray':'2 2'})
+    const tip=svgItem('circle',{class:'skin-tip',r:5.5,fill:ink,stroke:'#19152d','stroke-width':1.8})
+    overlay.insertBefore(track,reference)
+    overlay.insertBefore(link,reference)
+    overlay.append(tip)
+    return {shell,guide,track,link,tip,slot:i===0?3:0}
+  })
+  function drawSkins(t){
+    for(const {shell,guide,track,link,tip,slot} of skins){
+      const delta=t*directions[slot]
+      const visible=t>0 && showSkins
+      for(const el of [track,link,tip])el.style.display=visible?'':'none'
+      if(!visible)continue
+      const count=Math.max(2,Math.ceil(Math.abs(delta)*64))
+      const trace=Array.from({length:count+1},(_,j)=>{
+        const a=j*delta/count
+        return surface(turn+a,angle+guide.turns*a,shell.r)
+      })
+      const [x,y]=trace[count]
+      const [u,v]=surface(turn+delta,angle+guide.turns*delta,guide.r)
+      track.setAttribute('points',trace.map(p=>p.join(',')).join(' '))
+      tip.setAttribute('cx',x)
+      tip.setAttribute('cy',y)
+      for(const [key,val] of Object.entries({x1:x,y1:y,x2:u,y2:v}))link.setAttribute(key,val)
+    }
+  }
+  let showSkins=true
+  const skinsButton=torus.querySelector('.skins-toggle')
+  skinsButton.onclick=()=>{
+    showSkins=!showSkins
+    skinsButton.setAttribute('aria-pressed',String(showSkins))
+    skinsButton.textContent=showSkins?'Hide traces':'Show traces'
+    draw()
+  }
   function moveToG(t) {
+    drawSkins(t)
     reference.style.opacity=t===1?1:0
     for(const el of [spine,scan,pulse])el.style.opacity=t===0?1:0
     for(const outer of [layers[0],layers[5]])for(const el of [outer.label,outer.dot,outer.leader])el.style.opacity=t===0?1:0
