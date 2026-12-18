@@ -83,6 +83,10 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-map .omission{position:absolute;left:50%;bottom:26px;width:49%;max-width:210px;text-align:center;line-height:1.4;font-size:14px;text-decoration:none;color:var(--ink)}
 #family-map .omission strong{display:inline-block;background:light-dark(#ffe4e8,#50182a);border-radius:5px;padding:2px 8px;color:var(--omitted);font:700 18px var(--font-mono)}
 #family-map .omission span{display:block;color:var(--omitted);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#family-map .omission .half-point{font:600 clamp(13px,2vw,16px)/1.4 var(--font-mono);text-decoration:none}
+#family-map .half-point:before{content:"";display:block;width:0;height:18px;border-left:2px dashed;margin:2px auto 4px}
+#family-map .half-point:after{content:"";display:block;position:absolute;left:50%;top:16px;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translate(-50%,-50%) rotate(45deg)}
+#family-map .omission .half-point{position:relative;display:flow-root}
 #family-map .omission-link{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;stroke:var(--omitted);stroke-width:2;stroke-dasharray:5 5;fill:none}
 #family-map .origin{position:relative;width:30%;text-align:center;font-size:14px;color:var(--accent)}
 #family-map .origin:after{content:"";display:block;margin:auto;height:26px;width:0;border-left:2px dashed}
@@ -196,7 +200,7 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 <div id="family-model" class="proposal">
 <div class="note">Dashed arrows mark conjectures. The windings and dots illustrate three toy curves over 𝔽₂₀₀₃, not measurements of S′, the tweak or S″. Each panel shows 334 of 2,004 points.</div>
 <button type="button" class="motion" aria-controls="family-roots">Play animation</button>
-<a class="omission" href="/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2">secp224k1<br><strong>b = 2</strong><br>5 chosen<span>Proposed link to S′</span></a>
+<a class="omission" href="/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2">secp224k1 · 5 chosen<br><strong>b = 2</strong><span class="half-point">H = G/b = G/2</span><span>Proposed link to S′</span></a>
 <svg class="omission-link" aria-hidden="true"><path/></svg>
 <div class="origin"><a class="trace two" id="map-source" href="#input-source"><span class="badge">1</span> Proposed government-held private key</a><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="node">S</span></div>
 </div>
@@ -377,7 +381,7 @@ A short orbit can also understate the size of a group. The **order of a point** 
 
 ### Is S′ the missing 2?
 
-**S′ = the missing 2** is my shorthand for a conjecture about how the parameters were chosen. Follow the red dashed line to the [secp224k1 row](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2). The 2 is present among the workable coefficients and missing from the chosen ones. The designers chose 5. The 2 in G/2 describes doubling a point. I don’t know whether the designers connected those choices.
+**S′ = the missing 2** is my shorthand for a conjecture about how the parameters were chosen. Follow the red dashed line to the [secp224k1 row](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2). The 2 is present among the workable coefficients and missing from the chosen ones. The designers chose 5. In the diagram, **G/b** uses the unchosen candidate **b = 2** as a scalar divisor. That gives **H = G/b = G/2**, the point with **2H = G**. The actual coefficient 5 plays no role in halving G. I don’t know whether the designers connected those choices.
 
 <figure id="four-rings" style="margin:1.5rem 0">
 <a href="/research/interactives/three-ways-a-key-falls/#smooth-order" style="display:block;color:var(--ink)" aria-label="Open the smooth-order panel of Three Ways a Key Falls">
