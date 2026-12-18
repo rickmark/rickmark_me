@@ -61,3 +61,15 @@ There’s a third use of “polynomial” in the [factorization figure](/researc
 [Brainpool’s generation notes](https://www.rfc-editor.org/rfc/rfc5639.html#appendix-A.2) give a useful example of what a record can settle. Steps 11 through 13 describe how to obtain a scalar k, select a point P with the smallest available x-coordinate, and compute G = [k]P. We know where P enters the process because the authors wrote down the order of operations.
 
 For P-256, I’d like to find a dated description of how the base point was selected. Does an intermediate point appear? If so, what fixed its coordinates, and was it doubled? Until there’s independent evidence for that sequence, the common quartic tells us how the two points are related. The order in which someone chose them remains open.
+
+## A final conjecture about S, S′ and Bitcoin’s signature corpus
+
+I’ll call the hypothetical input shared by all four k1 curves **S**. I’m keeping that name separate from **B**, the 19 bytes I can actually read off the half-points. I can point to B. I don’t know whether S exists.
+
+For the NIST r1 curves, suppose the different inputs I described above were themselves derived from one secret parameter, **S′**. Each curve could have its own input to the polynomial while the choice of all those inputs traced back to the same secret. That would explain how a common procedure could leave different values of B. The differences alone give me no evidence for S′.
+
+Where does Bitcoin enter the conjecture? Consider what a transaction leaves behind. In a [pay-to-public-key-hash spend](https://developer.bitcoin.org/devguide/transactions.html#p2pkh-script-validation), the spender publishes a signature and a public key. The collection I have in mind is the **public record of signatures and exposed public keys on secp256k1**. Mining hashes play no part in this question.
+
+Here’s the speculative leap. **Could someone who knew S′ use that Bitcoin corpus to recover private keys from public keys on each of the r1 curves?** That would require a relationship that makes work recorded on secp256k1 useful on a different curve. A common way of choosing generators would explain something about their history. It would still leave that transfer unexplained.
+
+I have no evidence that the corpus provides such an advantage. Even a design record confirming that both families used the same polynomial would leave the key-recovery conjecture unproven.
