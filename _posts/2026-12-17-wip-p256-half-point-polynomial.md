@@ -202,6 +202,14 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-map #family-layer:not(:checked)~.corpus a{display:none}
 #family-layer:checked~.corpus .plain{display:none}
 #family-map{position:relative;padding-inline:clamp(15px,4vw,26px)}
+#family-map .moving-two{position:absolute;top:0;left:0;pointer-events:none;offset-rotate:0deg;opacity:0;color:var(--omitted);background:var(--surface-raised);border-radius:50%;width:1.18em;text-align:center;font:800 18px/1.18 var(--font-mono);animation:carry-two 6s linear infinite paused}
+#family-map .moving~.moving-two{animation-play-state:running}
+@keyframes carry-two{
+  0%,6%{opacity:0;offset-distance:0%}
+  10%{opacity:1;offset-distance:0%}
+  83%,90%{opacity:1;offset-distance:100%}
+  96%,100%{opacity:0;offset-distance:100%}
+}
 #family-map .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #family-map .wires path{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 #family-map .questions{margin-top:0;padding-top:0}
@@ -267,6 +275,7 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
 <path class="factor-link" stroke-dasharray="5 5"/>
 <path class="factor-tip"/>
 </g></svg>
+<span class="moving-two proposal" aria-hidden="true">2</span>
 <script>
 (() => {
   const map = document.currentScript.closest('figure');
@@ -375,7 +384,20 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
     const caption = box('#map-source');
     const clear = Math.max(lane,2*caption.x-caption.left+6);
     const turnY = Math.max(badge.y,caption.bottom+4);
-    const link = 'M '+badge.left+' '+badge.y+' H '+clear+' V '+turnY+' H '+lane+' V '+factor.y+' H '+tip;
+    const bends = ' H '+clear+' V '+turnY+' H '+lane+' V '+factor.y;
+    const link = 'M '+badge.left+' '+badge.y+bends+' H '+tip;
+    // Measure the glyphs themselves so font changes and resizing keep the 2 aligned.
+    function numeral(selector) {
+      const text = get(selector).lastChild;
+      const range = document.createRange();
+      range.setStart(text,text.length-1);
+      range.setEnd(text,text.length);
+      const r = range.getBoundingClientRect();
+      return (r.left-frame.left+r.width/2)+' '+(r.top-frame.top+r.height/2);
+    }
+    const travel = 'M '+numeral('.omission strong')+' L '+badge.left+' '+badge.y+bends+
+      ' H '+tip+' L '+numeral('.step b')+' L '+numeral('.doubling .stage');
+    get('.moving-two').style.offsetPath = 'path("'+travel+'")';
     get('.factor-underlay').setAttribute('d',link);
     get('.factor-link').setAttribute('d',link);
     get('.factor-tip').setAttribute('d','M '+(tip+5)+' '+(factor.y-5)+' l-5 5 5 5');
