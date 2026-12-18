@@ -419,6 +419,51 @@ rfc6455:
   year: 2011
   url: https://www.rfc-editor.org/rfc/rfc6455
   type: standard
+rfc7519:
+  title: JSON Web Token (JWT)
+  authors: [Michael B. Jones, John Bradley, Nat Sakimura]
+  venue: RFC 7519
+  year: 2015
+  url: https://www.rfc-editor.org/rfc/rfc7519
+  type: standard
+rfc7591:
+  title: OAuth 2.0 Dynamic Client Registration Protocol
+  authors: [Justin Richer, Michael B. Jones, John Bradley, Maciej Machulak, Phil Hunt]
+  venue: RFC 7591
+  year: 2015
+  url: https://www.rfc-editor.org/rfc/rfc7591
+  type: standard
+rfc7636:
+  title: Proof Key for Code Exchange by OAuth Public Clients
+  authors: [Nat Sakimura, John Bradley, Naveen Agarwal]
+  venue: RFC 7636
+  year: 2015
+  url: https://www.rfc-editor.org/rfc/rfc7636
+  type: standard
+rfc8414:
+  title: OAuth 2.0 Authorization Server Metadata
+  authors: [Michael B. Jones, Nat Sakimura, John Bradley]
+  venue: RFC 8414
+  year: 2018
+  url: https://www.rfc-editor.org/rfc/rfc8414
+  type: standard
+rfc9728:
+  title: OAuth 2.0 Protected Resource Metadata
+  authors: [Michael B. Jones, Phil Hunt, Aaron Parecki]
+  venue: RFC 9728
+  year: 2025
+  url: https://www.rfc-editor.org/rfc/rfc9728
+  type: standard
+relay-object-id:
+  title: GraphQL Global Object Identification Specification
+  authors: [Relay project]
+  url: https://relay.dev/graphql/objectidentification.htm
+  type: spec
+graphql-sse:
+  title: GraphQL over Server-Sent Events Protocol
+  authors: [Denis Badurina]
+  url: https://github.com/enisdenjo/graphql-sse/blob/master/PROTOCOL.md
+  type: spec
 json-rpc-2:
   title: JSON-RPC 2.0 Specification
   authors: [JSON-RPC Working Group]
