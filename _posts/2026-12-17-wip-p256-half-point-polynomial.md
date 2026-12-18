@@ -82,12 +82,11 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-model{position:relative}
 #family-map{--omitted:light-dark(#ad1731,#ff8798)}
 #family-map .omission{position:absolute;left:50%;bottom:26px;width:49%;max-width:210px;text-align:center;line-height:1.4;font-size:14px;text-decoration:none;color:var(--ink)}
-#family-map .omission strong{display:inline-block;background:light-dark(#ffe4e8,#50182a);border-radius:5px;padding:2px 8px;color:var(--omitted);font:700 18px var(--font-mono)}
-#family-map .omission span{display:block;color:var(--omitted);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-#family-map .omission .half-point{font:600 clamp(13px,2vw,16px)/1.4 var(--font-mono);text-decoration:none}
-#family-map .half-point:before{content:"";display:block;width:0;height:18px;border-left:2px dashed;margin:2px auto 4px}
-#family-map .half-point:after{content:"";display:block;position:absolute;left:50%;top:16px;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translate(-50%,-50%) rotate(45deg)}
-#family-map .omission .half-point{position:relative;display:flow-root;width:fit-content;margin:auto}
+#family-map .omission{color:var(--omitted);font-weight:600;font-size:13px}
+#family-map .omission .half-point{display:block;font:600 clamp(14px,2vw,18px)/1.5 var(--font-mono);width:fit-content;margin:auto}
+#family-map .factor-note{position:absolute;left:44%;width:55%;text-align:center;line-height:1.45;font-size:13px;color:var(--ink);text-decoration:none}
+#family-map .factor-note strong{display:block;margin:0 auto 4px;width:fit-content;background:light-dark(#ffe4e8,#50182a);border-radius:5px;padding:2px 8px;color:var(--omitted);font:700 17px/22px var(--font-mono)}
+#family-map .factor-note span{display:block;text-decoration:underline;text-underline-offset:2px}
 #family-map .omission-link{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;stroke:var(--omitted);stroke-width:2;stroke-dasharray:5 5;fill:none}
 #family-map .origin{position:relative;width:30%;text-align:center;font-size:14px;color:var(--accent)}
 #family-map .origin:after{content:"";display:block;margin:auto;height:26px;width:0;border-left:2px dashed}
@@ -151,10 +150,10 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-map .k1{position:relative}
 #family-map .k1 .names{position:relative;padding:12px 0 0 16px;margin-top:0}
 #family-map .k1 .names:before{content:"";position:absolute;top:0;bottom:16px;left:3px;right:50%;border-left:2px solid var(--signal);border-top:2px solid var(--signal);border-radius:6px 0 0}
-#family-map .roots{--double-height:78px}
+#family-map .roots{--double-height:108px}
 #family-map .doubling{order:1;height:var(--double-height);display:flex;align-items:center;flex-direction:column}
-#family-map .doubling .step{position:relative;height:36px;border-left:2px solid var(--signal);color:var(--signal)}
-#family-map .doubling .step b{position:absolute;left:6px;top:4px;font:600 14px/20px var(--font-mono);white-space:nowrap}
+#family-map .doubling .step{position:relative;height:64px;border-left:2px solid var(--signal);color:var(--signal)}
+#family-map .doubling .step b{position:absolute;left:6px;top:20px;font:600 14px/20px var(--font-mono);white-space:nowrap}
 #family-map .doubling .step:after{content:"";position:absolute;left:-6px;bottom:3px;width:9px;height:9px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
 #family-map .doubling .stage{display:grid;place-items:center;box-sizing:border-box;height:34px;padding:0 clamp(2px,1vw,10px);border:2px solid var(--signal);border-radius:6px;color:var(--signal);font:600 clamp(12px,2vw,17px)/1.2 var(--font-mono);white-space:nowrap}
 #family-map .roots :is(.middle,#r1-model) .cloud{margin-top:calc(5px + var(--double-height))}
@@ -231,7 +230,7 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 <div id="family-model" class="proposal">
 <div class="note">Dashed arrows mark conjectures. The windings and dots illustrate three toy curves over 𝔽₂₀₀₃, not measurements of S′, the tweak or S″. Each panel shows 334 of 2,004 points.</div>
 <button type="button" class="motion" aria-controls="family-roots">Play animation</button>
-<a class="omission" href="/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2">secp224k1 · 5 chosen<br><strong>b = 2</strong><span class="half-point">H = G/b = G/2</span><span>Proposed links to S′ and × 2</span></a>
+<a class="omission" href="/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2"><span class="half-point">H = G/2</span><u>Proposed link to S′</u></a>
 <svg class="omission-link" aria-hidden="true"><path/><path stroke-dasharray="none"/></svg>
 <div class="origin"><a class="trace two" id="map-source" href="#input-source"><span class="badge">1</span> Proposed government-held private key</a><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="node">S</span></div>
 </div>
@@ -249,6 +248,7 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 <svg class="torus proposal" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
 <div class="proposal middle"><span class="hop first" aria-hidden="true"></span><a class="trace three" id="map-tweak" href="#input-tweak"><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="tweak-label"><span><span class="badge">3</span> Proposed tweak</span></span></a><span class="hop second" aria-hidden="true"></span><svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
 <div id="r1-model" class="proposal"><span class="node">S″</span><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span><div class="path">One adjustment<br>per r1 curve</div></div>
+<a class="factor-note proposal" href="/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#skipped-2"><strong>b = 2</strong><span>secp224k1 · 5 chosen</span>Proposed link to × 2</a>
 <span class="traveler proposal" hidden aria-hidden="true"></span>
 </div>
 <div class="pair">
@@ -279,7 +279,6 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
 </details>
 <svg class="wires proposal" aria-hidden="true"><path/><path/><path/><path class="doubling-link" stroke="var(--signal)"/>
 <g stroke="var(--omitted)">
-<path class="factor-underlay" stroke="var(--surface-raised)" style="stroke-width:7"/>
 <path class="factor-link" stroke-dasharray="5 5"/>
 <path class="factor-tip"/>
 </g></svg>
@@ -400,14 +399,12 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
     const branch = box('.k1');
     const lane = (first.x + box('#map-tweak .torus').x)/2;
     // Trace the proposed relationship directly between the two numeral labels.
-    const badge = box('.omission strong');
     const factor = box('.doubling .step b');
+    const note = get('.factor-note');
+    note.style.top = (factor.y-box('.roots').top-get('.factor-note strong').offsetHeight/2)+'px';
+    const badge = box('.factor-note strong');
     const tip = 2*factor.x-factor.left+4;
-    const caption = box('#map-source');
-    const clear = Math.max(lane,2*caption.x-caption.left+6);
-    const turnY = Math.max(badge.y,caption.bottom+4);
-    const bends = ' H '+clear+' V '+turnY+' H '+lane+' V '+factor.y;
-    const link = 'M '+badge.left+' '+badge.y+bends+' H '+tip;
+    const link = 'M '+badge.left+' '+badge.y+' L '+tip+' '+factor.y;
     // Measure the glyphs themselves so font changes and resizing keep the 2 aligned.
     function numeral(selector) {
       const text = get(selector).lastChild;
@@ -417,10 +414,9 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
       const r = range.getBoundingClientRect();
       return (r.left-frame.left+r.width/2)+' '+(r.top-frame.top+r.height/2);
     }
-    const travel = 'M '+numeral('.omission strong')+' L '+badge.left+' '+badge.y+bends+
+    const travel = 'M '+numeral('.factor-note strong')+' L '+badge.left+' '+badge.y+
       ' H '+tip+' L '+numeral('.step b')+' L '+numeral('.doubling .stage');
     get('.moving-two').style.offsetPath = 'path("'+travel+'")';
-    get('.factor-underlay').setAttribute('d',link);
     get('.factor-link').setAttribute('d',link);
     get('.factor-tip').setAttribute('d','M '+(tip+5)+' '+(factor.y-5)+' l-5 5 5 5');
     const elbow = branch.top-16;
@@ -445,7 +441,7 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
     });
   }
   const observer = new ResizeObserver(draw);
-  [map, svg, get('.roots'), get('.corpus'), get('.sum'), get('.origin'), get('.omission'), get('.omission strong'), get('.doubling .step b'), get('.doubling .stage'), get('#k1-half-point')].forEach(el => observer.observe(el));
+  [map, svg, get('.roots'), get('.corpus'), get('.sum'), get('.origin'), get('.omission'), get('.factor-note strong'), get('.doubling .step b'), get('.doubling .stage'), get('#k1-half-point')].forEach(el => observer.observe(el));
   get('#family-layer').addEventListener('change',() => { draw(); alignCycle(); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
   document.fonts.ready.then(draw);
