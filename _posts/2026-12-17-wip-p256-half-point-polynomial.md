@@ -107,15 +107,24 @@ I’m proposing a sequence. An unknown source **S** gives rise to **S′**. I’
 #family-map .note{font-size:14px;text-align:center;color:var(--ink-muted);margin:0 0 12px}
 #family-map .names .bitcoin{border:2px solid var(--signal);color:var(--signal);font-weight:600;margin-top:30px;position:relative}
 #family-map .bitcoin:after{content:"";position:absolute;top:100%;left:50%;height:42px;border-left:2px solid var(--signal)}
-#family-map .corpus{margin:16px 0 0;padding:12px;border:2px solid var(--signal);border-radius:6px;text-align:center;font-size:14px}
-#family-map .corpus strong{display:block;color:var(--signal);font-size:16px}
-#family-map .questions{text-align:center;font-size:14px;margin-bottom:18px}
-#family-map .plus{color:var(--accent);font:600 26px/1.2 var(--font-mono)}
-#family-map .source-key{border:2px dashed var(--accent);border-radius:6px;padding:9px;font-size:16px}
-#family-map .claim{margin:0;padding:12px;background:var(--accent-tint);border-radius:6px}
-#family-map .claim strong{display:block;color:var(--accent);font-size:17px;margin:4px 0}
-#family-map .claim small{font:600 12px var(--font-mono);letter-spacing:.07em}
-#family-map .questions .note{margin:10px 0 0}
+#family-map .corpus{margin:16px 0 0;padding:9px;border:2px solid var(--signal);border-radius:6px;text-align:center;font-size:14px;color:var(--signal)}
+#family-map .questions{margin:22px 0 16px;padding:16px 10px;background:var(--surface);border-radius:9px;text-align:center;container-type:inline-size}
+#family-map .questions small{display:block;letter-spacing:.08em;font:600 12px/1.5 var(--font-mono);color:var(--ink-muted)}
+#family-map .sum{display:grid;grid-template-columns:1.2fr 28px 1fr 28px 1.15fr;align-items:center;margin-top:12px}
+#family-map .term{display:grid;align-content:center;gap:3px;align-self:stretch;background:var(--surface-raised);padding:12px 4px;border:1px solid var(--hairline);border-radius:6px;color:var(--ink-muted);font-size:14px}
+#family-map .term b{font:600 20px/1.25 var(--font-mono);color:var(--ink)}
+#family-map .term:first-child b{color:var(--signal)}
+#family-map .plus{font:500 22px/1 var(--font-mono)}
+#family-map .arrow{position:relative;margin:4px auto 8px;width:0;height:28px;border-left:2px dashed var(--accent)}
+#family-map .arrow:after{content:"";position:absolute;bottom:0;left:-6px;width:8px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#family-map .claim{padding:12px 6px;background:var(--accent-tint);border-radius:6px;font-size:14px}
+#family-map .claim strong{display:block;color:var(--accent);font-size:19px;line-height:1.3;margin:3px 0 6px}
+@container (max-width:480px){
+#family-map .sum{grid-template-columns:1fr 17px .7fr 17px 1fr}
+#family-map .term{font-size:12px;line-height:1.3;padding:10px 1px}
+#family-map .term b{font-size:15px}
+#family-map .plus{font-size:17px}
+}
 </style>
 
 <figure id="family-map">
@@ -133,16 +142,18 @@ I’m proposing a sequence. An unknown source **S** gives rise to **S′**. I’
 <div class="branch k1"><strong>SEC 2 · k1</strong><div class="evidence">Shared block B<br>19 matching bytes</div><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span class="bitcoin">secp256k1</span></div></div>
 <div class="branch"><strong>NIST · r1</strong><div class="evidence">P-256 comparison<br>Different first byte</div><div class="names"><span>P-192</span><span>P-224</span><span>P-256</span><span>P-384</span><span>P-521</span></div></div>
 </div>
-<div class="corpus"><strong>Bitcoin signature corpus</strong>Public signatures and exposed public keys from secp256k1 transactions.</div>
+<div class="corpus"><strong>Bitcoin signature corpus</strong><br>Public signatures and exposed public keys on secp256k1</div>
 <div id="corpus-questions" class="proposal questions">
-<div class="note"><strong>k1 conjecture</strong> · If tweaks only accommodate the prime fields, could S′ link signatures across all four k1 curves?</div>
-<div class="plus" aria-label="plus">+</div>
-<div class="source-key"><strong>Knowledge of S</strong><br>The proposed starting point of the sequence</div>
-<div class="plus" aria-label="plus">+</div>
-<div class="source-key"><strong>Knowledge of the S′ → S″ tweak</strong><br>The proposed change between families</div>
-<div class="plus" aria-hidden="true">↓</div>
-<div class="claim"><small>UNPROVEN CONJECTURE</small><strong>Could these three inputs together enable private-key recovery on the NIST P-curves?</strong>P-192 · P-224 · P-256 · P-384 · P-521</div>
-<div class="note">No such recovery has been demonstrated. A shared generator construction alone would not establish it.</div>
+<small>GIVEN ALL THREE INPUTS</small>
+<div class="sum">
+<div class="term"><b>Corpus</b>Bitcoin signatures</div>
+<span class="plus">+</span>
+<div class="term"><b>S</b>Original source</div>
+<span class="plus">+</span>
+<div class="term"><b>S′ → S″</b>Family tweak</div>
+</div>
+<div class="arrow" aria-hidden="true"></div>
+<div class="claim"><small>CONJECTURED RESULT</small><strong>Private-key recovery on the NIST P-curves</strong>P-192 · P-224 · P-256 · P-384 · P-521</div>
 </div>
 <details><summary>Compare the 19 bytes</summary>
 Shared k1 block
