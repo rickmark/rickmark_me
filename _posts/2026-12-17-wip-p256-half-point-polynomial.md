@@ -79,13 +79,26 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-layer{accent-color:var(--accent);width:18px;height:18px;margin:0 6px 0 0;vertical-align:middle;cursor:pointer}
 #family-layer:not(:checked)~.proposal,#family-layer:not(:checked)~.roots .proposal{display:none}
 #family-map .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:center}
-#family-map .origin{position:relative;width:calc(50% - 6px);text-align:center;font-size:14px;color:var(--accent)}
+#family-map .origin{position:relative;width:30%;text-align:center;font-size:14px;color:var(--accent)}
 #family-map .origin:after{content:"";display:block;margin:auto;height:26px;width:0;border-left:2px dashed}
-#family-map .origin:before,#family-map .transform:after{content:"";position:absolute;width:8px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0}
+#family-map .origin:before{content:"";position:absolute;width:8px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0}
 #family-map .origin:before{left:calc(50% - 5px);bottom:4px;transform:rotate(45deg)}
-#family-map .roots{position:relative}
-#family-map .transform{position:absolute;left:calc(25% + 24px);right:calc(25% + 24px);top:26px;border-top:2px dashed var(--accent);color:var(--accent);font:600 13px/1.4 var(--font-sans);padding-top:4px}
-#family-map .transform:after{right:3px;top:-6px;transform:rotate(-45deg)}
+#family-map .roots{position:relative;--ring:min(20%,104px)}
+#family-layer:checked~.roots{grid-template-columns:30% 40% 30%;gap:0;padding-top:30px}
+#family-map .torus{width:min(66.666%,104px);height:auto;margin:0 auto;display:block;color:var(--accent)}
+#family-map .roots .node{height:auto;width:auto;background:none;border:none;color:var(--accent);font-size:22px;line-height:30px}
+#family-map .roots .known,#family-map .roots .known+.torus{color:var(--signal)}
+#family-map .roots .node{order:1}
+#family-map .roots>div:first-child:after,#family-map .roots .path{order:2}
+#family-map #r1-model{flex-direction:column}
+#family-layer:checked~.roots #r1-model{display:flex}
+#family-map #map-tweak{display:block;font-size:13px;line-height:1.35}
+#family-map #map-tweak .torus{width:min(50%,104px);color:var(--mark);margin-bottom:5px}
+#family-map .hop{position:absolute;top:30px;margin-top:min(6%,31.2px);height:0;border-top:2px dashed light-dark(#6545a3,#c5acff);color:light-dark(#6545a3,#c5acff);width:calc(35% - var(--ring) - 8px)}
+#family-map .hop:after{content:"";position:absolute;right:1px;top:-5px;width:6px;height:6px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
+#family-map .hop.first{left:calc(15% + var(--ring)/2 + 4px)}
+#family-map .hop.second{left:calc(50% + var(--ring)/2 + 4px)}
+#family-map .roots .path{font-size:13px}
 #family-map .node{position:relative;display:grid;place-items:center;margin:auto;width:54px;height:54px;border:2px dashed var(--accent);border-radius:50%;background:var(--accent-tint);color:var(--accent);font:600 26px var(--font-mono)}
 #family-map .path{color:var(--accent);font-weight:500;font-size:14px}
 #family-map .path:before,#family-map .path:after{content:"";display:block;height:18px;width:0;border-left:2px dashed;margin:4px auto}
@@ -136,15 +149,12 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-map .term{border-top:3px solid var(--mark)}
 #family-map .trace:is(:focus-visible,:target,:hover){outline:2px solid var(--mark);outline-offset:3px}
 #family-map:has(.one:is(:hover,:focus-visible)) .one,#family-map:has(.two:is(:hover,:focus-visible)) .two,#family-map:has(.three:is(:hover,:focus-visible)) .three{box-shadow:0 0 0 3px color-mix(in srgb,var(--mark) 30%,transparent)}
-#family-map .transform{border-color:light-dark(#6545a3,#c5acff);color:light-dark(#6545a3,#c5acff);padding-top:8px}
-#family-map .transform:after{border-color:currentColor}
 #family-map .origin .trace{margin-bottom:6px}
 #family-map #family-layer:not(:checked)~.corpus a{display:none}
 #family-layer:checked~.corpus .plain{display:none}
 #family-map{position:relative;padding-inline:clamp(15px,4vw,26px)}
 #family-map .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #family-map .wires path{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-#family-map .transform>a{position:absolute;bottom:11px;left:50%;transform:translateX(-50%);white-space:nowrap}
 #family-map .questions{margin-top:0;padding-top:0}
 #family-map .sum{margin-top:0}
 #family-map .corpus{margin-bottom:38px}
@@ -152,14 +162,23 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 
 <figure id="family-map">
 <figcaption>Where does Bitcoin fit in the two-family conjecture?</figcaption>
-<input id="family-layer" type="checkbox" checked aria-controls="family-model r1-model corpus-questions"> <label for="family-layer">Show conjecture</label>
+<input id="family-layer" type="checkbox" checked aria-controls="family-model family-roots corpus-questions"> <label for="family-layer">Show conjecture</label>
 <div id="family-model" class="proposal">
-<div class="note">Dashed arrows show the proposed sequence. Colored lines lead to the three inputs.</div>
+<div class="note">The three tori illustrate a conjecture. Dashed arrows show proposed connections, with no isogeny established. Colored lines lead to the three inputs.</div>
 <div class="origin"><a class="trace two" id="map-source" href="#input-source"><span class="badge">1</span> Proposed government-held private key</a><span class="node">S</span></div>
 </div>
-<div class="pair roots" aria-label="S prime to S double prime">
-<div><span class="node known">S′</span></div>
-<div id="r1-model" class="proposal"><span class="node">S″</span><div class="transform"><a class="trace three" id="map-tweak" href="#input-tweak"><span class="badge">3</span> Tweak</a></div><div class="path">One adjustment<br>per r1 curve</div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="family-torus" viewBox="0 0 100 60">
+<path fill="currentColor" fill-opacity=".16" fill-rule="evenodd" d="M2 30a48 28 0 1 0 96 0a48 28 0 1 0 -96 0M28 28Q50 16 72 28Q50 42 28 28Z"/>
+<g fill="none" stroke="currentColor" stroke-width="2">
+<ellipse cx="50" cy="30" rx="48" ry="28"/>
+<path d="M28 28Q50 16 72 28M23 23Q50 47 77 23"/>
+<path opacity=".55" stroke-width="1.35" d="M28 28C13 26 13 43 27 54M72 28C87 26 87 43 73 54M50 35Q38 46 50 58M50 22Q40 12 50 2M7 18C-1 50 101 50 93 18"/>
+</g></symbol></defs></svg>
+<div id="family-roots" class="pair roots" aria-label="Three tori as a visual analogy for the proposed sequence">
+<div><span class="node known">S′</span><svg class="torus proposal" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg></div>
+<div class="proposal"><span class="hop first" aria-hidden="true"></span><a class="trace three" id="map-tweak" href="#input-tweak"><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="badge">3</span> Proposed tweak</a><span class="hop second" aria-hidden="true"></span></div>
+<div id="r1-model" class="proposal"><span class="node">S″</span><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><div class="path">One adjustment<br>per r1 curve</div></div>
 </div>
 <div class="pair">
 <div class="branch k1"><strong>SEC 2 · k1</strong><div class="evidence">Shared block B<br>19 matching bytes</div><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span class="bitcoin">secp256k1</span></div></div>
@@ -229,9 +248,9 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
 
 ### Is the tweak one of the tori?
 
-Compare the dashed **S′ → S″** arrow above with the [three tori in the isogeny chain](/research/interactives/shapes-of-secp256k1/#chain). Each torus represents a curve. Each arrow represents a map between curves. An [isogeny](https://math.mit.edu/classes/18.783/2021/LectureNotes5.pdf) is a nonconstant algebraic map that preserves the group law.
+Compare the dashed **S′ → proposed tweak → S″** sequence above with the [three tori in the isogeny chain](/research/interactives/shapes-of-secp256k1/#chain). Each torus represents a curve. Each arrow represents a map between curves. An [isogeny](https://math.mit.edu/classes/18.783/2021/LectureNotes5.pdf) is a nonconstant algebraic map that preserves the group law.
 
-The word *tweak* could refer to a change or to the curve that results from a change. In this figure it labels the proposed change. S′ and S″ stand for conjectured construction rules. The diagram identifies neither a specific intermediate curve nor an isogeny connecting the two families. The resemblance between the diagrams ends at the arrows.
+The word *tweak* could refer to a change or to the curve that results from a change. The middle torus stands for the proposed tweak. Its position between S′ and S″ is a visual analogy. S′ and S″ stand for conjectured construction rules. The diagram identifies neither a specific intermediate curve nor an isogeny connecting the two families.
 
 ### Where the Sony analogy breaks down
 
