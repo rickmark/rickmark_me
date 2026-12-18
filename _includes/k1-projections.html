@@ -50,7 +50,7 @@
 <div class="rem-crt"></div>
 <small style="display:block;color:#dfdfed;margin-top:5px">Gold shows the selected endpoint’s x-coordinate polynomial modulo Φ₉ in GF(64). The upward sweep retraces the display.</small>
 </div>
-<small>Each teal tube stands for a prime field. Its winding line sketches the k1 curve over that field. The four H markers line up because I aligned their shared 152-bit B blocks. Their full coordinates can differ. As H moves to G, the purple shell follows the adjacent 256-bit winding and the yellow shell follows the 160-bit winding. The two traces use the same angles at different radii. They illustrate motion on this model. No curve on the CRT ring or GF(64) has been inferred.</small>
+<small>Each teal tube stands for a prime field. Its winding line sketches the k1 curve over that field. The four H markers line up because I aligned their shared 152-bit B blocks. Their full coordinates can differ. Follow the dashed curve through all four moving markers. Its two ends meet the purple and yellow surfaces. As the markers advance to G, those intersections draw the colored paths. The paths depend on the chosen geometry.</small>
 
 <div class="crt-strip"><button type="button">Pause</button><button type="button">Replay</button><button type="button" class="align-now">Show reduced field</button><span>Four exact reductions</span></div>
 <input type="range" min="0" max="1000" value="0" aria-label="Projection animation progress">
@@ -78,7 +78,7 @@
 <p>On each tube I place H at the same angle because all four B blocks agree. For G I shift the angle by half a turn times the signed change in B divided by 2¹⁵². The winding on each tube is illustrative. With the original directions, the 160- and 256-bit markers move left and the other two move right.</p>
 <p>Choose any of the 16 sign patterns to change the direction of travel while preserving each angular distance. Positive angles move left in this view. The gold line minimizes the sum of squared perpendicular distances. The percentage compares the root mean square spread across that line with the spread along it. Zero would mean exact alignment.</p>
 <p>The closest pattern in this view is − + + − at 7.87%. The original + − − + gives 9.90%. The ranking depends on the camera angle and the illustrated windings. Reversing a display direction leaves the actual point and its remainder unchanged.</p>
-<p>The two surface traces extend the outermost and innermost teal paths. Changing either boundary sign reverses its trace. The two middle signs change the dashed connector. The four G positions do not lie on a line in this drawing. A dashed piecewise cubic spline joins them in field-size order. Many paths could fit four points. This display does not establish a common algebraic curve across fields. Only the endpoints represent the recorded coordinates.</p>
+<p>The four G positions do not lie on a line in this drawing. I fit a natural cubic spline to each of the two unwrapped torus angles as a function of tube radius. I extend the end tangents in those coordinates until the radius reaches the purple and yellow shells. Mapping back to the tubes gives the dashed curve. All four markers influence both endpoints. Many paths could fit four points. This display does not establish a common algebraic curve across fields. Only the endpoints represent the recorded coordinates.</p>
 </details>
 <details><summary>Inspect S, the modulus and all four point pairs</summary>
 <strong>S<sub>CRT</sub> · least nonnegative representative</strong>
@@ -283,36 +283,57 @@
   choose(ranked.find(row=>row.mask===9))
   chooser.onchange=()=>{choose(ranked.find(row=>row.mask===Number(chooser.value)));holdG.click()}
   torus.querySelector('.best-line').onclick=()=>{choose(ranked[0]);holdG.click()}
-  // Continue the two boundary windings at the radii of the adjacent shells.
-  const skins=[0,5].map((index,i)=>{
-    const shell=layers[index],guide=layers[i===0?1:4]
-    const ink=i===0?'#d2afff':'#ffca52'
-    const track=svgItem('polyline',{class:'skin-trace',fill:'none',stroke:ink,'stroke-width':3.5,'stroke-linecap':'round','stroke-linejoin':'round'})
-    const link=svgItem('line',{stroke:ink,'stroke-width':2,'stroke-dasharray':'2 2'})
-    const tip=svgItem('circle',{class:'skin-tip',r:5.5,fill:ink,stroke:'#19152d','stroke-width':1.8})
+  // Interpolate unwrapped torus angles against tube radius. The four teal
+  // radii are uniformly spaced. Continue both terminal tangents to the skins.
+  function naturalSpline([a,b,c,d]){
+    const y=[a,b,c,d]
+    const p=6*(a-2*b+c),q=6*(b-2*c+d)
+    const m=[0,(4*p-q)/15,(4*q-p)/15,0]
+    return u=>{
+      if(u<0)return a+u*(b-a-m[1]/6)
+      if(u>3)return d+(u-3)*(d-c+m[2]/6)
+      const i=Math.min(2,Math.floor(u)),f=u-i,g=1-f
+      return g*y[i]+f*y[i+1]+((g*g*g-g)*m[i]+(f*f*f-f)*m[i+1])/6
+    }
+  }
+  const skins=[layers[0],layers[5]].map((shell,i)=>{
+    const ink=i===0?'#dbbaff':'#ffcf65'
+    const track=svgItem('polyline',{class:'skin-trace',fill:'none',stroke:ink,'stroke-width':3.2,'stroke-linecap':'round','stroke-linejoin':'round'})
+    const tip=svgItem('circle',{class:'skin-tip',r:5.5,fill:ink,stroke:'#19152d','stroke-width':1.6})
     overlay.insertBefore(track,reference)
-    overlay.insertBefore(link,reference)
     overlay.append(tip)
-    return {shell,guide,track,link,tip,slot:i===0?3:0}
+    return {shell,track,tip}
   })
-  function drawSkins(t){
-    for(const {shell,guide,track,link,tip,slot} of skins){
-      const delta=t*directions[slot]
-      const visible=t>0 && showSkins
-      for(const el of [track,link,tip])el.style.display=visible?'':'none'
-      if(!visible)continue
-      const count=Math.max(2,Math.ceil(Math.abs(delta)*64))
-      const trace=Array.from({length:count+1},(_,j)=>{
-        const a=j*delta/count
-        return surface(turn+a,angle+guide.turns*a,shell.r)
+  let sampled,previousDirections
+  function drawConnector(t){
+    if(directions!==previousDirections){
+      previousDirections=directions
+      const angles=fieldLayers.map((l,i)=>directions[3-i])
+      const around=naturalSpline(angles)
+      const across=naturalSpline(angles.map((a,i)=>a*fieldLayers[i].turns))
+      const step=fieldLayers[0].r-fieldLayers[1].r
+      sampled=Array.from({length:321},(_,j)=>{
+        const k=Math.min(4,Math.floor(j/64)),f=j/64-k
+        const radius=layers[k].r*(1-f)+layers[k+1].r*f
+        const u=(fieldLayers[0].r-radius)/step
+        return [around(u),across(u),radius]
       })
-      const [x,y]=trace[count]
-      const [u,v]=surface(turn+delta,angle+guide.turns*delta,guide.r)
+    }
+    const at=([a,v,r],s)=>surface(turn+a*s,angle+v*s,r)
+    const points=showSkins?sampled:sampled.slice(64,257)
+    const path=t===0?'':'M'+points.map(p=>at(p,t).map(n=>n.toFixed(3)).join(',')).join(' L')
+    connector.setAttribute('d',path)
+    skins.forEach(({track,tip},i)=>{
+      const visible=t>0&&showSkins
+      for(const el of [track,tip])el.style.display=visible?'':'none'
+      if(!visible)return
+      const endpoint=sampled[i===0?0:320]
+      const trace=Array.from({length:161},(_,j)=>at(endpoint,t*j/160))
+      const [x,y]=trace[160]
       track.setAttribute('points',trace.map(p=>p.join(',')).join(' '))
       tip.setAttribute('cx',x)
       tip.setAttribute('cy',y)
-      for(const [key,val] of Object.entries({x1:x,y1:y,x2:u,y2:v}))link.setAttribute(key,val)
-    }
+    })
   }
   let showSkins=true
   const skinsButton=torus.querySelector('.skins-toggle')
@@ -323,11 +344,11 @@
     draw()
   }
   function moveToG(t) {
-    drawSkins(t)
+    drawConnector(t)
     reference.style.opacity=t===1?1:0
     for(const el of [spine,scan,pulse])el.style.opacity=t===0?1:0
     for(const outer of [layers[0],layers[5]])for(const el of [outer.label,outer.dot,outer.leader])el.style.opacity=t===0?1:0
-    const pts=fieldLayers.map((layer,i)=>{
+    fieldLayers.forEach((layer,i)=>{
       const delta=t*directions[3-i]
       const [x,y]=surface(turn+delta,angle+layer.turns*delta,layer.r)
       layer.dot.setAttribute('cx',x)
@@ -341,17 +362,7 @@
       layer.label.textContent=(t===0?'H':t===1?'G':'')+['₂₅₆','₂₂₄','₁₉₂','₁₆₀'][i]
       layer.leader.setAttribute('points',x+','+y+' '+(x+dx*.65)+','+(y+dy)+' '+(x+dx*.93)+','+(y+dy))
       layer.label.style.opacity=layer.leader.style.opacity=t===0||t===1?1:0
-      return [x,y]
     })
-    // A piecewise cubic display guide, in descending field width.
-    let path='M'+pts[0]
-    for(let i=0;i<3;i++){
-      const a=pts[i],b=pts[i+1],prev=pts[i-1]||a,next=pts[i+2]||b
-      const c=a.map((n,k)=>n+(b[k]-prev[k])/6)
-      const d=b.map((n,k)=>n-(next[k]-a[k])/6)
-      path+=' C'+c+' '+d+' '+b
-    }
-    connector.setAttribute('d',t===0?'':path)
     const next=t===1?'G':'H'
     if(next!==stage){stage=next;select(active)}
     const msg=t===1?'G · gold line fit · dashed spline':t>0?'Moving between H and G · endpoint data below':null
