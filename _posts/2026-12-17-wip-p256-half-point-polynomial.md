@@ -68,7 +68,7 @@ For P-256, I’d like to find a dated description of how the base point was sele
 
 Suppose both families trace back to one unknown parameter, **S**. I’ll call the two values derived from it **S′** for k1 and **S″** for r1. The primes label two branches of the same conjecture.
 
-On the k1 branch, I’m proposing that the designers reused **S′** as the polynomial input for all four curves. On the r1 branch, I’m proposing that they applied a curve-specific **tweak** to **S″** to produce each input. I’m using “tweak” as a name for the proposed variation. I don’t know its value or how it would have been applied.
+On the k1 branch, I’m proposing that the designers reused **S′** unchanged as the polynomial input for all four curves. On the r1 branch, I’m proposing that they applied a curve-specific **tweak** to **S″** to produce each input. I’m using “tweak” as a name for the proposed variation. I don’t know its value or how it would have been applied.
 
 What I can read off the four k1 half-points is **B**, the shared 19-byte block. That observation alone can’t tell me whether S, S′ or S″ ever existed.
 
@@ -104,7 +104,7 @@ What I can read off the four k1 half-points is **B**, the shared 19-byte block. 
 <div class="note">Dashed lines show the proposed relationships.</div>
 <div class="origin">Unknown common source<span class="node">S</span></div>
 <div class="pair roots"><span class="node">S′</span><span class="node">S″</span></div>
-<div class="pair"><div class="path">Same input for<br>all four k1 curves</div><div class="path">A different tweak<br>for each r1 curve</div></div>
+<div class="pair"><div class="path">No tweak across<br>the four k1 curves</div><div class="path">A different tweak<br>for each r1 curve</div></div>
 </div>
 <div class="pair">
 <div class="branch"><strong>SEC 2 · k1</strong><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span>secp256k1</span></div></div>
@@ -131,10 +131,22 @@ In [ECDSA](https://www.rfc-editor.org/rfc/rfc6979.html#section-2.4), the public 
 
 In this figure, H = G/2 is fixed as soon as the curve’s generator is fixed. The 19 bytes shared across k1 belong to the x-coordinates of those half-points. They tell me nothing about the nonce a signer chose for a particular message. Seeing the same public key on two transactions is consistent with two completely different nonces.
 
+### What would carry over from H to a signature?
+
+Suppose two people sign different messages on the same curve, each with their own key and a fresh nonce. They still use the same G. That’s the reuse I’m interested in. It happens even if the signers never see H or know how the designers chose G.
+
+**My conjecture is that the designers chose H for a mathematical property that survives doubling and leaves a recognizable relationship across signatures made with G.** By “translate,” I mean that the same relationship would still be visible when the signer, message and nonce all change.
+
+There’s a gap between sharing a generator and sharing a recognizable pattern. Every G in an odd-order subgroup has a unique H in that subgroup with 2H = G. And the 19 bytes I can read from x(H) don’t have to appear in the [signature components](https://www.rfc-editor.org/rfc/rfc6979.html#section-2.4). I haven’t identified a property that makes that transition.
+
+Moving between curves would be a second claim. Even if a relationship showed up across signatures on secp256k1, I’d still have to explain why it would carry over to an r1 curve with a different generator and a different proposed tweak.
+
 ### Bitcoin’s signature corpus
 
 Where does Bitcoin enter the conjecture? Consider what a transaction leaves behind. In a [pay-to-public-key-hash spend](https://developer.bitcoin.org/devguide/transactions.html#p2pkh-script-validation), the spender publishes a signature and a public key. The collection I have in mind is the **public record of signatures and exposed public keys on secp256k1**. Mining hashes play no part in this question.
 
-Here’s the speculative leap. **Could someone who knew S″ use that Bitcoin corpus to recover private keys from public keys on each of the r1 curves?** That would require a relationship that makes work recorded on secp256k1 useful on a different curve. A common way of choosing generators would explain something about their history. It would still leave that transfer unexplained.
+In my conjecture, leaving S′ untweaked is what would let the signatures serve as one table across the k1 family. That’s an assumption about why the designers might have reused the input. The public record exists, but I haven’t shown that it functions as a lookup table or that an untweaked S′ would be necessary for one.
+
+**Could someone who knew S″ use that Bitcoin corpus to recover private keys from public keys on each of the r1 curves?** Even a pattern visible on both families would leave one more question. Does it reveal anything about a signer’s private key?
 
 I have no evidence that the corpus provides such an advantage. Even a design record confirming that both families used the same polynomial would leave the key-recovery conjecture unproven.
