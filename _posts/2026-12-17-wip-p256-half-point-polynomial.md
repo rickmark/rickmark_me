@@ -235,6 +235,16 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 #family-map .questions{margin-top:0;padding-top:0}
 #family-map .sum{margin-top:0}
 #family-map .corpus{margin-bottom:38px}
+#signing-comparison{margin:24px 0 18px;border-top:1px solid var(--hairline);padding:18px 0 0;text-align:center;scroll-margin-top:5rem}
+#signing-comparison .public-flow{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto;color:var(--signal);font:600 19px/1.5 var(--font-mono)}
+#signing-comparison .public-flow b{padding:3px 12px;border:2px solid;border-radius:6px}
+#signing-comparison .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;margin:12px 0}
+#signing-comparison .case{padding:12px 8px;background:var(--surface);border-radius:8px;border-top:3px solid var(--signal)}
+#signing-comparison .case:last-child{border-color:var(--omitted)}
+#signing-comparison .message{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;margin:9px auto;max-width:255px}
+#signing-comparison .message span{font:600 14px/1.6 var(--font-mono);color:var(--signal);white-space:nowrap}
+#signing-comparison .message b{color:var(--omitted);border-bottom:2px solid}
+#signing-comparison small{display:block;font-size:13px;color:var(--ink-muted)}
 </style>
 
 <figure id="family-map">
@@ -300,6 +310,26 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 <div class="arrow" aria-hidden="true"></div>
 <div class="claim"><small>CONJECTURE GIVEN ALL THREE INPUTS</small><strong>Private-key recovery on the NIST P-curves</strong>P-192 · P-224 · P-256 · P-384 · P-521</div>
 </div>
+<section id="signing-comparison" aria-label="Generator reuse and Sony PS3 nonce reuse">
+<strong>Shared intermediate construction</strong>
+<div class="public-flow" aria-label="Double H to obtain the public generator G"><b>H</b> → × 2 → <b>G</b></div>
+<small>Fixed public points on one k1 curve. Signing starts with G already known.</small>
+<div class="cases">
+<div class="case">
+<strong>Distinct signing nonces</strong>
+<div class="message">Message A <span>G × k₁ → R₁</span></div>
+<div class="message">Message B <span>G × k₂ → R₂</span></div>
+<small>Same G, different nonces.</small>
+</div>
+<div class="case">
+<strong>Sony PS3 failure</strong>
+<div class="message">Message A <span>G × <b>k</b> → R</span></div>
+<div class="message">Message B <span>G × <b>k</b> → R</span></div>
+<small>Same G, same secret nonce and same R.</small>
+</div>
+</div>
+<small>Each example uses one signing key and two different messages. G denotes each system’s own generator. <a href="#where-the-sony-analogy-breaks-down">Why the distinction matters</a></small>
+</section>
 <details><summary>Compare the 19 bytes</summary>
 Shared k1 block
 <samp><b>8c</b> e5 63 f8 9a 0e d9 41 4f 5a a2 8a d0 d9 6d 67 95 f9 c6</samp>
@@ -508,11 +538,13 @@ Here 2 is a prime factor. It divides the group order, so the outer ring represen
 
 ### Where the Sony analogy breaks down
 
-The [PlayStation 3 signing failure](https://arstechnica.com/gaming/2010/12/ps3-hacked-through-poor-implementation-of-cryptography/) raises a useful question here. Which value repeats, and when was it supposed to change?
+The [PlayStation 3 signing failure](https://www.schneier.com/blog/archives/2011/01/sony_ps3_securi.html/) raises a question about the [two stages in the diagram](#signing-comparison). Which value did the signer repeat?
 
-In [ECDSA](https://www.rfc-editor.org/rfc/rfc6979.html#section-2.4), the public key Q = dG can verify many signatures. The signer uses a separate scalar k, the nonce, to form the point R = kG. Sony reused that nonce across different messages.
+I call **H → × 2 → G** the shared intermediate construction. On a given k1 curve, everyone starts with the same published point G. Since the group has odd order, I can work backwards to its unique half H. That gives me a way to describe G. It leaves open whether the designers actually started with H. A signer can use G without ever computing H.
 
-In this figure, H = G/2 is fixed as soon as the curve’s generator is fixed. The 19 bytes shared across k1 belong to the x-coordinates of those half-points. They tell me nothing about the nonce a signer chose for a particular message. Seeing the same public key on two transactions is consistent with two completely different nonces.
+For each signature, [ECDSA](https://www.rfc-editor.org/rfc/rfc6979.html#section-2.4) uses a secret scalar k to form the ephemeral point **R = kG**. Consider two different messages signed with one private key. Both signatures use G. Sony’s implementation also repeated k, so the same R appeared in both signing operations. That reuse exposed the signing key.
+
+The distinction is easiest to see by substituting **G = 2H**. Writing **R = kG = (2k)H** describes a single signing operation in two ways. It gives no second signature and no evidence that another message used either k or 2k as its nonce. The 19 shared bytes in x(H) tell us about public parameters. A claim about nonce reuse needs evidence from the signing operations themselves.
 
 ### What would carry over from H to a signature?
 
@@ -520,7 +552,7 @@ Suppose two people sign different messages on the same curve, each with their ow
 
 **My conjecture is that the designers chose H for a mathematical property that survives doubling and leaves a recognizable relationship across signatures made with G.** By “translate,” I mean that the same relationship would still be visible when the signer, message and nonce all change.
 
-By “projectable,” I mean the possibility of recognizing the same underlying relationship in signatures made with different nonces. That’s where I see an analogy to Sony. The distinction is that 2H is the public generator G. It tells us nothing by itself about whether two signers’ nonces are related or predictable.
+By “projectable,” I mean the possibility of recognizing the same underlying relationship in signatures made with different nonces. Sony’s case involved a repeated nonce. My conjecture asks whether a pattern could persist even when the nonces differ.
 
 There’s a gap between sharing a generator and sharing a recognizable pattern. Every G in an odd-order subgroup has a unique H in that subgroup with 2H = G. And the 19 bytes I can read from x(H) don’t have to appear in the [signature components](https://www.rfc-editor.org/rfc/rfc6979.html#section-2.4). I haven’t identified a property that makes that transition.
 
