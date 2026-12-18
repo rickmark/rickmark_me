@@ -62,11 +62,15 @@ There’s a third use of “polynomial” in the [factorization figure](/researc
 
 For P-256, I’d like to find a dated description of how the base point was selected. Does an intermediate point appear? If so, what fixed its coordinates, and was it doubled? Until there’s independent evidence for that sequence, the common quartic tells us how the two points are related. The order in which someone chose them remains open.
 
-## A final conjecture about S, S′ and Bitcoin’s signature corpus
+<div id="a-final-conjecture-about-s-s-and-bitcoins-signature-corpus"></div>
 
-I’ll call the hypothetical input shared by all four k1 curves **S**. I’m keeping that name separate from **B**, the 19 bytes I can actually read off the half-points. I can point to B. I don’t know whether S exists.
+## A final conjecture about S, S′, S″ and Bitcoin’s signature corpus
 
-For the NIST r1 curves, suppose the different inputs I described above were themselves derived from one secret parameter, **S′**. Each curve could have its own input to the polynomial while the choice of all those inputs traced back to the same secret. That would explain how a common procedure could leave different values of B. The differences alone give me no evidence for S′.
+Suppose both families trace back to one unknown parameter, **S**. I’ll call the two values derived from it **S′** for k1 and **S″** for r1. The primes label two branches of the same conjecture.
+
+On the k1 branch, I’m proposing that the designers reused **S′** as the polynomial input for all four curves. On the r1 branch, I’m proposing that they used **S″** to produce a different input for each curve.
+
+What I can read off the four k1 half-points is **B**, the shared 19-byte block. That observation alone can’t tell me whether S, S′ or S″ ever existed.
 
 <style>
 #family-map{margin:2rem 0;padding:clamp(10px,3vw,24px);background:var(--surface-raised);border:1px solid var(--hairline);border-radius:12px;font:15px/1.45 var(--font-sans);color:var(--ink)}
@@ -75,10 +79,11 @@ For the NIST r1 curves, suppose the different inputs I described above were them
 #family-layer{accent-color:var(--accent);width:18px;height:18px;margin:0 6px 0 0;vertical-align:middle;cursor:pointer}
 #family-layer:not(:checked)~.proposal{display:none}
 #family-map .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:center}
-#family-map .roots{position:relative;padding:10px 0 0}
-#family-map .roots:before{content:"";position:absolute;top:36px;left:25%;right:25%;border-top:2px dashed var(--accent)}
-#family-map .roots span{position:relative;display:grid;place-items:center;margin:auto;width:54px;height:54px;border:2px dashed var(--accent);border-radius:50%;background:var(--accent-tint);color:var(--accent);font:600 26px var(--font-mono)}
-#family-map .roots small{position:absolute;left:50%;top:36px;transform:translate(-50%,-50%);background:var(--surface-raised);padding:0 8px;color:var(--accent);font-weight:600;font-size:18px}
+#family-map .origin{text-align:center;font-size:14px;color:var(--accent)}
+#family-map .origin:after{content:"";display:block;margin:auto;height:14px;width:0;border-left:2px dashed}
+#family-map .roots{position:relative;padding-top:16px}
+#family-map .roots:before{content:"";position:absolute;inset:0 calc(25% - 3px) auto;height:16px;border:2px dashed var(--accent);border-bottom:0}
+#family-map .node{position:relative;display:grid;place-items:center;margin:auto;width:54px;height:54px;border:2px dashed var(--accent);border-radius:50%;background:var(--accent-tint);color:var(--accent);font:600 26px var(--font-mono)}
 #family-map .path{color:var(--accent);font-weight:500;font-size:14px}
 #family-map .path:before,#family-map .path:after{content:"";display:block;height:18px;width:0;border-left:2px dashed;margin:4px auto}
 #family-map .branch{background:var(--surface);border-radius:6px;padding:12px 4px}
@@ -96,9 +101,10 @@ For the NIST r1 curves, suppose the different inputs I described above were them
 <figcaption>Could the two families share a construction?</figcaption>
 <input id="family-layer" type="checkbox" checked aria-controls="family-model"> <label for="family-layer">Show conjectured inputs</label>
 <div id="family-model" class="proposal">
-<div class="note">Dashed lines mark guesses. The relationship between S and S′ is unknown.</div>
-<div class="pair roots"><span>S</span><span>S′</span><small aria-hidden="true">?</small></div>
-<div class="pair"><div class="path">One input reused<br>in the polynomial</div><div class="path">One secret supplies<br>curve-specific inputs</div></div>
+<div class="note">Dashed lines show the proposed relationships.</div>
+<div class="origin">Unknown common source<span class="node">S</span></div>
+<div class="pair roots"><span class="node">S′</span><span class="node">S″</span></div>
+<div class="pair"><div class="path">Same input for<br>all four k1 curves</div><div class="path">Distinct inputs for<br>each r1 curve</div></div>
 </div>
 <div class="pair">
 <div class="branch"><strong>SEC 2 · k1</strong><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span>secp256k1</span></div></div>
@@ -113,12 +119,12 @@ Shared k1 block
 <samp><b>8c</b> e5 63 f8 9a 0e d9 41 4f 5a a2 8a d0 d9 6d 67 95 f9 c6</samp>
 P-256
 <samp><b>fa</b> 38 74 d7 b7 4d cb 45 4b d6 44 fd d6 bf 3d 1f 2d a8 db</samp>
-Both rows use bits 155 through 4 of x(G/2). The comparison tells us nothing about how to derive S′ from S.
+Both rows use bits 155 through 4 of x(G/2). These bytes are observable. The proposed inputs remain unknown.
 </details>
 </figure>
 
 Where does Bitcoin enter the conjecture? Consider what a transaction leaves behind. In a [pay-to-public-key-hash spend](https://developer.bitcoin.org/devguide/transactions.html#p2pkh-script-validation), the spender publishes a signature and a public key. The collection I have in mind is the **public record of signatures and exposed public keys on secp256k1**. Mining hashes play no part in this question.
 
-Here’s the speculative leap. **Could someone who knew S′ use that Bitcoin corpus to recover private keys from public keys on each of the r1 curves?** That would require a relationship that makes work recorded on secp256k1 useful on a different curve. A common way of choosing generators would explain something about their history. It would still leave that transfer unexplained.
+Here’s the speculative leap. **Could someone who knew S″ use that Bitcoin corpus to recover private keys from public keys on each of the r1 curves?** That would require a relationship that makes work recorded on secp256k1 useful on a different curve. A common way of choosing generators would explain something about their history. It would still leave that transfer unexplained.
 
 I have no evidence that the corpus provides such an advantage. Even a design record confirming that both families used the same polynomial would leave the key-recovery conjecture unproven.
