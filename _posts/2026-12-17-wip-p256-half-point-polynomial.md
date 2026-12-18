@@ -99,7 +99,17 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-map .hop.first{left:calc(15% + var(--ring)/2 + 4px)}
 #family-map .hop.second{left:calc(50% + var(--ring)/2 + 4px)}
 #family-map .roots .path{font-size:13px}
-#family-map .node{position:relative;display:grid;place-items:center;margin:auto;width:54px;height:54px;border:2px dashed var(--accent);border-radius:50%;background:var(--accent-tint);color:var(--accent);font:600 26px var(--font-mono)}
+#family-map .origin .node{display:block;font:600 22px/30px var(--font-mono)}
+#family-map .roots .node{font-family:var(--font-mono);font-weight:600}
+#family-map .motion{display:block;margin:8px auto 14px;padding:8px 14px;min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--hairline);border-radius:8px;cursor:pointer;font:inherit}
+#family-map .traveler{position:absolute;left:0;top:0;pointer-events:none;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid var(--surface-raised);box-shadow:0 0 0 1px var(--ink);offset-rotate:0deg;animation:family-orbit 10s linear infinite;animation-play-state:paused}
+#family-map .moving .traveler{animation-play-state:running}
+@keyframes family-orbit{
+  0%{offset-distance:0%;opacity:0}
+  3%,97%{opacity:1}
+  100%{offset-distance:100%;opacity:0}
+}
+#family-map .traveler{animation-delay:-.6s}
 #family-map .path{color:var(--accent);font-weight:500;font-size:14px}
 #family-map .path:before,#family-map .path:after{content:"";display:block;height:18px;width:0;border-left:2px dashed;margin:4px auto}
 #family-map .branch{background:var(--surface);border-radius:6px;padding:12px 4px}
@@ -164,8 +174,9 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 <figcaption>Where does Bitcoin fit in the two-family conjecture?</figcaption>
 <input id="family-layer" type="checkbox" checked aria-controls="family-model family-roots corpus-questions"> <label for="family-layer">Show conjecture</label>
 <div id="family-model" class="proposal">
-<div class="note">The three tori illustrate a conjecture. Dashed arrows show proposed connections, with no isogeny established. Colored lines lead to the three inputs.</div>
-<div class="origin"><a class="trace two" id="map-source" href="#input-source"><span class="badge">1</span> Proposed government-held private key</a><span class="node">S</span></div>
+<div class="note">The point traces the proposed route from S′ through the tweak to S″. Dashed arrows mark conjectures. The motion is illustrative, with no isogeny established. Colored lines lead to the three inputs.</div>
+<button type="button" class="motion" aria-controls="family-roots">Play animation</button>
+<div class="origin"><a class="trace two" id="map-source" href="#input-source"><span class="badge">1</span> Proposed government-held private key</a><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="node">S</span></div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="family-torus" viewBox="0 0 100 60">
@@ -179,6 +190,7 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 <div><span class="node known">S′</span><svg class="torus proposal" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg></div>
 <div class="proposal"><span class="hop first" aria-hidden="true"></span><a class="trace three" id="map-tweak" href="#input-tweak"><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="badge">3</span> Proposed tweak</a><span class="hop second" aria-hidden="true"></span></div>
 <div id="r1-model" class="proposal"><span class="node">S″</span><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><div class="path">One adjustment<br>per r1 curve</div></div>
+<span class="traveler proposal" hidden aria-hidden="true"></span>
 </div>
 <div class="pair">
 <div class="branch k1"><strong>SEC 2 · k1</strong><div class="evidence">Shared block B<br>19 matching bytes</div><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span class="bitcoin">secp256k1</span></div></div>
@@ -210,15 +222,42 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
   const get = selector => map.querySelector(selector);
   const svg = get('.wires');
   const paths = svg.querySelectorAll('path');
+  const roots = get('.roots');
+  const point = get('.traveler');
+  const motion = get('.motion');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  function play(enabled) {
+    roots.classList.toggle('moving', enabled);
+    motion.textContent = enabled ? 'Pause animation' : 'Play animation';
+  }
+  play(!reduce.matches);
+  motion.addEventListener('click', () => play(!roots.classList.contains('moving')));
+  reduce.addEventListener('change', () => play(!reduce.matches));
+  function route() {
+    const frame = roots.getBoundingClientRect();
+    // One and a half turns per torus, entering on the left and leaving on the right.
+    const path = Array.from(roots.querySelectorAll('.torus'), (ring, i) => {
+      const r = ring.getBoundingClientRect();
+      const x = r.left - frame.left + r.width / 2;
+      const y = r.top - frame.top + r.height / 2;
+      const a = r.width * .37, b = r.height * .32;
+      const arc = ' A ' + a + ' ' + b + ' 0 0 1 ';
+      return (i ? 'L ' : 'M ') + (x-a) + ' ' + y +
+        arc + (x+a) + ' ' + y + arc + (x-a) + ' ' + y + arc + (x+a) + ' ' + y;
+    }).join(' ');
+    point.style.offsetPath = 'path("' + path + '")';
+    point.hidden = !point.style.offsetPath;
+  }
   function draw() {
     const frame = svg.getBoundingClientRect();
     if (!frame.width) return;
+    route();
     const box = selector => {
       const r = get(selector).getBoundingClientRect();
       return {x:r.left-frame.left+r.width/2, y:r.top-frame.top+r.height/2,
         left:r.left-frame.left, top:r.top-frame.top, bottom:r.bottom-frame.top};
     };
-    const source = box('.origin .node');
+    const source = box('.origin .torus');
     const tweak = box('#map-tweak');
     const corpus = box('.corpus');
     const gutter = corpus.left / 2;
@@ -250,7 +289,7 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
 
 Compare the dashed **S′ → proposed tweak → S″** sequence above with the [three tori in the isogeny chain](/research/interactives/shapes-of-secp256k1/#chain). Each torus represents a curve. Each arrow represents a map between curves. An [isogeny](https://math.mit.edu/classes/18.783/2021/LectureNotes5.pdf) is a nonconstant algebraic map that preserves the group law.
 
-The word *tweak* could refer to a change or to the curve that results from a change. The middle torus stands for the proposed tweak. Its position between S′ and S″ is a visual analogy. S′ and S″ stand for conjectured construction rules. The diagram identifies neither a specific intermediate curve nor an isogeny connecting the two families.
+The upper torus represents S, the hypothetical source. The moving point follows the lower row, where the middle torus stands for the proposed tweak. The four shapes are a visual analogy. S′ and S″ stand for conjectured construction rules. The diagram identifies neither a specific intermediate curve nor an isogeny connecting the two families.
 
 ### Where the Sony analogy breaks down
 
