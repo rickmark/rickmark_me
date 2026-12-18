@@ -91,6 +91,12 @@
 #k1-projections .detached .end-gap{display:none}
 #k1-projections .chord-note:not([hidden]){display:block;margin:6px auto}
 #k1-projections .detach[aria-pressed=true]{color:#151928;background:#ffce70}
+#k1-projections .projection-readings{margin:20px 0 12px;text-align:left}
+#k1-projections .projection-readings small{display:block;margin-top:4px}
+#k1-projections .projection-readings details{padding:10px 12px;border:1px solid var(--hairline);border-radius:9px;margin:8px 0}
+#k1-projections .projection-readings p{margin:10px 0 4px}
+#k1-projections .projection-readings .proposal{border-left:3px dashed #a48ccb;padding-left:12px}
+#k1-projections .projection-readings .proposal::before{content:"Conjecture · ";font-weight:650}
 </style>
 <figure id="k1-projections">
 <figcaption><strong>k1 · 999 bits to four half-points</strong><br><small>Verified reconstruction · <a href="#r2-evidence">Compare k1, contrived r2 and r1</a></small></figcaption>
@@ -175,6 +181,30 @@
 </svg>
 <button type="button">Replay zero lift</button>
 <small>Each blue tick marks a field value. The two paths meet at x = 71 without adding M. Both tori are schematic. The dashed link to GF(64) is conjectural.</small>
+</section>
+<section class="projection-readings" aria-label="Three projections">
+<strong>Three ways to read the outer shell</strong>
+<small>Open each comparison to see what it measures. Dashed links mark conjectures.</small>
+<details open><summary>1 · Geometry — five shells</summary>
+<p>The separate five-shell experiment includes yellow and all four green shells. It estimates the outer winding from the five inner windings. The default animation above simply joins the displayed S and k1 markers.</p>
+<p><strong>Reported linear fit</strong> &nbsp; −1.5278 turns ≡ 0.4722 turns modulo 1. Adding two whole turns gives the same endpoint. The full winding counts differ.</p>
+<p><strong>Comparing proportions</strong></p>
+<div class="width-stack" aria-label="Bit lengths relative to the 999-bit lift">
+<strong>999-bit lift · 100%</strong><div style="height:7px;background:#ac89e5;border-radius:4px"></div>
+<strong>839-bit modulus · 83.98%</strong><div style="width:83.98%;height:7px;background:#579dd4;border-radius:4px"></div>
+</div>
+<samp>Winding magnitudes &nbsp; 1.3388 / 1.5278 ≈ 87.63%<br>Bit lengths &nbsp; 839 / 999 ≈ 83.98%</samp>
+<p>The gap is 3.65 percentage points. The 839-bit quantity is the proposed five-component modulus, while 999 bits describes a lifted integer. Their bit lengths alone do not give the ratio of their values. The comparison does not identify which inputs produced 1.3388.</p>
+<p class="proposal">Could the two windings reflect different choices of scale? The larger lift sits above the five-component modulus in bit length, but that ordering alone cannot explain the winding difference.</p>
+</details>
+<details><summary>2 · Arithmetic — CRT and Φ₉</summary>
+<p>The purple S coordinate combines four integer residues. Both the least CRT representative and T give 71 modulo 73. The blue marker shows that shared remainder. Yellow instead represents binary polynomial remainders modulo Φ₉(u).</p>
+<p class="proposal">The proposed link between the blue and yellow shells remains open. A matching count of elements would tell us nothing by itself about how addition or multiplication behaves.</p>
+</details>
+<details><summary>3 · Extrapolation — a hypothetical 288-bit shell</summary>
+<p>The green tubes are spaced 11 drawing units apart for each 32-bit step. Continuing those labels places 288 at radius 68, where the graphic already draws S. The proposed 288-bit examples depend on which selection rule is assumed.</p>
+<p class="proposal">The shared drawing radius suggests a visual comparison. It supplies no evidence that the hypothetical curves and S share a construction.</p>
+</details>
 </section>
 <details><summary>Φ₉(2) = 73 · Why is the lift zero?</summary>
 <p>Over the integers, Φ₉(2) = 64 + 8 + 1 = 73. Compare the 831-bit CRT representative for HHHH with T, the 166-bit x(H) shared by k1-224 and k1-256.</p>

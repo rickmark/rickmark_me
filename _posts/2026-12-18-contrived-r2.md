@@ -420,6 +420,12 @@ I call the combined curve on the purple torus the **S curve**. The Chinese remai
 
 **Choose Show three-point fit for the earlier comparison.** I fit a quadratic in tube radius to each of the two drawing angles. It passes through yellow, the selected green tube and purple. On the other three tubes, open circles mark the fitted positions. Dotted lines connect them to the independently drawn markers. The two signed gaps are zero at the aligned end by construction. They measure the geometry of this display.
 
+### What was chosen in advance?
+
+In the r2 example I chose T before constructing the points. The **CRT projection** starts with observed coordinates and reconstructs an integer. The **five-shell projection** starts with drawing angles and depends on the fitting method. The **hypothetical 288-bit extension** starts with a choice of parameter-selection rule. A match built into one of those choices cannot independently confirm the others.
+
+For the geometric comparison I use the [reported signed winding](/blog/wip-p256-half-point-polynomial/#what-does-the-outer-shell-represent) of −1.5278 turns, or 0.4722 modulo one turn. The separate 1.3388 figure has no documented fit in the comparison, so I draw no conclusion about proximity to candidate 288-B. The winding magnitudes have a ratio of **87.63%**. The 839- and 999-bit widths have a ratio of **83.98%**. Neither comparison establishes a common scale for the underlying values.
+
 {% include k1-projections.html %}
 
 [Open the projections full screen](/research/interactives/k1-projections/)

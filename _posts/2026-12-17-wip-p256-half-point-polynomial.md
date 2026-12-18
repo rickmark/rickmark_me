@@ -151,6 +151,14 @@ I call the combined curve on the purple torus the **S curve**. The Chinese remai
 
 **Choose Show three-point fit for the earlier comparison.** I fit a quadratic in tube radius to each of the two drawing angles. It passes through yellow, the selected green tube and purple. On the other three tubes, open circles mark the fitted positions. Dotted lines connect them to the independently drawn markers. The two signed gaps are zero at the aligned end by construction. They measure the geometry of this display.
 
+### What does the outer shell represent?
+
+The **CRT construction** gives S its arithmetic meaning. The **five-shell fit** asks a different question. Given the yellow winding and four green windings, where would a geometric extrapolation put the outer endpoint? The **288-bit extrapolation** extends the spacing of the green labels. Its proposed curves are hypothetical. The same drawing radius can carry all three interpretations without making them equivalent.
+
+**A correction to the winding comparison.** The five-shell table reports −1.5278 ring turns, consistent with its wrapped value of 0.4722. The comparison with candidate 288-B used 1.3388 turns without specifying another fit. I’ve omitted the resulting 11.2° claim. This checks the table’s internal consistency only. I haven’t independently reproduced the fit.
+
+The smaller winding magnitude is **87.63%** of the larger one. The proposed five-component modulus has **839 bits**, or **83.98%** of the 999-bit lift’s width. Comparing widths measures the size of the representations. It leaves the ratio of the integer values undetermined.
+
 {% include k1-projections.html %}
 
 <span id="verified-crt-points-on-the-purple-torus"></span>
