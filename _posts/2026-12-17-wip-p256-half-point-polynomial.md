@@ -1,7 +1,7 @@
 ---
 title: "WIP: P-256, the missing nibble, and the polynomial for G/2"
 date: "2026-12-17 12:00:00 -0700"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 description: "Did the k1 and r1 designers use the same polynomial to choose H before doubling it? The four k1 half-points share 19 bytes. Different inputs could leave no such match on r1."
 tags:
   - working draft
@@ -226,6 +226,12 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
 })();
 </script>
 </figure>
+
+### Is the tweak one of the tori?
+
+Compare the dashed **S′ → S″** arrow above with the [three tori in the isogeny chain](/research/interactives/shapes-of-secp256k1/#chain). Each torus represents a curve. Each arrow represents a map between curves. An [isogeny](https://math.mit.edu/classes/18.783/2021/LectureNotes5.pdf) is a nonconstant algebraic map that preserves the group law.
+
+The word *tweak* could refer to a change or to the curve that results from a change. In this figure it labels the proposed change. S′ and S″ stand for conjectured construction rules. The diagram identifies neither a specific intermediate curve nor an isogeny connecting the two families. The resemblance between the diagrams ends at the arrows.
 
 ### Where the Sony analogy breaks down
 
