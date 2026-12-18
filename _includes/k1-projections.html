@@ -1,0 +1,182 @@
+<style>
+#k1-projections{margin:1.5em 0;padding:clamp(8px,2vw,18px);scroll-margin-top:5rem;border-radius:14px;background:var(--surface-raised);border:1px solid var(--hairline);font:15px/1.5 system-ui;text-align:center}
+#k1-projections .origin-crt{background:#563884;color:white;display:inline-block;padding:7px 18px;border-radius:9px;font-weight:600}
+#k1-projections .stage-crt{position:relative;height:300px;font:600 clamp(12px,2.4vw,16px)/1.3 system-ui}
+#k1-projections .stage-crt svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0}
+#k1-projections .crt-row{position:absolute;left:0;width:100%;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;transform:translateY(-50%)}
+#k1-projections .crt-row span{background:var(--surface-raised);justify-self:center;padding:3px}
+#k1-projections .crt-row .node-crt{background:#164958;color:white;border-radius:7px;min-width:74%;padding:5px 0}
+#k1-projections .crt-row .active-crt{background:#ffce70;color:#251b0b}
+#k1-projections .crt-strip{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:8px 0}
+#k1-projections button{background:transparent;border:1px solid var(--hairline);color:inherit;padding:7px 10px;cursor:pointer;border-radius:6px;font:inherit}
+#k1-projections input{width:100%;accent-color:#8866c3}
+#k1-projections details{margin-top:14px;text-align:left}
+#k1-projections summary{cursor:pointer;font-weight:600}
+#k1-projections samp{display:block;overflow-wrap:anywhere;white-space:normal;font:13px/1.6 monospace;margin:4px 0 10px}
+#k1-projections mark{background:#563884;color:white}
+#k1-projections .past-crt{border:2px dashed #9978c4;border-radius:8px;padding:8px;margin:0 auto 12px;max-width:480px}
+#k1-projections .nested-crt{background:#151928;color:#f5f5fb;padding:12px 6px;margin:14px auto;border-radius:12px}
+#k1-projections .nested-crt svg{width:100%;max-width:464px;height:auto;margin:auto;display:block}
+#k1-projections .select-crt button{border:1px solid #656780;margin:2px;padding:6px 10px;font-size:14px}
+#k1-projections .select-crt button[aria-pressed=true]{background:#5bd9d3;color:#101828;border-color:#5bd9d3}
+#k1-projections .legend-crt{display:flex;justify-content:center;gap:5px 14px;flex-wrap:wrap;font-size:13px;font-weight:600;color:#bd98ff}
+#k1-projections .legend-crt span:nth-child(2){color:#5bd9d3}
+#k1-projections .legend-crt span:last-child{color:#ffcb65}
+#k1-projections .nested-crt mark{background:#ffcb65;color:#151928}
+#k1-projections .nested-crt samp{margin:12px auto}
+#k1-projections .arrived{color:#ffcb65}
+#k1-projections .picked{outline:2px solid #38b8ba;outline-offset:2px}
+</style>
+<figure id="k1-projections">
+<figcaption><strong>One CRT integer, four k1 projections</strong></figcaption>
+<div class="past-crt">Conjecture · Did the designers start with this integer?</div>
+<div class="nested-crt">
+<div class="select-crt" role="group" aria-label="Choose the middle k1 torus"><button>160</button><button>192</button><button aria-pressed="true">224</button><button>256</button></div>
+<svg viewBox="-210 -146 420 292" role="img" aria-label="A marker winds from the outer CRT ring to the selected k1 curve and then the shared B window">
+<g class="torus-grid" fill="none"></g>
+<polyline class="torus-route" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.8"/>
+<circle class="torus-point" r="6" fill="#ffcb65" stroke="#0e1622" stroke-width="2"/>
+<text x="0" y="6" fill="#fff" text-anchor="middle" font-size="17" font-weight="bold">B</text>
+</svg>
+<div class="legend-crt"><span>CRT · 832 bits</span><span>k1-224 · H</span><span>B · 152 bits</span></div>
+<samp class="torus-hex"></samp>
+<div class="rem-crt"></div>
+</div>
+<small>Visual analogy · The outer torus represents the CRT residue ring, the middle one a k1 curve and the inner one the shared B polynomial. These shapes show how I read the data. The nested shapes imply no field inclusion or map between curves.</small>
+
+<div class="crt-strip"><button type="button">Pause</button><button type="button">Replay</button><span>Four exact reductions</span></div>
+<input type="range" min="0" max="1000" value="0" aria-label="Projection animation progress">
+<div class="origin-crt">S<sub>CRT</sub> · 831 bits</div>
+<div class="stage-crt">
+<svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+<path d="M200 0 L50 40 V271" data-head="155.24174696260025" stroke="#9375c6" stroke-width="2" fill="none"/>
+<path d="M200 0 L150 40 V271" data-head="64.03124237432849" stroke="#9375c6" stroke-width="2" fill="none"/>
+<path d="M200 0 L250 40 V271" data-head="64.03124237432849" stroke="#9375c6" stroke-width="2" fill="none"/>
+<path d="M200 0 L350 40 V271" data-head="155.24174696260025" stroke="#9375c6" stroke-width="2" fill="none"/>
+<circle cx="200" cy="0" r="5" fill="#ffbd54" stroke="#52376f"/>
+<circle cx="200" cy="0" r="5" fill="#ffbd54" stroke="#52376f"/>
+<circle cx="200" cy="0" r="5" fill="#ffbd54" stroke="#52376f"/>
+<circle cx="200" cy="0" r="5" fill="#ffbd54" stroke="#52376f"/>
+</svg>
+<div class="crt-row" style="top:54px"><span>mod p<sub>160</sub></span><span>mod p<sub>192</sub></span><span>mod p<sub>224</sub></span><span>mod p<sub>256</sub></span></div>
+<div class="crt-row" style="top:100px"><span class="node-crt">x(H)</span><span class="node-crt">x(H)</span><span class="node-crt">x(H)</span><span class="node-crt">x(H)</span></div>
+<div class="crt-row" style="top:141px"><span>even y</span><span>even y</span><span>even y</span><span>even y</span></div>
+<div class="crt-row" style="top:182px"><span class="node-crt">H<sub>160</sub></span><span class="node-crt">H<sub>192</sub></span><span class="node-crt">H<sub>224</sub></span><span class="node-crt">H<sub>256</sub></span></div>
+<div class="crt-row" style="top:225px"><span>× 2</span><span>× 2</span><span>× 2</span><span>× 2</span></div>
+<div class="crt-row" style="top:271px"><span class="node-crt">G<sub>160</sub></span><span class="node-crt">G<sub>192</sub></span><span class="node-crt">G<sub>224</sub></span><span class="node-crt">G<sub>256</sub></span></div>
+</div>
+<small>Solid paths show verified arithmetic. The dashed question concerns the order of design. Each column uses its own prime and curve.</small>
+<details><summary>Inspect S, the modulus and all four point pairs</summary>
+<strong>S<sub>CRT</sub> · least nonnegative representative</strong>
+<samp>5d4bf67cebe215ab644f44675484a43621cbd7ca780997ef2f15ef47bb605c8f4f9fd95ae444afd9649bf280bbfc643b19b15a18d789455ec16ef1060c818f55a7f010f6583408d3a4a71db74b65decefaa718bf73d142c09d9dffa523dfc8816aed42c1e2882780</samp>
+<strong>M · product of the four primes</strong>
+<samp>fffffffffffffffffffffffffffffffeffffac71ffffee35ffffe56bfffffc2f000000010000655705ce64d708accfb2031793230043fe7d00656b01ffff8015efacb326b85bce1dcea4b2d5e3f02acaf443c7a500000001000083ba123b0c288caa03657cf08b1f</samp>
+<small>Values are hexadecimal. Purple marks B. In compressed point encodings, 02 selects even y and 03 selects odd y. Leading zeros pad x to the field width.</small>
+<strong>secp160k1 · p = 2<sup>160</sup> − 2³² − 21389</strong>
+<samp>x(H) = 4<mark>8ce563f89a0ed9414f5aa28ad0d96d6795f9c6</mark>2<br>H = 0248ce563f89a0ed9414f5aa28ad0d96d6795f9c62<br>G = 023b4c382ce37aa192a4019e763036f4f5dd4d7ebb</samp>
+<strong>secp192k1 · p = 2<sup>192</sup> − 2³² − 4553</strong>
+<samp>x(H) = 554123b7<mark>8ce563f89a0ed9414f5aa28ad0d96d6795f9c6</mark>6<br>H = 020554123b78ce563f89a0ed9414f5aa28ad0d96d6795f9c66<br>G = 03db4ff10ec057e9ae26b07d0280b7f4341da5d1b1eae06c7d</samp>
+<strong>secp224k1 · p = 2<sup>224</sup> − 2³² − 6803</strong>
+<samp>x(H) = 3b7<mark>8ce563f89a0ed9414f5aa28ad0d96d6795f9c6</mark>3<br>H = 02000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63<br>G = 03a1455b334df099df30fc28a169a467e9e47075a90f7e650eb6b7a45c</samp>
+<strong>secp256k1 · p = 2<sup>256</sup> − 2³² − 977</strong>
+<samp>x(H) = 3b7<mark>8ce563f89a0ed9414f5aa28ad0d96d6795f9c6</mark>3<br>H = 0200000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63<br>G = 0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798</samp>
+</details>
+</figure>
+<script>
+(() => {
+  const root=document.getElementById('k1-projections')
+  const paths=Array.from(root.querySelectorAll('.stage-crt path'))
+  const dots=root.querySelectorAll('.stage-crt circle')
+  const [toggle,replay]=root.querySelectorAll('.crt-strip button')
+  const slider=root.querySelector('input')
+  const status=root.querySelector('.crt-strip span')
+  const groups=Array.from(root.querySelectorAll('.crt-row'))
+  const torus=root.querySelector('.nested-crt')
+  const grid=torus.querySelector('.torus-grid')
+  const marker=torus.querySelector('.torus-point')
+  const coords=Array.from(root.querySelectorAll('details mark'),m=>m.parentElement.firstChild.data.slice(7)+m.textContent+m.nextSibling.data)
+  const options=torus.querySelectorAll('button')
+  function select(i) {
+    options.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)))
+    const x=coords[i]
+    const central=document.createElement('mark')
+    central.textContent=x.slice(-39,-1)
+    torus.querySelector('samp').replaceChildren('x(H) = ',x.slice(0,-39),central,x.slice(-1))
+    torus.querySelector('.legend-crt span:nth-child(2)').textContent='k1-'+options[i].textContent+' · H'
+    let r=0
+    for(const bit of BigInt('0x'+x).toString(2))r=((r<<1)&63)^(r&32?9:0)^Number(bit)
+    torus.querySelector('.rem-crt').textContent='Full x(H) polynomial mod Φ₉ = '+r
+    groups[3].querySelectorAll('span').forEach((el,j)=>el.classList.toggle('picked',i===j))
+  }
+  options.forEach((btn,i)=>btn.onclick=()=>select(i))
+  select(2)
+  const route=[]
+  const tau=2*Math.PI
+  for(const [layer,[radius,tube,color]] of [[173,21,'#bd98ff'],[112,18,'#5bd9d3'],[54,14,'#ffcb65']].entries()) {
+    const point=(a,v)=>[(radius+tube*Math.cos(v))*Math.cos(a),.62*(radius+tube*Math.cos(v))*Math.sin(a)+.785*tube*Math.sin(v)]
+    function line(n,fn,opacity) {
+      const el=document.createElementNS('http://www.w3.org/2000/svg','polyline')
+      const points=Array.from({length:n+1},(_,i)=>fn(i/n).map(v=>v.toFixed(2)).join(','))
+      el.setAttribute('points',points.join(' '))
+      el.setAttribute('stroke',color)
+      el.setAttribute('stroke-opacity',opacity)
+      grid.append(el)
+    }
+    for(let i=0;i<10;i++)line(108,t=>point(tau*t,tau*i/10),.38)
+    for(let i=0;i<36;i++)line(30,t=>point(tau*i/36,tau*t),.46)
+    const start=-Math.PI/2+layer*Math.PI
+    const arc=t=>point(start+1.5*tau*t,3*tau*t)
+    if(route.length){
+      const last=route[route.length-1],next=arc(0)
+      for(let j=1;j<20;j++)route.push(last.map((v,k)=>v+(next[k]-v)*j/20))
+    }
+    for(let j=0;j<=240;j++)route.push(arc(j/240))
+  }
+  torus.querySelector('.torus-route').setAttribute('points',route.map(p=>p.join(',')).join(' '))
+  function wind(phase) {
+    const t=Math.min(1,phase/5)
+    const [x,y]=route[Math.round(t*(route.length-1))]
+    marker.setAttribute('cx',x)
+    marker.setAttribute('cy',y)
+    torus.querySelector('.rem-crt').classList.toggle('arrived',phase>=4)
+  }
+  const motion=matchMedia('(prefers-reduced-motion: reduce)')
+  let running=!motion.matches, elapsed=0, previous=0, frame=0, visible=false
+  const stops=[0,54,100,141,182,225,271,271]
+  function draw() {
+    const phase=Math.min(6,elapsed/1300)
+    wind(phase)
+    const index=Math.floor(phase)
+    const y=stops[index]+(stops[index+1]-stops[index])*(phase-index)
+    paths.forEach((p,i)=>{
+      const point=p.getPointAtLength(y<40?p.dataset.head*y/40:+p.dataset.head+y-40)
+      dots[i].setAttribute('cx',point.x)
+      dots[i].setAttribute('cy',point.y)
+    })
+    groups.forEach((g,i)=>g.querySelectorAll('span').forEach(el=>el.classList.toggle('active-crt',Math.abs(stops[i+1]-y)<16)))
+    status.textContent=['Split into four fields','Reduce modulo each prime','Select y using G','H is now fixed','Double each point','Arrive at G','All four G points verified'][index]
+    slider.value=Math.round(elapsed/9)
+    slider.setAttribute('aria-valuetext',status.textContent)
+    toggle.textContent=running?'Pause':'Play'
+  }
+  function tick(now) {
+    if(previous)elapsed=(elapsed+Math.min(100,now-previous))%9000
+    previous=now
+    draw()
+    frame=requestAnimationFrame(tick)
+  }
+  function sync() {
+    cancelAnimationFrame(frame)
+    previous=0
+    draw()
+    if(running&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
+  }
+  toggle.onclick=()=>{running=!running;sync()}
+  replay.onclick=()=>{elapsed=0;running=true;sync()}
+  slider.oninput=()=>{running=false;elapsed=Number(slider.value)*9;sync()}
+  document.addEventListener('visibilitychange',sync)
+  motion.addEventListener('change',()=>{if(motion.matches){running=false;sync()}})
+  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(root)
+  sync()
+})()
+</script>

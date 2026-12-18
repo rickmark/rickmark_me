@@ -4,7 +4,6 @@ date: "2026-12-18 09:00:00 -0700"
 description: "Five experimental curves at 192, 224, 256, 384 and 521 bits. I copied complete k1 half-point x-coordinates into five experimental curves and applied five different multipliers."
 tags:
   - cryptography
-render_with_liquid: false
 ---
 I made five “random” curves and kept the design notes. That lets me answer a question I couldn’t settle in [the k1 comparison](/blog/wip-p256-half-point-polynomial/#one-polynomial-different-inputs). If a polynomial reproduces every published point, how much does that tell us about which point came first?
 
@@ -12,7 +11,7 @@ I call this experiment **contrived r2**. The five field widths match the P-curve
 
 **For illustration only.** I checked curve membership and the point multiplications. Group orders, subgroup orders and security are unverified. For r2, G labels the output [t]H. I have not established that it generates the group. Do not use these examples for keys.
 
-[Explore the CRT residues](#r2-crt), [count the steps in both directions](#r2-walk) or [try the five known tweaks](#r2-tweaks) to watch a shared block disappear and return.
+[Watch the four k1 projections](#k1-projections), [explore the r2 residues](#r2-crt), [count the steps in both directions](#r2-walk) or [try the five known tweaks](#r2-tweaks) to watch a shared block disappear and return.
 
 ## Deliberate structural concealment in r2
 
@@ -442,6 +441,25 @@ Each panel supplies the y-coordinates, field modulus p and curve coefficient b i
 <details class="r2-data"><summary>Row 3 · Contrived r2-256</summary><samp>y(H) = 5d2eb1db51905eeae0a633806c01ac94077e9a3a6103ea0ba43ed0253e5e347f</samp><samp>y(G) = 2dcadc2a03186e22ddf1dcfdd90fedc7b12d2b3350022e5cfc7075a296a3665f</samp><samp>p = ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff43</samp><samp>b = ca32aa1a6d90b1363ceed4b09a96a7d500a16b7dd491db68fe33950c3a3b189</samp></details>
 <details class="r2-data"><summary>Row 4 · Contrived r2-384</summary><samp>y(H) = 6f3bde788c19c69374801e941a7d98535f88f59d48d5db41690c803f23b73798403b205807e61c042378f7667c4972d9</samp><samp>y(G) = dc83478e8c489bbd81e5af30eda95d98a9fc5ddabef7adb29a797f9afb52f7d1d8a5a59e3fd996d452f443296179bd9d</samp><samp>p = fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec3</samp><samp>b = 367fbbfb11e0f4c2b275a4346e6de22fccd394ab7395eff8aff43cdcade5b1757895818fd19ea9833b85cf52770afc5d</samp></details>
 <details class="r2-data"><summary>Row 5 · Contrived r2-521</summary><samp>y(H) = 11d5470f817362f527ab293343fc6fb041c273b05b1387ca5084eedad2369348cd132ea4ba24b72e516b9967c1c87e3298c6de6231f2f21970fb4a33a1e24b05be2</samp><samp>y(G) = 1d2a9bb8ab3cd6d203338bfdabc9a34044d79fa3421106f897ccc1d5528943b8cf0fdace0baff5cfbed3515475898749945242aed3ff44b3dbb695a6f07a7646ea4</samp><samp>p = 1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff</samp><samp>b = 688fe3e123b4388154c5decac6d315a7dc8e192153bf4361c6ad36e6639767a58edc0cd5bb7ad79e0153990ccf05513d56501294007c7137a551e448ef7808a68b</samp></details>
+
+## One integer for the four k1 half-points
+
+In r2 I deliberately copied entire x-coordinates from k1. Here I take the four original k1 coordinates and pack them into a single integer. This is the integer Chinese remainder theorem (CRT). The [r2 polynomial display](#r2-crt) below instead splits one coordinate into two polynomial residues.
+
+For each width i, let pᵢ be its field prime and write **Fᵢ(z) = Aᵢz³⁹ + Bz + Cᵢ** with ordinary integer coefficients. The four rows share B. At z = 16 each polynomial evaluates to the integer x(Hᵢ). The same 166-bit value occurs twice, for 224 and 256 bits.
+
+```text
+M = p₁₆₀ · p₁₉₂ · p₂₂₄ · p₂₅₆
+S_CRT mod pᵢ = Fᵢ(16) = x(Hᵢ)
+```
+
+{% include k1-projections.html %}
+
+**Why the y step matters.** The residue gives only x. The two candidate points have opposite signs. I used the published G on each curve to select the sign satisfying **H + H = G**. All four selected H points happen to have even y. The diagram doubles the full points.
+
+The four primes are pairwise coprime, so the solutions differ by multiples of M. The smallest nonnegative solution has **831 bits** and M has **832 bits**. A 512-bit integer cannot satisfy all four equalities. The common space is the residue ring ℤ/Mℤ. It has zero divisors and cannot serve as a single larger field.
+
+**Which direction came first?** I reconstructed the integer from public coordinates. Any four residues would admit a CRT solution. The 831-bit size is close to the full range, and the calculation supplies no independent evidence that the designers started from S_CRT. Reading coordinate bits as coefficients over GF(2) is another operation entirely.
 
 ## Where does B go under CRT?
 

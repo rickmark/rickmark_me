@@ -6,7 +6,6 @@ description: "Did the k1 and r1 designers use the same polynomial to choose H be
 tags:
   - working draft
   - cryptography
-render_with_liquid: false
 ---
 *Working draft.* See [About 'WIP'](/blog/about-wip/).
 
@@ -27,6 +26,8 @@ Here’s the same [P-256](https://doi.org/10.6028/NIST.SP.800-186) half-point bo
 With the December boundaries, the first byte of B on P-256 is `fa`. The shared Koblitz value begins with `8c`.
 
 ## One polynomial, different inputs?
+
+[Watch one 831-bit integer project to all four k1 coordinates](#k1-projections).
 
 All **19 bytes** of B agree across secp160k1, secp192k1, secp224k1 and secp256k1. I can see that agreement by halving the published generators. What I’d like to know is whether I’m retracing a step their designers took.
 
@@ -77,6 +78,25 @@ Look at the coefficient of h³. It’s −4g. We’ve already supplied the x-coo
 Imagine two sets of design notes. In one, the author picks G and computes H afterwards. In the other, the author picks H and doubles it to get G. Erase the dates and keep just the coordinates. The quartic checks out on both pages.
 
 There’s a third use of “polynomial” in the [factorization figure](/research/interactives/polynomial-collapse/). That figure starts with the factors of a known integer and builds a polynomial whose value at one is the integer. The question here runs in the opposite direction. What information did the designer have *before* there was a generator?
+
+## One integer for the four k1 half-points
+
+I started with the published generators and worked backwards to their half-points. Could one integer produce all four x-coordinates by reduction? The Chinese remainder theorem (CRT) guarantees it can. I use **S_CRT** for this public reconstruction. The hypothetical private S in the [family diagram](#family-map) has no established connection to it.
+
+For each width i, let pᵢ be its field prime and write **Fᵢ(z) = Aᵢz³⁹ + Bz + Cᵢ** with ordinary integer coefficients. The four rows share B. At z = 16 each polynomial evaluates to the integer x(Hᵢ). The same 166-bit value occurs twice, for 224 and 256 bits.
+
+```text
+M = p₁₆₀ · p₁₉₂ · p₂₂₄ · p₂₅₆
+S_CRT mod pᵢ = Fᵢ(16) = x(Hᵢ)
+```
+
+{% include k1-projections.html %}
+
+**Why the y step matters.** The residue gives only x. The two candidate points have opposite signs. I used the published G on each curve to select the sign satisfying **H + H = G**. All four selected H points happen to have even y. The diagram doubles the full points.
+
+The four primes are pairwise coprime, so the solutions differ by multiples of M. The smallest nonnegative solution has **831 bits** and M has **832 bits**. A 512-bit integer cannot satisfy all four equalities. The common space is the residue ring ℤ/Mℤ. It has zero divisors and cannot serve as a single larger field.
+
+**Which direction came first?** I reconstructed the integer from public coordinates. Any four residues would admit a CRT solution. The 831-bit size is close to the full range, and the calculation supplies no independent evidence that the designers started from S_CRT. Reading coordinate bits as coefficients over GF(2) is another operation entirely.
 
 ## What I’m looking for in the record
 
