@@ -144,8 +144,20 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-map .known{margin:0 auto}
 #family-map .roots>div:first-child:after{content:"";flex:1;min-height:22px;border-left:2px solid var(--signal);margin:auto}
 #family-map .evidence{margin:6px 0;color:var(--signal);font:600 13px/1.4 var(--font-sans)}
-#family-map .k1{position:relative;padding-left:20px}
-#family-map .k1:before{content:"";position:absolute;top:0;bottom:38px;left:7px;right:50%;border-left:2px solid var(--signal);border-top:2px solid var(--signal);border-radius:6px 0 0}
+#family-map .k1{position:relative}
+#family-map .k1 .names{position:relative;padding:12px 0 0 16px;margin-top:0}
+#family-map .k1 .names:before{content:"";position:absolute;top:0;bottom:16px;left:3px;right:50%;border-left:2px solid var(--signal);border-top:2px solid var(--signal);border-radius:6px 0 0}
+#family-map .k1 .stage{max-width:228px;margin:auto;padding:7px 2px;border:2px solid var(--signal);border-radius:7px;font-size:13px;line-height:1.35;text-wrap:balance}
+#family-map .stage b{display:block;font:600 clamp(14px,2.4vw,18px)/1.5 var(--font-mono);color:var(--signal)}
+#family-map .k1 .selection{border-style:dashed;border-color:var(--accent);color:var(--accent)}
+#family-layer:not(:checked)~.pair .selection{display:none}
+#family-map .k1 .step{display:grid;justify-items:center;color:var(--signal);font-weight:600;font-size:14px}
+#family-map .k1 .step:before,#family-map .k1 .step:after{content:"";height:12px;border-left:2px solid}
+#family-map .k1 .step:after{height:16px;background:linear-gradient(45deg,transparent 46%,currentColor 47% 58%,transparent 59%) left bottom/7px 7px no-repeat,linear-gradient(-45deg,transparent 46%,currentColor 47% 58%,transparent 59%) right bottom/7px 7px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;width:14px;border:0}
+#family-map .k1 .selection:after{content:"";display:block;height:17px;width:0;margin:5px auto -26px;border-left:2px dashed}
+#family-map .k1 .selection{margin:0 auto 18px}
+#family-map .k1 .stage a{color:var(--signal)}
+#family-map .k1 .stem{height:12px;width:0;margin:auto;border-left:2px solid var(--signal)}
 #family-map .k1 .names span{position:relative}
 #family-map .k1 .names span:before{content:"";position:absolute;right:100%;top:calc(50% - 1px);width:14px;border-top:2px solid var(--signal)}
 #family-map details{border-top:1px solid var(--hairline);padding-top:12px;color:var(--ink-muted);font-size:14px}
@@ -196,7 +208,7 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 
 <figure id="family-map">
 <figcaption>Where does Bitcoin fit in the two-family conjecture?</figcaption>
-<input id="family-layer" type="checkbox" checked aria-controls="family-model family-roots corpus-questions"> <label for="family-layer">Show conjecture</label>
+<input id="family-layer" type="checkbox" checked aria-controls="family-model family-roots half-selection corpus-questions"> <label for="family-layer">Show conjecture</label>
 <div id="family-model" class="proposal">
 <div class="note">Dashed arrows mark conjectures. The windings and dots illustrate three toy curves over 𝔽₂₀₀₃, not measurements of S′, the tweak or S″. Each panel shows 334 of 2,004 points.</div>
 <button type="button" class="motion" aria-controls="family-roots">Play animation</button>
@@ -219,7 +231,12 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 <span class="traveler proposal" hidden aria-hidden="true"></span>
 </div>
 <div class="pair">
-<div class="branch k1"><strong>SEC 2 · k1</strong><div class="evidence">Shared block B<br>19 matching bytes</div><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span class="bitcoin">secp256k1</span></div></div>
+<div class="branch k1"><strong>SEC 2 · k1</strong><div class="evidence">Shared block B<br>19 matching bytes</div>
+<div id="half-selection" class="stage selection">Proposed rule<br>S′ selects H<br>for each curve</div>
+<div id="k1-half-point" class="stage"><b>H = G/2</b><a href="/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-shared-generator-seed">Half-point on each curve</a></div>
+<div class="step">× 2</div>
+<div class="stage"><b>G = 2H</b>Published generator</div>
+<div class="stem"></div><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span class="bitcoin">secp256k1</span></div></div>
 <div class="branch"><strong>NIST · r1</strong><div class="evidence">P-256 comparison<br>Different first byte</div><div class="names"><span>P-192</span><span>P-224</span><span>P-256</span><span>P-384</span><span>P-521</span></div></div>
 </div>
 <div class="corpus"><a class="trace one" id="map-corpus" href="#input-corpus"><span class="badge">2</span> Bitcoin signature corpus</a><strong class="plain">Bitcoin signature corpus</strong><br>Public signatures and exposed public keys on secp256k1</div>
@@ -364,6 +381,12 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
 })();
 </script>
 </figure>
+
+### How H relates to G
+
+Each k1 curve has its own **H**. Follow the solid arrow down the left branch. Adding H to itself on that curve gives its published generator **G = 2H**. Read the same arrow backwards and the published G determines a unique H because the group has odd order. The 19 shared bytes occur in the [x-coordinates of those four half-points](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-shared-generator-seed).
+
+The dashed box asks a historical question. Did a common rule select H first, with the designers then doubling it to obtain G? The 2 on the solid arrow counts copies of H. The red 2 above S′ is a candidate curve coefficient. The doubling identity alone cannot connect those choices.
 
 ### Is the tweak one of the tori?
 
