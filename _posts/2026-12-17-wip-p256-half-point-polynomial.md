@@ -68,6 +68,55 @@ I’ll call the hypothetical input shared by all four k1 curves **S**. I’m kee
 
 For the NIST r1 curves, suppose the different inputs I described above were themselves derived from one secret parameter, **S′**. Each curve could have its own input to the polynomial while the choice of all those inputs traced back to the same secret. That would explain how a common procedure could leave different values of B. The differences alone give me no evidence for S′.
 
+<style>
+#family-map{margin:2rem 0;padding:clamp(10px,3vw,24px);background:var(--surface-raised);border:1px solid var(--hairline);border-radius:12px;font:15px/1.45 var(--font-sans);color:var(--ink)}
+#family-map figcaption{font-size:19px;font-weight:600}
+#family-map label{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--accent);font-weight:600}
+#family-layer{accent-color:var(--accent);width:18px;height:18px;margin:0 6px 0 0;vertical-align:middle;cursor:pointer}
+#family-layer:not(:checked)~.proposal{display:none}
+#family-map .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:center}
+#family-map .roots{position:relative;padding:10px 0 0}
+#family-map .roots:before{content:"";position:absolute;top:36px;left:25%;right:25%;border-top:2px dashed var(--accent)}
+#family-map .roots span{position:relative;display:grid;place-items:center;margin:auto;width:54px;height:54px;border:2px dashed var(--accent);border-radius:50%;background:var(--accent-tint);color:var(--accent);font:600 26px var(--font-mono)}
+#family-map .roots small{position:absolute;left:50%;top:36px;transform:translate(-50%,-50%);background:var(--surface-raised);padding:0 8px;color:var(--accent);font-weight:600;font-size:18px}
+#family-map .path{color:var(--accent);font-weight:500;font-size:14px}
+#family-map .path:before,#family-map .path:after{content:"";display:block;height:18px;width:0;border-left:2px dashed;margin:4px auto}
+#family-map .branch{background:var(--surface);border-radius:6px;padding:12px 4px}
+#family-map .names{display:grid;gap:5px;margin:10px auto;font:13px/1.55 var(--font-mono)}
+#family-map .names span{background:var(--surface-raised);border:1px solid var(--hairline);border-radius:4px;padding:3px}
+#family-map .fact{align-self:stretch;border-top:3px solid var(--signal);padding:10px 3px;color:var(--signal);font-size:14px}
+#family-map .facts{margin-top:10px}
+#family-map details{border-top:1px solid var(--hairline);padding-top:12px;color:var(--ink-muted);font-size:14px}
+#family-map summary{color:var(--signal);font-weight:600;cursor:pointer;padding:6px 0}
+#family-map samp{display:block;font:13px/1.6 var(--font-mono);overflow-wrap:anywhere;color:var(--ink);margin:4px 0 10px}
+#family-map .note{font-size:14px;text-align:center;color:var(--ink-muted);margin:0 0 12px}
+</style>
+
+<figure id="family-map">
+<figcaption>Could the two families share a construction?</figcaption>
+<input id="family-layer" type="checkbox" checked aria-controls="family-model"> <label for="family-layer">Show conjectured inputs</label>
+<div id="family-model" class="proposal">
+<div class="note">Dashed lines mark guesses. The relationship between S and S′ is unknown.</div>
+<div class="pair roots"><span>S</span><span>S′</span><small aria-hidden="true">?</small></div>
+<div class="pair"><div class="path">One input reused<br>in the polynomial</div><div class="path">One secret supplies<br>curve-specific inputs</div></div>
+</div>
+<div class="pair">
+<div class="branch"><strong>SEC 2 · k1</strong><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span>secp256k1</span></div></div>
+<div class="branch"><strong>NIST · r1</strong><div class="names"><span>P-192</span><span>P-224</span><span>P-256</span><span>P-384</span><span>P-521</span></div></div>
+</div>
+<div class="pair facts">
+<div class="fact"><strong>All four k1 curves</strong><br>Same 19 bytes of B</div>
+<div class="fact"><strong>P-256 example</strong><br>Different first byte of B</div>
+</div>
+<details><summary>Compare the 19 bytes</summary>
+Shared k1 block
+<samp><b>8c</b> e5 63 f8 9a 0e d9 41 4f 5a a2 8a d0 d9 6d 67 95 f9 c6</samp>
+P-256
+<samp><b>fa</b> 38 74 d7 b7 4d cb 45 4b d6 44 fd d6 bf 3d 1f 2d a8 db</samp>
+Both rows use bits 155 through 4 of x(G/2). The comparison tells us nothing about how to derive S′ from S.
+</details>
+</figure>
+
 Where does Bitcoin enter the conjecture? Consider what a transaction leaves behind. In a [pay-to-public-key-hash spend](https://developer.bitcoin.org/devguide/transactions.html#p2pkh-script-validation), the spender publishes a signature and a public key. The collection I have in mind is the **public record of signatures and exposed public keys on secp256k1**. Mining hashes play no part in this question.
 
 Here’s the speculative leap. **Could someone who knew S′ use that Bitcoin corpus to recover private keys from public keys on each of the r1 curves?** That would require a relationship that makes work recorded on secp256k1 useful on a different curve. A common way of choosing generators would explain something about their history. It would still leave that transfer unexplained.
