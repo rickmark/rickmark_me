@@ -70,7 +70,7 @@ I use **S′** for the common k1 construction. Part of it can be reconstructed f
 
 **My conjecture is that S′ links signatures across all four k1 curves**, even when the signers, messages and nonces differ. The proposed tweak would serve only to accommodate each prime field. In particular, different fields needn’t produce different x(H) values. The coordinates establish the shared structure, but they don’t tell us how the designers chose it or whether that structure persists in signatures.
 
-I’m proposing a sequence. An unknown source **S** gives rise to **S′**. A further transform of **S′** produces **S″** for r1. I don’t know what that transform would be. On the r1 branch, a curve-specific tweak would give each curve a distinct input. I have no independent evidence for that common source or the r1 construction.
+I’m proposing a sequence. An unknown source **S** gives rise to **S′**. I’ll call the unknown part of the proposed transformation from **S′** to **S″** the **S′ → S″ tweak**. It applies to the transition between families. The separate adjustments within r1 would give each curve a distinct input. I have no independent evidence for that common source or the r1 construction.
 
 <style>
 #family-map{margin:2rem 0;padding:clamp(10px,3vw,24px);background:var(--surface-raised);border:1px solid var(--hairline);border-radius:12px;font:15px/1.45 var(--font-sans);color:var(--ink)}
@@ -127,7 +127,7 @@ I’m proposing a sequence. An unknown source **S** gives rise to **S′**. A fu
 </div>
 <div class="pair roots" aria-label="S prime to S double prime">
 <div><span class="node known">S′</span></div>
-<div id="r1-model" class="proposal"><span class="node">S″</span><div class="transform">Transform</div><div class="path">A different tweak<br>for each r1 curve</div></div>
+<div id="r1-model" class="proposal"><span class="node">S″</span><div class="transform">Tweak</div><div class="path">One adjustment<br>per r1 curve</div></div>
 </div>
 <div class="pair">
 <div class="branch k1"><strong>SEC 2 · k1</strong><div class="evidence">Shared block B<br>19 matching bytes</div><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span class="bitcoin">secp256k1</span></div></div>
@@ -138,8 +138,10 @@ I’m proposing a sequence. An unknown source **S** gives rise to **S′**. A fu
 <div class="note"><strong>k1 conjecture</strong> · If tweaks only accommodate the prime fields, could S′ link signatures across all four k1 curves?</div>
 <div class="plus" aria-label="plus">+</div>
 <div class="source-key"><strong>Knowledge of S</strong><br>The proposed starting point of the sequence</div>
+<div class="plus" aria-label="plus">+</div>
+<div class="source-key"><strong>Knowledge of the S′ → S″ tweak</strong><br>The proposed change between families</div>
 <div class="plus" aria-hidden="true">↓</div>
-<div class="claim"><small>UNPROVEN CONJECTURE</small><strong>Could the corpus and S together enable private-key recovery on the NIST P-curves?</strong>P-192 · P-224 · P-256 · P-384 · P-521</div>
+<div class="claim"><small>UNPROVEN CONJECTURE</small><strong>Could these three inputs together enable private-key recovery on the NIST P-curves?</strong>P-192 · P-224 · P-256 · P-384 · P-521</div>
 <div class="note">No such recovery has been demonstrated. A shared generator construction alone would not establish it.</div>
 </div>
 <details><summary>Compare the 19 bytes</summary>
@@ -179,6 +181,6 @@ Where does Bitcoin enter the conjecture? Consider what a transaction leaves behi
 
 Even if the same pattern appeared across all four k1 fields, that would leave open whether the public signature record could serve as a lookup table. I haven’t demonstrated that it can.
 
-**Could someone who knew S, the proposed common source of both branches, use the Bitcoin signature corpus to recover private keys from public keys on each NIST P-curve?** Even a pattern visible on both families would leave one more question. Does it reveal anything about a signer’s private key?
+**Could someone who knew both S and the S′ → S″ tweak use the Bitcoin signature corpus to recover private keys from public keys on each NIST P-curve?** Even a pattern visible on both families would leave one more question. Does it reveal anything about a signer’s private key?
 
 I have no evidence that the corpus provides such an advantage. Even a design record confirming that both families used the same polynomial would leave the key-recovery conjecture unproven.
