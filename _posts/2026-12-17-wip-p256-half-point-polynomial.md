@@ -96,7 +96,7 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-layer:checked~.roots{grid-template-columns:30% 40% 30%;gap:0;padding-top:30px}
 #family-map .torus{width:min(66.666%,104px);height:auto;margin:0 auto;display:block;color:var(--accent)}
 #family-map .roots .node{height:auto;width:auto;background:none;border:none;color:var(--accent);font-size:22px;line-height:30px}
-#family-map .roots .known,#family-map .roots .known+.torus{color:var(--signal)}
+#family-map .roots .known,#family-map .roots .known~.torus{color:var(--signal)}
 #family-map .roots .node{order:1}
 #family-map .cloud{display:block;width:min(94%,144px);height:auto;aspect-ratio:1;margin:5px auto;order:2;color:var(--accent);background:var(--surface);border-radius:6px}
 #family-map .roots .known~.cloud{color:var(--signal)}
@@ -149,11 +149,13 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-map .k1{position:relative}
 #family-map .k1 .names{position:relative;padding:12px 0 0 16px;margin-top:0}
 #family-map .k1 .names:before{content:"";position:absolute;top:0;bottom:16px;left:3px;right:50%;border-left:2px solid var(--signal);border-top:2px solid var(--signal);border-radius:6px 0 0}
-#family-map .k1 .stage{max-width:228px;margin:auto;padding:7px 2px;border:2px solid var(--signal);border-radius:7px;font-size:13px;line-height:1.35;text-wrap:balance}
-#family-map .stage b{display:block;font:600 clamp(14px,2.4vw,18px)/1.5 var(--font-mono);color:var(--signal)}
-#family-map .k1 .step{display:grid;justify-items:center;color:var(--signal);font-weight:600;font-size:14px}
-#family-map .k1 .step:before,#family-map .k1 .step:after{content:"";height:12px;border-left:2px solid}
-#family-map .k1 .step:after{height:16px;background:linear-gradient(45deg,transparent 46%,currentColor 47% 58%,transparent 59%) left bottom/7px 7px no-repeat,linear-gradient(-45deg,transparent 46%,currentColor 47% 58%,transparent 59%) right bottom/7px 7px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;width:14px;border:0}
+#family-map .roots{--double-height:78px}
+#family-map .doubling{order:1;height:var(--double-height);display:flex;align-items:center;flex-direction:column}
+#family-map .doubling .step{position:relative;height:36px;border-left:2px solid var(--signal);color:var(--signal)}
+#family-map .doubling .step b{position:absolute;left:6px;top:4px;font:600 14px/20px var(--font-mono);white-space:nowrap}
+#family-map .doubling .step:after{content:"";position:absolute;left:-6px;bottom:3px;width:9px;height:9px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#family-map .doubling .stage{display:grid;place-items:center;box-sizing:border-box;height:34px;padding:0 clamp(2px,1vw,10px);border:2px solid var(--signal);border-radius:6px;color:var(--signal);font:600 clamp(12px,2vw,17px)/1.2 var(--font-mono);white-space:nowrap}
+#family-map .roots :is(.middle,#r1-model) .cloud{margin-top:calc(5px + var(--double-height))}
 #family-layer:checked~.roots .known .plain{display:none}
 #family-map #k1-half-point{font-size:clamp(16px,3vw,22px);white-space:nowrap}
 #family-map .k1 .evidence a{color:inherit}
@@ -225,16 +227,16 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 <path opacity=".55" stroke-width="1.35" d="M28 28C13 26 13 43 27 54M72 28C87 26 87 43 73 54M50 35Q38 46 50 58M50 22Q40 12 50 2M7 18C-1 50 101 50 93 18"/>
 </g></symbol></defs></svg>
 <div id="family-roots" class="pair roots" aria-label="Three tori as a visual analogy for the proposed sequence">
-<div><span class="node known" id="k1-half-point"><span class="proposal">S′ (H)</span><span class="plain">H</span></span><svg class="torus proposal" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
+<div><span class="node known" id="k1-half-point"><span class="proposal">S′ (H)</span><span class="plain">H</span></span>
+<div class="doubling"><span class="step"><b>× 2</b></span><span class="stage" aria-label="Published generator G equals H doubled">G = H × 2</span></div>
+<svg class="torus proposal" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
 <div class="proposal middle"><span class="hop first" aria-hidden="true"></span><a class="trace three" id="map-tweak" href="#input-tweak"><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="tweak-label"><span><span class="badge">3</span> Proposed tweak</span></span></a><span class="hop second" aria-hidden="true"></span><svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
 <div id="r1-model" class="proposal"><span class="node">S″</span><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span><div class="path">One adjustment<br>per r1 curve</div></div>
 <span class="traveler proposal" hidden aria-hidden="true"></span>
 </div>
 <div class="pair">
 <div class="branch k1">
-<div class="step">× 2</div>
-<div class="stage"><b>G = H × 2</b>Published generator</div>
-<strong>SEC 2 · k1</strong>
+<strong>SEC 2 · k1</strong><br>Published generators
 <div class="evidence"><a href="/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-shared-generator-seed">19 shared bytes in x(H)</a></div>
 <div class="stem"></div><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span class="bitcoin">secp256k1</span></div></div>
 <div class="branch"><strong>NIST · r1</strong><div class="evidence">P-256 comparison<br>Different first byte</div><div class="names"><span>P-192</span><span>P-224</span><span>P-256</span><span>P-384</span><span>P-521</span></div></div>
@@ -356,13 +358,13 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
     const equationY = label.bottom-origin.top-parseFloat(getComputedStyle(get('.half-point')).lineHeight)/2;
     get('.omission-link path').setAttribute('d','M '+start+' '+equationY+' H '+mid+' V '+bend+' H '+end+' V '+top);
     get('.omission-link path:last-child').setAttribute('d','M '+(end-5)+' '+(top-5)+' l5 5 5 -5');
-    // Carry H around the sample plot so the dots never appear to feed the doubling step.
-    const h = box('#k1-half-point');
-    const step = box('.k1 .step');
+    // From the generator to the k1 branch, bypassing the sample plot.
+    const generator = box('.doubling .stage');
+    const branch = box('.k1');
     const lane = (first.x + box('#map-tweak .torus').x)/2;
-    const elbow = step.top-18;
-    const fromH = 2*h.x-h.left+4;
-    get('.doubling-link').setAttribute('d','M '+fromH+' '+h.y+' H '+lane+' V '+elbow+' H '+step.x+' V '+(step.top+1));
+    const elbow = branch.top-16;
+    const edge = 2*generator.x-generator.left;
+    get('.doubling-link').setAttribute('d','M '+edge+' '+generator.y+' H '+lane+' V '+elbow+' H '+branch.x+' V '+(branch.top+7));
     const source = box('.origin .torus');
     const tweak = box('#map-tweak');
     const corpus = box('.corpus');
@@ -382,7 +384,7 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
     });
   }
   const observer = new ResizeObserver(draw);
-  [map, svg, get('.roots'), get('.corpus'), get('.sum'), get('.origin'), get('.omission'), get('.k1 .step'), get('#k1-half-point')].forEach(el => observer.observe(el));
+  [map, svg, get('.roots'), get('.corpus'), get('.sum'), get('.origin'), get('.omission'), get('.doubling .stage'), get('#k1-half-point')].forEach(el => observer.observe(el));
   get('#family-layer').addEventListener('change',draw);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
   document.fonts.ready.then(draw);
