@@ -89,11 +89,26 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-map .roots .node{height:auto;width:auto;background:none;border:none;color:var(--accent);font-size:22px;line-height:30px}
 #family-map .roots .known,#family-map .roots .known+.torus{color:var(--signal)}
 #family-map .roots .node{order:1}
-#family-map .roots>div:first-child:after,#family-map .roots .path{order:2}
+#family-map .cloud{display:block;width:min(94%,144px);height:auto;aspect-ratio:1;margin:5px auto;order:2;color:var(--accent);background:var(--surface);border-radius:6px}
+#family-map .roots .known~.cloud{color:var(--signal)}
+#family-map .roots .middle .cloud{width:min(70.5%,144px);color:light-dark(#6545a3,#c5acff)}
+#family-map .roots .middle{display:flex;flex-direction:column}
+#family-layer:not(:checked)~.roots .middle{display:none}
+#family-map .roots .count{order:2;font:500 12px/1.5 var(--font-mono);margin-bottom:6px;color:var(--ink-muted)}
+#family-map .roots .wind{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#family-map .roots .sweep{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:14 86;animation:trace-winding 6s linear infinite paused}
+#family-map .moving .sweep{animation-play-state:running}
+@keyframes trace-winding{to{stroke-dashoffset:-100}}
+#family-map .roots .spot{fill:var(--ink);stroke:var(--surface);stroke-width:2}
+#family-map .roots .node,#family-map #map-tweak{min-height:40px}
+#family-map #map-tweak .torus{margin-bottom:0}
+#family-map #map-tweak .tweak-label{display:grid;align-content:center;min-height:40px;line-height:18px}
+#family-map .roots .node{display:grid;align-items:center}
+#family-map .roots>div:first-child:after,#family-map .roots .path{order:3}
 #family-map #r1-model{flex-direction:column}
 #family-layer:checked~.roots #r1-model{display:flex}
 #family-map #map-tweak{display:block;font-size:13px;line-height:1.35}
-#family-map #map-tweak .torus{width:min(50%,104px);color:var(--mark);margin-bottom:5px}
+#family-map #map-tweak .torus{width:min(50%,104px);color:var(--mark)}
 #family-map .hop{position:absolute;top:30px;margin-top:min(6%,31.2px);height:0;border-top:2px dashed light-dark(#6545a3,#c5acff);color:light-dark(#6545a3,#c5acff);width:calc(35% - var(--ring) - 8px)}
 #family-map .hop:after{content:"";position:absolute;right:1px;top:-5px;width:6px;height:6px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
 #family-map .hop.first{left:calc(15% + var(--ring)/2 + 4px)}
@@ -159,7 +174,7 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-map .term{border-top:3px solid var(--mark)}
 #family-map .trace:is(:focus-visible,:target,:hover){outline:2px solid var(--mark);outline-offset:3px}
 #family-map:has(.one:is(:hover,:focus-visible)) .one,#family-map:has(.two:is(:hover,:focus-visible)) .two,#family-map:has(.three:is(:hover,:focus-visible)) .three{box-shadow:0 0 0 3px color-mix(in srgb,var(--mark) 30%,transparent)}
-#family-map .origin .trace{margin-bottom:6px}
+#family-map .origin .trace{margin-bottom:6px;width:max(100%,130px);text-wrap:balance}
 #family-map #family-layer:not(:checked)~.corpus a{display:none}
 #family-layer:checked~.corpus .plain{display:none}
 #family-map{position:relative;padding-inline:clamp(15px,4vw,26px)}
@@ -174,7 +189,7 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 <figcaption>Where does Bitcoin fit in the two-family conjecture?</figcaption>
 <input id="family-layer" type="checkbox" checked aria-controls="family-model family-roots corpus-questions"> <label for="family-layer">Show conjecture</label>
 <div id="family-model" class="proposal">
-<div class="note">The point traces the proposed route from S′ through the tweak to S″. Dashed arrows mark conjectures. The motion is illustrative, with no isogeny established. Colored lines lead to the three inputs.</div>
+<div class="note">Dashed arrows mark conjectures. The windings and dots illustrate three toy curves over 𝔽₂₀₀₃, not measurements of S′, the tweak or S″. Each panel shows 334 of 2,004 points.</div>
 <button type="button" class="motion" aria-controls="family-roots">Play animation</button>
 <div class="origin"><a class="trace two" id="map-source" href="#input-source"><span class="badge">1</span> Proposed government-held private key</a><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="node">S</span></div>
 </div>
@@ -187,9 +202,9 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 <path opacity=".55" stroke-width="1.35" d="M28 28C13 26 13 43 27 54M72 28C87 26 87 43 73 54M50 35Q38 46 50 58M50 22Q40 12 50 2M7 18C-1 50 101 50 93 18"/>
 </g></symbol></defs></svg>
 <div id="family-roots" class="pair roots" aria-label="Three tori as a visual analogy for the proposed sequence">
-<div><span class="node known">S′</span><svg class="torus proposal" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg></div>
-<div class="proposal"><span class="hop first" aria-hidden="true"></span><a class="trace three" id="map-tweak" href="#input-tweak"><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="badge">3</span> Proposed tweak</a><span class="hop second" aria-hidden="true"></span></div>
-<div id="r1-model" class="proposal"><span class="node">S″</span><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><div class="path">One adjustment<br>per r1 curve</div></div>
+<div><span class="node known">S′</span><svg class="torus proposal" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
+<div class="proposal middle"><span class="hop first" aria-hidden="true"></span><a class="trace three" id="map-tweak" href="#input-tweak"><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><span class="tweak-label"><span><span class="badge">3</span> Proposed tweak</span></span></a><span class="hop second" aria-hidden="true"></span><svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
+<div id="r1-model" class="proposal"><span class="node">S″</span><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span><div class="path">One adjustment<br>per r1 curve</div></div>
 <span class="traveler proposal" hidden aria-hidden="true"></span>
 </div>
 <div class="pair">
@@ -226,8 +241,58 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
   const point = get('.traveler');
   const motion = get('.motion');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  // Normalized samples from the three CHAIN_DATA.pts arrays in shapes-of-secp256k1.
+  const samples = [
+    [[0.0035,0.033],[0.1787,0.2257],[0.2531,0.3754],[0.4363,0.3525],[0.8238,0.027],[0.8727,0.1623],[0.635,0.6056],[0.9501,0.4348],[0.967,0.2172],[0.8902,0.7788],[0.7743,0.7863],[0.4284,0.8153],[0.7479,0.3874],[0.3315,0.8792],[0.329,0.4968],[0.639,0.4488],[0.5961,0.2322],[0.7024,0.0979],[0.6675,0.6241],[0.8158,0.6016],[0.4498,0.9521],[0.9461,0.9161],[0.011,0.7519],[0.327,0.975],[0.6535,0.5137],[0.2122,0.5062],[0.022,0.69],[0.1717,0.683],[0.1198,0.3919],[0.3455,0.7054],[0.0779,0.8352],[0.0554,0.0489],[0.5716,0.642],[0.7484,0.3275],[0.9156,0.3405],[0.2501,0.2696],[0.005,0.5112],[0.8048,0.66],[0.3749,0.8857],[0.7833,0.7044],[0.8153,0.2421],[0.4019,0.7569],[0.7978,0.4314],[0.968,0.992],[0.5916,0.9905],[0.7434,0.4608],[0.2956,0.3665],[0.5267,0.7529],[0.6326,0.3075],[0.9431,0.5067],[0.4728,0.0055],[0.6121,0.325],[0.7254,0.007],[0.8597,0.8442],[0.6805,0.3859],[0.8308,0.4798],[0.1643,0.4114],[0.9311,0.9261],[0.1573,0.7014],[0.0834,0.7189],[0.0989,0.1927],[0.4453,0.9061],[0.6395,0.2531],[0.322,0.0869],[0.4503,0.3744],[0.5397,0.1288],[0.7269,0.2107],[0.4638,0.2801],[0.3744,0.1173],[0.6206,0.8522],[0.1168,0.1463],[0.025,0.1438],[0.9021,0.5362],[0.6276,0.4903],[0.7279,0.8228],[0.6445,0.634],[0.5457,0.7534],[0.332,0.3729],[0.3824,0.5731],[0.018,0.9486],[0.3385,0.1213],[0.9511,0.9925],[0.5926,0.7908],[0.5686,0.8288],[0.7843,0.3635],[0.2506,0.687],[0.2666,0.0794],[0.2491,0.6171],[0.7778,0.2676],[0.7913,0.2441],[0.7753,0.7943],[0.668,0.7783],[0.0045,0.3794],[0.1638,0.3714],[0.6241,0.3395],[0.0944,0.8123],[0.7304,0.5826],[0.692,0.2856],[0.5107,0.9231],[0.2182,0.3255],[0.8073,0.6525],[0.5017,0.9481],[0.8922,0.8592],[0.1248,0.4643],[0.302,0.4583],[0.8812,0.0789],[0.5671,0.7444],[0.8228,0.9406],[0.0699,0.303],[0.4778,0.1103],[0.7209,0.0984],[0.0225,0.3385],[0.0389,0.7953],[0.4978,0.3734],[0.2042,0.4648],[0.9396,0.4878],[0.321,0.0859],[0.3964,0.0749],[0.6425,0.8357],[0.301,0.7574],[0.1048,0.1458],[0.1872,0.8318],[0.8637,0.004],[0.1178,0.1553],[0.9176,0.4948],[0.2297,0.4199],[0.1108,0.2052],[0.9611,0.7988],[0.5467,0.022],[0.4818,0.2302],[0.7903,0.8412],[0.8442,0.0744],[0.2137,0.1353],[0.3155,0.6425],[0.5472,0.7738],[0.8103,0.4623],[0.0514,0.2391],[0.0609,0.9346],[0.4768,0.5567],[0.6096,0.0334],[0.8337,0.7159],[0.4473,0.6196],[0.5507,0.349],[0.2711,0.9471],[0.985,0.6101],[0.5796,0.99],[0.2821,0.8797],[0.4793,0.334],[0.6715,0.0399],[0.4004,0.1128],[0.5906,0.4423],[0.9091,0.0679],[0.8133,0.4049],[0.4593,0.8607],[0.4993,0.3799],[0.2941,0.2881],[0.7069,0.337],[0.0015,0.1048],[0.0829,0.1133],[0.6355,0.307],[0.0919,0.5831],[0.2232,0.4074],[0.4723,0.8812],[0.1603,0.2491],[0.9391,0.0414],[0.364,0.6685],[0.1732,0.7239],[0.2736,0.692],[0.7054,0.8617],[0.67,0.7219],[0.5846,0.4004],[0.2092,0.3425],[0.5572,0.4593],[0.9775,0.1083],[0.9531,0.6026],[0.7524,0.4324],[0.3,0.2776],[0.1158,0.4453],[0.5212,0.6645],[0.5696,0.8557],[0.5282,0.5721],[0.0724,0.3505],[0.6106,0.1633],[0.9166,0.4179],[0.6905,0.8632],[0.5147,0.3615],[0.6186,0.8143],[0.0984,0.9331],[0.5701,0.6096],[0.1128,0.4633],[0.8143,0.7374],[0.1927,0.991],[0.0125,0.1593],[0.2741,0.7294],[0.0369,0.0125],[0.7838,0.9391],[0.6785,0.4803],[0.4124,0.9556],[0.6091,0.4109],[0.1653,0.673],[0.4923,0.2651],[0.7938,0.5741],[0.0429,0.6965],[0.8652,0.8168],[0.6071,0.8832],[0.5881,0.2361],[0.8422,0.4918],[0.9001,0.9226],[0.345,0.8892],[0.1098,0.8342],[0.0165,0.3175],[0.4718,0.35],[0.4808,0.5711],[0.6655,0.0295],[0.5801,0.4209],[0.7414,0.339],[0.2242,0.1153],[0.1298,0.6276],[0.7813,0.5492],[0.8562,0.8737],[0.2626,0.8822],[0.307,0.4513],[0.3125,0.1992],[0.1343,0.8977],[0.1188,0.0165],[0.3135,0.0235],[0.0979,0.68],[0.8572,0.1667],[0.0999,0.9975],[0.8288,0.0145],[0.1837,0.1653],[0.0459,0.1608],[0.4408,0.7299],[0.1747,0.1348],[0.4463,0.1148],[0.1608,0.336],[0.2302,0.7713],[0.3395,0.8687],[0.7973,0.6845],[0.1023,0.8268],[0.5127,0.2062],[0.683,0.7918],[0.7059,0.7114],[0.2996,0.5706],[0.9965,0.3764],[0.8522,0.5836],[0.8253,0.9825],[0.6291,0.7319],[0.971,0.5846],[0.1977,0.0709],[0.3265,0.2197],[0.9855,0.8887],[0.4573,0.8013],[0.0095,0.0819],[0.3235,0.7009],[0.8912,0.0694],[0.5607,0.7024],[0.8717,0.362],[0.4304,0.2227],[0.6485,0.0879],[0.8328,0.6166],[0.1283,0.9641],[0.0145,0.0639],[0.1433,0.3605],[0.357,0.8128],[0.9346,0.7703],[0.9715,0.6146],[0.4114,0.4029],[0.6565,0.8058],[0.01,0.7404],[0.68,0.5911],[0.979,0.4338],[0.8972,0.9271],[0.2097,0.3994],[0.5976,0.7723],[0.1862,0.9341],[0.0444,0.0384],[0.9471,0.7439],[0.326,0.5372],[0.314,0.9631],[0.8747,0.0105],[0.8917,0.5602],[0.3799,0.0474],[0.7918,0.015],[0.5007,0.1997],[0.3874,0.974],[0.6036,0.311],[0.5627,0.8912],[0.644,0.2671],[0.0479,0.4244],[0.6465,0.3999],[0.9646,0.5057],[0.4743,0.6076],[0.3475,0.676],[0.7169,0.7269],[0.4563,0.1583],[0.3869,0.4868],[0.4353,0.7668],[0.334,0.6995],[0.8323,0.7858],[0.4583,0.361],[0.1133,0.9301],[0.1757,0.3325],[0.2007,0.1198],[0.365,0.4758],[0.691,0.2721],[0.0564,0.8992],[0.665,0.1033],[0.3954,0.6345],[0.4553,0.2846],[0.309,0.1957],[0.9076,0.1498],[0.0819,0.7843],[0.1463,0.032],[0.2751,0.644],[0.9546,0.315],[0.9825,0.5517],[0.9661,0.9051],[0.1812,0.6465],[0.8872,0.8677],[0.1448,0.5632],[0.7314,0.7364],[0.5711,0.7229],[0.0774,0.6895],[0.7224,0.3095],[0.8283,0.5906],[0.7274,0.7913],[0.9366,0.4448],[0.1088,0.1538],[0.7793,0.0459],[0.7009,0.8467],[0.2731,0.7753],[0.362,0.7194],[0.9096,0.8987]],
+    [[0.0035,0.0884],[0.5217,0.6775],[0.0914,0.4743],[0.661,0.8158],[0.0809,0.7479],[0.4843,0.307],[0.3535,0.994],[0.5886,0.2466],[0.3295,0.022],[0.3505,0.7649],[0.699,0.7848],[0.9845,0.1298],[0.0714,0.4648],[0.2182,0.353],[0.352,0.8562],[0.3415,0.0849],[0.2012,0.645],[0.4698,0.9181],[0.7164,0.2876],[0.1742,0.2207],[0.5557,0.1413],[0.672,0.7738],[0.9955,0.2871],[0.5751,0.7868],[0.9581,0.3355],[0.5711,0.315],[0.4214,0.4953],[0.9815,0.5562],[0.4768,0.6545],[0.3984,0.7094],[0.8313,0.7629],[0.5966,0.9106],[0.1318,0.6525],[0.8013,0.664],[0.7998,0.3345],[0.8402,0.97],[0.4853,0.6051],[0.2556,0.302],[0.0974,0.8512],[0.5866,0.4209],[0.6655,0.2856],[0.5177,0.4593],[0.8712,0.5806],[0.8263,0.9446],[0.1103,0.5467],[0.8957,0.3864],[0.2431,0.1578],[0.667,0.5547],[0.2756,0.7274],[0.0559,0.6151],[0.7838,0.3045],[0.656,0.4553],[0.4259,0.3764],[0.2481,0.6151],[0.9236,0.1243],[0.4933,0.1922],[0.1792,0.5761],[0.7554,0.6321],[0.4788,0.669],[0.1343,0.6086],[0.0315,0.985],[0.1677,0.3215],[0.9281,0.2416],[0.4873,0.5092],[0.8058,0.8837],[0.8817,0.1553],[0.5991,0.8143],[0.2731,0.0349],[0.3974,0.1717],[0.6056,0.8622],[0.9476,0.6161],[0.2456,0.4673],[0.4403,0.989],[0.6076,0.3495],[0.0654,0.2092],[0.4793,0.1283],[0.5796,0.637],[0.1907,0.0165],[0.671,0.975],[0.0624,0.9206],[0.3595,0.9735],[0.6071,0.4538],[0.2396,0.5402],[0.339,0.661],[0.7154,0.3035],[0.5607,0.1098],[0.8947,0.4648],[0.6835,0.0894],[0.2991,0.5856],[0.4219,0.9161],[0.312,0.685],[0.0949,0.0619],[0.986,0.3854],[0.3,0.0989],[0.688,0.8992],[0.1508,0.1018],[0.4863,0.2961],[0.9026,0.9111],[0.8158,0.4074],[0.1762,0.6855],[0.9256,0.6545],[0.9006,0.0489],[0.4723,0.7254],[0.2591,0.1418],[0.9381,0.9016],[0.3754,0.8517],[0.2846,0.0854],[0.9775,0.7539],[0.4204,0.676],[0.0065,0.7469],[0.6051,0.1902],[0.8293,0.1767],[0.6036,0.972],[0.6575,0.0919],[0.8682,0.0339],[0.8447,0.6141],[0.9036,0.2506],[0.3834,0.2766],[0.4798,0.9316],[0.7384,0.7614],[0.9071,0.4388],[0.1787,0.698],[0.4453,0.672],[0.6415,0.9346],[0.8098,0.8432],[0.1613,0.3085],[0.2426,0.9631],[0.2916,0.8392],[0.8268,0.0729],[0.652,0.0374],[0.987,0.4568],[0.1797,0.8372],[0.4184,0.0689],[0.4094,0.8273],[0.4064,0.9011],[0.5736,0.6126],[0.4363,0.9041],[0.7019,0.7993],[0.5382,0.8782],[0.3774,0.9835],[0.5427,0.1468],[0.8917,0.8967],[0.4868,0.5716],[0.5437,0.636],[0.7873,0.1832],[0.5137,0.4658],[0.2007,0.8038],[0.673,0.332],[0.4973,0.4229],[0.6555,0.4743],[0.3395,0.4448],[0.5292,0.2551],[0.301,0.6121],[0.6101,0.1498],[0.2906,0.8352],[0.7214,0.6645],[0.3655,0.1383],[0.5741,0.7479],[0.4573,0.9995],[0.4338,0.2926],[0.658,0.3774],[0.4503,0.9616],[0.322,0.354],[0.4408,0.7529],[0.4703,0.9516],[0.6615,0.9131],[0.2791,0.9725],[0.2451,0.697],[0.8522,0.2751],[0.8637,0.7229],[0.4828,0.7344],[0.0844,0.7953],[0.345,0.7479],[0.0689,0.8472],[0.0334,0.1188],[0.7189,0.5137],[0.4593,0.9126],[0.1388,0.4174],[0.5597,0.6905],[0.5931,0.3754],[0.2831,0.5117],[0.2172,0.8537],[0.2531,0.4743],[0.683,0.4289],[0.4983,0.9026],[0.6136,0.7878],[0.6385,0.6595],[0.5652,0.3285],[0.8512,0.8387],[0.4803,0.6875],[0.5781,0.8198],[0.5102,0.5951],[0.5961,0.2471],[0.5147,0.2771],[0.7993,0.968],[0.2821,0.9116],[0.1478,0.682],[0.7179,0.1822],[0.4438,0.2831],[0.5142,0.6875],[0.6081,0.6306],[0.1018,0.2751],[0.5362,0.6041],[0.8542,0.6995],[0.2441,0.663],[0.5976,0.6545],[0.8008,0.3919],[0.979,0.5417],[0.005,0.3784],[0.3759,0.7813],[0.682,0.8263],[0.1523,0.8058],[0.9271,0.0534],[0.8492,0.9656],[0.7534,0.2262],[0.5077,0.8427],[0.1877,0.2861],[0.7973,0.0484],[0.9491,0.3535],[0.4433,0.328],[0.2222,0.8437],[0.989,0.9556],[0.6211,0.0789],[0.7329,0.338],[0.4783,0.9626],[0.668,0.5771],[0.7424,0.3779],[0.8392,0.7668],[0.6735,0.999],[0.3635,0.3679],[0.349,0.9965],[0.696,0.6151],[0.2946,0.3505],[0.3709,0.5711],[0.1777,0.3669],[0.0339,0.4648],[0.2282,0.5327],[0.5667,0.9935],[0.2356,0.2961],[0.5222,0.8567],[0.7654,0.9436],[0.1548,0.5167],[0.9685,0.1258],[0.2886,0.5247],[0.5716,0.012],[0.9226,0.2631],[0.5612,0.2052],[0.8832,0.1008],[0.4653,0.7683],[0.4963,0.7654],[0.1568,0.1193],[0.0849,0.6056],[0.3275,0.6965],[0.7963,0.4778],[0.8273,0.641],[0.1068,0.8128],[0.5247,0.5202],[0.4563,0.0664],[0.6975,0.2736],[0.028,0.3135],[0.684,0.1238],[0.015,0.9246],[0.001,0.5896],[0.0504,0.0205],[0.8927,0.7569],[0.5532,0.9576],[0.5627,0.1628],[0.3844,0.5577],[0.4488,0.0569],[0.3005,0.9161],[0.7429,0.1712],[0.2716,0.1128],[0.4348,0.5487],[0.1163,0.5642],[0.7184,0.321],[0.307,0.997],[0.6241,0.9016],[0.5706,0.6171],[0.2411,0.0674],[0.0055,0.6875],[0.9765,0.1528],[0.7229,0.6086],[0.8737,0.691],[0.0439,0.7099],[0.0205,0.3065],[0.8982,0.318],[0.0739,0.1807],[0.4378,0.9016],[0.8248,0.3879],[0.2461,0.2227],[0.6251,0.0574],[0.4034,0.5891],[0.7649,0.0599],[0.2112,0.013],[0.4179,0.7459],[0.5926,0.5786],[0.0879,0.35],[0.9241,0.2571],[0.0459,0.2751],[0.8867,0.9795],[0.7938,0.9446],[0.1148,0.644],[0.5811,0.3665],[0.1702,0.1977],[0.968,0.0389],[0.2771,0.5042],[0.7564,0.6011],[0.3784,0.3949],[0.7334,0.2461],[0.2776,0.9161],[0.1553,0.8572],[0.638,0.679],[0.7574,0.0145],[0.5202,0.335],[0.5312,0.6405],[0.0684,0.5477],[0.4773,0.4004],[0.2037,0.5182],[0.4678,0.2401],[0.3455,0.67],[0.0095,0.5841],[0.5367,0.7504],[0.1203,0.0964],[0.3924,0.6006],[0.3799,0.9446],[0.033,0.8328],[0.2366,0.2257],[0.1428,0.6086],[0.1233,0.1148],[0.8053,0.3605],[0.0434,0.7324],[0.6595,0.0719],[0.8562,0.1078],[0.2781,0.2961]],
+    [[0.007,0.5846],[0.2611,0.9371],[0.5851,0.2556],[0.8293,0.4104],[0.7708,0.9281],[0.1613,0.7299],[0.4823,0.8178],[0.8682,0.7374],[0.5667,0.4813],[0.0504,0.0574],[0.5422,0.4563],[0.0429,0.3849],[0.2192,0.2801],[0.2361,0.5657],[0.7908,0.5671],[0.2806,0.8767],[0.8442,0.3904],[0.9076,0.6855],[0.4908,0.2981],[0.304,0.2976],[0.5192,0.0205],[0.8278,0.696],[0.3774,0.4983],[0.6625,0.7239],[0.66,0.8268],[0.301,0.8602],[0.0589,0.8917],[0.6705,0.9581],[0.2881,0.695],[0.0125,0.0035],[0.7449,0.4728],[0.3205,0.3669],[0.8372,0.8857],[0.018,0.0354],[0.2217,0.3914],[0.4598,0.8063],[0.1982,0.5652],[0.4423,0.306],[0.7489,0.654],[0.3954,0.5417],[0.6385,0.1892],[0.5886,0.4169],[0.8872,0.7998],[0.3625,0.5387],[0.1653,0.9531],[0.4793,0.1353],[0.4533,0.4408],[0.0509,0.6495],[0.2786,0.8457],[0.5701,0.686],[0.7244,0.4089],[0.8038,0.7738],[0.0399,0.9231],[0.3799,0.1133],[0.9171,0.672],[0.0664,0.635],[0.8487,0.0499],[0.336,0.5956],[0.358,0.9496],[0.2002,0.2207],[0.7584,0.9021],[0.7219,0.0874],[0.7464,0.5587],[0.8862,0.9166],[0.3525,0.8892],[0.9401,0.8807],[0.2746,0.6301],[0.0439,0.015],[0.8253,0.2661],[0.7853,0.9186],[0.9101,0.8667],[0.1558,0.3625],[0.4483,0.6001],[0.8897,0.4763],[0.5731,0.8837],[0.1717,0.5716],[0.7893,0.9566],[0.354,0.9705],[0.2631,0.8128],[0.8972,0.8607],[0.1837,0.2861],[0.3385,0.2032],[0.9111,0.8827],[0.5302,0.4603],[0.9256,0.8912],[0.331,0.9326],[0.661,0.3839],[0.9071,0.4533],[0.328,0.9835],[0.3844,0.8572],[0.1917,0.3949],[0.3994,0.98],[0.0944,0.5357],[0.2686,0.9551],[0.9735,0.6865],[0.7249,0.1722],[0.4868,0.8957],[0.7139,0.8422],[0.2411,0.6985],[0.9116,0.5821],[0.326,0.0334],[0.4144,0.4883],[0.2541,0.1877],[0.7564,0.3315],[0.4993,0.7144],[0.1912,0.4508],[0.8183,0.5202],[0.2941,0.6076],[0.0964,0.8352],[0.8547,0.0824],[0.0999,0.1503],[0.0974,0.2906],[0.1672,0.1198],[0.2501,0.5936],[0.8927,0.2591],[0.2292,0.2202],[0.1333,0.6355],[0.3275,0.2746],[0.9421,0.1093],[0.2571,0.8992],[0.9271,0.8412],[0.4978,0.9386],[0.8003,0.4788],[0.4988,0.0839],[0.4249,0.9895],[0.3315,0.9066],[0.7678,0.2846],[0.02,0.0899],[0.8213,0.2766],[0.8842,0.677],[0.3934,0.4648],[0.4433,0.6415],[0.1588,0.0305],[0.2951,0.2157],[0.7883,0.9511],[0.8967,0.9226],[0.1762,0.3045],[0.4963,0.7159],[0.9935,0.6201],[0.2257,0.1932],[0.4089,0.669],[0.7619,0.9056],[0.4713,0.2421],[0.5582,0.025],[0.7149,0.8053],[0.3904,0.1787],[0.662,0.2356],[0.2531,0.2391],[0.672,0.2267],[0.3115,0.682],[0.8028,0.9586],[0.8238,0.6915],[0.2896,0.8038],[0.4194,0.1663],[0.3335,0.7514],[0.4478,0.7554],[0.9161,0.4708],[0.0659,0.5402],[0.6016,0.9026],[0.1113,0.1408],[0.687,0.4638],[0.8333,0.8877],[0.4094,0.6141],[0.0849,0.316],[0.5856,0.5991],[0.657,0.2911],[0.1173,0.3674],[0.6261,0.4463],[0.6006,0.3809],[0.1283,0.0374],[0.0025,0.4958],[0.6141,0.1098],[0.7414,0.1348],[0.9206,0.1707],[0.0095,0.4588],[0.8168,0.7184],[0.4388,0.7539],[0.9096,0.3305],[0.7384,0.1628],[0.4284,0.0654],[0.0844,0.5766],[0.3704,0.3265],[0.7843,0.329],[0.8677,0.8153],[0.699,0.0784],[0.2287,0.6745],[0.0899,0.7079],[0.8912,0.0439],[0.3095,0.5157],[0.0579,0.5112],[0.1752,0.5931],[0.335,0.7274],[0.0719,0.5886],[0.67,0.9925],[0.8582,0.0459],[0.7349,0.322],[0.68,0.7753],[0.2796,0.4244],[0.1068,0.023],[0.5791,0.5052],[0.5941,0.7029],[0.4363,0.2871],[0.2436,0.4768],[0.1827,0.027],[0.5562,0.5906],[0.5761,0.1368],[0.4289,0.334],[0.693,0.7913],[0.5247,0.6311],[0.3665,0.9241],[0.8642,0.2411],[0.2426,0.6196],[0.1353,0.5127],[0.1887,0.1907],[0.5102,0.9221],[0.9915,0.0994],[0.5497,0.7923],[0.4753,0.1318],[0.641,0.993],[0.5686,0.8737],[0.6076,0.0549],[0.1003,0.1523],[0.0379,0.655],[0.0499,0.2741],[0.3769,0.5951],[0.4673,0.1702],[0.5607,0.2307],[0.5197,0.3794],[0.2282,0.6106],[0.3674,0.665],[0.8727,0.6041],[0.4998,0.0854],[0.6306,0.1982],[0.306,0.7574],[0.4513,0.7064],[0.1867,0.1757],[0.8552,0.2406],[0.5402,0.8447],[0.2561,0.7044],[0.1253,0.3934],[0.006,0.8387],[0.9216,0.661],[0.0005,0.1568],[0.5816,0.0764],[0.5162,0.8552],[0.4743,0.5142],[0.9186,0.359],[0.8013,0.9955],[0.7454,0.8198],[0.1777,0.3075],[0.9656,0.7119],[0.997,0.0394],[0.655,0.9715],[0.2866,0.1363],[0.7639,0.1767],[0.986,0.0115],[0.6665,0.343],[0.4548,0.032],[0.7813,0.2491],[0.014,0.2636],[0.8387,0.1952],[0.9231,0.5691],[0.6365,0.5432],[0.1013,0.3545],[0.3819,0.6435],[0.7029,0.66],[0.7319,0.3345],[0.1128,0.5771],[0.2042,0.0589],[0.6291,0.6116],[0.0924,0.2027],[0.7199,0.7289],[0.4393,0.674],[0.686,0.3195],[0.9965,0.9366],[0.0879,0.5197],[0.329,0.2866],[0.1892,0.4758],[0.4633,0.5627],[0.2841,0.687],[0.323,0.8382],[0.4353,0.2302],[0.6455,0.2232],[0.3689,0.9341],[0.3185,0.9201],[0.1373,0.9076],[0.308,0.8003],[0.5477,0.8942],[0.643,0.688],[0.8123,0.8208],[0.991,0.9875],[0.9016,0.0559],[0.313,0.7249],[0.4279,0.5022],[0.4608,0.5342],[0.2027,0.7918],[0.8043,0.9401],[0.7993,0.6166],[0.3899,0.4079],[0.7634,0.8392],[0.8367,0.7399],[0.8837,0.7868],[0.7723,0.0539],[0.2846,0.7833],[0.5132,0.7124],[0.969,0.1208],[0.4383,0.2676],[0.5297,0.5851],[0.8098,0.7828],[0.5861,0.1992],[0.315,0.1158],[0.8218,0.8937],[0.2911,0.5247],[0.1822,0.9316],[0.5487,0.9416],[0.7214,0.7813],[0.6495,0.6445],[0.2057,0.9131],[0.5781,0.0724],[0.316,0.974],[0.2506,0.1293],[0.3914,0.4398],[0.4558,0.348],[0.2082,0.6665],[0.8722,0.9361],[0.9301,0.4134],[0.5647,0.5552],[0.1478,0.0999],[0.2621,0.1403],[0.6086,0.2896],[0.7134,0.5222],[0.003,0.5976],[0.5372,0.1812],[0.8892,0.0494]]
+  ];
+  function element(parent, name, attrs) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg',name);
+    for (const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+    parent.append(el);
+    return el;
+  }
+  const panels = Array.from(roots.querySelectorAll('.torus'), (ring,i) => {
+    // Oblique projection of a torus. Start at the left edge and exit at the right.
+    const turns = [1,2,6][i];
+    const orbit = Array.from({length:241}, (_,j) => {
+      const u = Math.PI * (1 + 3*j/240);
+      const v = turns*(u-Math.PI);
+      const radius = 35+11*Math.cos(v);
+      return [50+radius*Math.cos(u),30+radius*.45*Math.sin(u)-10*Math.sin(v)];
+    });
+    const d = 'M '+orbit.map(([x,y]) => x.toFixed(2)+' '+y.toFixed(2)).join(' ');
+    element(ring,'path',{d,class:'wind'});
+    element(ring,'path',{d,class:'wind sweep',pathLength:100});
+    const cloud = roots.querySelectorAll('.cloud')[i];
+    const dots = samples[i].map(([x,y]) => [7+146*x,153-146*y]);
+    const group = element(cloud,'g',{fill:'currentColor',opacity:.78});
+    for (const [cx,cy] of dots) element(group,'circle',{cx,cy,r:1.9});
+    const spot = element(cloud,'circle',{class:'spot',r:6});
+    return {ring,orbit,spot,dots};
+  });
+  // Sample indices share a clock only. They do not encode an isogeny.
+  let tick = 0, timer;
+  function highlight() {
+    for (const {spot,dots} of panels) {
+      const [x,y] = dots[tick%dots.length];
+      spot.setAttribute('cx',x);
+      spot.setAttribute('cy',y);
+    }
+    tick++;
+  }
+  function sync() {
+    clearInterval(timer);
+    if (roots.classList.contains('moving') && get('#family-layer').checked && !document.hidden)
+      timer = setInterval(highlight,180);
+  }
+  highlight();
+  document.addEventListener('visibilitychange',sync);
+  get('#family-layer').addEventListener('change',sync);
   function play(enabled) {
     roots.classList.toggle('moving', enabled);
+    sync();
     motion.textContent = enabled ? 'Pause animation' : 'Play animation';
   }
   play(!reduce.matches);
@@ -235,15 +300,10 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
   reduce.addEventListener('change', () => play(!reduce.matches));
   function route() {
     const frame = roots.getBoundingClientRect();
-    // One and a half turns per torus, entering on the left and leaving on the right.
-    const path = Array.from(roots.querySelectorAll('.torus'), (ring, i) => {
+    const path = panels.map(({ring, orbit}, i) => {
       const r = ring.getBoundingClientRect();
-      const x = r.left - frame.left + r.width / 2;
-      const y = r.top - frame.top + r.height / 2;
-      const a = r.width * .37, b = r.height * .32;
-      const arc = ' A ' + a + ' ' + b + ' 0 0 1 ';
-      return (i ? 'L ' : 'M ') + (x-a) + ' ' + y +
-        arc + (x+a) + ' ' + y + arc + (x-a) + ' ' + y + arc + (x+a) + ' ' + y;
+      const coords = orbit.map(([x,y]) => [(r.left-frame.left+x*r.width/100).toFixed(2),(r.top-frame.top+y*r.height/60).toFixed(2)]);
+      return (i ? 'L ' : 'M ') + coords.map(pair => pair.join(' ')).join(' ');
     }).join(' ');
     point.style.offsetPath = 'path("' + path + '")';
     point.hidden = !point.style.offsetPath;
@@ -290,6 +350,14 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
 Compare the dashed **S′ → proposed tweak → S″** sequence above with the [three tori in the isogeny chain](/research/interactives/shapes-of-secp256k1/#chain). Each torus represents a curve. Each arrow represents a map between curves. An [isogeny](https://math.mit.edu/classes/18.783/2021/LectureNotes5.pdf) is a nonconstant algebraic map that preserves the group law.
 
 The upper torus represents S, the hypothetical source. The moving point follows the lower row, where the middle torus stands for the proposed tweak. The four shapes are a visual analogy. S′ and S″ stand for conjectured construction rules. The diagram identifies neither a specific intermediate curve nor an isogeny connecting the two families.
+
+### What disappears in the scatter?
+
+Follow the line across a torus, then look at the dots below it. The line makes it easy to see which position comes next. The scatter plot shows coordinates and leaves out the connecting path. **The picture loses the visible sequence. The curve keeps its group law.**
+
+The [isogeny chain](/research/interactives/shapes-of-secp256k1/#chain) supplies the three samples. Each example has 2,004 points over the field of 2,003 elements, including the point at infinity. Each panel plots 334 sampled coordinates. The moving highlights follow the sample lists. Their timing alone tells us nothing about which points correspond across curves.
+
+A short orbit can also understate the size of a group. The **order of a point** counts the steps in its own cycle. The **order of the curve** counts all the points over the chosen field. A cycle can cover only part of that group. Neither the number of dots drawn nor the winding frequency measures the full order.
 
 ### Is S′ the missing 2?
 
