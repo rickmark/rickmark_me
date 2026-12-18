@@ -99,10 +99,13 @@ What I can read off the four k1 half-points is **B**, the shared 19-byte block. 
 #family-map .bitcoin:after{content:"";position:absolute;top:100%;left:50%;height:42px;border-left:2px solid var(--signal)}
 #family-map .corpus{margin:16px 0 0;padding:12px;border:2px solid var(--signal);border-radius:6px;text-align:center;font-size:14px}
 #family-map .corpus strong{display:block;color:var(--signal);font-size:16px}
-#family-map .questions{font-size:14px;margin-bottom:18px}
-#family-map .questions strong{color:var(--accent);display:block}
-#family-map .questions .pair>div:before{content:"";display:block;width:0;height:18px;border-left:2px dashed var(--accent);margin:0 auto 5px}
-#family-map .questions .note{margin:12px 0 0}
+#family-map .questions{text-align:center;font-size:14px;margin-bottom:18px}
+#family-map .plus{color:var(--accent);font:600 26px/1.2 var(--font-mono)}
+#family-map .source-key{border:2px dashed var(--accent);border-radius:6px;padding:9px;font-size:16px}
+#family-map .claim{margin:0;padding:12px;background:var(--accent-tint);border-radius:6px}
+#family-map .claim strong{display:block;color:var(--accent);font-size:17px;margin:4px 0}
+#family-map .claim small{font:600 12px var(--font-mono);letter-spacing:.07em}
+#family-map .questions .note{margin:10px 0 0}
 </style>
 
 <figure id="family-map">
@@ -120,11 +123,11 @@ What I can read off the four k1 half-points is **B**, the shared 19-byte block. 
 </div>
 <div class="corpus"><strong>Bitcoin signature corpus</strong>Public signatures and exposed public keys from secp256k1 transactions.</div>
 <div id="corpus-questions" class="proposal questions">
-<div class="pair">
-<div><strong>S′ · k1</strong>Could an untweaked input leave a shared pattern across signatures?</div>
-<div><strong>S″ · r1</strong>Would that pattern carry over to curves with different tweaks?</div>
-</div>
-<div class="note">Both questions are open. No cross-curve lookup table has been demonstrated.</div>
+<div class="plus" aria-label="plus">+</div>
+<div class="source-key"><strong>Knowledge of S</strong><br>The proposed common source of S′ and S″</div>
+<div class="plus" aria-hidden="true">↓</div>
+<div class="claim"><small>UNPROVEN CONJECTURE</small><strong>Could the corpus and S together enable private-key recovery on the NIST P-curves?</strong>P-192 · P-224 · P-256 · P-384 · P-521</div>
+<div class="note">No such recovery has been demonstrated. A shared generator construction alone would not establish it.</div>
 </div>
 <div class="pair facts">
 <div class="fact"><strong>All four k1 curves</strong><br>Same 19 bytes of B</div>
@@ -165,6 +168,6 @@ Where does Bitcoin enter the conjecture? Consider what a transaction leaves behi
 
 In my conjecture, leaving S′ untweaked is what would let the signatures serve as one table across the k1 family. That’s an assumption about why the designers might have reused the input. The public record exists, but I haven’t shown that it functions as a lookup table or that an untweaked S′ would be necessary for one.
 
-**Could someone who knew S″ use that Bitcoin corpus to recover private keys from public keys on each of the r1 curves?** Even a pattern visible on both families would leave one more question. Does it reveal anything about a signer’s private key?
+**Could someone who knew S, the proposed common source of both branches, use the Bitcoin signature corpus to recover private keys from public keys on each NIST P-curve?** Even a pattern visible on both families would leave one more question. Does it reveal anything about a signer’s private key?
 
 I have no evidence that the corpus provides such an advantage. Even a design record confirming that both families used the same polynomial would leave the key-recovery conjecture unproven.
