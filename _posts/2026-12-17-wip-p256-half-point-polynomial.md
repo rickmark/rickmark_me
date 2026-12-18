@@ -70,7 +70,7 @@ I use **S′ (H)** to label the half-point H on each k1 curve in this conjecture
 
 **My conjecture is that the designers used the same tweak, 2, on S for all four k1 curves.** In this model S′ labels the resulting half-point H on each curve. I’m asking whether that shared choice could leave a recognizable pattern in a collection of signatures. The repeated bytes in x(H) are observable. I have no evidence that such a pattern carries over into signatures or that the designers used this procedure.
 
-I’m proposing two branches from **S**. In this conjecture S is a government-held private key. I have no evidence that such a key exists or that any government holds it. The k1 branch uses the proposed shared value 2. The r1 branch runs **S → unknown tweak → S″**. It starts directly at S. The tweak’s value and the proposed per-curve adjustments remain unknown.
+I’m proposing two branches from **S**. In this conjecture S is a government-held private key. I have no evidence that such a key exists or that any government holds it. The k1 branch uses the proposed shared value 2. The r1 branch runs **S → unknown tweak → S″**. It starts directly at S. The tweak and any per-curve adjustments remain unknown.
 
 <style>
 #family-map{margin:2rem 0;padding:clamp(10px,3vw,24px);background:var(--surface-raised);border:1px solid var(--hairline);border-radius:12px;font:15px/1.45 var(--font-sans);color:var(--ink)}
@@ -126,7 +126,6 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 #family-map .roots .path{font-size:13px}
 #family-map .roots .node{font-family:var(--font-mono);font-weight:600}
 #family-map .playback{display:flex;justify-content:center;align-items:center;gap:4px 18px;flex-wrap:wrap;margin:8px auto 14px}
-#family-map .playback input{accent-color:var(--accent);width:18px;height:18px;margin:0 7px 0 0}
 #family-map .motion{display:block;margin:0;padding:8px 14px;min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--hairline);border-radius:8px;cursor:pointer;font:inherit}
 #family-map .branch-dot{position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;border:2px solid var(--surface-raised);background:var(--signal);box-shadow:0 0 0 1px var(--signal);pointer-events:none;offset-rotate:0deg;animation:split-route var(--cycle) linear infinite paused}
 #family-map .traveler{animation-name:split-route,pass-two}
@@ -135,29 +134,18 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
   31%,55%{transform:scale(1.7);background:transparent;border-color:transparent}
 }
 #family-map .r1-dot{width:9px;height:9px;background:light-dark(#6545a3,#c5acff);box-shadow:none;border-width:1px}
-#family-map.reconstruct .r1-dot{animation-name:return-to-source;width:13px;height:13px}
-#family-map.reconstruct .traveler{animation-name:continue-to-h,encircle-two}
-#family-map.reconstruct :is(.upper-right,#r1-model) .sweep{animation-direction:reverse}
-@keyframes return-to-source{
-  0%,3%{offset-distance:100%;opacity:1}
-  17%{offset-distance:var(--arrival)}
-  27%{offset-distance:var(--exit)}
-  39%{offset-distance:var(--via)}
-  48%,49.99%{offset-distance:var(--split);opacity:1}
-  50%,100%{offset-distance:var(--split);opacity:0}
-}
-@keyframes continue-to-h{
-  0%,49.99%{offset-distance:var(--split);opacity:0}
-  50%,52%{offset-distance:var(--split);opacity:1}
-  62%{offset-distance:var(--via)}
-  67%{offset-distance:var(--exit)}
-  78%{offset-distance:var(--arrival)}
-  96%{opacity:1}
-  100%{offset-distance:100%;opacity:0}
-}
-@keyframes encircle-two{
-  0%,58%,70%,100%{transform:scale(1);background:var(--signal)}
-  61%,67%{transform:scale(1.7);background:transparent;border-color:transparent}
+#family-map .return-path{grid-column:1/-1;margin:4px 4% 16px;padding-top:12px;border-top:1px solid var(--hairline);text-align:center}
+#family-map .return-flow{display:grid;grid-template-columns:27% 1fr 27%;align-items:center;gap:6px;margin:10px 0;font-size:13px}
+#family-map .return-flow b{display:block;color:var(--accent);font:600 21px var(--font-mono)}
+#family-map .undo{position:relative;color:light-dark(#6545a3,#c5acff);padding-bottom:12px;border-bottom:2px dashed;font-weight:600}
+#family-map .undo:before{content:"";position:absolute;left:1px;bottom:-6px;width:9px;height:9px;border-left:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
+#family-map .return-point{position:absolute;width:10px;height:10px;border-radius:50%;bottom:-6px;transform:translateX(-50%);background:currentColor;animation:undo-route var(--cycle) linear infinite paused}
+#family-map .moving .return-point{animation-play-state:running}
+@keyframes undo-route{
+  0%,68%{left:100%;opacity:0}
+  71%{left:100%;opacity:1}
+  94%{left:0%;opacity:1}
+  98%,100%{left:0%;opacity:0}
 }
 #family-map .moving~.branch-dot{animation-play-state:running}
 @keyframes split-route{
@@ -238,7 +226,6 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 #family-map{--cycle:10s;position:relative;padding-inline:clamp(15px,4vw,26px)}
 #family-layer:checked~.roots .doubling .stage{animation:generator-arrival var(--cycle) linear infinite paused}
 #family-layer:checked~.roots.moving .doubling .stage{animation-play-state:running}
-#family-map.reconstruct #family-layer:checked~.roots .doubling .stage{animation-delay:calc(var(--cycle) * -.9)}
 @keyframes generator-arrival{
   0%,67.99%,81%,100%{background-color:transparent;box-shadow:none;color:var(--signal)}
   68%,73%{background-color:var(--signal);color:var(--surface-raised);box-shadow:0 0 0 4px color-mix(in srgb,var(--signal) 20%,transparent),0 0 16px color-mix(in srgb,var(--signal) 46%,transparent)}
@@ -254,15 +241,14 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 <figcaption>Where does Bitcoin fit in the two-family conjecture?</figcaption>
 <input id="family-layer" type="checkbox" checked aria-controls="family-model family-roots corpus-questions"> <label for="family-layer">Show conjecture</label>
 <div id="family-model" class="proposal">
-<div class="note" aria-live="polite" id="route-summary">Both points start on S. Dashed paths show the two conjectured branches.</div>
+<div class="note" id="route-summary">Both points start on S. Dashed paths show the two conjectured branches.</div>
 <div class="playback">
-<label><input type="checkbox" id="reconstruction" aria-controls="family-roots route-summary">Reconstruction</label>
 <button type="button" class="motion" aria-controls="family-roots">Play animation</button>
 </div>
 <div class="note">Each scatter plot shows 334 of 2,004 points on a toy curve over 𝔽₂₀₀₃.</div>
 <div class="fork">
 <a class="trace two" id="map-source" href="#input-source"><span class="badge">1</span> Proposed government-held private key<br><b style="font:600 21px var(--font-mono)">S</b></a>
-<a class="trace three" id="map-tweak" href="#input-tweak"><span class="badge">3</span> <span id="tweak-action">Apply tweak</span><small>Proposed curve operation<br>Reversibility assumed</small></a>
+<a class="trace three" id="map-tweak" href="#input-tweak"><span class="badge">3</span> <span id="tweak-action">+ tweak</span><small>Proposed r1 operation</small></a>
 <div class="origin"><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><div class="k-tweak"><b>2</b><span>k1 tweak<small>All four curves</small></span></div></div>
 <div class="upper-right"><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg></div>
 </div>
@@ -279,11 +265,20 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 <div><span class="node known" id="k1-half-point"><span class="proposal">S′ (H)</span><span class="plain">H</span></span>
 <div class="doubling"><span class="step"><b>× 2</b></span><span class="stage" aria-label="Published generator G equals H doubled">G = H × 2</span></div>
 <svg class="torus proposal" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg></div>
-<div id="r1-model" class="proposal"><span class="node">S″</span><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><div class="path">One adjustment<br>per r1 curve</div></div>
+<div id="r1-model" class="proposal"><span class="node">S″</span><svg class="torus" viewBox="0 0 100 60" aria-hidden="true"><use href="#family-torus"/></svg><div class="path">Proposed r1 result<br>S + tweak</div></div>
 <div class="samples proposal">
 <div>S′ (H)<svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
 <div>r1 tweak<svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
 <div>S″<svg class="cloud proposal" viewBox="0 0 160 160" aria-hidden="true"></svg><span class="count proposal">334 / 2,004</span></div>
+</div>
+<div class="proposal return-path">
+<strong>Reconstruction if the tweak is reversible</strong>
+<div class="return-flow" aria-label="Start at S double prime and undo the proposed tweak to return to S">
+<div><b>S</b>Original value</div>
+<div class="undo">③ − tweak<span class="return-point" aria-hidden="true"></span></div>
+<div><b>S″</b>r1 result</div>
+</div>
+<div class="note">The signs mean apply (+) and undo (−). No inverse operation has been demonstrated.</div>
 </div>
 </div>
 <div class="pair">
@@ -375,20 +370,8 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
   highlight();
   document.addEventListener('visibilitychange',sync);
   get('#family-layer').addEventListener('change',sync);
-  const reconstruction = get('#reconstruction');
-  function setDirection() {
-    const reverse = reconstruction.checked;
-    map.classList.toggle('reconstruct',reverse);
-    get('#tweak-action').textContent = reverse ? 'Undo tweak' : 'Apply tweak';
-    get('#route-summary').textContent = reverse
-      ? 'S″ → ③ → S → 2 → S′ (H). This view assumes the curve tweak can be undone. No inverse map or key recovery has been demonstrated.'
-      : 'Both points start on S. Dashed paths show the two conjectured branches.';
-    draw();
-    alignCycle();
-  }
-  reconstruction.addEventListener('change',setDirection);
   function alignCycle() {
-    for (const el of [point,get('.r1-dot'),get('.doubling .stage')]) {
+    for (const el of [point,get('.r1-dot'),get('.return-point'),get('.doubling .stage')]) {
       for (const animation of el.getAnimations()) animation.currentTime = 0;
     }
   }
@@ -444,8 +427,7 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
     const across = 'M '+sx+' '+source.y+' H '+(tweak.left-4);
     const down = 'M '+tweak.x+' '+tweak.bottom+' V '+(end.top-4);
     get('.r1-source').setAttribute('d',across+' '+down);
-    const backTips = 'M '+(sx+10)+' '+(source.y-5)+' l-6 5 6 5 M '+(tweak.x-5)+' '+(tweak.bottom+10)+' l5 -6 5 6';
-    get('.r1-source-tip').setAttribute('d',reconstruction.checked ? backTips : 'M '+(tweak.left-10)+' '+(source.y-5)+' l6 5 -6 5 M '+(tweak.x-5)+' '+(end.top-10)+' l5 6 5 -6');
+    get('.r1-source-tip').setAttribute('d','M '+(tweak.left-10)+' '+(source.y-5)+' l6 5 -6 5 M '+(tweak.x-5)+' '+(end.top-10)+' l5 6 5 -6');
     const rx = sx-source.x, ry = source.y-source.top;
     const shared = 'M '+source.left+' '+source.y+' A '+rx+' '+ry+' 0 0 1 '+sx+' '+source.y;
     const kStart = ' A '+rx+' '+ry+' 0 0 1 '+source.x+' '+source.bottom+' V '+k.y;
@@ -471,7 +453,8 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
   get('#family-layer').addEventListener('change',() => { draw(); alignCycle(); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
   document.fonts.ready.then(draw);
-  setDirection();
+  draw();
+  alignCycle();
 })();
 </script>
 </figure>
@@ -484,11 +467,13 @@ Whether the designers started with H and doubled it to obtain G remains an open 
 
 ### What does reversing the tweak mean?
 
-In this model, ③ represents a proposed operation on a deliberately constructed curve. The forward view assumes the operation changes the curve. Reconstruction assumes it can be undone. The operation itself is unknown.
+The upper branch reads **S + tweak → S″**. Read the lower arrow from right to left, **S″ − tweak → S**. In this conjecture, undoing the same change would return the original value. The plus and minus signs stand for applying and undoing a proposed operation. They do not specify arithmetic on the published curve parameters.
+
+The operation is unknown. Returning to S is an assumption of the model. The diagram does not demonstrate that the public r1 parameters reveal S or that a private key can be recovered.
 
 Compare the dashed **S → unknown r1 tweak → S″** sequence above with the [three tori in the isogeny chain](/research/interactives/shapes-of-secp256k1/#chain). Each torus represents a curve. Each arrow represents a map between curves. An [isogeny](https://math.mit.edu/classes/18.783/2021/LectureNotes5.pdf) is a nonconstant algebraic map that preserves the group law.
 
-The upper-left torus represents S, the hypothetical source. Both points start together on S. The teal point passes through 2 on its way to S′ (H). The purple point crosses to the unknown tweak at upper right and then descends to S″. Turn on **Reconstruction** to follow the purple path backwards from S″ through ③ to S, then the teal path through 2 to S′ (H). The four shapes are a visual analogy. The diagram identifies neither a specific intermediate curve nor an isogeny connecting the two families.
+The upper-left torus represents S, the hypothetical source. Both points start together on S. The teal point passes through 2 on its way to S′ (H). The purple point crosses to the unknown tweak at upper right and then descends to S″. The lower panel shows the proposed return to S in the same animation. The four shapes are a visual analogy. The diagram identifies neither a specific intermediate curve nor an isogeny connecting the two families.
 
 ### What disappears in the scatter?
 
