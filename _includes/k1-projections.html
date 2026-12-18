@@ -25,6 +25,7 @@
 #k1-projections .nested-crt mark{background:#563884;color:white}
 #k1-projections .residues-crt{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0}
 #k1-projections .residues-crt span{padding:5px 1px;border-radius:6px;background:#222a3e;font:600 13px/1.6 monospace;color:#76e4df}
+#k1-projections .residues-crt em{display:block;color:white;font:600 clamp(11px,2vw,13px)/1.6 monospace}
 #k1-projections .residues-crt b{display:block;color:#ffcb65}
 #k1-projections .residues-crt .current{outline:2px solid #5bd9d3}
 #k1-projections .nested-crt samp{margin:12px auto}
@@ -85,7 +86,7 @@
 <small>Component order · 160, 192, 224, 256</small>
 <details class="plot-details"><summary>Check the selected point</summary><code class="plot-values"></code><strong>b (CRT) · hex</strong><code class="plot-b">e5c5884b4feda1e950e6d176b3033271a643eb88b4f09561adb5757bd2b9b4fd7b74114c33e46e25cbc2c709bfbf1c59924e754b7b7272dd9aa8adcd2a71e20176c28c1c9cd1e8666dc209ecba603b4fbe68531a5f588bb8ec3cea5653cd562751c54d13350e5607</code></details>
 <div class="point-switch"><button type="button">Hold H</button> <button type="button">Hold G</button> <button class="skins-toggle" type="button" aria-pressed="true">Hide traces</button></div>
-<div class="select-crt shared-turn" role="group" aria-label="H to G direction for all four markers"><button type="button" aria-pressed="true">↻ Clockwise</button><button type="button" aria-pressed="false">↺ Counterclockwise</button></div>
+<small>H → G in turns · + clockwise · − counterclockwise</small>
 <div class="alignment" style="font-size:14px;margin-bottom:6px"></div>
 <div class="legend-crt"><span>CRT · 832 bits</span><span>k1-224 · H</span><span>GF(64) · 6 bits</span></div>
 <div class="residues-crt" aria-label="Remainder for each k1 coordinate"></div>
@@ -96,7 +97,7 @@
 <small>Each teal tube stands for a prime field. Its winding line sketches the k1 curve over that field. The four H markers line up because I aligned their shared 152-bit B blocks. Their full coordinates can differ. Follow the dashed curve through all four moving markers. Its two ends meet the purple and yellow surfaces. As the markers advance to G, those intersections draw the colored paths. The paths depend on the chosen geometry.</small>
 
 <details><summary>Why does the line bend at G?</summary>
-<p>The four H markers start at the same angle because their B blocks agree. All four advance around the tubes in the same direction. Each angular distance is half a turn times the absolute change in B divided by 2¹⁵². Reversing the direction moves all four together and leaves the recorded coordinates and remainders unchanged.</p>
+<p>I line up H on all four tubes. On each one, I measure y as a fraction of its own field prime p. I subtract y(H)/p from y(G)/p and take the shorter arc around the circle. Increasing angles run clockwise in this view. The winding around the tube is illustrative.</p>
 <p>The four G positions do not lie on a line in this drawing. I fit a natural cubic spline to each of the two unwrapped torus angles as a function of tube radius. I extend the end tangents in those coordinates until the radius reaches the purple and yellow shells. Mapping back to the tubes gives the dashed curve. All four markers influence both endpoints. Many paths could fit four points. This display does not establish a common algebraic curve across fields. Only the endpoints represent the recorded coordinates.</p>
 </details>
 <details><summary>Inspect both integers, the modulus and all four point pairs</summary>
@@ -281,17 +282,6 @@
   const connector=svgItem('path',{class:'g-connector',fill:'none',stroke:'#fff','stroke-width':2.3,'stroke-dasharray':'5 4'})
   overlay.insertBefore(connector,spine)
   const fieldLayers=layers.slice(1,5)
-  const targetAngles=generators.map(x=>Math.PI*Number(BigInt('0x'+x.slice(-39,-1))-BigInt('0x'+coords[0].slice(-39,-1)))/2**152)
-  const shifts=targetAngles.map(Math.abs)
-  let directions=shifts
-  const turnButtons=torus.querySelectorAll('.shared-turn button')
-  turnButtons.forEach((button,index)=>{
-    button.onclick=()=>{
-      directions=index===0?shifts:shifts.map(d=>-d)
-      turnButtons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)))
-      draw()
-    }
-  })
   // Interpolate unwrapped torus angles against tube radius. The four teal
   // radii are uniformly spaced. Continue both terminal tangents to the skins.
   function naturalSpline([a,b,c,d]){
@@ -317,6 +307,19 @@
   const modulus=BigInt('0x'+root.querySelector('.crt-modulus').textContent.trim())
   const coefficient=BigInt('0x'+root.querySelector('.plot-b').textContent)
   const examples= [  [   "HHHH",   "5d4bf67cebe215ab644f44675484a43621cbd7ca780997ef2f15ef47bb605c8f4f9fd95ae444afd9649bf280bbfc643b19b15a18d789455ec16ef1060c818f55a7f010f6583408d3a4a71db74b65decefaa718bf73d142c09d9dffa523dfc8816aed42c1e2882780",   "2a5a73eb24b9446dca95066384ff1ee850fabacf8d2035fdd2f1e8e51e55816545161d8840e2ce255381106ad461e63a06cdc229a98002f280bb35c9812152fb08dd955bb5d5a6ee33ce0eee7f7472d096143a8db84bb72eafc7d8880f921df3a78e0fb141f20f44"  ],  [   "HHHG",   "17a230f0c97f47d9c4b8b0acc5f0c1695e6edae57f6acbba22b842cc95bea584157a6870e4431a6cf1c3f2dfbb9155396790bc13efd63a5156f4e34d6f501c9b006aac564470bd97964ce917f62015a0bf2760cc1e3e288f25efb673f9a0bb2fddde43f2a7d6f9bc",   "2b1aa4ae8fc948b6d7147bdac3395b1b2abf32d205d44b060de24464b407744f96be17055400cd73e94eee4ce8ed57339795c5bbc7a60d869800f211603aa4df52114e21223d1b542305d8084a40161750cef93c7e1afb5df879bcd8f77646b3120e9210b9f19811"  ],  [   "HHGH",   "18232db33bcf1e0fdd2f94460b7e87c93e556bfd92d6701f1ce4660f04937d07c8270e8c3506f7bcbd36c3086ea183c013cfc667da55baaa1d7044a090e10d70d7da17d665910ab97f1a079686f9b2a67bb84ae35c856ba518ec397ea7e85ba212635387c483cb27",   "481c79ef8b0abf0340c15b2d55b79d08b824592407a8f89c6463be1e84a959fe76b583a5dbb201e45ed79e4215191c3f03b96538de49ef7254c39274d8e4a1591bf06135de5f648341caf258b061329b55d6e1f12088dad6a213ca5dd244002e16bf64fe449eae9d"  ],  [   "HHGG",   "d2796827196c503e3d99008b7ceaa4fb7af81b8a9a37922010869effdef1c22b8e019da33505c7a7502d283e76e3447064c6bb85f2e6ae19b35ba1e9f3af1acc2001665d0a298d9b3f6485cd15a41443347c5a9506f25174a13e74078fe45a7911fe581e06c32882",   "48dcaab2f61ac34c4d40d0a493f1d93b91e8d126805d0da49f54199e1a5b4ce8c85d7d22eed00132f4a57c2429a48d38948168cafc6ffa066c094ebcb7fdf33d652419fb4ac6d8e93102bb727b2cd5e21091a09fe6581f05eac5aeaeba2828ed813fe75dbc9e376a"  ],  [   "HGHH",   "f189f8c3a1f333344a7d2752467e38190af997b277649b2be0a953aa6b6901b2fb112386d4fc996b953d0555cf3379f30d546722d82c1c0618fb7d54ed98c99f06bf4e7f762a06102335856c8c6cbd5582153dc00c23b75f4407c7c958f10fe239854ee97cb80840",   "1cbe6dd62df04962eb5fb1f86577b43902252a1229c208d9d5da102a2635c6bbcc0d1dbbd9d0ab58999fb4fccfb923fef196c717f0cc190ce41d8dabb459387b30088992cd851e0091d8b1614ff4a859579eb6a900df8258c5bd48bb205ea2dd51a23c590255b436"  ],  [   "HGHG",   "abe033377f906562aae69397b7ea554c479c9acd7ec5cef6d44ba72f45c74aa7c0ebb29cd4fb03ff226505b4cec86af15b33c91df07910f8ae816f9c506756e45f39e9df6266bad414db50cd3726f427469585ccb6909d2dcc597e982eb20290ac76501a4206da7c",   "1d7e9e9999004dabf7df276fa3b1f06bdbe9a214a2761de210ca6ba9bbe7b9a61db51738eceeaaa72f6d92dee44494f8825ecaaa0ef223a0fb6349f393728a5f793c425839ec926681107a7b1ac04ba012597557c6aec6880e6f2d0c0842cb9cbc22beb87a553d03"  ],  [   "HGGH",   "ac612ff9f1e03b98c35d7730fd781bac27832be59231735bce77ca71b49c222b739858b825bee14eedd7d5dd81d899780772d371daf8915174fcd0ef71f847ba36a9555f838707f5fda86f4bc800912d03266fe3f4d7e043bf5601a2dcf9a302e0fb5faf5eb3abe7",   "3a8073da9441c3f8618c06c236303259694ec866a44acb78674be5638c899f54fdac83d9749fdf17a4f642d410705a03ee826a272596058cb825ea570c1c86d9431b556cf60edb959fd594cb80e1682417615e0c691ca600b8093a90e3108517c0d391a60502538f"  ],  [   "HGGG",   "66b76a6dcf7d6dc723c6e3766ee438df64262f009992a726c21a1df68efa6b203972e7ce25bd4be27affd63c816d8a765552356cf34586440a82c336d4c6d4ff8f23f0bf6fc3bcb9ef4e3aac72bac7fec7a6b7f09f44c61247a7b871b2ba95b153ec60e024027e23",   "3b40a49dff51c8416e0b7c39746a6e8c431340691cfee080a23c40e3223b923f4f547d5687bdde663ac420b624fbcafd7f4a6db943bc1020cf6ba69eeb35d8bd8c4f0e3262764ffb8f0d5de54bad0b6ad21c1cbb2eebea3000bb1ee1caf4add72b5414057d01dc5c"  ],  [   "GHHH",   "e4e70a969bc2e5e52837a736211b454015c00daff06e7a69328180071c8d996d7525903a6b66f21b7103f142a21273e0ae559574a154415ddfd53732f6ae26b5515fab14f5da7a6687f6c0d4e24b70b5372dccd7586cd799f747314990a8ce549987299e4806aebe",   "44c1670aa6d2a94213400ccd4b3d5feec9989a5472b94108a57792d2c5b910d43ea611865463f01067cb22cd9739f9567fc599cda41a2235bea9b90b2d62040f8d00b2a056afaedc21883e8ea1296a8ac2a74dd95c18cd105d534c7fd517307c097e18b0fc4282fd"  ],  [   "GHHG",   "9f3d450a7960181388a1137b92876273526310caf7cfae342623d38bf6ebe2623b001f506b655caefe2bf1a1a1a764defc34f76fb9a13650755b297a597cb3faa9da4674e2172f2a799c8c358d05a786fbae14e402d9bd687f98e8186669c1030c782acf0d5580fa",   "458197ce11e2ad8b1fbf824489779c21a35d1256eb6d5610e067ee525b6b03be904e0b036781ef5efd9900afabc56a50108d9d5fc2402cc9d5ef75530c7b55f3d6346b65c317234210c007a86bf50dd17d620c8821e8113fa60530d0bcfb593b73fe9b1074420bca"  ],  [   "GHGH",   "9fbe41ccebafee49a117f714d81528d33249a1e30b3b5299204ff6ce65c0b9e5edacc56bbc2939fec99ec1ca54b79365a87401c3a420b6a93bd68acd7b0da4d08149b1f503377c4c6269aab41ddf448cb83efefb4121007e72956b2314b1617540fd3a642a025265",   "62836d0f0d2423d7896c61971bf5de0f30c238a8ed4203a736e9680c2c0ce96d704577a3ef3323cf7321b0a4d7f12f5b7cb13cdcd8e40eb592b215b68525526da0137e7a7f396c712f8521f8d2162a558269f53cc455f0b84f9f3e5597c912b678af6dfdfeef2256"  ],  [   "GHGG",   "5a147c40c94d20780181635a498146066eeca4fe129c866413f24a53401f02dab3875481bc27a49256c6c229544c8463f65363bebc6dab9bd15c7d14dddc3215d9c44d54ef743110540f7614c8997b5e7cbf4707eb8de64cfae721f1ea725423b3ee3b94ef5124a1",   "63439dd27834282095ebd70e5a301a420a86b0ab65f618af71d9c38bc1bedc57c1ed71210251231e08ef8e86ec7ca0550d79406ef70a1949a9f7d1fe643ea451e947373feba0e0d71ebceb129ce1cd9c3d24b3eb8a2534e7985122a67fad3b75e32ff05d76eeab23"  ],  [   "GGHH",   "79250cdd51d4036e0e658a211314d923feee2125efc98f6fe414fefdcc9642622096da655c1e76569bd69f40ac9cb9e69ee10f5ba1b3198836fc587fd7c5e0e8c08235775b74a98537e075b43f622470ca582a32f0bf4c379db075b3b37f098cdb7532606546045f",   "372560f5b009ae37340ab8622bb5f53f7ac309970f5b13e4a85fba17cd99562ac59d11b9ed51cd43ade9c75f9291371b6a8e9ebbeb663850220c10ed6099e98fb42ba6d76e5f25ee7f92e10171a9a0138431c9f4a4ac983a7348bcb2e5e3b565b3924558bca627ef"  ],  [   "GGHG",   "337b47512f71359c6ecef6668480f6573b912440f72ac33ad7b75282a6f48b56e671697b5c1ce0ea28fe9f9fac31aae4ecc07156ba000e7acc824ac73a946e2e18fcd0d747b15e4929864114ea1c5b428ed8723f9b2c320626022c82893ffc3b4e6633912a94d69b",   "37e591b91b19b280408a2dd969f0317254878199880f28ece3501597634b491517450b37006fcc9243b7a541a71ca814fb56a24e098c42e43951cd353fb33b73fd5f5f9cdac69a546ecaaa1b3c75435a3eec88a36a7bdc69bbfaa103cdc7de251e12c7b834a5b0bc"  ],  [   "GGGH",   "33fc4413a1c10bd28745d9ffca0ebcb71b77b5590a96679fd1e375c515c962da991e0f96ace0be39f4716fc85f41d96b98ff7baaa47f8ed392fdac1a5c255f03f06c3c5768d1ab6b12535f937af5f8484b695c56d973751c18feaf8d37879cad82eb43264741a806",   "54e766fa165b28ccaa370d2bfc6e735fe1eca7eb89e3d68339d18f5133ed2ec3f73c77d788210102b9405536d3486d20677a41cb203024cff6146d98b85d37edc73e72b196e8e3838d8fc46ba2965fde43f471580ce9bbe26594ae88a89597a022c39aa5bf52c748"  ],  [   "GGGG",   "ee527e877f5e3e00e7af46453b7ad9e9581a64e611f789a0c585aeb5f027a7fe5ef89eadacdf8e248767d4fe67839a1be9f670c8bd10824328e90963bef36c5f38938ade0d6a2e4cd29dddca09a059e5042d6c0883e05aeba150ea161f839b84828647bc89810561",   "55a797bd816b2d15b6b682a33aa8af92bbb11fee0297eb8b74c1ead0c99f21ae48e471549b3f00514f0e3318e7d3de19f842455d3e562f640d5a29e0977689d210722b77035057e97cc78d856d620324feaf3006d2b90011ae4692d99079c05f8d441d0537525015"  ] ]
+  // Recover the actual signed endpoints from the two CRT tuples.
+  const tupleY=key=>BigInt('0x'+examples.find(row=>row[0]===key)[2])
+  const hY=tupleY('HHHH'),gY=tupleY('GGGG')
+  const directions=fields.map((p,i)=>{
+    const h=hY%p,g=gY%p
+    const delta=((g-h+p+p/2n)%p)-p/2n
+    const turns=Number(delta)/Number(p)
+    const label=document.createElement('em')
+    label.textContent=(delta<0n?'−':'+')+Math.abs(turns).toFixed(4)
+    label.title='y(H) = 0x'+h.toString(16)+' · y(G) = 0x'+g.toString(16)
+    torus.querySelectorAll('.residues-crt span')[i].append(label)
+    return tau*turns
+  })
   const cloud=svgItem('g',{class:'crt-cloud'})
   overlay.append(cloud)
   const picker=torus.querySelector('.sample-picker')
@@ -359,10 +362,9 @@
     picker.disabled=!show
   }
   pick()
-  let sampled,previousDirections
+  let sampled
   function drawConnector(t){
-    if(directions!==previousDirections){
-      previousDirections=directions
+    if(!sampled){
       const angles=fieldLayers.map((l,i)=>directions[3-i])
       const around=naturalSpline(angles)
       const across=naturalSpline(angles.map((a,i)=>a*fieldLayers[i].turns))
@@ -419,7 +421,7 @@
     })
     const next=t===1?'G':'H'
     if(next!==stage){stage=next;select(active)}
-    const msg=t===1?'G · shared direction · dashed spline':t>0?'Moving between H and G · endpoint data below':null
+    const msg=t===1?'G · shorter arcs from y(H) to y(G)':t>0?'Moving between H and G · endpoint data below':null
     if(msg)alignLabel.textContent=msg
   }
   const motion=matchMedia('(prefers-reduced-motion: reduce)')

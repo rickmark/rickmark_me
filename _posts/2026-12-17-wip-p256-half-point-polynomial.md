@@ -133,9 +133,16 @@ Each k1 equation has the form y² = x³ + b. In width order the coefficients are
 
 The **16 pink dots** are a finite sample. I chose H or G independently in each component and combined the four x-coordinates and four y-coordinates separately. For example, HHGG uses H at 160 and 192 bits and G at 224 and 256 bits. Every displayed pair satisfies the equation. HHHH has X = S_CRT, and doubling that point gives GGGG.
 
-**Why does yellow turn back?** The four teal points travel in the same direction. In the forward view the final two angular displacements fall from 1.66 to 0.49 radians. Extending the spline’s end tangent to the yellow surface gives −1.15 radians. The reversal comes from extrapolating beyond the four samples. It tells us nothing about the direction of a field operation.
+**Why does 192 go the other way?** I align the four H markers, then measure each move in turns as (y(G) − y(H)) / p using that curve’s own prime. I add or subtract one turn if needed to take the shorter arc. Positive turns run clockwise in this view. The coordinates fix the endpoints. The shorter arc is a drawing convention.
 
-**Try the comparison.** Select GGGG, press Hold G and reverse the direction. The purple trace changes while the pink points stay fixed. I mapped X/M and Y/M to turns around the torus and around its tube. Those angles are a display choice. The spline uses changes in B and the illustrated windings. A crossing on screen cannot establish an algebraic match, and a gap cannot rule one out.
+| k1 field | H → G in turns | Direction |
+| --- | ---: | --- |
+| 160 | −0.1613 | Counterclockwise |
+| 192 | +0.0419 | Clockwise |
+| 224 | −0.4758 | Counterclockwise |
+| 256 | −0.4709 | Counterclockwise |
+
+**Try the comparison.** Select GGGG and press Hold G. Use Hide traces to isolate the pink CRT samples, then Show traces to bring back the extrapolated paths. I use X/M and Y/M as the two angles in turns for each pink point. The dashed spline uses the four signed movements and the illustrated windings. Its purple and yellow endpoints depend on that geometry. A crossing on screen cannot establish an algebraic match, and a gap cannot rule one out.
 
 **Why the y step matters.** The residue gives only x. The two candidate points have opposite signs. I used the published G on each curve to select the sign satisfying **H + H = G**. All four selected H points happen to have even y. The diagram doubles the full points.
 
