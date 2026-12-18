@@ -12,6 +12,8 @@ I call this experiment **contrived r2**. The five field widths match the P-curve
 
 **For illustration only.** I checked the curve equations and point doubling. Group orders, subgroup orders and security are unverified. G labels the doubled point throughout. I have not established that it generates the group. Do not use these examples for keys.
 
+[Try the five known tweaks](#r2-tweaks) to watch a shared block disappear and return.
+
 ## From H to G
 
 Each row is a different curve **y² = x³ − 3x + b** over a field with **p = 2ʷ − δ**. Read across to see how the same 152-bit window changes when I double the point. The table shows the first eight hex digits of that window. The full values appear below.
@@ -199,6 +201,100 @@ Look at H for k1-224 and k1-256. Both have A = `3b7`, just 10 bits out of 68 and
   form.hidden = false
 })()
 </script>
+
+## A shared B under five known tweaks
+
+I kept the five contrived r2 curves and picked a fresh point P on each one. I deliberately put the same 19 bytes into all five x-coordinates. The original H and G rows above are unchanged.
+
+<style>
+#r2-tweaks{scroll-margin-top:5rem;padding:clamp(9px,2vw,20px);border:1px solid var(--hairline);border-radius:14px;margin:18px 0;font:15px/1.5 system-ui}
+#r2-tweaks .controls{display:flex;gap:6px;flex-wrap:wrap}
+#r2-tweaks button{cursor:pointer;border-radius:8px;border:1px solid var(--hairline);font:inherit;padding:8px;color:inherit;background:transparent}
+#r2-tweaks button[aria-pressed=true]{background:#164958;color:white}
+#r2-tweaks .play{margin-left:auto}
+#r2-tweaks output{display:block;font-weight:600;margin:16px 0 8px}
+#r2-tweaks .sample{border-top:1px solid var(--hairline);padding:9px 0;display:grid;grid-template-columns:105px 1fr;gap:6px;align-items:center}
+#r2-tweaks .sample b{font:600 14px system-ui}
+#r2-tweaks .block{display:grid;grid-template-columns:repeat(auto-fit,minmax(2.35ch,1fr));font:14px/1.8 monospace;gap:2px}
+#r2-tweaks .block span{text-align:center;background:rgba(182,135,65,.16);border-radius:4px}
+#r2-tweaks .match span{background:#563884;color:white}
+@media(max-width:600px){#r2-tweaks .sample{grid-template-columns:1fr}#r2-tweaks .block{grid-template-columns:repeat(10,1fr)}}
+</style>
+<section id="r2-tweaks" aria-label="Shared B on contrived r2 curves">
+<div class="controls"><button type="button" aria-pressed="true">1 · Original</button><button type="button" aria-pressed="false">2 · Apply</button><button type="button" aria-pressed="false">3 · Undo</button><button type="button" class="play">▶ Play</button></div>
+<output aria-live="polite"></output>
+<div class="samples"></div>
+<small>Purple marks a complete match with the original 19 bytes. Each row shows bits 155 through 4 of the current x-coordinate.</small>
+</section>
+<script>
+(() => {
+  const panel = document.getElementById('r2-tweaks')
+  const [start, apply, undo, play] = panel.querySelectorAll('button')
+  const stages = [start, apply, undo]
+  const records = [[192, 3, "ffffffffffffffffffffffffffffffffffffffffffffff13", "cf87c0e7aae056ba1119404307c36f2afde31acd67a39c9a", "60d2b20cd3cf7ca34d112a850ff768a803cb61b0a65cde62", "2d59edfdef262f7b485497d3d55e03fc14ea6014dc4891d4", "bdc93f853e44c9a5094e7b9844b7535a14b112ffdc8020a3", "6c0215d5c0a04de212a9fb44e55621328c3a3de06e615a7b", "f235d178e237bd08b16a313ee950790045dba005516ea827", "4347b4672b359e086cecbe4dd342d1b4646ca02e1f7a5bb4", "e7239bd574a153b775b580182bef13dc8707d01f14662ab6"], [224, 4, "ffffffffffffffffffffffffffffffffffffffffffffffffffffffc1", "c1cdf04cad4965bdf6000a5c4ee3e4efdb8316b8617c59fe7a4cc6fd", "5438716d8fbac22d03cf7ca34d112a850ff768a803cb61b0a65cde62", "30a2a82a4e4e1f160c57844d49bdf4b5cb090c91897a48eb7d01b623", "b8e2c844e6016229acc5e8ce6a0547f0acde941f4a487afb31195445", "b04144461b5f4d290edb51a6b502a25d774fc5e4856e49b47c12d3e0", "cfaf067e40aa77c89947baed0cd660632437d6ba500676e2df6936bf", "baf52fa0e7c1484cc2c3b5e4e9f6ccbd2d64e256a79c35d82994fba4", "c614cc68d24130a0c60343b35211afcd003d715657a18a929b49a461"], [256, 5, "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff43", "bbbcebdd678c57ea2c70c3f2babea192997a54655e116229470868219fe68b85", "c661d810cc947e1b3626061993cf7ca34d112a850ff768a803cb61b0a65cde63", "6e3d10327d9edab75e50a3e8063de8f055629d94fbd20fc0bbcc10d4afaaebb2", "836b566fc9bc16c00db3fd027aa7ebf5a4763c949c51ee9a51183b3fee444b9", "c1e857f450017fa9ee197e20e2eafd3746d9d177b87fa4ac8ab227351e145182", "a1f59e05423ab1050df7e294c9663a4e441405d21837b0b7f8f439843d01e69f", "e1f99044b0a52d971b1584126630f9000cee3b7f4de16d98723d2c192d67ba62", "c4d4d3944470bce601921402f4fdb345d42f40c862f6b9b7779135ce6e885527"], [384, 6, "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec3", "602eaa85bb0afccdad4b77ae3854b096ec25987a29b52b231ed72b5d6a6b56f089f013b6a32539a00253503f9d374c5b", "a0e6a9041ffc7e39cf7af9d94e6a3b9cc9fe4072f28b844f941c6a3403cf7ca34d112a850ff768a803cb61b0a65cde64", "228defc9ec83bedc6d8a0ce1c95c7fdd344465ad9b2a2f4f2c5a577dc169b1cc7303a85aed96e44222431a56b74e135f", "17964d27c9ef6ff2029cc71ca5bbd52887c06f2f16ab4f4fb8ae95bc8bf0bb605ff9b2c5dd4475627f9ee3eb604f388", "8c1d58ed65e2ee718062e76ab74104f594799a4f16be5ee95ebaef77d0d81eebbe0e102cc9d379fa2babbbf88ea8fe99", "a8f67943d2405421c5ee5f0f85398c41dfaf889833a9633c5e1d2276f93ed4321d0a0ab8b885d47630259b8c08e07a29", "fa9ac25b3e0279dd2866e4cd2498cb14a8b291a980c6b2d720a79f3a077052837f033e39316be362c4e70653fb38c803", "9277031568f8c18ee022dc2d056dc865ffdfda255418cb3fdc08ce10778247f579e4d236e167c3163430f70eb2cfbb05"], [521, 7, "1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "9361f28d954e40dbd245fd9a0633642cab2b1dae4e629105fe77344894e6430e50a944801281db888febdf098d5fae796e04017e57208fb39e7edee47db5fa71eb", "125c9e0ddaa1140932015f579f737347f24cfab07e4094907a49cae7e42a276295e0f800002ab82c691f75ec16f43cf7ca34d112a850ff768a803cb61b0a65cde61", "13e3a613601c1b86f88a76142802326b9f4d644b5b740b9e7eea209979a5535511d35a8132bcf22451c0ec8182340330a5a7af33fe7913ee6610cb6e17382b4b52", "9ee01d22a3241c4962c9daed5cff3e904d09931c902e69756379ae797851588c75b00cfd5fc38269035e941ad9653a8df887229c693ecd0eab65e44ea1dacdb628", "1c02729c4d57a9e91c5d19d49752240a78dcf4144a79377b1d3e01ce6ce8399a6afc0b0f33e83675dc0587068d9541fce0e568bce07ce08f66dccf230035fc71010", "15d9c284b31bc33d880d36338e32c457d5c7a4ef49e5b56c1b6ab347f56bcc5f9b3727b1ddcf4fe3ef4328960140311dcd7e0265de47a5093af63d9719f706d5bbd", "734255dffa5cd23197e89757a9c9ce0dc12a504315418cfb8941ae33cab872e1dfe6743ec8edb2a34e236e18afcd099be4160fc4a10dd9e523d0429ba24f6086be", "ff7e2c0c15bd4409837a6fe1988d24bf115353a5ad31fbf46883389566e32f13a3abbbe86cd14a6f469a6d1f850fe6cd78256f861dd5c6fd3d4eddc821f13c7f2d"]]
+  const block = x => ((x >> 4n) & ((1n << 152n) - 1n)).toString(16).padStart(38, '0')
+  const samples = records.map(([width,t,...values]) => {
+    const [p,b,x,y,dx,dy,u,v,slope] = values.map(hex => BigInt('0x'+hex))
+    const mod = n => (n % p + p) % p
+    // The saved slope joins Q and the reflection of the offset D.
+    const restoredX = mod(slope*slope - u - dx)
+    const restoredY = mod(slope*(u-restoredX) - v)
+    if (mod(slope*(u-dx)-v-dy) || restoredX !== x || restoredY !== y || mod(y*y-x*x*x+3n*x-b)) throw Error('Invalid r2 example')
+    const row = document.createElement('div')
+    row.className = 'sample'
+    const label = document.createElement('b')
+    label.textContent = 'r2-'+width+' · ×'+t
+    const bytes = document.createElement('div')
+    row.append(label,bytes)
+    panel.querySelector('.samples').append(row)
+    return {bytes, blocks:[block(x),block(u),block(restoredX)]}
+  })
+  const target = samples[0].blocks[0]
+  let timer
+  function show(index) {
+    let matches = 0
+    stages.forEach((button,i) => button.setAttribute('aria-pressed',String(index === i)))
+    for (const {bytes,blocks} of samples) {
+      const same = blocks[index] === target
+      if (same) matches++
+      bytes.className = same ? 'block match' : 'block'
+      bytes.replaceChildren(...blocks[index].match(/../g).map(pair => {
+        const span = document.createElement('span')
+        span.textContent = pair
+        return span
+      }))
+    }
+    panel.querySelector('output').textContent = ['P','Q = [t]P','Q − D = P'][index]+' · '+matches+' of 5 match B'
+  }
+  function stop() {
+    clearInterval(timer)
+    timer = null
+    play.textContent = '▶ Play'
+  }
+  stages.forEach((button,i) => button.onclick = () => { stop(); show(i) })
+  play.onclick = () => {
+    if (timer) return stop()
+    let step = 0
+    show(step)
+    play.textContent = '■ Stop'
+    timer = setInterval(() => {
+      show(++step)
+      if (step === 2) stop()
+    },2200)
+  }
+  show(0)
+})()
+</script>
+
+**Apply** shows Q = [t]P for the multiplier t printed beside each curve. **Undo** subtracts the saved offset D = [t − 1]P. I saved D and the slope of the line through Q and −D when I made the examples. The browser uses those values to compute Q − D and checks both coordinates against P.
+
+The return of B depends on that saved information. This experiment demonstrates a reversible change in the displayed bytes. It does not establish that an unknown tweak can be inferred from a published point.
+
+**What would this mean for r1?** My hypothesis is that a shared design rule could leave different visible B values. Here B is the part of x I inspect. The tweak acts on the whole point. Multiplying a point keeps it on the same curve, so this operation alone cannot turn a k1 curve into an r1 curve. The differing r1 bytes establish neither a common origin nor an intent to conceal one.
+
+<details><summary>How I chose the five points</summary>
+<p>I took the first 19 bytes of SHAKE256 on the ASCII string <code>r2/shared</code> as B. For each curve I kept A from its original H, then tried C from 0 through 15 in order. I used the first x = A·2¹⁵⁶ + B·16 + C on the curve and the smaller of the two y values. In increasing field width, C was 2, 2, 3, 4, 1. The tweaks were 3, 4, 5, 6, 7.</p>
+</details>
 
 ### Contrived r2 point and field parameters
 
