@@ -127,14 +127,15 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-map .origin .node{display:block;font:600 22px/30px var(--font-mono)}
 #family-map .roots .node{font-family:var(--font-mono);font-weight:600}
 #family-map .motion{display:block;margin:8px auto 14px;padding:8px 14px;min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--hairline);border-radius:8px;cursor:pointer;font:inherit}
-#family-map .traveler{position:absolute;left:0;top:0;pointer-events:none;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid var(--surface-raised);box-shadow:0 0 0 1px var(--ink);offset-rotate:0deg;animation:family-orbit 10s linear infinite;animation-play-state:paused}
+#family-map .traveler{position:absolute;left:0;top:0;pointer-events:none;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid var(--surface-raised);box-shadow:0 0 0 1px var(--ink);offset-rotate:0deg;animation:family-orbit var(--cycle) linear infinite paused}
 #family-map .moving .traveler{animation-play-state:running}
 @keyframes family-orbit{
   0%{offset-distance:0%;opacity:0}
-  3%,97%{opacity:1}
+  2%,97%{opacity:1}
+  30%{offset-distance:var(--first-end)}
   100%{offset-distance:100%;opacity:0}
 }
-#family-map .traveler{animation-delay:-.6s}
+
 #family-map .path{color:var(--accent);font-weight:500;font-size:14px}
 #family-map .path:before,#family-map .path:after{content:"";display:block;height:18px;width:0;border-left:2px dashed;margin:4px auto}
 #family-map .branch{background:var(--surface);border-radius:6px;padding:12px 4px}
@@ -201,14 +202,21 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-map .origin .trace{margin-bottom:6px;width:max(100%,130px);text-wrap:balance}
 #family-map #family-layer:not(:checked)~.corpus a{display:none}
 #family-layer:checked~.corpus .plain{display:none}
-#family-map{position:relative;padding-inline:clamp(15px,4vw,26px)}
-#family-map .moving-two{position:absolute;top:0;left:0;pointer-events:none;offset-rotate:0deg;opacity:0;color:var(--omitted);background:var(--surface-raised);border-radius:50%;width:1.18em;text-align:center;font:800 18px/1.18 var(--font-mono);animation:carry-two 6s linear infinite paused}
+#family-map{--cycle:10s;position:relative;padding-inline:clamp(15px,4vw,26px)}
+#family-map .moving-two{position:absolute;top:0;left:0;pointer-events:none;offset-rotate:0deg;opacity:0;color:var(--omitted);background:var(--surface-raised);border-radius:50%;width:1.18em;text-align:center;font:800 18px/1.18 var(--font-mono);animation:carry-two var(--cycle) linear infinite paused}
 #family-map .moving~.moving-two{animation-play-state:running}
+/* The numeral lands at 24%, while the point is still winding around H. */
 @keyframes carry-two{
-  0%,6%{opacity:0;offset-distance:0%}
-  10%{opacity:1;offset-distance:0%}
-  83%,90%{opacity:1;offset-distance:100%}
-  96%,100%{opacity:0;offset-distance:100%}
+  0%{opacity:0;offset-distance:0%}
+  2%{opacity:1;offset-distance:0%}
+  24%{opacity:1;offset-distance:100%}
+  26%,100%{opacity:0;offset-distance:100%}
+}
+#family-layer:checked~.roots .doubling .stage{animation:generator-arrival var(--cycle) linear infinite paused}
+#family-layer:checked~.roots.moving .doubling .stage{animation-play-state:running}
+@keyframes generator-arrival{
+  0%,23.99%,37%,100%{background-color:transparent;box-shadow:none;color:var(--signal)}
+  24%,29%{background-color:var(--signal);color:var(--surface-raised);box-shadow:0 0 0 4px color-mix(in srgb,var(--signal) 20%,transparent),0 0 16px color-mix(in srgb,var(--signal) 46%,transparent)}
 }
 #family-map .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #family-map .wires path{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -335,6 +343,13 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
   highlight();
   document.addEventListener('visibilitychange',sync);
   get('#family-layer').addEventListener('change',sync);
+  function alignCycle() {
+    const animations = [point,get('.moving-two'),get('.doubling .stage')].map(el=>el.getAnimations()[0]);
+    if (animations.every(Boolean)) {
+      const time = animations[0].currentTime;
+      for (const animation of animations) animation.currentTime = time;
+    }
+  }
   function play(enabled) {
     roots.classList.toggle('moving', enabled);
     sync();
@@ -345,11 +360,18 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
   reduce.addEventListener('change', () => play(!reduce.matches));
   function route() {
     const frame = roots.getBoundingClientRect();
-    const path = panels.map(({ring, orbit}, i) => {
+    const segments = panels.map(({ring, orbit}, i) => {
       const r = ring.getBoundingClientRect();
       const coords = orbit.map(([x,y]) => [(r.left-frame.left+x*r.width/100).toFixed(2),(r.top-frame.top+y*r.height/60).toFixed(2)]);
       return (i ? 'L ' : 'M ') + coords.map(pair => pair.join(' ')).join(' ');
-    }).join(' ');
+    });
+    const path = segments.join(' ');
+    // Measure the actual path so resizing cannot move the landing past the first torus.
+    const ruler = document.createElementNS('http://www.w3.org/2000/svg','path');
+    ruler.setAttribute('d',segments[0]);
+    const firstLength = ruler.getTotalLength();
+    ruler.setAttribute('d',path);
+    point.style.setProperty('--first-end',100*firstLength/ruler.getTotalLength()+'%');
     point.style.offsetPath = 'path("' + path + '")';
     point.hidden = !point.style.offsetPath;
   }
@@ -424,10 +446,11 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
   }
   const observer = new ResizeObserver(draw);
   [map, svg, get('.roots'), get('.corpus'), get('.sum'), get('.origin'), get('.omission'), get('.omission strong'), get('.doubling .step b'), get('.doubling .stage'), get('#k1-half-point')].forEach(el => observer.observe(el));
-  get('#family-layer').addEventListener('change',draw);
+  get('#family-layer').addEventListener('change',() => { draw(); alignCycle(); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
   document.fonts.ready.then(draw);
   draw();
+  alignCycle();
 })();
 </script>
 </figure>
