@@ -70,27 +70,37 @@ I use **S′** for the common k1 construction. Part of it can be reconstructed f
 
 **My conjecture is that S′ links signatures across all four k1 curves**, even when the signers, messages and nonces differ. The proposed tweak would serve only to accommodate each prime field. In particular, different fields needn’t produce different x(H) values. The coordinates establish the shared structure, but they don’t tell us how the designers chose it or whether that structure persists in signatures.
 
-I’m also proposing that **S′** and a second construction **S″** for r1 trace back to one unknown source **S**. On the r1 branch, a curve-specific tweak would give each curve a distinct input. I have no independent evidence for that common source or the r1 construction.
+I’m proposing a sequence. An unknown source **S** gives rise to **S′**. A further transform of **S′** produces **S″** for r1. I don’t know what that transform would be. On the r1 branch, a curve-specific tweak would give each curve a distinct input. I have no independent evidence for that common source or the r1 construction.
 
 <style>
 #family-map{margin:2rem 0;padding:clamp(10px,3vw,24px);background:var(--surface-raised);border:1px solid var(--hairline);border-radius:12px;font:15px/1.45 var(--font-sans);color:var(--ink)}
 #family-map figcaption{font-size:19px;font-weight:600}
 #family-map label{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--accent);font-weight:600}
 #family-layer{accent-color:var(--accent);width:18px;height:18px;margin:0 6px 0 0;vertical-align:middle;cursor:pointer}
-#family-layer:not(:checked)~.proposal{display:none}
+#family-layer:not(:checked)~.proposal,#family-layer:not(:checked)~.roots .proposal{display:none}
 #family-map .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:center}
-#family-map .origin{text-align:center;font-size:14px;color:var(--accent)}
-#family-map .origin:after{content:"";display:block;margin:auto;height:14px;width:0;border-left:2px dashed}
-#family-map .roots{position:relative;padding-top:16px}
-#family-map .roots:before{content:"";position:absolute;inset:0 calc(25% - 3px) auto;height:16px;border:2px dashed var(--accent);border-bottom:0}
+#family-map .origin{position:relative;width:calc(50% - 6px);text-align:center;font-size:14px;color:var(--accent)}
+#family-map .origin:after{content:"";display:block;margin:auto;height:26px;width:0;border-left:2px dashed}
+#family-map .origin:before,#family-map .transform:after{content:"";position:absolute;width:8px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0}
+#family-map .origin:before{left:calc(50% - 5px);bottom:4px;transform:rotate(45deg)}
+#family-map .roots{position:relative}
+#family-map .transform{position:absolute;left:calc(25% + 24px);right:calc(25% + 24px);top:26px;border-top:2px dashed var(--accent);color:var(--accent);font:600 13px/1.4 var(--font-sans);padding-top:4px}
+#family-map .transform:after{right:3px;top:-6px;transform:rotate(-45deg)}
 #family-map .node{position:relative;display:grid;place-items:center;margin:auto;width:54px;height:54px;border:2px dashed var(--accent);border-radius:50%;background:var(--accent-tint);color:var(--accent);font:600 26px var(--font-mono)}
 #family-map .path{color:var(--accent);font-weight:500;font-size:14px}
 #family-map .path:before,#family-map .path:after{content:"";display:block;height:18px;width:0;border-left:2px dashed;margin:4px auto}
 #family-map .branch{background:var(--surface);border-radius:6px;padding:12px 4px}
 #family-map .names{display:grid;gap:5px;margin:10px auto;font:13px/1.55 var(--font-mono)}
 #family-map .names span{background:var(--surface-raised);border:1px solid var(--hairline);border-radius:4px;padding:3px}
-#family-map .fact{align-self:stretch;border-top:3px solid var(--signal);padding:10px 3px;color:var(--signal);font-size:14px}
-#family-map .evidence{margin:8px 0;padding:7px 0;border-top:2px solid var(--signal);color:var(--signal);font:600 13px/1.4 var(--font-sans)}
+#family-map .known{border:2px solid var(--signal);background:var(--signal);color:var(--surface-raised)}
+#family-map .roots>div:first-child{display:flex;flex-direction:column}
+#family-map .known{margin:0 auto}
+#family-map .roots>div:first-child:after{content:"";flex:1;min-height:22px;border-left:2px solid var(--signal);margin:auto}
+#family-map .evidence{margin:6px 0;color:var(--signal);font:600 13px/1.4 var(--font-sans)}
+#family-map .k1{position:relative;padding-left:20px}
+#family-map .k1:before{content:"";position:absolute;top:0;bottom:38px;left:7px;right:50%;border-left:2px solid var(--signal);border-top:2px solid var(--signal);border-radius:6px 0 0}
+#family-map .k1 .names span{position:relative}
+#family-map .k1 .names span:before{content:"";position:absolute;right:100%;top:calc(50% - 1px);width:14px;border-top:2px solid var(--signal)}
 #family-map details{border-top:1px solid var(--hairline);padding-top:12px;color:var(--ink-muted);font-size:14px}
 #family-map summary{color:var(--signal);font-weight:600;cursor:pointer;padding:6px 0}
 #family-map samp{display:block;font:13px/1.6 var(--font-mono);overflow-wrap:anywhere;color:var(--ink);margin:4px 0 10px}
@@ -110,22 +120,24 @@ I’m also proposing that **S′** and a second construction **S″** for r1 tra
 
 <figure id="family-map">
 <figcaption>Where does Bitcoin fit in the two-family conjecture?</figcaption>
-<input id="family-layer" type="checkbox" checked aria-controls="family-model corpus-questions"> <label for="family-layer">Show conjecture</label>
+<input id="family-layer" type="checkbox" checked aria-controls="family-model r1-model corpus-questions"> <label for="family-layer">Show conjecture</label>
 <div id="family-model" class="proposal">
-<div class="note">Dashed lines show the proposed origin and tweaks.</div>
-<div class="origin">Unknown common source<span class="node">S</span></div>
-<div class="pair roots"><span class="node">S′</span><span class="node">S″</span></div>
-<div class="pair"><div class="path">Tweak only for<br>the prime field</div><div class="path">A different tweak<br>for each r1 curve</div></div>
+<div class="note">Solid lines show observed connections. Dashed arrows show the proposed sequence.</div>
+<div class="origin">Unknown source<span class="node">S</span></div>
+</div>
+<div class="pair roots" aria-label="S prime to S double prime">
+<div><span class="node known">S′</span></div>
+<div id="r1-model" class="proposal"><span class="node">S″</span><div class="transform">Transform</div><div class="path">A different tweak<br>for each r1 curve</div></div>
 </div>
 <div class="pair">
-<div class="branch"><strong>SEC 2 · k1</strong><div class="evidence">S′ · Shared structure<br>19 matching bytes</div><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span class="bitcoin">secp256k1</span></div></div>
+<div class="branch k1"><strong>SEC 2 · k1</strong><div class="evidence">Shared block B<br>19 matching bytes</div><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span class="bitcoin">secp256k1</span></div></div>
 <div class="branch"><strong>NIST · r1</strong><div class="evidence">P-256 comparison<br>Different first byte</div><div class="names"><span>P-192</span><span>P-224</span><span>P-256</span><span>P-384</span><span>P-521</span></div></div>
 </div>
 <div class="corpus"><strong>Bitcoin signature corpus</strong>Public signatures and exposed public keys from secp256k1 transactions.</div>
 <div id="corpus-questions" class="proposal questions">
-<div class="note"><strong>k1 conjecture</strong> · Could S′ link signatures across all four k1 curves?</div>
+<div class="note"><strong>k1 conjecture</strong> · If tweaks only accommodate the prime fields, could S′ link signatures across all four k1 curves?</div>
 <div class="plus" aria-label="plus">+</div>
-<div class="source-key"><strong>Knowledge of S</strong><br>The proposed common source of S′ and S″</div>
+<div class="source-key"><strong>Knowledge of S</strong><br>The proposed starting point of the sequence</div>
 <div class="plus" aria-hidden="true">↓</div>
 <div class="claim"><small>UNPROVEN CONJECTURE</small><strong>Could the corpus and S together enable private-key recovery on the NIST P-curves?</strong>P-192 · P-224 · P-256 · P-384 · P-521</div>
 <div class="note">No such recovery has been demonstrated. A shared generator construction alone would not establish it.</div>
