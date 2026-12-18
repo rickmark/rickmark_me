@@ -133,11 +133,17 @@ T also fits below the 192-bit prime, but the upper term contributes a nonzero re
 
 The two reductions answer different questions. Reading the original S₀ as a binary polynomial gives **S₀(u) mod Φ₉(u) = u⁴ + u² = 20**. The working S gives **52** and the 1,804-bit version gives **9**. B alone gives 41. The four full x(H) values give 33, 27, 0 and 0 in increasing field width. Changing the integer while preserving those coordinates leaves their remainders unchanged. Even a zero remainder for either 999-bit integer would describe its bit pattern and would give no evidence of reduced key security.
 
+I call the combined curve on the purple torus the **S curve**. The Chinese remainder theorem combines the four k1 equations over the ring of integers modulo M. The integer S gives the x-coordinate of HHHH after reduction modulo M.
+
+**Try both alignments.** Select Align H, then Hold G. The dotted segment connects the spline’s prediction to GGGG. Switch to Align G and Hold H to inspect the gap at HHHH. The two angles measure the difference around the ring and around the tube. The chosen endpoint agrees by construction. Reversing the reference reverses the signs of the gaps.
+
 **Select Isolate GF(64), then Hold G.** The solid yellow circles mark H and the diamonds mark G. Eight values occupy seven positions because H₂₂₄ and H₂₅₆ share zero. The dashed yellow trace extends the teal markers’ motion. The clockwise ordering comes from reading each six-bit remainder as an integer. A visual crossing alone has no algebraic significance.
 
 {% include k1-projections.html %}
 
-### Verified CRT points on the purple torus
+<span id="verified-crt-points-on-the-purple-torus"></span>
+
+### The two endpoints on the S curve
 
 S_CRT, S₀, S and the longer version all give the same x-coordinate modulo M. To put a point on the combined curve I also need Y. I combined the four selected y(H) values by CRT, then repeated the calculation for the published generators.
 
@@ -156,7 +162,7 @@ The **two pink dots** show the endpoints of the same move on all four curves. HH
 
 **Try the comparison.** Press Hold H to zero the counters and highlight HHHH. Press Play and watch the fractional turns accumulate. Hold G selects GGGG and freezes the final counts. The return trip unwinds the counters.
 
-The added turn changes the path but preserves each endpoint. I chose it for the animation. The pink points use X/M and Y/M as angles in turns. The dashed spline uses the illustrated windings, so its intersections with the purple and yellow shells depend on the drawing convention.
+The added turn changes the path but preserves each endpoint. I chose it for the animation. The pink points use X/M and Y/M as angles in turns, with one common shift for the selected alignment. The dashed spline uses the illustrated windings, so its intersections with the purple and yellow shells depend on the drawing convention.
 
 **Why the y step matters.** The residue gives only x. The two candidate points have opposite signs. I used the published G on each curve to select the sign satisfying **H + H = G**. All four selected H points happen to have even y. The diagram doubles the full points.
 
