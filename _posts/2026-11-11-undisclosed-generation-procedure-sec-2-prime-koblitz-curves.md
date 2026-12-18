@@ -5,7 +5,7 @@ description: "The four SEC 2 prime-field Koblitz curves, secp256k1 among them, s
 tags:
   - working draft
   - cryptography
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 render_with_liquid: false
 curve_figure: true
 references:
@@ -84,6 +84,24 @@ The three larger curves use the first workable prime of their form. secp160k1 is
 Two parts of the rule are explained. The prime p ≡ 1 (mod 3) is the documented endomorphism requirement; a preference for small b is ordinary. Two parts are not. The restriction to {3, 5, 7} excludes b = 2, which gives a prime-order curve at secp160k1's c = 18293 and at secp224k1's prime, and was passed over both times. And every prime is ≡ 1 (mod 7), treated separately below.
 
 A generator convention also holds across all four curves and secp160k1 included: given x(H), the y-coordinate chosen is the even one of the two square roots. This matches the base-point convention NIST states for the binary Koblitz curves (minimal x, even y), and is the one piece of the generator rule that is documented elsewhere.
+
+## The missing 2
+
+Did the designers leave 2 out of the coefficient list because they used it to double a point? The question turns on what we can infer about the order of their decisions.
+
+![The reconstructed coefficient list omits 2 and includes 3, 5 and 7. Doubling the point H gives G.](/assets/images/koblitz-two.png)
+
+Consider secp224k1. The published coefficient is 5, even though 2 also gives a prime-order curve over that field. The proposed list explains that choice. The published result alone cannot tell us whether the designers ever tested 2.
+
+For the generator, we can start at either end of the arrow. In a group of odd prime order, every G has exactly one half H. We can always work backwards from G to H. The evidence worth explaining is the shared pattern in the **x-coordinates of those halves** across different curves. Did the designers start with that pattern and double the resulting points? A dated implementation or design note linking that step to the coefficient list would distinguish a shared convention from coincidence. [SEC 2](https://www.secg.org/sec2-v2.pdf) records the parameters without giving that rationale.
+
+### What the rings represent
+
+![Three isogenous curves in sequence, compared with four parallel components of orders 4, 3, 7 and 11,881.](/assets/images/chain-and-rings.png)
+
+Follow the arrows in [Shapes of secp256k1](/research/interactives/shapes-of-secp256k1/#chain). Each hop carries a point to another curve over the same finite field and preserves the curve’s point count. In the middle panel of [Three Ways a Key Falls](/research/interactives/three-ways-a-key-falls/), the four concentric rings belong to **one** example. Shown side by side here, their sizes multiply to 998,004. The two pictures share a visual language, but a hop between curves and a split into factors mean different things.
+
+In particular, the 2 in G/2 does not imply an order-two component. Doubling simply permutes the points of these odd-order groups.
 
 ## The mod 7 regularity
 

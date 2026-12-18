@@ -5,7 +5,7 @@ date: 2026-12-03 12:00:00 -0700
 permalink: /research/ecc-curve-research/
 description: "Bitcoin and cryptocurrency cryptography research: secp256k1, SEC 2 Koblitz curve parameters, working papers, computational notes and the Claude archive."
 tags: [Bitcoin, cryptocurrency, elliptic-curve cryptography, ECC, ECDSA, secp256k1, SEC 2, research archive, AI safety]
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-18
 render_with_liquid: false
 curve_figure: true
 interactives: all
@@ -41,6 +41,20 @@ The archive's visualizations run here in the browser; the band at the top of thi
 </figure>
 
 The [polynomial collapse](/research/interactives/polynomial-collapse/) renders each Koblitz half-generator constant, and the shared constant B, as a polynomial ∏(1 + (pᵢ − 1)·x) that equals 1 at x = 0 and its exact prime factorization at x = 1. [Three ways a key falls](/research/interactives/three-ways-a-key-falls/) recovers a real key on a prime-order, a smooth-order and an anomalous curve, which is why the order n matters more than the generator. The [supersingular escape](/research/interactives/supersingular-escape/), [clean tori](/research/interactives/clean-tori-chaotic-curve/) and [two curves, one key](/research/interactives/two-curves-one-key/) figures show the small-field group structure behind those arguments.
+
+### Three tori and four rings
+
+![Three isogenous curves in sequence, compared with four parallel components of orders 4, 3, 7 and 11,881.](/assets/images/chain-and-rings.png)
+
+Follow the arrows in [Shapes of secp256k1](/research/interactives/shapes-of-secp256k1/#chain). Each hop carries a point to another curve over the same finite field and preserves the curve’s point count. In the middle panel of [Three Ways a Key Falls](/research/interactives/three-ways-a-key-falls/), the four concentric rings belong to **one** example. Shown side by side here, their sizes multiply to 998,004. The two pictures share a visual language, but a hop between curves and a split into factors mean different things.
+
+## Where did the 2 go?
+
+The first four primes are 2, 3, 5 and 7. The proposed rule for choosing the curve coefficient b uses only the last three. The 2 appears again when we write the published generator as twice a point H.
+
+![The reconstructed coefficient list omits 2 and includes 3, 5 and 7. Doubling the point H gives G.](/assets/images/koblitz-two.png)
+
+Did the designers make those choices together? The [SEC 2 working draft](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-missing-2) explains why the coordinates of H make that question interesting and why doubling alone cannot answer it.
 
 ## NSA warnings and the Riemann Hypothesis proof
 
