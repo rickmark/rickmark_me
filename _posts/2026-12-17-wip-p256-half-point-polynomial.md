@@ -13,6 +13,16 @@ I wrote down `x(G/2) = A·2¹⁵² + B·2⁴ + C` for P-256. Then I went back to
 
 The [November paper](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/) describes a run of bits shared by four SEC 2 Koblitz half-points. December gives that run a precise address. It starts four bits from the right and occupies **152 bits**. In the expression I wrote down, 152 is the position where A starts. That leaves just 148 bits for B.
 
+## Three parts of the theory
+
+**1. The k1 reconstruction.** Starting from the four public generators, I recovered H on each curve and fitted one 999-bit integer to their x-coordinates. That verifies a common representation. It leaves the designers’ starting point unknown.
+
+**2. The contrived r2 experiment.** I ran the process forward on five curves of my own. I copied the k1 inputs and applied known multipliers. The shared 19 bytes were present in every input and the five outputs differed in that window.
+
+**3. The r1 conjecture.** Could a related procedure explain the published r1 generators? The experiment shows how a byte comparison can miss a deliberately copied input. It gives me no evidence that the r1 designers used that procedure or that these relationships weaken a key.
+
+[Compare all three in the family diagram](#r2-evidence).
+
 ## Where the f goes
 
 Here’s the same [P-256](https://doi.org/10.6028/NIST.SP.800-186) half-point both ways. Read each row straight across in hex. Only the first divider moves.
@@ -365,6 +375,8 @@ I’m proposing two branches from **S**. In this conjecture D is the private inp
 #r2-evidence .comparison-line span{padding:4px 0}
 #r2-evidence .copied{color:white;background:#563884;border-radius:5px}
 #r2-evidence .result{color:white;background:#164958;border-radius:5px}
+#r2-evidence .experiment,#r2-evidence .guess{margin-top:16px;padding-top:16px;border-top:1px solid var(--hairline)}
+#r2-evidence .guess{border-top:2px dashed var(--ink-muted)}
 #r2-evidence .unknown{border:2px dashed currentColor;border-radius:5px}
 #r2-evidence .factor{display:flex;align-items:center;justify-content:center}
 #r2-evidence .factor:before,#r2-evidence .factor:after{content:"";border-top:2px solid;flex:1;margin:0 3px}
@@ -445,22 +457,7 @@ I’m proposing two branches from **S**. In this conjecture D is the private inp
 <div class="arrow" aria-hidden="true"></div>
 <div class="claim"><small>CONJECTURE GIVEN ALL THREE INPUTS</small><strong>Private-key recovery on the NIST P-curves</strong>P-192 · P-224 · P-256 · P-384 · P-521</div>
 </div>
-<section id="r2-evidence" aria-label="Deliberate structural concealment in contrived r2">
-<strong>Demonstrated · Contrived r2</strong>
-<small>I copied the complete k1 x(H) values. Each strip shows the first four bytes of B before and after multiplication.</small>
-<div class="comparison-line"><span>Bits</span><span>B in H</span><span>× t</span><span>B in G</span></div>
-<div class="comparison-line"><span>192</span><span class="copied">8ce563f8</span><span class="factor">×3</span><span class="result">45b650cc</span></div>
-<div class="comparison-line"><span>224</span><span class="copied">8ce563f8</span><span class="factor">×4</span><span class="result">fbd039ff</span></div>
-<div class="comparison-line"><span>256</span><span class="copied">8ce563f8</span><span class="factor">×5</span><span class="result">52e7fabf</span></div>
-<div class="comparison-line"><span>384</span><span class="copied">8ce563f8</span><span class="factor">×6</span><span class="result">adb04f7f</span></div>
-<div class="comparison-line"><span>521</span><span class="copied">8ce563f8</span><span class="factor">×7</span><span class="result">7c088c44</span></div>
-<small>Five identical 19-byte blocks at H become five different blocks at G. <a href="/blog/contrived-r2/#r2-tweaks">Replay the five tweaks</a>.</small>
-<div class="guess" id="r2-guess">
-<strong>Conjecture · r1</strong>
-<div class="comparison-line"><span>r1</span><span class="unknown">Input?</span><span class="factor">?</span><span class="unknown">G</span></div>
-<small>Did a common rule produce the r1 generators? The r2 example supplies no evidence that it did.</small>
-</div>
-</section>
+{% include curve-evidence.html %}
 <section id="signing-comparison" aria-label="Comparing public points, signing nonces and ECDHE">
 <strong>Which value repeats?</strong>
 <small>Read each row from left to right. G denotes each curve’s public generator. The signing rows call it P.</small>

@@ -13,6 +13,16 @@ I call this experiment **contrived r2**. The five field widths match the P-curve
 
 [Watch the four k1 projections](#k1-projections), [explore the r2 residues](#r2-crt), [count the steps in both directions](#r2-walk) or [try the five known tweaks](#r2-tweaks) to watch a shared block disappear and return.
 
+## Three parts of the theory
+
+**1. Reconstruct k1.** I worked backward from four published generators. A single 999-bit integer recovers the four x(H) values by reduction. I fitted it after observing the points, so it cannot tell me what the designers chose first.
+
+**2. Construct r2.** Here I know what came first. I copied the k1 x(H) values, built five experimental curves and applied multipliers from 3 through 7. The common 19-byte block is visible at H. At G the same window has five distinct values.
+
+**3. Test the r1 conjecture.** Did the r1 designers use a similar rule? My experiment shows why comparing output bytes alone cannot answer that question. A rule that predicts an independently withheld parameter would be stronger evidence than a fit to published values.
+
+[Compare the reconstruction, experiment and conjecture](#r2-evidence).
+
 ## Deliberate structural concealment in r2
 
 I deliberately built the same 19-byte block into five starting points. If I showed you only the five output points and you looked for an exact match in that window, you would find none. That is the sense in which this experiment demonstrates **structural concealment**.
@@ -222,6 +232,8 @@ For the [SEC 2 curves](https://www.secg.org/sec2-v2.pdf), I started with the pub
 #r2-evidence .comparison-line span{padding:4px 0}
 #r2-evidence .copied{color:white;background:#563884;border-radius:5px}
 #r2-evidence .result{color:white;background:#164958;border-radius:5px}
+#r2-evidence .experiment,#r2-evidence .guess{margin-top:16px;padding-top:16px;border-top:1px solid var(--hairline)}
+#r2-evidence .guess{border-top:2px dashed var(--ink-muted)}
 #r2-evidence .unknown{border:2px dashed currentColor;border-radius:5px}
 #r2-evidence .factor{display:flex;align-items:center;justify-content:center}
 #r2-evidence .factor:before,#r2-evidence .factor:after{content:"";border-top:2px solid;flex:1;margin:0 3px}
@@ -229,22 +241,7 @@ For the [SEC 2 curves](https://www.secg.org/sec2-v2.pdf), I started with the pub
 #r2-evidence small{display:block;margin:8px auto;max-width:48ch;font:14px/1.5 system-ui}
 #family-layer:not(:checked)~#r2-evidence .guess{display:none}
 </style>
-<section id="r2-evidence" aria-label="Deliberate structural concealment in contrived r2">
-<strong>Demonstrated · Contrived r2</strong>
-<small>I copied the complete k1 x(H) values. Each strip shows the first four bytes of B before and after multiplication.</small>
-<div class="comparison-line"><span>Bits</span><span>B in H</span><span>× t</span><span>B in G</span></div>
-<div class="comparison-line"><span>192</span><span class="copied">8ce563f8</span><span class="factor">×3</span><span class="result">45b650cc</span></div>
-<div class="comparison-line"><span>224</span><span class="copied">8ce563f8</span><span class="factor">×4</span><span class="result">fbd039ff</span></div>
-<div class="comparison-line"><span>256</span><span class="copied">8ce563f8</span><span class="factor">×5</span><span class="result">52e7fabf</span></div>
-<div class="comparison-line"><span>384</span><span class="copied">8ce563f8</span><span class="factor">×6</span><span class="result">adb04f7f</span></div>
-<div class="comparison-line"><span>521</span><span class="copied">8ce563f8</span><span class="factor">×7</span><span class="result">7c088c44</span></div>
-<small>Five identical 19-byte blocks at H become five different blocks at G. <a href="/blog/contrived-r2/#r2-tweaks">Replay the five tweaks</a>.</small>
-<div class="guess">
-<strong>Conjecture · r1</strong>
-<div class="comparison-line"><span>r1</span><span class="unknown">Input?</span><span class="factor">?</span><span class="unknown">G</span></div>
-<small>Did a common rule produce the r1 generators? The r2 example supplies no evidence that it did.</small>
-</div>
-</section>
+{% include curve-evidence.html %}
 
 ## A shared B under five known tweaks
 
