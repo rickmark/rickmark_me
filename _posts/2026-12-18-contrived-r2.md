@@ -63,14 +63,18 @@ I grouped the curves by field width. **k1-256** means secp256k1, **r1-256** mean
 
 For the [SEC 2 curves](https://www.secg.org/sec2-v2.pdf), I started with the public generator G and computed H = [(n + 1)/2]G using the generator order n. I checked that H + H = G in every case. For r2 I went in the opposite direction. Only the five r2 pairs enter the interpolation above.
 
-Read each pair of rows together. H comes first and G follows it. The three columns give the hex coefficients of **Az³⁹ + Bz + C**. Concatenate A, B and C from left to right to recover x in hex. Purple highlights the 152-bit window.
+Read each pair of rows together. H comes first and G follows it. The three columns give the hex coefficients of **Az³⁹ + Bz + C**. Concatenate A, B and C from left to right to recover x in hex. B always contains exactly 19 bytes, bits 155 through 4. Purple marks the identical B in the four k1 half-points.
 
 <style>
 #r2-terms{display:table;width:100%;table-layout:fixed;border-collapse:collapse}
 #r2-terms :is(td,th){padding:8px 4px;text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere;font:13px/1.5 var(--font-mono);font-variant-numeric:tabular-nums}
 #r2-terms th:first-child{width:18%}
 #r2-terms thead th:last-child{width:9%}
-#r2-terms tr>:nth-child(3){background:#563884;color:white}
+#r2-terms thead th:nth-child(3){width:44%}
+#r2-terms td:nth-child(3){background:rgba(145,112,210,.09)}
+#r2-terms td.shared:nth-child(3){background:#563884;color:white}
+#r2-terms .bytes{display:grid;grid-template-columns:repeat(auto-fit, minmax(2.35ch,1fr));font-family:monospace;white-space:nowrap}
+#r2-terms caption{padding:8px 0;font-size:14px}
 #r2-terms tbody tr:first-child{border-top:2px solid var(--ink-muted)}
 #r2-terms tbody th{font-weight:bold}
 @media(max-width:540px){#r2-terms :is(td,th){font-size:11px;padding:6px 2px}#r2-terms th:first-child{width:22%}}
@@ -79,66 +83,67 @@ Read each pair of rows together. H comes first and G follows it. The three colum
 .r2-data samp{display:block;overflow-wrap:anywhere;white-space:normal;font:14px/1.55 var(--font-mono);padding:6px 0}
 </style>
 <table id="r2-terms" aria-label="k1, r1 and contrived r2 coordinate coefficients">
-<thead><tr><th>Curve</th><th>A · z³⁹</th><th>B · z</th><th>C</th></tr></thead>
+<caption>x = A·z³⁹ + B·z + C at z = 16 · Raw hex coefficients</caption>
+<thead><tr><th>Curve</th><th>A</th><th>B</th><th>C</th></tr></thead>
 <tbody>
-<tr><th scope="row">k1-160<br>H</th><td>4</td><td>8ce563f89a0ed9414f5aa28ad0d96d6795f9c6</td><td>2</td></tr>
-<tr><th scope="row">k1-160<br>G</th><td>3</td><td>b4c382ce37aa192a4019e763036f4f5dd4d7eb</td><td>b</td></tr>
+<tr><th scope="row">k1-160<br>H</th><td>4</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>2</td></tr>
+<tr><th scope="row">k1-160<br>G</th><td>3</td><td><span class="bytes"><span>b4</span><span>c3</span><span>82</span><span>ce</span><span>37</span><span>aa</span><span>19</span><span>2a</span><span>40</span><span>19</span><span>e7</span><span>63</span><span>03</span><span>6f</span><span>4f</span><span>5d</span><span>d4</span><span>d7</span><span>eb</span></span></td><td>b</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="row">r1-160<br>H</th><td>1</td><td>0095f05b8f95920fd785d5c6003ee2a7f0ca3d</td><td>1</td></tr>
-<tr><th scope="row">r1-160<br>G</th><td>4</td><td>a96b5688ef573284664698968c38bb913cbfc8</td><td>2</td></tr>
+<tr><th scope="row">r1-160<br>H</th><td>1</td><td><span class="bytes"><span>00</span><span>95</span><span>f0</span><span>5b</span><span>8f</span><span>95</span><span>92</span><span>0f</span><span>d7</span><span>85</span><span>d5</span><span>c6</span><span>00</span><span>3e</span><span>e2</span><span>a7</span><span>f0</span><span>ca</span><span>3d</span></span></td><td>1</td></tr>
+<tr><th scope="row">r1-160<br>G</th><td>4</td><td><span class="bytes"><span>a9</span><span>6b</span><span>56</span><span>88</span><span>ef</span><span>57</span><span>32</span><span>84</span><span>66</span><span>46</span><span>98</span><span>96</span><span>8c</span><span>38</span><span>bb</span><span>91</span><span>3c</span><span>bf</span><span>c8</span></span></td><td>2</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="row">k1-192<br>H</th><td>554123b7</td><td>8ce563f89a0ed9414f5aa28ad0d96d6795f9c6</td><td>6</td></tr>
-<tr><th scope="row">k1-192<br>G</th><td>db4ff10ec</td><td>057e9ae26b07d0280b7f4341da5d1b1eae06c7</td><td>d</td></tr>
+<tr><th scope="row">k1-192<br>H</th><td>554123b7</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>6</td></tr>
+<tr><th scope="row">k1-192<br>G</th><td>db4ff10ec</td><td><span class="bytes"><span>05</span><span>7e</span><span>9a</span><span>e2</span><span>6b</span><span>07</span><span>d0</span><span>28</span><span>0b</span><span>7f</span><span>43</span><span>41</span><span>da</span><span>5d</span><span>1b</span><span>1e</span><span>ae</span><span>06</span><span>c7</span></span></td><td>d</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="row">r1-192<br>H</th><td>7b4603cc4</td><td>ac847264022b07144c25277f2ad8fbe9224728</td><td>f</td></tr>
-<tr><th scope="row">r1-192<br>G</th><td>188da80eb</td><td>03090f67cbf20eb43a18800f4ff0afd82ff101</td><td>2</td></tr>
+<tr><th scope="row">r1-192<br>H</th><td>7b4603cc4</td><td><span class="bytes"><span>ac</span><span>84</span><span>72</span><span>64</span><span>02</span><span>2b</span><span>07</span><span>14</span><span>4c</span><span>25</span><span>27</span><span>7f</span><span>2a</span><span>d8</span><span>fb</span><span>e9</span><span>22</span><span>47</span><span>28</span></span></td><td>f</td></tr>
+<tr><th scope="row">r1-192<br>G</th><td>188da80eb</td><td><span class="bytes"><span>03</span><span>09</span><span>0f</span><span>67</span><span>cb</span><span>f2</span><span>0e</span><span>b4</span><span>3a</span><span>18</span><span>80</span><span>0f</span><span>4f</span><span>f0</span><span>af</span><span>d8</span><span>2f</span><span>f1</span><span>01</span></span></td><td>2</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="row">r2-192<br>H</th><td>60d2b20cd</td><td>56408458485e54fbd66022cb816cd6fcb50bf7</td><td>c</td></tr>
-<tr><th scope="row">r2-192<br>G</th><td>d48c38fc9</td><td>4ff514827ab664b3eefc9c6d79b30c5bf60cfa</td><td>e</td></tr>
+<tr><th scope="row">r2-192<br>H</th><td>60d2b20cd</td><td><span class="bytes"><span>56</span><span>40</span><span>84</span><span>58</span><span>48</span><span>5e</span><span>54</span><span>fb</span><span>d6</span><span>60</span><span>22</span><span>cb</span><span>81</span><span>6c</span><span>d6</span><span>fc</span><span>b5</span><span>0b</span><span>f7</span></span></td><td>c</td></tr>
+<tr><th scope="row">r2-192<br>G</th><td>d48c38fc9</td><td><span class="bytes"><span>4f</span><span>f5</span><span>14</span><span>82</span><span>7a</span><span>b6</span><span>64</span><span>b3</span><span>ee</span><span>fc</span><span>9c</span><span>6d</span><span>79</span><span>b3</span><span>0c</span><span>5b</span><span>f6</span><span>0c</span><span>fa</span></span></td><td>e</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="row">k1-224<br>H</th><td>3b7</td><td>8ce563f89a0ed9414f5aa28ad0d96d6795f9c6</td><td>3</td></tr>
-<tr><th scope="row">k1-224<br>G</th><td>a1455b334df099df3</td><td>0fc28a169a467e9e47075a90f7e650eb6b7a45</td><td>c</td></tr>
+<tr><th scope="row">k1-224<br>H</th><td>3b7</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td></tr>
+<tr><th scope="row">k1-224<br>G</th><td>a1455b334df099df3</td><td><span class="bytes"><span>0f</span><span>c2</span><span>8a</span><span>16</span><span>9a</span><span>46</span><span>7e</span><span>9e</span><span>47</span><span>07</span><span>5a</span><span>90</span><span>f7</span><span>e6</span><span>50</span><span>eb</span><span>6b</span><span>7a</span><span>45</span></span></td><td>c</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="row">r1-224<br>H</th><td>e7f240285c2d03a7e</td><td>e519efb8da70f8ff7292c0df5e20b89668cddd</td><td>a</td></tr>
-<tr><th scope="row">r1-224<br>G</th><td>b70e0cbd6bb4bf7f3</td><td>21390b94a03c1d356c21122343280d6115c1d2</td><td>1</td></tr>
+<tr><th scope="row">r1-224<br>H</th><td>e7f240285c2d03a7e</td><td><span class="bytes"><span>e5</span><span>19</span><span>ef</span><span>b8</span><span>da</span><span>70</span><span>f8</span><span>ff</span><span>72</span><span>92</span><span>c0</span><span>df</span><span>5e</span><span>20</span><span>b8</span><span>96</span><span>68</span><span>cd</span><span>dd</span></span></td><td>a</td></tr>
+<tr><th scope="row">r1-224<br>G</th><td>b70e0cbd6bb4bf7f3</td><td><span class="bytes"><span>21</span><span>39</span><span>0b</span><span>94</span><span>a0</span><span>3c</span><span>1d</span><span>35</span><span>6c</span><span>21</span><span>12</span><span>23</span><span>43</span><span>28</span><span>0d</span><span>61</span><span>15</span><span>c1</span><span>d2</span></span></td><td>1</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="row">r2-224<br>H</th><td>5438716d8fbac22d0</td><td>647ca80788045f497e98c620f9d6c0ae67ffe4</td><td>0</td></tr>
-<tr><th scope="row">r2-224<br>G</th><td>77775fc31ead24ca0</td><td>428af5d2778f6a1ad5bcc055c6ff321393c8b9</td><td>b</td></tr>
+<tr><th scope="row">r2-224<br>H</th><td>5438716d8fbac22d0</td><td><span class="bytes"><span>64</span><span>7c</span><span>a8</span><span>07</span><span>88</span><span>04</span><span>5f</span><span>49</span><span>7e</span><span>98</span><span>c6</span><span>20</span><span>f9</span><span>d6</span><span>c0</span><span>ae</span><span>67</span><span>ff</span><span>e4</span></span></td><td>0</td></tr>
+<tr><th scope="row">r2-224<br>G</th><td>77775fc31ead24ca0</td><td><span class="bytes"><span>42</span><span>8a</span><span>f5</span><span>d2</span><span>77</span><span>8f</span><span>6a</span><span>1a</span><span>d5</span><span>bc</span><span>c0</span><span>55</span><span>c6</span><span>ff</span><span>32</span><span>13</span><span>93</span><span>c8</span><span>b9</span></span></td><td>b</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="row">k1-256<br>H</th><td>3b7</td><td>8ce563f89a0ed9414f5aa28ad0d96d6795f9c6</td><td>3</td></tr>
-<tr><th scope="row">k1-256<br>G</th><td>79be667ef9dcbbac55a06295c</td><td>e870b07029bfcdb2dce28d959f2815b16f8179</td><td>8</td></tr>
+<tr><th scope="row">k1-256<br>H</th><td>3b7</td><td class="shared"><span class="bytes"><span>8c</span><span>e5</span><span>63</span><span>f8</span><span>9a</span><span>0e</span><span>d9</span><span>41</span><span>4f</span><span>5a</span><span>a2</span><span>8a</span><span>d0</span><span>d9</span><span>6d</span><span>67</span><span>95</span><span>f9</span><span>c6</span></span></td><td>3</td></tr>
+<tr><th scope="row">k1-256<br>G</th><td>79be667ef9dcbbac55a06295c</td><td><span class="bytes"><span>e8</span><span>70</span><span>b0</span><span>70</span><span>29</span><span>bf</span><span>cd</span><span>b2</span><span>dc</span><span>e2</span><span>8d</span><span>95</span><span>9f</span><span>28</span><span>15</span><span>b1</span><span>6f</span><span>81</span><span>79</span></span></td><td>8</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="row">r1-256<br>H</th><td>2afa386b3f2bdcdb83f4d83f8</td><td>fa3874d7b74dcb454bd644fdd6bf3d1f2da8db</td><td>6</td></tr>
-<tr><th scope="row">r1-256<br>G</th><td>6b17d1f2e12c4247f8bce6e56</td><td>3a440f277037d812deb33a0f4a13945d898c29</td><td>6</td></tr>
+<tr><th scope="row">r1-256<br>H</th><td>2afa386b3f2bdcdb83f4d83f8</td><td><span class="bytes"><span>fa</span><span>38</span><span>74</span><span>d7</span><span>b7</span><span>4d</span><span>cb</span><span>45</span><span>4b</span><span>d6</span><span>44</span><span>fd</span><span>d6</span><span>bf</span><span>3d</span><span>1f</span><span>2d</span><span>a8</span><span>db</span></span></td><td>6</td></tr>
+<tr><th scope="row">r1-256<br>G</th><td>6b17d1f2e12c4247f8bce6e56</td><td><span class="bytes"><span>3a</span><span>44</span><span>0f</span><span>27</span><span>70</span><span>37</span><span>d8</span><span>12</span><span>de</span><span>b3</span><span>3a</span><span>0f</span><span>4a</span><span>13</span><span>94</span><span>5d</span><span>89</span><span>8c</span><span>29</span></span></td><td>6</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="row">r2-256<br>H</th><td>c661d810cc947e1b362606199</td><td>a9b7d74311d5b40a048c581b11aead2d285d01</td><td>9</td></tr>
-<tr><th scope="row">r2-256<br>G</th><td>4f0da7a10f65723e119d7e856</td><td>4da3dd80695aa72d32bfe952bac56ed3b10906</td><td>0</td></tr>
+<tr><th scope="row">r2-256<br>H</th><td>c661d810cc947e1b362606199</td><td><span class="bytes"><span>a9</span><span>b7</span><span>d7</span><span>43</span><span>11</span><span>d5</span><span>b4</span><span>0a</span><span>04</span><span>8c</span><span>58</span><span>1b</span><span>11</span><span>ae</span><span>ad</span><span>2d</span><span>28</span><span>5d</span><span>01</span></span></td><td>9</td></tr>
+<tr><th scope="row">r2-256<br>G</th><td>4f0da7a10f65723e119d7e856</td><td><span class="bytes"><span>4d</span><span>a3</span><span>dd</span><span>80</span><span>69</span><span>5a</span><span>a7</span><span>2d</span><span>32</span><span>bf</span><span>e9</span><span>52</span><span>ba</span><span>c5</span><span>6e</span><span>d3</span><span>b1</span><span>09</span><span>06</span></span></td><td>0</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="row">r1-384<br>H</th><td>d36fed39ca71063a5163e8119a37aff10f6b86d50f02f1d324238d2b0</td><td>90d80670849550566396ff5778738c0b39b107</td><td>a</td></tr>
-<tr><th scope="row">r1-384<br>G</th><td>aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e08</td><td>2542a385502f25dbf55296c3a545e3872760ab</td><td>7</td></tr>
+<tr><th scope="row">r1-384<br>H</th><td>d36fed39ca71063a5163e8119a37aff10f6b86d50f02f1d324238d2b0</td><td><span class="bytes"><span>90</span><span>d8</span><span>06</span><span>70</span><span>84</span><span>95</span><span>50</span><span>56</span><span>63</span><span>96</span><span>ff</span><span>57</span><span>78</span><span>73</span><span>8c</span><span>0b</span><span>39</span><span>b1</span><span>07</span></span></td><td>a</td></tr>
+<tr><th scope="row">r1-384<br>G</th><td>aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e08</td><td><span class="bytes"><span>25</span><span>42</span><span>a3</span><span>85</span><span>50</span><span>2f</span><span>25</span><span>db</span><span>f5</span><span>52</span><span>96</span><span>c3</span><span>a5</span><span>45</span><span>e3</span><span>87</span><span>27</span><span>60</span><span>ab</span></span></td><td>7</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="row">r2-384<br>H</th><td>a0e6a9041ffc7e39cf7af9d94e6a3b9cc9fe4072f28b844f941c6a340</td><td>ddf33eff1a00c18c3dbcbd528bf8f281d26362</td><td>1</td></tr>
-<tr><th scope="row">r2-384<br>G</th><td>179c7fe62e32d91e3fe1ea966221b34014ea81c9f23d2d71bce2286fb</td><td>22f6882466a2d9cb4cd25e6560a5596e5f0805</td><td>a</td></tr>
+<tr><th scope="row">r2-384<br>H</th><td>a0e6a9041ffc7e39cf7af9d94e6a3b9cc9fe4072f28b844f941c6a340</td><td><span class="bytes"><span>dd</span><span>f3</span><span>3e</span><span>ff</span><span>1a</span><span>00</span><span>c1</span><span>8c</span><span>3d</span><span>bc</span><span>bd</span><span>52</span><span>8b</span><span>f8</span><span>f2</span><span>81</span><span>d2</span><span>63</span><span>62</span></span></td><td>1</td></tr>
+<tr><th scope="row">r2-384<br>G</th><td>179c7fe62e32d91e3fe1ea966221b34014ea81c9f23d2d71bce2286fb</td><td><span class="bytes"><span>22</span><span>f6</span><span>88</span><span>24</span><span>66</span><span>a2</span><span>d9</span><span>cb</span><span>4c</span><span>d2</span><span>5e</span><span>65</span><span>60</span><span>a5</span><span>59</span><span>6e</span><span>5f</span><span>08</span><span>05</span></span></td><td>a</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="row">r1-521<br>H</th><td>7c1bb67bc4f1a47a2cab98f6832fd9681fd803a639451943b35eeb82b705fd41327338840f7b531313f188de7e4</td><td>2bb46b68e0fa5cb05b53558c1ca8e31d783223</td><td>f</td></tr>
-<tr><th scope="row">r1-521<br>G</th><td>c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc127a</td><td>2ffa8de3348b3c1856a429bf97e7e31c2e5bd6</td><td>6</td></tr>
+<tr><th scope="row">r1-521<br>H</th><td>7c1bb67bc4f1a47a2cab98f6832fd9681fd803a639451943b35eeb82b705fd41327338840f7b531313f188de7e4</td><td><span class="bytes"><span>2b</span><span>b4</span><span>6b</span><span>68</span><span>e0</span><span>fa</span><span>5c</span><span>b0</span><span>5b</span><span>53</span><span>55</span><span>8c</span><span>1c</span><span>a8</span><span>e3</span><span>1d</span><span>78</span><span>32</span><span>23</span></span></td><td>f</td></tr>
+<tr><th scope="row">r1-521<br>G</th><td>c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc127a</td><td><span class="bytes"><span>2f</span><span>fa</span><span>8d</span><span>e3</span><span>34</span><span>8b</span><span>3c</span><span>18</span><span>56</span><span>a4</span><span>29</span><span>bf</span><span>97</span><span>e7</span><span>e3</span><span>1c</span><span>2e</span><span>5b</span><span>d6</span></span></td><td>6</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="row">r2-521<br>H</th><td>125c9e0ddaa1140932015f579f737347f24cfab07e4094907a49cae7e42a276295e0f800002ab82c691f75ec16f4</td><td>503627d05d058c3fa36a9636a8c4a575983c7b</td><td>a</td></tr>
-<tr><th scope="row">r2-521<br>G</th><td>4cb87ebfb3034cc5e6073a0d60dca20371e6a87c943bcc38066553bbb85a53ffee18b47b214f634d47b82a51ef5</td><td>d06ca17acb2f37f406f3854ec1a7c5d9a21d11</td><td>2</td></tr>
+<tr><th scope="row">r2-521<br>H</th><td>125c9e0ddaa1140932015f579f737347f24cfab07e4094907a49cae7e42a276295e0f800002ab82c691f75ec16f4</td><td><span class="bytes"><span>50</span><span>36</span><span>27</span><span>d0</span><span>5d</span><span>05</span><span>8c</span><span>3f</span><span>a3</span><span>6a</span><span>96</span><span>36</span><span>a8</span><span>c4</span><span>a5</span><span>75</span><span>98</span><span>3c</span><span>7b</span></span></td><td>a</td></tr>
+<tr><th scope="row">r2-521<br>G</th><td>4cb87ebfb3034cc5e6073a0d60dca20371e6a87c943bcc38066553bbb85a53ffee18b47b214f634d47b82a51ef5</td><td><span class="bytes"><span>d0</span><span>6c</span><span>a1</span><span>7a</span><span>cb</span><span>2f</span><span>37</span><span>f4</span><span>06</span><span>f3</span><span>85</span><span>4e</span><span>c1</span><span>a7</span><span>c5</span><span>d9</span><span>a2</span><span>1d</span><span>11</span></span></td><td>2</td></tr>
 </tbody>
 </table>
 
