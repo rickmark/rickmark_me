@@ -38,15 +38,16 @@
 <div class="select-crt" role="group" aria-label="Highlight one of the four k1 tubes"><button>160</button><button>192</button><button aria-pressed="true">224</button><button>256</button></div>
 <div style="position:relative;max-width:464px;margin:auto">
 <canvas class="torus-grid" width="1260" height="876" style="display:block;width:100%;height:auto" aria-hidden="true"></canvas>
-<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-210 -146 420 292" role="img" aria-label="Four nested teal k1 tubes between the purple CRT shell and gold GF(64) core. A light travels down and up a line through all four H markers.">
+<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-210 -146 420 292" role="img" aria-label="Four nested teal k1 tubes between the purple CRT shell and gold GF(64) core. The aligned H markers move to four G positions linked by a dashed cubic guide.">
 </svg>
 </div>
+<div class="point-switch"><button type="button">Hold H</button> <button type="button">Hold G</button></div>
 <div class="alignment" style="font-size:14px;margin-bottom:6px"></div>
 <div class="legend-crt"><span>CRT · 832 bits</span><span>k1-224 · H</span><span>GF(64) · 6 bits</span></div>
 <div class="residues-crt" aria-label="Remainder for each k1 coordinate"></div>
 <samp class="torus-hex"></samp>
 <div class="rem-crt"></div>
-<small style="display:block;color:#dfdfed;margin-top:5px">Gold shows the full x(H) polynomial reduced modulo Φ₉ in GF(64). The upward sweep simply retraces the display.</small>
+<small style="display:block;color:#dfdfed;margin-top:5px">Gold shows the selected endpoint’s x-coordinate polynomial modulo Φ₉ in GF(64). The upward sweep retraces the display.</small>
 </div>
 <small>Each teal tube stands for a prime field. Its winding line sketches the k1 curve over that field. The four H markers line up because I aligned their shared 152-bit B blocks. Their full coordinates can differ. The winding shapes are illustrative, and the reason for the shared bytes remains unknown.</small>
 
@@ -71,7 +72,11 @@
 <div class="crt-row" style="top:225px"><span>× 2</span><span>× 2</span><span>× 2</span><span>× 2</span></div>
 <div class="crt-row" style="top:271px"><span class="node-crt">G<sub>160</sub></span><span class="node-crt">G<sub>192</sub></span><span class="node-crt">G<sub>224</sub></span><span class="node-crt">G<sub>256</sub></span></div>
 </div>
-<small>Solid paths show verified arithmetic. The dashed question concerns the order of design. Each column uses its own prime and curve.</small>
+<small>The four branches below the controls show verified arithmetic. The dashed question concerns the order of design. Each column uses its own prime and curve.</small>
+<details><summary>Why does the line bend at G?</summary>
+<p>On each tube I place H at the same angle because all four B blocks agree. For G I shift the angle by half a turn times the signed change in B divided by 2¹⁵². The winding on each tube is illustrative. In this view the 160- and 256-bit markers move left and the other two move right.</p>
+<p>The four G positions do not lie on a line in this drawing. A dashed piecewise cubic spline joins them in field-size order. Many paths could fit four points. This display does not establish a common algebraic curve across fields. Only the endpoints represent the recorded coordinates.</p>
+</details>
 <details><summary>Inspect S, the modulus and all four point pairs</summary>
 <strong>S<sub>CRT</sub> · least nonnegative representative</strong>
 <samp>5d4bf67cebe215ab644f44675484a43621cbd7ca780997ef2f15ef47bb605c8f4f9fd95ae444afd9649bf280bbfc643b19b15a18d789455ec16ef1060c818f55a7f010f6583408d3a4a71db74b65decefaa718bf73d142c09d9dffa523dfc8816aed42c1e2882780</samp>
@@ -101,8 +106,10 @@
   const grid=torus.querySelector('.torus-grid')
   const overlay=torus.querySelector('svg')
   const coords=Array.from(root.querySelectorAll('details mark'),m=>m.parentElement.firstChild.data.slice(7)+m.textContent+m.nextSibling.data)
-  const options=torus.querySelectorAll('button')
-  const remainders=coords.map((x,i)=>{
+  const generators=Array.from(root.querySelectorAll('details mark'),m=>m.parentElement.textContent.split('G = ')[1].slice(2))
+  let active=2,stage='H'
+  const options=torus.querySelectorAll('.select-crt button')
+  coords.forEach((x,i)=>{
     let r=0
     for(const bit of BigInt('0x'+x).toString(2))r=((r<<1)&63)^(r&32?9:0)^Number(bit)
     const cell=document.createElement('span')
@@ -110,20 +117,29 @@
     number.textContent='↓ '+r
     cell.append('H'+options[i].textContent,number)
     torus.querySelector('.residues-crt').append(cell)
-    return r
   })
   function select(i) {
     options.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)))
-    const x=coords[i]
+    active=i
+    const values=stage==='G'?generators:coords
+    const x=values[i]
     const central=document.createElement('mark')
     central.textContent=x.slice(-39,-1)
-    torus.querySelector('samp').replaceChildren('x(H) · B in purple · ',x.slice(0,-39),central,x.slice(-1))
-    torus.querySelector('.legend-crt span:nth-child(2)').textContent='k1-'+options[i].textContent+' · H'
-    const r=remainders[i]
+    torus.querySelector('samp').replaceChildren('x('+stage+') · B in purple · ',x.slice(0,-39),central,x.slice(-1))
+    torus.querySelector('.legend-crt span:nth-child(2)').textContent='k1-'+options[i].textContent+' · '+stage
+    const display=values.map((hex,j)=>{
+      let r=0
+      for(const bit of BigInt('0x'+hex).toString(2))r=((r<<1)&63)^(r&32?9:0)^Number(bit)
+      const cell=torus.querySelectorAll('.residues-crt span')[j]
+      cell.firstChild.data=stage+options[j].textContent
+      cell.querySelector('b').textContent='↓ '+r
+      return r
+    })
+    const r=display[i]
     highlight(i)
     torus.querySelectorAll('.residues-crt span').forEach((el,j)=>el.classList.toggle('current',i===j))
-    torus.querySelector('.rem-crt').textContent='Full x(H) polynomial mod Φ₉ = '+r
-    groups[3].querySelectorAll('span').forEach((el,j)=>el.classList.toggle('picked',i===j))
+    torus.querySelector('.rem-crt').textContent='Full x('+stage+') polynomial mod Φ₉ = '+r
+    for(const k of [3,5])groups[k].querySelectorAll('span').forEach((el,j)=>el.classList.toggle('picked',i===j && k===(stage==='G'?5:3)))
   }
   options.forEach((btn,i)=>btn.onclick=()=>select(i))
   // Six coaxial tori, viewed along (0, vertical, -tilt).
@@ -188,6 +204,7 @@
     if(turns)guide.classList.add('curve-trace')
     overlay.append(guide)
     layer.guide=guide
+    layer.turns=turns
   }
   overlay.append(spine,scan)
   layers.forEach((layer,i)=>{
@@ -202,6 +219,7 @@
     overlay.append(leader,label,dot)
     layer.dot=dot
     layer.label=label
+    layer.leader=leader
   })
   overlay.append(pulse)
   const alignLabel=torus.querySelector('.alignment')
@@ -225,12 +243,51 @@
     if(alignLabel.textContent!==message)alignLabel.textContent=message
     torus.querySelector('.rem-crt').classList.toggle('arrived',progress>.9)
   }
+  const connector=svgItem('path',{class:'g-connector',fill:'none',stroke:'#fff','stroke-width':2.3,'stroke-dasharray':'5 4'})
+  overlay.insertBefore(connector,spine)
+  const fieldLayers=layers.slice(1,5)
+  const targetAngles=generators.map(x=>Math.PI*Number(BigInt('0x'+x.slice(-39,-1))-BigInt('0x'+coords[0].slice(-39,-1)))/2**152)
+  function moveToG(t) {
+    for(const el of [spine,scan,pulse])el.style.opacity=t===0?1:0
+    for(const outer of [layers[0],layers[5]])for(const el of [outer.label,outer.dot,outer.leader])el.style.opacity=t===0?1:0
+    const pts=fieldLayers.map((layer,i)=>{
+      const delta=t*targetAngles[3-i]
+      const [x,y]=surface(turn+delta,angle+layer.turns*delta,layer.r)
+      layer.dot.setAttribute('cx',x)
+      layer.dot.setAttribute('cy',y)
+      const side=i%2?-1:1
+      const dx=t===0?side*52:0
+      const dy=t===0?[-13,-5,4,12][i]:[-20,-20,28,28][i]
+      layer.label.setAttribute('x',x+dx)
+      layer.label.setAttribute('y',y+dy+5)
+      layer.label.setAttribute('text-anchor',t===0?(side<0?'end':'start'):'middle')
+      layer.label.textContent=(t===0?'H':t===1?'G':'')+['₂₅₆','₂₂₄','₁₉₂','₁₆₀'][i]
+      layer.leader.setAttribute('points',x+','+y+' '+(x+dx*.65)+','+(y+dy)+' '+(x+dx*.93)+','+(y+dy))
+      layer.label.style.opacity=layer.leader.style.opacity=t===0||t===1?1:0
+      return [x,y]
+    })
+    // A piecewise cubic display guide, in descending field width.
+    let path='M'+pts[0]
+    for(let i=0;i<3;i++){
+      const a=pts[i],b=pts[i+1],prev=pts[i-1]||a,next=pts[i+2]||b
+      const c=a.map((n,k)=>n+(b[k]-prev[k])/6)
+      const d=b.map((n,k)=>n-(next[k]-a[k])/6)
+      path+=' C'+c+' '+d+' '+b
+    }
+    connector.setAttribute('d',t===0?'':path)
+    const next=t===1?'G':'H'
+    if(next!==stage){stage=next;select(active)}
+    const msg=t===1?'G · dashed cubic guide through four markers':t>0?'Moving between H and G · endpoint data below':null
+    if(msg)alignLabel.textContent=msg
+  }
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
   let running=!motion.matches, elapsed=0, previous=0, frame=0, visible=false
   const stops=[0,54,100,141,182,225,271,271]
   function draw() {
-    const phase=Math.min(6,elapsed/1300)
-    wind(elapsed)
+    const phase=elapsed>9500?6-2*(elapsed-9500)/1500:Math.min(6,elapsed/1300)
+    const q=Math.max(0,Math.min(1,(elapsed-5200)/2600,(11000-elapsed)/1500))
+    if(!q)wind(elapsed*9000/5200)
+    moveToG(q*q*(3-2*q))
     const index=Math.floor(phase)
     const y=stops[index]+(stops[index+1]-stops[index])*(phase-index)
     paths.forEach((p,i)=>{
@@ -240,12 +297,13 @@
     })
     groups.forEach((g,i)=>g.querySelectorAll('span').forEach(el=>el.classList.toggle('active-crt',Math.abs(stops[i+1]-y)<16)))
     status.textContent=['Split into four fields','Reduce modulo each prime','Select y using G','H is now fixed','H → double each point','Arrive at G','All four G points verified'][index]
-    slider.value=Math.round(elapsed/9)
+    if(elapsed>9500)status.textContent="Returning to H for replay"
+    slider.value=Math.round(elapsed/11)
     slider.setAttribute('aria-valuetext',status.textContent)
     toggle.textContent=running?'Pause':'Play'
   }
   function tick(now) {
-    if(previous)elapsed=(elapsed+Math.min(100,now-previous))%9000
+    if(previous)elapsed=(elapsed+Math.min(100,now-previous))%11000
     previous=now
     draw()
     frame=requestAnimationFrame(tick)
@@ -256,10 +314,13 @@
     draw()
     if(running&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
   }
-  root.querySelector('.align-now').onclick=()=>{elapsed=4500;running=false;sync()}
+  root.querySelector('.align-now').onclick=()=>{elapsed=2600;running=false;sync()}
+  const [holdH,holdG]=torus.querySelectorAll('.point-switch button')
+  holdH.onclick=()=>{elapsed=5200;running=false;sync()}
+  holdG.onclick=()=>{elapsed=8400;running=false;sync()}
   toggle.onclick=()=>{running=!running;sync()}
   replay.onclick=()=>{elapsed=0;running=true;sync()}
-  slider.oninput=()=>{running=false;elapsed=Number(slider.value)*9;sync()}
+  slider.oninput=()=>{running=false;elapsed=Number(slider.value)*11;sync()}
   document.addEventListener('visibilitychange',sync)
   motion.addEventListener('change',()=>{if(motion.matches){running=false;sync()}})
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(root)
