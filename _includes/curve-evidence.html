@@ -53,7 +53,7 @@
 <div class="source">
 <div class="bitrow key"><span>Source</span><span>A</span><span>B · 19 bytes</span><span>C</span></div>
 <div class="reference"></div>
-<small>Low 168 bits of the fitted S. Color marks a full match with S. Gray marks a changed term. A and B are hex, C is decimal.</small>
+<small>Low 168 bits of the fitted S₀. Color marks a full match with S₀. Gray marks a changed term. A and B are hex, C is decimal.</small>
 </div>
 <div class="zone original"><strong>k1 · Four published curves</strong>
 <div class="krows"></div><small class="term-count"></small></div>
@@ -94,7 +94,7 @@
      const part=document.createElement(i===1?'div':'b')
      const match=value===source[i]
      part.className=['term-a','strip','term-c'][i]+(match?'':' different')
-     part.title='ABC'[i]+(match?' matches S':' differs from S')
+     part.title='ABC'[i]+(match?' matches S₀':' differs from S₀')
      if(i===1){
        value.match(/../g).forEach((byte,j)=>{
          const cell=document.createElement('i')
@@ -110,7 +110,7 @@
    })
    return el
  }
- q('.reference').append(row('S',source,false))
+ q('.reference').append(row('S₀',source,false))
  function render(group,records,isG,sweep){
    const data=records.map(rec=>rec[isG?2:1])
    const container=q(group)
@@ -119,12 +119,12 @@
      return row(width+(isG?' ×'+multiplier:''),data[j],sweep)
    }))
    const counts=source.map((value,i)=>data.filter(terms=>terms[i]===value).length)
-   container.nextElementSibling.textContent='x('+(isG?'G':'H')+') matches S · '+counts.map((n,i)=>'ABC'[i]+' '+n+'/'+records.length).join(' · ')
+   container.nextElementSibling.textContent='x('+(isG?'G':'H')+') matches S₀ · '+counts.map((n,i)=>'ABC'[i]+' '+n+'/'+records.length).join(' · ')
  }
  const captions=[
-  'Reduce S modulo each k1 prime. At H, all four keep B. Only 160 changes A. Both 160 and 192 change C.',
-  'I copied k1 x(H) into r2, using the 256-bit input again for 384 and 521. Only r2-192 differs from S in C.',
-  'Double H on k1 and multiply by 3 through 7 on r2. At G, none of the nine rows keeps a complete A, B or C from S.',
+  'Reduce S₀ modulo each k1 prime. At H, all four keep B. Only 160 changes A. Both 160 and 192 change C.',
+  'I copied k1 x(H) into r2, using the 256-bit input again for 384 and 521. Only r2-192 differs from S₀ in C.',
+  'Double H on k1 and multiply by 3 through 7 on r2. At G, none of the nine rows keeps a complete A, B or C from S₀.',
   'Halving G restores H on k1. For r2 I use the saved offsets. All nine B blocks match again, with the original A and C differences.',
   'The r2 experiment shows how shared inputs can disappear from view. Did anything similar happen on r1? That remains open.'
  ]

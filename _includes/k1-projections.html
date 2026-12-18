@@ -57,14 +57,26 @@
 #k1-projections .landed .digit-card b{animation:crt-land .45s ease-out}
 @keyframes crt-land{from{transform:translateY(-8px);opacity:.45}to{transform:none;opacity:1}}
 }
+#k1-projections .gold-key{color:#ffda78;font-size:14px;margin:6px auto}
+#k1-projections .gold-key b{display:inline-block;width:26px;vertical-align:middle;border-top:2px dashed currentColor}
+#k1-projections .gold-pair{margin:4px auto;color:#ffe498;font:600 14px/1.5 monospace}
+#k1-projections .gold-only .torus-grid,#k1-projections .gold-only svg>:not(.gf-ring,.gold-path){opacity:0!important;pointer-events:none}
+#k1-projections .gold-only .outer-controls{display:none}
+#k1-projections .gold-only .point-switch{margin-top:10px}
+#k1-projections .gf-band{opacity:.18}
+#k1-projections .gold-only .gf-band{opacity:.55}
+#k1-projections .gold-toggle[aria-pressed=true]{background:#ffda78;color:#20162b}
+#k1-projections .gold-only .gf-axis{opacity:1}
+#k1-projections .gf-axis{opacity:0}
+#k1-projections .gold-target{cursor:pointer}
 </style>
 <figure id="k1-projections">
 <figcaption><strong>k1 · 999 bits to four half-points</strong><br><small>Verified reconstruction · <a href="#r2-evidence">Compare k1, contrived r2 and r1</a></small></figcaption>
-<div class="past-crt">Conjecture · Did the designers use a private D to construct S?</div>
+<div class="past-crt">Conjecture · Did the designers use a private D to construct S₀?</div>
 <div class="crt-strip"><button type="button">Pause</button><button type="button">Replay</button><button type="button" class="align-now">Show blocks</button><span>Four exact reductions</span></div>
 <input type="range" min="0" max="1000" value="0" aria-label="Projection animation progress">
 <div class="origin-crt">
-<strong>S · 999 of 1,024 bits</strong>
+<strong>S₀ · 999 of 1,024 bits</strong>
 <div class="bit-layout" role="img" aria-label="25 leading zeros, 831 bits of D, 12 of A, 152 of B and 4 of C"><i></i><i></i><i></i><i></i><i></i></div>
 <small>25 leading zeros · 999 significant bits</small>
 <div class="blocks"><b>D · 831 bits</b><b class="digit-a">A 3b7</b><b class="digit-c">C 3</b></div><samp>B · 19 bytes<br>8c e5 63 f8 9a 0e d9 41 4f 5a<br>a2 8a d0 d9 6d 67 95 f9 c6</samp></div>
@@ -91,13 +103,18 @@
 <div class="select-crt" role="group" aria-label="Highlight one of the four k1 tubes"><button>160</button><button>192</button><button aria-pressed="true">224</button><button>256</button></div>
 <div style="position:relative;max-width:464px;margin:auto">
 <canvas class="torus-grid" width="1260" height="876" style="display:block;width:100%;height:auto" aria-hidden="true"></canvas>
-<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-210 -146 420 292" role="img" aria-label="Four nested teal k1 tubes between the purple CRT shell and gold GF(64) core. Pink dots mark HHHH and GGGG. The purple path follows the extrapolated spline.">
+<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-210 -146 420 292" role="img" aria-label="Four nested teal k1 tubes between the purple CRT shell and gold GF(64) core. Pink dots mark HHHH and GGGG. Solid yellow circles mark H and diamonds mark G on 64 positions. The gold dashed trace is extrapolated. The purple path follows the extrapolated spline.">
 </svg>
 </div>
-<div style="font-size:14px"><span style="color:#ff98b5">● HHHH and GGGG</span> · <span style="color:#dbbaff">━ Extrapolated trace</span></div>
+<div class="gold-key">● H &nbsp; ◆ G &nbsp; <b></b> Extrapolated path</div>
+<div class="gold-pair"></div>
+<button type="button" class="gold-toggle" aria-pressed="false">Isolate GF(64)</button>
+<div class="outer-controls">
+<div style="font-size:14px;margin-top:8px"><span style="color:#ff98b5">● HHHH and GGGG</span> · <span style="color:#dbbaff">━ Outer trace</span></div>
 <div class="plot-controls"><button type="button" class="plot-toggle" aria-pressed="true">Hide CRT points</button><label>Inspect <select class="sample-picker"></select></label></div>
 <small>Component order · 160, 192, 224, 256</small>
 <details class="plot-details"><summary>Check the selected point</summary><code class="plot-values"></code><strong>b (CRT) · hex</strong><code class="plot-b">e5c5884b4feda1e950e6d176b3033271a643eb88b4f09561adb5757bd2b9b4fd7b74114c33e46e25cbc2c709bfbf1c59924e754b7b7272dd9aa8adcd2a71e20176c28c1c9cd1e8666dc209ecba603b4fbe68531a5f588bb8ec3cea5653cd562751c54d13350e5607</code></details>
+</div>
 <div class="point-switch"><button type="button">Hold H</button> <button type="button">Hold G</button> <button type="button" class="torus-play">Play</button> <button class="skins-toggle" type="button" aria-pressed="true">Hide traces</button></div>
 <small>Live turns from H · counterclockwise</small>
 <div class="alignment" style="font-size:14px;margin-bottom:6px"></div>
@@ -105,7 +122,7 @@
 <div class="residues-crt" aria-label="Coordinate remainders and live winding counts"></div>
 <samp class="torus-hex"></samp>
 <div class="rem-crt"></div>
-<small style="display:block;color:#dfdfed;margin-top:5px">Gold shows the selected endpoint’s x-coordinate polynomial modulo Φ₉ in GF(64). The upward sweep retraces the display.</small>
+<small style="display:block;color:#dfdfed;margin-top:5px">The 64 ticks run clockwise from 0 at the top. Solid points show full x-coordinate remainders modulo Φ₉. H₂₂₄ and H₂₅₆ share 0. White rings highlight the selected pair. The dashed gold line follows the spline.</small>
 </div>
 <small>Each teal tube stands for a prime field. Its winding line sketches the k1 curve over that field. The four H markers line up because I aligned their shared 152-bit B blocks. Their full coordinates can differ. Follow the dashed curve through all four moving markers. Its two ends meet the purple and yellow surfaces. As the markers advance to G, those intersections draw the colored paths. The paths depend on the chosen geometry.</small>
 
@@ -119,7 +136,7 @@
 <p>The four G positions do not lie on a line in this drawing. I fit a natural cubic spline to each of the two unwrapped torus angles as a function of tube radius. I extend the end tangents in those coordinates until the radius reaches the purple and yellow shells. Mapping back to the tubes gives the dashed curve. All four markers influence both endpoints. Many paths could fit four points. This display does not establish a common algebraic curve across fields. Only the endpoints represent the recorded coordinates.</p>
 </details>
 <details><summary>Inspect both integers, the modulus and all four point pairs</summary>
-<strong>S · 999 bits with A, B and C fixed · padded to 1,024 bits</strong>
+<strong>S₀ · 999 bits with A, B and C fixed · padded to 1,024 bits</strong>
 <samp class="lift-value">0000006f2abe8b6e28a8f56e0150eb0589775a3e79538dc9b7b53937339e7cf885d1561f8871aab60831ba220c7ea2a40716e8a5fd1714d11df9b5578466c6d5dd975caf7cfd13fa9e74ba8f5ce79461a6c80ab585bcf4b9cb248f7cd41e4fcffdcebe4534550730785fef3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63</samp>
 <strong>S<sub>CRT</sub> · 831 bits · least nonnegative representative</strong>
 <samp>5d4bf67cebe215ab644f44675484a43621cbd7ca780997ef2f15ef47bb605c8f4f9fd95ae444afd9649bf280bbfc643b19b15a18d789455ec16ef1060c818f55a7f010f6583408d3a4a71db74b65decefaa718bf73d142c09d9dffa523dfc8816aed42c1e2882780</samp>
@@ -162,9 +179,14 @@
   let lastLanding
   let active=2,stage='H'
   const options=torus.querySelectorAll('.select-crt:first-child button')
-  coords.forEach((x,i)=>{
+  function residue(hex){
     let r=0
-    for(const bit of BigInt('0x'+x).toString(2))r=((r<<1)&63)^(r&32?9:0)^Number(bit)
+    for(const bit of BigInt('0x'+hex).toString(2))r=((r<<1)&63)^(r&32?9:0)^Number(bit)
+    return r
+  }
+  const residues={H:coords.map(residue),G:generators.map(residue)}
+  coords.forEach((x,i)=>{
+    const r=residues.H[i]
     const cell=document.createElement('span')
     const number=document.createElement('b')
     number.textContent='↓ '+r
@@ -180,15 +202,14 @@
     central.textContent=x.slice(-39,-1)
     torus.querySelector('samp').replaceChildren('x('+stage+') · B in purple · ',x.slice(0,-39),central,x.slice(-1))
     torus.querySelector('.legend-crt span:nth-child(2)').textContent='k1-'+options[i].textContent+' · '+stage
-    const display=values.map((hex,j)=>{
-      let r=0
-      for(const bit of BigInt('0x'+hex).toString(2))r=((r<<1)&63)^(r&32?9:0)^Number(bit)
+    const display=residues[stage]
+    display.forEach((r,j)=>{
       const cell=torus.querySelectorAll('.residues-crt span')[j]
       cell.firstChild.data=stage+options[j].textContent
       cell.querySelector('b').textContent='↓ '+r
-      return r
     })
     const r=display[i]
+    showPair(i)
     highlight(i)
     torus.querySelectorAll('.residues-crt span').forEach((el,j)=>el.classList.toggle('current',i===j))
     torus.querySelector('.rem-crt').textContent='Full x('+stage+') polynomial mod Φ₉ = '+r
@@ -285,7 +306,6 @@
       layer.label.setAttribute('fill',selected?'white':layer.color)
     })
   }
-  select(2)
   function wind(time) {
     const progress=(1-Math.cos(tau*time/9000))/2
     const y=R*tilt-68+56*progress
@@ -316,6 +336,14 @@
     const ink=i===0?'#dbbaff':'#ffcf65'
     const track=svgItem('polyline',{class:'skin-trace',fill:'none',stroke:ink,'stroke-width':3.2,'stroke-linecap':'round','stroke-linejoin':'round'})
     const tip=svgItem('circle',{class:'skin-tip',r:5.5,fill:ink,stroke:'#19152d','stroke-width':1.6})
+    if(i===1){
+      track.classList.add('gold-path')
+      track.setAttribute('stroke-dasharray','4 5')
+      track.setAttribute('stroke-width',2.4)
+      tip.classList.add('gold-path')
+      tip.setAttribute('fill','none')
+      tip.setAttribute('stroke',ink)
+    }
     overlay.insertBefore(track,connector)
     overlay.append(tip)
     return {shell,track,tip}
@@ -389,6 +417,59 @@
     picker.disabled=!show
   }
   pick()
+  // Place each six-bit integer on the outside equator of the yellow tube.
+  const core=layers[5]
+  const ring=svgItem('g',{class:'gf-ring'})
+  const band=svgItem('ellipse',{class:'gf-band',cx:0,cy:0,rx:R,ry:R*tilt,fill:'none',stroke:'#e8ad41','stroke-width':2*core.r})
+  overlay.insertBefore(band,overlay.firstChild)
+  band.classList.add('gf-ring')
+  overlay.append(ring)
+  const slot=n=>surface(tau*n/64-turn,0,core.r)
+  const gold='#ffdb54'
+  const occupied=new Map()
+  for(const kind of ['H','G'])residues[kind].forEach((n,i)=>{
+    if(!occupied.has(n))occupied.set(n,[])
+    occupied.get(n).push({kind,i})
+  })
+  for(let n=0;n<64;n++){
+    const [x,y]=slot(n)
+    ring.append(svgItem('circle',{class:'gf-slot','data-residue':n,cx:x,cy:y,r:n%4?1.65:2.25,fill:'#ffdf87',stroke:'#251b12','stroke-width':1}))
+    if(occupied.has(n)){
+      const label=svgItem('text',{class:'gf-axis',x:x*1.22,y:y*1.28+4,'text-anchor':'middle','font-size':16,fill:'#ffe8af'})
+      label.textContent=n
+      ring.append(label)
+    }
+  }
+  const marks=[]
+  for(const [n,entries] of occupied){
+    const [x,y]=slot(n)
+    const group=svgItem('g',{class:'gold-target',transform:'translate('+x+' '+y+')','data-residue':n})
+    const title=svgItem('title',{})
+    title.textContent=entries.map(e=>e.kind+options[e.i].textContent).join(' and ')+' · '+n
+    const halo=svgItem('circle',{class:'gf-halo',r:8.6,stroke:'white','stroke-width':1.6,fill:'none'})
+    const attrs={fill:gold,stroke:'#221b15','stroke-width':1.8}
+    const marker=entries[0].kind==='H'?svgItem('circle',{...attrs,r:5.3}):svgItem('path',{...attrs,d:'M0 -7L6 0L0 7L-6 0Z'})
+    group.append(title,halo,marker)
+    group.onclick=()=>{
+      const next=(entries.findIndex(e=>e.i===active)+1)%entries.length
+      select(entries[next].i)
+    }
+    ring.append(group)
+    marks.push({entries,halo})
+  }
+  function showPair(i){
+    for(const mark of marks)mark.halo.style.display=mark.entries.some(e=>e.i===i)?'':'none'
+    torus.querySelector('.gold-pair').textContent='k1-'+options[i].textContent+' · H = '+residues.H[i]+' · G = '+residues.G[i]
+  }
+  const isolate=torus.querySelector('.gold-toggle')
+  isolate.onclick=()=>{
+    const only=torus.classList.toggle('gold-only')
+    isolate.setAttribute('aria-pressed',String(only))
+    isolate.textContent=only?'Show all tori':'Isolate GF(64)'
+    picker.disabled=only||visibility.getAttribute('aria-pressed')==='false'
+    visibility.disabled=only
+  }
+  select(2)
   let sampled
   function drawConnector(t){
     if(!sampled){
@@ -479,7 +560,7 @@
         prefix.textContent=landed?'Dᵢ '+reduced[i].d:'D 831b'
         prefix.classList.toggle('nonzero',landed&&reduced[i].d!=='0')
         card.querySelector('.digit-b').textContent=landed?(reduced[i].same?'B ✓':'B changed'):'B'
-        card.firstChild.data=landed?'x(H)':'S'
+        card.firstChild.data=landed?'x(H)':'S₀'
       })
     }
     paths.forEach((p,i)=>{

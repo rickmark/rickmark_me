@@ -1,0 +1,15 @@
+<section id="nine-projections">
+<h2>Same four half-points, five more fields</h2>
+<p>I now use <strong>S = S₀ + 2M</strong> as my working value. S₀ is my original fit and M is the product of the four k1 field primes. Adding 2M changes the integer but leaves every k1 remainder alone. The same four H points still double to the published generators.</p>
+<p>On each NIST curve I set x = S mod p and checked whether x³ − 3x + b is a square modulo p. S₀ worked on P-192, P-256 and P-521. <strong>S works on all five</strong>, including P-224 and P-384. Each x gives two choices for y. This test says nothing about how the designers chose the r1 generators.</p>
+<details open>
+<summary>Working S · 999 bits · hexadecimal</summary>
+<samp style="display:block;overflow-wrap:anywhere;margin:0.75em 0">0x6f2abe8b6e28a8f56e0150eb0589775a3e79538dcbb7b53937339e7cf885d1561f8871aab4083113060c7e7f100716b37dfd170d2f1df9b55984679183e934265d8e56b35ea4a3e0d55d6f915ba792e0b985bbf4e5aa7df5ca44d5ec0b9b1823f0fc355cc660e77e8578ce564189a1f508396bc279c6619da17340b2a1</samp>
+</details>
+<details>
+<summary>For fun, a 1,804-bit version that keeps seven coordinates</summary>
+<p>What if I also keep the three r1 coordinates that already worked? Let Q be the product of the P-192, P-256 and P-521 field primes. <strong>S₀ + 6MQ</strong> keeps those three residues and all four k1 residues. Its projections also give points on P-224 and P-384.</p>
+<samp style="display:block;overflow-wrap:anywhere;margin:0.75em 0">0xbfffffff40000000bffffffffffffffe7fffc157c0003150bfffbabec00003ba00002d96bfffd927c45af6344226d32b002b70580462eb6dfe10be77421a4a7a35aa0605d2aa54ca3d5a2b718b63923e28ad7b985e5a1df65dec0b879c6b8cb4d0cda33fef0a1b246dbbc0d3df880e6f9d1fbc5049edefdbff7aae7668960e8aa1a4ce0e651acc0312142d178d87dcb416f7f7b1393b65d7ef0e3c21c0aec8fd5206f2a41f9e1419ab848999c92469f2e0d948e361ef57893f2fc32b36c4dff418f84130e6503f9b69a19cbb6ae576821a72b450590b9f01e7b611182758bbc59a9</samp>
+</details>
+<p>The shared 19 bytes survive in the four k1 coordinates even though the working integer ends in <code>…b2a1</code> instead of <code>…9c63</code>. The diagrams use S₀ to show where those bytes sat in the original fit.</p>
+</section>

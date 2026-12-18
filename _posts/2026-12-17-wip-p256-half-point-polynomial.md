@@ -8,11 +8,13 @@ tags:
 ---
 For each of the four SEC 2 k1 curves, I took the published generator G and found the point H that doubles to it. The same **19 bytes** appear in all four x(H) values, starting four bits from the right. On secp224k1 and secp256k1, the entire x-coordinate agrees.
 
-I can reproduce all four values by reducing [one 999-bit integer](#k1-projections) modulo four different primes. I fitted that integer to the points. The arithmetic leaves open how the designers chose G.
+I can reproduce all four values by reducing [a 999-bit integer](#nine-projections) modulo four different primes. I fitted that integer to the points. The arithmetic leaves open how the designers chose G.
+
+{% include curve-lifts.html %}
 
 ## Three parts of the theory
 
-The fitted source S ends in A = `3b7`, the 19 bytes of B and C = 3. Compare those three blocks at H, then select **Multiply** to see which survive at G. The k1 rows use reductions of S. The experimental r2 rows copy k1 starting coordinates. The dashed r1 path remains a conjecture.
+The fitted source S₀ ends in A = `3b7`, the 19 bytes of B and C = 3. Compare those three blocks at H, then select **Multiply** to see which survive at G. The k1 rows use reductions of S₀. The experimental r2 rows copy k1 starting coordinates. The dashed r1 path remains a conjecture.
 
 {% include curve-evidence.html %}
 
@@ -73,7 +75,7 @@ Imagine two sets of design notes. In one, the author picks G and computes H afte
 
 ## One integer for the four k1 half-points
 
-I started with the published generators and worked backwards to their half-points. Could one integer produce all four x-coordinates by reduction? The Chinese remainder theorem (CRT) guarantees it can. I use **S_CRT** for this public reconstruction. The [family diagram](#family-map) asks whether the designers constructed S from a private prefix D.
+I started with the published generators and worked backwards to their half-points. Could one integer produce all four x-coordinates by reduction? The Chinese remainder theorem (CRT) guarantees it can. I use **S_CRT** for this public reconstruction. The [family diagram](#family-map) asks whether the designers constructed S₀ from a private prefix D.
 
 For each width i, let pᵢ be its field prime and write **Fᵢ(z) = Dᵢz⁴² + Aᵢz³⁹ + Bz + Cᵢ** with ordinary integer coefficients. The four rows share B. At z = 16 each polynomial evaluates to the integer x(Hᵢ). The same 166-bit value occurs twice, for 224 and 256 bits.
 
@@ -84,27 +86,27 @@ S_CRT mod pᵢ = Fᵢ(16) = x(Hᵢ)
 
 ### Keeping A, B and C in the source
 
-I chose **C = 3** so the last 168 bits of S would match the entire zero-padded x(H) of both secp224k1 and secp256k1. Reading from the left, that block contains A = `3b7`, the 19 shared bytes of B and the digit `3`.
+I chose **C = 3** so the last 168 bits of S₀ would match the entire zero-padded x(H) of both secp224k1 and secp256k1. Reading from the left, that block contains A = `3b7`, the 19 shared bytes of B and the digit `3`.
 
 The four reductions alone give an 831-bit minimum, S_CRT. Fixing A and B while leaving C free gives a 996-bit minimum with C = 15. **Fixing all three gives a 999-bit minimum.** Because M is odd, specifying those last 168 bits selects one solution modulo M·2¹⁶⁸.
 
-In a **1,024-bit** word, S has 25 leading zeros. The remaining bits divide into D (831), A (12), B (152) and C (4). Adding multiples of M·2¹⁶⁸ preserves all four projections and the final block. Exactly 16,777,216 nonnegative solutions fit in that width, including this smallest one.
+In a **1,024-bit** word, S₀ has 25 leading zeros. The remaining bits divide into D (831), A (12), B (152) and C (4). Adding multiples of M·2¹⁶⁸ preserves all four projections and the final block. Exactly 16,777,216 nonnegative solutions fit in that width, including this smallest one.
 
-That gives me **one digit polynomial for all four x(H) values**. Let D be the integer part of S divided by 2¹⁶⁸, and read A = `3b7` and the shared B as hexadecimal integers.
+That gives me **one digit polynomial for all four x(H) values**. Let D be the integer part of S₀ divided by 2¹⁶⁸, and read A = `3b7` and the shared B as hexadecimal integers.
 
 ```text
 P(z) = D z⁴² + A z³⁹ + B z + 3
-P(16) = S
+P(16) = S₀
 P(16) mod pᵢ = x(Hᵢ)
 ```
 
-**What if D was the private input?** In this conjecture the designers chose a private D and appended A, B and C to form S. The unknown is which D, if any, they chose. The diagram uses the smallest compatible S, so anyone can read its 831-bit D by dropping the last 168 bits. The four projections cannot distinguish that D from the other compatible prefixes. Nothing here identifies a signing key.
+**What if D was the private input?** In this conjecture the designers chose a private D and appended A, B and C to form S₀. The unknown is which D, if any, they chose. The diagram uses the smallest compatible S₀, so anyone can read its 831-bit D by dropping the last 168 bits. The four projections cannot distinguish that D from the other compatible prefixes. Nothing here identifies a signing key.
 
 I fitted P to the four published coordinates. To recover each full H, I still have to choose the sign of y that gives 2H = G.
 
 ### One reduction explains both exceptions
 
-I’m assuming one S came first. In this model the designers supply no separate prefix for 192 and no separate correction for 160. I write D for the source prefix and Dᵢ for the digits left above bit 167 **after** reduction. With Xᵢ = S mod pᵢ, I read both blocks from the same remainder.
+For this reconstruction I assume S₀ came first. In this model the designers supply no separate prefix for 192 and no separate correction for 160. I write D for the source prefix and Dᵢ for the digits left above bit 167 **after** reduction. With Xᵢ = S₀ mod pᵢ, I read both blocks from the same remainder.
 
 ```text
 Dᵢ = floor(Xᵢ / 2¹⁶⁸)
@@ -118,24 +120,26 @@ Aᵢ = floor(Xᵢ / 2¹⁵⁶) mod 4096
 | 224 | 0 | 3b7 | Same 19 bytes | 3 |
 | 256 | 0 | 3b7 | Same 19 bytes | 3 |
 
-On 160 the change in A is 4 − 951 = −947. On 192 the high block reads `55412`. Both describe the result of reducing S by the respective prime. The prime alone does not determine either value.
+On 160 the change in A is 4 − 951 = −947. On 192 the high block reads `55412`. Both describe the result of reducing S₀ by the respective prime. The prime alone does not determine either value.
 
-**Why do 224 and 256 agree?** Let T = S mod 2¹⁶⁸, the block containing A, B and C. T already fits below both primes. For this S, the upper term D·2¹⁶⁸ also vanishes modulo each prime. Since the two primes are coprime, their 480-bit product combines the two checks into one.
+**Why do 224 and 256 agree?** Let T = S₀ mod 2¹⁶⁸, the block containing A, B and C. T already fits below both primes. For this S₀, the upper term D·2¹⁶⁸ also vanishes modulo each prime. Since the two primes are coprime, their 480-bit product combines the two checks into one.
 
 ```text
-S mod (p₂₂₄ · p₂₅₆) = T
+S₀ mod (p₂₂₄ · p₂₅₆) = T
 T = 0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63
 ```
 
-T also fits below the 192-bit prime, but the upper term contributes a nonzero remainder there. That’s why size alone cannot explain the match. The arithmetic follows from how I fitted S. The direction of construction remains conjectural.
+T also fits below the 192-bit prime, but the upper term contributes a nonzero remainder there. That’s why size alone cannot explain the match. The arithmetic follows from how I fitted S₀. The direction of construction remains conjectural.
 
-The two reductions answer different questions. Reading the 999-bit S as a binary polynomial gives **S(u) mod Φ₉(u) = u⁴ + u² = 20**. B alone gives 41. The four full x(H) values give 33, 27, 0 and 0 in increasing field width. Changing S while preserving those coordinates leaves their remainders unchanged. Even a zero remainder for S would describe its bit pattern and would give no evidence of reduced key security.
+The two reductions answer different questions. Reading the original S₀ as a binary polynomial gives **S₀(u) mod Φ₉(u) = u⁴ + u² = 20**. The working S gives **52** and the 1,804-bit version gives **9**. B alone gives 41. The four full x(H) values give 33, 27, 0 and 0 in increasing field width. Changing the integer while preserving those coordinates leaves their remainders unchanged. Even a zero remainder for either 999-bit integer would describe its bit pattern and would give no evidence of reduced key security.
+
+**Select Isolate GF(64), then Hold G.** The solid yellow circles mark H and the diamonds mark G. Eight values occupy seven positions because H₂₂₄ and H₂₅₆ share zero. The dashed yellow trace extends the teal markers’ motion. The clockwise ordering comes from reading each six-bit remainder as an integer. A visual crossing alone has no algebraic significance.
 
 {% include k1-projections.html %}
 
 ### Verified CRT points on the purple torus
 
-Both integers supply the same x-coordinate modulo M. To put a point on the combined curve I also need Y. I combined the four selected y(H) values by CRT, then repeated the calculation for the published generators.
+S_CRT, S₀, S and the longer version all give the same x-coordinate modulo M. To put a point on the combined curve I also need Y. I combined the four selected y(H) values by CRT, then repeated the calculation for the published generators.
 
 Each k1 equation has the form y² = x³ + b. In width order the coefficients are 7, 3, 5 and 7. Their CRT representative b₍CRT₎ gives **Y² ≡ X³ + b₍CRT₎ (mod M)**. I checked that the discriminant is a unit modulo M. The combined curve is defined over the product ring, and its points correspond to tuples of component points.
 

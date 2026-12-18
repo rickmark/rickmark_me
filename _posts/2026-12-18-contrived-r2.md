@@ -7,9 +7,11 @@ tags:
 ---
 I copied the k1 half-point x-coordinates into five experimental curves. All five inputs contain **the same 19 bytes**. After multiplying the points by 3 through 7, all five outputs differ in that window. I can restore the match because I saved the offsets.
 
+{% include curve-lifts.html %}
+
 ## Three parts of the theory
 
-The fitted source S ends in A = `3b7`, the 19 bytes of B and C = 3. Compare those three blocks at H, then select **Multiply** to see which survive at G. The k1 rows use reductions of S. The experimental r2 rows copy k1 starting coordinates. The dashed r1 path remains a conjecture.
+The fitted source S₀ ends in A = `3b7`, the 19 bytes of B and C = 3. Compare those three blocks at H, then select **Multiply** to see which survive at G. The k1 rows use reductions of S₀. The experimental r2 rows copy k1 starting coordinates. The dashed r1 path remains a conjecture.
 
 {% include curve-evidence.html %}
 
@@ -404,9 +406,11 @@ Each panel supplies the y-coordinates, field modulus p and curve coefficient b i
 
 ## One integer for the four k1 half-points
 
-The [full k1 calculation](/blog/wip-p256-half-point-polynomial/#keeping-a-b-and-c-in-the-source) fits a **999-bit S** with C = 3. Its last 168 bits, T, match x(H) for both 224 and 256. Their primes are coprime, so the combined test is **S mod (p₂₂₄ · p₂₅₆) = T**. The upper part contributes zero for those two fields. On 192 a prefix survives, and on 160 the source A changes.
+The [full k1 calculation](/blog/wip-p256-half-point-polynomial/#keeping-a-b-and-c-in-the-source) fits a **999-bit S₀** with C = 3. Its last 168 bits, T, match x(H) for both 224 and 256. Their primes are coprime, so the combined test is **S₀ mod (p₂₂₄ · p₂₅₆) = T**. The upper part contributes zero for those two fields. On 192 a prefix survives, and on 160 the source A changes.
 
-The two reductions answer different questions. Reading the 999-bit S as a binary polynomial gives **S(u) mod Φ₉(u) = u⁴ + u² = 20**. B alone gives 41. The four full x(H) values give 33, 27, 0 and 0 in increasing field width. Changing S while preserving those coordinates leaves their remainders unchanged. Even a zero remainder for S would describe its bit pattern and would give no evidence of reduced key security.
+The two reductions answer different questions. Reading the original S₀ as a binary polynomial gives **S₀(u) mod Φ₉(u) = u⁴ + u² = 20**. The working S gives **52** and the 1,804-bit version gives **9**. B alone gives 41. The four full x(H) values give 33, 27, 0 and 0 in increasing field width. Changing the integer while preserving those coordinates leaves their remainders unchanged. Even a zero remainder for either 999-bit integer would describe its bit pattern and would give no evidence of reduced key security.
+
+**Select Isolate GF(64), then Hold G.** The solid yellow circles mark H and the diamonds mark G. Eight values occupy seven positions because H₂₂₄ and H₂₅₆ share zero. The dashed yellow trace extends the teal markers’ motion. The clockwise ordering comes from reading each six-bit remainder as an integer. A visual crossing alone has no algebraic significance.
 
 {% include k1-projections.html %}
 
@@ -537,7 +541,9 @@ By copying all of x(H), I also copied a property of its bits. In the [binary pol
 
 | Bits interpreted as coefficients | Remainder |
 | --- | --- |
-| 999-bit S | u⁴ + u² = 20 |
+| Original S₀ (999 bits) | u⁴ + u² = 20 |
+| Working S (999 bits) | u⁵ + u⁴ + u² = 52 |
+| Longer version (1,804 bits) | u³ + 1 = 9 |
 | Shared 152-bit B alone | u⁵ + u³ + 1 = 41 |
 | Full x(H) for k1-160 | u⁵ + 1 = 33 |
 | Full x(H) for k1-192 and r2-192 | u⁴ + u³ + u + 1 = 27 |
