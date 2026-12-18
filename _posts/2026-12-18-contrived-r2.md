@@ -14,6 +14,14 @@ I call this experiment **contrived r2**. The five field widths match the P-curve
 
 [Count the steps in both directions](#r2-walk) or [try the five known tweaks](#r2-tweaks) to watch a shared block disappear and return.
 
+## Deliberate structural concealment in r2
+
+I deliberately built the same 19-byte block into five starting points. If I showed you only the five output points and you looked for an exact match in that window, you would find none. That is the sense in which this experiment demonstrates **structural concealment**.
+
+I could choose B and shape the output by selecting the curve parameters and multiplier. I could also require a small final digit in x(G) by rejecting candidates. Once the curve, H and multiplier were fixed, G was determined. I never chose an arbitrary G independently of H.
+
+The [r1 connection in the family diagram](/blog/wip-p256-half-point-polynomial/#r2-evidence) remains a conjecture. This comparison tests visible byte equality. It does not establish cryptographic indistinguishability or a security weakness.
+
 ## From H to G
 
 Each row is a different curve **y² = x³ − 3x + b** over a field with **p = 2ʷ − δ**. Read across to see how the same 152-bit window changes when I multiply H by t. The table shows the first eight hex digits of that window. The full values appear below.
@@ -203,6 +211,36 @@ Look at H for k1-224 and k1-256. Both have A = `3b7`, just 10 bits. I copied tha
   form.hidden = false
 })()
 </script>
+
+<style>
+#r2-evidence{scroll-margin-top:5rem;text-align:center;padding:16px 6px;margin:22px 0;border:1px solid var(--hairline);border-radius:12px;font:15px/1.5 system-ui}
+#r2-evidence .comparison-line{display:grid;grid-template-columns:15% 33% 19% 33%;align-items:center;margin:6px auto;max-width:560px;font:600 clamp(11px,2.4vw,15px)/1.6 monospace}
+#r2-evidence .comparison-line span{padding:4px 0}
+#r2-evidence .copied{color:white;background:#563884;border-radius:5px}
+#r2-evidence .result{color:white;background:#164958;border-radius:5px}
+#r2-evidence .unknown{border:2px dashed currentColor;border-radius:5px}
+#r2-evidence .factor{display:flex;align-items:center;justify-content:center}
+#r2-evidence .factor:before,#r2-evidence .factor:after{content:"";border-top:2px solid;flex:1;margin:0 3px}
+#r2-evidence .guess .factor:before,#r2-evidence .guess .factor:after{border-top-style:dashed}
+#r2-evidence small{display:block;margin:8px auto;max-width:48ch;font:14px/1.5 system-ui}
+#family-layer:not(:checked)~#r2-evidence .guess{display:none}
+</style>
+<section id="r2-evidence" aria-label="Deliberate structural concealment in contrived r2">
+<strong>Demonstrated · Contrived r2</strong>
+<small>I copied the complete k1 x(H) values. Each strip shows the first four bytes of B before and after multiplication.</small>
+<div class="comparison-line"><span>Bits</span><span>B in H</span><span>× t</span><span>B in G</span></div>
+<div class="comparison-line"><span>192</span><span class="copied">8ce563f8</span><span class="factor">×3</span><span class="result">45b650cc</span></div>
+<div class="comparison-line"><span>224</span><span class="copied">8ce563f8</span><span class="factor">×4</span><span class="result">fbd039ff</span></div>
+<div class="comparison-line"><span>256</span><span class="copied">8ce563f8</span><span class="factor">×5</span><span class="result">52e7fabf</span></div>
+<div class="comparison-line"><span>384</span><span class="copied">8ce563f8</span><span class="factor">×6</span><span class="result">adb04f7f</span></div>
+<div class="comparison-line"><span>521</span><span class="copied">8ce563f8</span><span class="factor">×7</span><span class="result">7c088c44</span></div>
+<small>Five identical 19-byte blocks at H become five different blocks at G. <a href="/blog/contrived-r2/#r2-tweaks">Replay the five tweaks</a>.</small>
+<div class="guess">
+<strong>Conjecture · r1</strong>
+<div class="comparison-line"><span>r1</span><span class="unknown">Input?</span><span class="factor">?</span><span class="unknown">G</span></div>
+<small>Did a common rule produce the r1 generators? The r2 example supplies no evidence that it did.</small>
+</div>
+</section>
 
 ## A shared B under five known tweaks
 

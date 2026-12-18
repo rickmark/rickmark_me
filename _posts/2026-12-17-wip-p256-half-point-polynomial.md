@@ -36,7 +36,13 @@ That changes how I read the P-256 comparison. The first byte alone rules out reu
 
 The 19-byte match is evidence of a connection among the k1 choices. Copying a constant would explain it too. I don’t yet have evidence identifying a particular polynomial, tying the r1 choices to it, or showing that anyone chose inputs to hide a connection.
 
-I tried the idea on [five contrived r2 curves](/blog/contrived-r2/). In that experiment I chose the polynomial first and recorded every step.
+### Deliberate structural concealment in r2
+
+In [five contrived r2 examples](/blog/contrived-r2/#r2-evidence) I chose the entire x-coordinate of H first, copying A, B and C from the k1 half-points. I selected a compatible curve coefficient b for each field and computed G = [t]H with t from 3 through 7. I could influence the output by choosing those inputs. Once I fixed the curve, H and t, the arithmetic determined G.
+
+Here **concealment** has a specific test. Compare the same 19 bytes in all five x(H) values and they agree. Compare those bytes in the five x(G) values and every block differs. Someone checking only G for identical blocks would miss a relationship I deliberately put there. I fitted the row polynomials afterwards.
+
+That result leaves [the r1 branch](#r2-evidence) conjectural. The demonstration establishes what this comparison can miss. It gives no measure of how difficult the relationship would be to discover by other means.
 
 ## Which way does the equation run?
 
@@ -237,6 +243,17 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 #family-map .questions{margin-top:0;padding-top:0}
 #family-map .sum{margin-top:0}
 #family-map .corpus{margin-bottom:38px}
+#r2-evidence{scroll-margin-top:5rem;text-align:center;padding:16px 6px;margin:22px 0;border:1px solid var(--hairline);border-radius:12px;font:15px/1.5 system-ui}
+#r2-evidence .comparison-line{display:grid;grid-template-columns:15% 33% 19% 33%;align-items:center;margin:6px auto;max-width:560px;font:600 clamp(11px,2.4vw,15px)/1.6 monospace}
+#r2-evidence .comparison-line span{padding:4px 0}
+#r2-evidence .copied{color:white;background:#563884;border-radius:5px}
+#r2-evidence .result{color:white;background:#164958;border-radius:5px}
+#r2-evidence .unknown{border:2px dashed currentColor;border-radius:5px}
+#r2-evidence .factor{display:flex;align-items:center;justify-content:center}
+#r2-evidence .factor:before,#r2-evidence .factor:after{content:"";border-top:2px solid;flex:1;margin:0 3px}
+#r2-evidence .guess .factor:before,#r2-evidence .guess .factor:after{border-top-style:dashed}
+#r2-evidence small{display:block;margin:8px auto;max-width:48ch;font:14px/1.5 system-ui}
+#family-layer:not(:checked)~#r2-evidence .guess{display:none}
 #signing-comparison{margin:24px 0 18px;border-top:1px solid var(--hairline);padding:18px 0 0;text-align:center;scroll-margin-top:5rem}
 #signing-comparison table{display:table;width:100%;table-layout:fixed;border-collapse:collapse;font:14px/1.4 var(--font-sans, sans-serif);margin:14px 0}
 #signing-comparison :is(th,td){padding:9px 4px;text-align:center;vertical-align:middle;white-space:normal;border:1px solid var(--hairline)}
@@ -250,7 +267,7 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 
 <figure id="family-map">
 <figcaption>Where does Bitcoin fit in the two-family conjecture?</figcaption>
-<input id="family-layer" type="checkbox" checked aria-controls="family-model family-roots corpus-questions"> <label for="family-layer">Show conjecture</label>
+<input id="family-layer" type="checkbox" checked aria-controls="family-model family-roots corpus-questions r2-guess"> <label for="family-layer">Show conjecture</label>
 <div id="family-model" class="proposal">
 <div class="note" id="route-summary">Both points start on S. Dashed paths show the two conjectured branches.</div>
 <div class="playback">
@@ -311,6 +328,22 @@ I’m proposing two branches from **S**. In this conjecture S is a government-he
 <div class="arrow" aria-hidden="true"></div>
 <div class="claim"><small>CONJECTURE GIVEN ALL THREE INPUTS</small><strong>Private-key recovery on the NIST P-curves</strong>P-192 · P-224 · P-256 · P-384 · P-521</div>
 </div>
+<section id="r2-evidence" aria-label="Deliberate structural concealment in contrived r2">
+<strong>Demonstrated · Contrived r2</strong>
+<small>I copied the complete k1 x(H) values. Each strip shows the first four bytes of B before and after multiplication.</small>
+<div class="comparison-line"><span>Bits</span><span>B in H</span><span>× t</span><span>B in G</span></div>
+<div class="comparison-line"><span>192</span><span class="copied">8ce563f8</span><span class="factor">×3</span><span class="result">45b650cc</span></div>
+<div class="comparison-line"><span>224</span><span class="copied">8ce563f8</span><span class="factor">×4</span><span class="result">fbd039ff</span></div>
+<div class="comparison-line"><span>256</span><span class="copied">8ce563f8</span><span class="factor">×5</span><span class="result">52e7fabf</span></div>
+<div class="comparison-line"><span>384</span><span class="copied">8ce563f8</span><span class="factor">×6</span><span class="result">adb04f7f</span></div>
+<div class="comparison-line"><span>521</span><span class="copied">8ce563f8</span><span class="factor">×7</span><span class="result">7c088c44</span></div>
+<small>Five identical 19-byte blocks at H become five different blocks at G. <a href="/blog/contrived-r2/#r2-tweaks">Replay the five tweaks</a>.</small>
+<div class="guess" id="r2-guess">
+<strong>Conjecture · r1</strong>
+<div class="comparison-line"><span>r1</span><span class="unknown">Input?</span><span class="factor">?</span><span class="unknown">G</span></div>
+<small>Did a common rule produce the r1 generators? The r2 example supplies no evidence that it did.</small>
+</div>
+</section>
 <section id="signing-comparison" aria-label="Comparing public points, signing nonces and ECDHE">
 <strong>Which value repeats?</strong>
 <small>Read each row from left to right. G denotes each curve’s public generator. The signing rows call it P.</small>
