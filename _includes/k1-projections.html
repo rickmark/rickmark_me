@@ -42,7 +42,7 @@
 </svg>
 </div>
 <div class="point-switch"><button type="button">Hold H</button> <button type="button">Hold G</button> <button class="skins-toggle" type="button" aria-pressed="true">Hide traces</button></div>
-<div style="margin:8px 0"><label for="k1-directions">Direction order · 160, 192, 224, 256</label><br><select id="k1-directions" class="direction-choice" style="max-width:100%;font:14px monospace;color:#fff;background:#232b44;border:1px solid #697597;border-radius:6px;padding:8px"></select> <button class="best-line" type="button">Closest line</button></div>
+<div class="select-crt shared-turn" role="group" aria-label="H to G direction for all four markers"><button type="button" aria-pressed="true">↻ Clockwise</button><button type="button" aria-pressed="false">↺ Counterclockwise</button></div>
 <div class="alignment" style="font-size:14px;margin-bottom:6px"></div>
 <div class="legend-crt"><span>CRT · 832 bits</span><span>k1-224 · H</span><span>GF(64) · 6 bits</span></div>
 <div class="residues-crt" aria-label="Remainder for each k1 coordinate"></div>
@@ -75,9 +75,7 @@
 </div>
 <small>The four branches below the controls show verified arithmetic. The dashed question concerns the order of design. Each column uses its own prime and curve.</small>
 <details><summary>Why does the line bend at G?</summary>
-<p>On each tube I place H at the same angle because all four B blocks agree. For G I shift the angle by half a turn times the signed change in B divided by 2¹⁵². The winding on each tube is illustrative. With the original directions, the 160- and 256-bit markers move left and the other two move right.</p>
-<p>Choose any of the 16 sign patterns to change the direction of travel while preserving each angular distance. Positive angles move left in this view. The gold line minimizes the sum of squared perpendicular distances. The percentage compares the root mean square spread across that line with the spread along it. Zero would mean exact alignment.</p>
-<p>The closest pattern in this view is − + + − at 7.87%. The original + − − + gives 9.90%. The ranking depends on the camera angle and the illustrated windings. Reversing a display direction leaves the actual point and its remainder unchanged.</p>
+<p>The four H markers start at the same angle because their B blocks agree. All four advance around the tubes in the same direction. Each angular distance is half a turn times the absolute change in B divided by 2¹⁵². Reversing the direction moves all four together and leaves the recorded coordinates and remainders unchanged.</p>
 <p>The four G positions do not lie on a line in this drawing. I fit a natural cubic spline to each of the two unwrapped torus angles as a function of tube radius. I extend the end tangents in those coordinates until the radius reaches the purple and yellow shells. Mapping back to the tubes gives the dashed curve. All four markers influence both endpoints. Many paths could fit four points. This display does not establish a common algebraic curve across fields. Only the endpoints represent the recorded coordinates.</p>
 </details>
 <details><summary>Inspect S, the modulus and all four point pairs</summary>
@@ -111,7 +109,7 @@
   const coords=Array.from(root.querySelectorAll('details mark'),m=>m.parentElement.firstChild.data.slice(7)+m.textContent+m.nextSibling.data)
   const generators=Array.from(root.querySelectorAll('details mark'),m=>m.parentElement.textContent.split('G = ')[1].slice(2))
   let active=2,stage='H'
-  const options=torus.querySelectorAll('.select-crt button')
+  const options=torus.querySelectorAll('.select-crt:first-child button')
   coords.forEach((x,i)=>{
     let r=0
     for(const bit of BigInt('0x'+x).toString(2))r=((r<<1)&63)^(r&32?9:0)^Number(bit)
@@ -251,38 +249,15 @@
   const fieldLayers=layers.slice(1,5)
   const targetAngles=generators.map(x=>Math.PI*Number(BigInt('0x'+x.slice(-39,-1))-BigInt('0x'+coords[0].slice(-39,-1)))/2**152)
   const shifts=targetAngles.map(Math.abs)
-  const ranked=Array.from({length:16},(_,mask)=>{
-    const deltas=shifts.map((d,i)=>(mask&(1<<i))?d:-d)
-    const pts=fieldLayers.map((layer,i)=>{
-      const d=deltas[3-i]
-      return surface(turn+d,angle+layer.turns*d,layer.r)
-    })
-    const cx=pts.reduce((s,p)=>s+p[0]/4,0),cy=pts.reduce((s,p)=>s+p[1]/4,0)
-    let xx=0,xy=0,yy=0
-    for(const [x,y] of pts){xx+=(x-cx)**2;xy+=(x-cx)*(y-cy);yy+=(y-cy)**2}
-    const gap=Math.hypot(xx-yy,2*xy)
-    const ratio=Math.sqrt(Math.max(0,xx+yy-gap)/(xx+yy+gap))
-    const direction=Math.atan2(2*xy,xx-yy)/2
-    const signs=deltas.map(d=>d>0?'+':'−').join(' ')
-    return {deltas,signs,ratio,cx,cy,direction,mask}
-  }).sort((a,b)=>a.ratio-b.ratio)
-  const chooser=torus.querySelector('.direction-choice')
-  for(const [i,row] of ranked.entries()){
-    const tag=row.mask===9?' · original':i===0?' · closest':row.mask===0||row.mask===15?' · same direction':''
-    chooser.add(new Option(row.signs+'  '+(100*row.ratio).toFixed(2)+'%'+tag,row.mask))
-  }
-  const reference=svgItem('line',{stroke:'#ffcf65','stroke-width':1.8,'stroke-opacity':.9})
-  overlay.insertBefore(reference,connector)
-  let directions
-  function choose(row){
-    chooser.value=row.mask
-    directions=row.deltas
-    const dx=Math.cos(row.direction)*230,dy=Math.sin(row.direction)*230
-    for(const [key,v] of Object.entries({x1:row.cx-dx,x2:row.cx+dx,y1:row.cy-dy,y2:row.cy+dy}))reference.setAttribute(key,v)
-  }
-  choose(ranked.find(row=>row.mask===9))
-  chooser.onchange=()=>{choose(ranked.find(row=>row.mask===Number(chooser.value)));holdG.click()}
-  torus.querySelector('.best-line').onclick=()=>{choose(ranked[0]);holdG.click()}
+  let directions=shifts
+  const turnButtons=torus.querySelectorAll('.shared-turn button')
+  turnButtons.forEach((button,index)=>{
+    button.onclick=()=>{
+      directions=index===0?shifts:shifts.map(d=>-d)
+      turnButtons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)))
+      draw()
+    }
+  })
   // Interpolate unwrapped torus angles against tube radius. The four teal
   // radii are uniformly spaced. Continue both terminal tangents to the skins.
   function naturalSpline([a,b,c,d]){
@@ -300,7 +275,7 @@
     const ink=i===0?'#dbbaff':'#ffcf65'
     const track=svgItem('polyline',{class:'skin-trace',fill:'none',stroke:ink,'stroke-width':3.2,'stroke-linecap':'round','stroke-linejoin':'round'})
     const tip=svgItem('circle',{class:'skin-tip',r:5.5,fill:ink,stroke:'#19152d','stroke-width':1.6})
-    overlay.insertBefore(track,reference)
+    overlay.insertBefore(track,connector)
     overlay.append(tip)
     return {shell,track,tip}
   })
@@ -345,7 +320,6 @@
   }
   function moveToG(t) {
     drawConnector(t)
-    reference.style.opacity=t===1?1:0
     for(const el of [spine,scan,pulse])el.style.opacity=t===0?1:0
     for(const outer of [layers[0],layers[5]])for(const el of [outer.label,outer.dot,outer.leader])el.style.opacity=t===0?1:0
     fieldLayers.forEach((layer,i)=>{
@@ -365,7 +339,7 @@
     })
     const next=t===1?'G':'H'
     if(next!==stage){stage=next;select(active)}
-    const msg=t===1?'G · gold line fit · dashed spline':t>0?'Moving between H and G · endpoint data below':null
+    const msg=t===1?'G · shared direction · dashed spline':t>0?'Moving between H and G · endpoint data below':null
     if(msg)alignLabel.textContent=msg
   }
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
