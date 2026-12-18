@@ -110,7 +110,7 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-map .corpus{margin:16px 0 0;padding:9px;border:2px solid var(--signal);border-radius:6px;text-align:center;font-size:14px;color:var(--signal)}
 #family-map .questions{margin:22px 0 16px;padding:16px 10px;background:var(--surface);border-radius:9px;text-align:center;container-type:inline-size}
 #family-map .questions small{display:block;letter-spacing:.08em;font:600 12px/1.5 var(--font-mono);color:var(--ink-muted)}
-#family-map .sum{display:grid;grid-template-columns:1.2fr 28px 1fr 28px 1.15fr;align-items:center;margin-top:12px}
+#family-map .sum{display:grid;grid-template-columns:1fr 28px 1.2fr 28px 1fr;align-items:center;margin-top:12px}
 #family-map .term{display:grid;align-content:start;gap:3px;align-self:stretch;background:var(--surface-raised);padding:12px 4px;border:1px solid var(--hairline);border-radius:6px;color:var(--ink-muted);font-size:14px}
 #family-map .term b{font:600 20px/1.25 var(--font-mono);color:var(--ink)}
 #family-map .term:first-child b{color:var(--signal)}
@@ -141,15 +141,21 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 #family-map .origin .trace{margin-bottom:6px}
 #family-map #family-layer:not(:checked)~.corpus a{display:none}
 #family-layer:checked~.corpus .plain{display:none}
-#family-map .hint{font-size:13px;color:var(--ink-muted);margin-top:4px}
+#family-map{position:relative;padding-inline:clamp(15px,4vw,26px)}
+#family-map .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#family-map .wires path{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#family-map .transform>a{position:absolute;bottom:11px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#family-map .questions{margin-top:0;padding-top:0}
+#family-map .sum{margin-top:0}
+#family-map .corpus{margin-bottom:38px}
 </style>
 
 <figure id="family-map">
 <figcaption>Where does Bitcoin fit in the two-family conjecture?</figcaption>
 <input id="family-layer" type="checkbox" checked aria-controls="family-model r1-model corpus-questions"> <label for="family-layer">Show conjecture</label>
 <div id="family-model" class="proposal">
-<div class="note">Solid lines show observed connections. Dashed arrows show the proposed sequence.</div>
-<div class="origin"><a class="trace two" id="map-source" href="#input-source"><span class="badge">2</span> Proposed government-held private key</a><span class="node">S</span></div>
+<div class="note">Dashed arrows show the proposed sequence. Colored lines lead to the three inputs.</div>
+<div class="origin"><a class="trace two" id="map-source" href="#input-source"><span class="badge">1</span> Proposed government-held private key</a><span class="node">S</span></div>
 </div>
 <div class="pair roots" aria-label="S prime to S double prime">
 <div><span class="node known">S′</span></div>
@@ -159,19 +165,17 @@ I’m proposing a sequence. In this conjecture, **S** is a government-held priva
 <div class="branch k1"><strong>SEC 2 · k1</strong><div class="evidence">Shared block B<br>19 matching bytes</div><div class="names"><span>secp160k1</span><span>secp192k1</span><span>secp224k1</span><span class="bitcoin">secp256k1</span></div></div>
 <div class="branch"><strong>NIST · r1</strong><div class="evidence">P-256 comparison<br>Different first byte</div><div class="names"><span>P-192</span><span>P-224</span><span>P-256</span><span>P-384</span><span>P-521</span></div></div>
 </div>
-<div class="corpus"><a class="trace one" id="map-corpus" href="#input-corpus"><span class="badge">1</span> Bitcoin signature corpus</a><strong class="plain">Bitcoin signature corpus</strong><br>Public signatures and exposed public keys on secp256k1</div>
+<div class="corpus"><a class="trace one" id="map-corpus" href="#input-corpus"><span class="badge">2</span> Bitcoin signature corpus</a><strong class="plain">Bitcoin signature corpus</strong><br>Public signatures and exposed public keys on secp256k1</div>
 <div id="corpus-questions" class="proposal questions">
-<small>GIVEN ALL THREE INPUTS</small>
-<div class="hint">Select a number to jump between matching labels.</div>
 <div class="sum">
-<a class="term trace one" id="input-corpus" href="#map-corpus"><span class="badge">1</span><b>Corpus</b>Bitcoin signatures</a>
+<a class="term trace two" id="input-source" href="#map-source"><span class="badge">1</span><b>S</b>Private key</a>
 <span class="plus">+</span>
-<a class="term trace two" id="input-source" href="#map-source"><span class="badge">2</span><b>S</b>Private key</a>
+<a class="term trace one" id="input-corpus" href="#map-corpus"><span class="badge">2</span><b>Corpus</b>Bitcoin signatures</a>
 <span class="plus">+</span>
 <a class="term trace three" id="input-tweak" href="#map-tweak"><span class="badge">3</span><b>Tweak</b>S′ → S″</a>
 </div>
 <div class="arrow" aria-hidden="true"></div>
-<div class="claim"><small>CONJECTURED RESULT</small><strong>Private-key recovery on the NIST P-curves</strong>P-192 · P-224 · P-256 · P-384 · P-521</div>
+<div class="claim"><small>CONJECTURE GIVEN ALL THREE INPUTS</small><strong>Private-key recovery on the NIST P-curves</strong>P-192 · P-224 · P-256 · P-384 · P-521</div>
 </div>
 <details><summary>Compare the 19 bytes</summary>
 Shared k1 block
@@ -180,6 +184,47 @@ P-256
 <samp><b>fa</b> 38 74 d7 b7 4d cb 45 4b d6 44 fd d6 bf 3d 1f 2d a8 db</samp>
 Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp224k1 and secp256k1. This comparison uses public points, without any signatures.
 </details>
+<svg class="wires proposal" aria-hidden="true"><path/><path/><path/></svg>
+<script>
+(() => {
+  const map = document.currentScript.closest('figure');
+  const get = selector => map.querySelector(selector);
+  const svg = get('.wires');
+  const paths = svg.querySelectorAll('path');
+  function draw() {
+    const frame = svg.getBoundingClientRect();
+    if (!frame.width) return;
+    const box = selector => {
+      const r = get(selector).getBoundingClientRect();
+      return {x:r.left-frame.left+r.width/2, y:r.top-frame.top+r.height/2,
+        left:r.left-frame.left, top:r.top-frame.top, bottom:r.bottom-frame.top};
+    };
+    const source = box('.origin .node');
+    const tweak = box('#map-tweak');
+    const corpus = box('.corpus');
+    const gutter = corpus.left / 2;
+    const right = frame.width - gutter;
+    const turn = corpus.bottom + 18;
+    const high = Math.min(tweak.top - 12, box('#r1-model .node').top - 12);
+    const from = [
+      'M '+source.left+' '+source.y+' H '+gutter+' V '+turn,
+      'M '+corpus.x+' '+corpus.bottom+' V '+turn,
+      'M '+tweak.x+' '+tweak.top+' V '+high+' H '+right+' V '+turn
+    ];
+    get('.sum').querySelectorAll('.term').forEach((input,i) => {
+      const target = box('#'+input.id);
+      paths[i].setAttribute('stroke',getComputedStyle(input).borderTopColor);
+      paths[i].setAttribute('d',from[i]+' H '+target.x+' V '+target.top);
+    });
+  }
+  const observer = new ResizeObserver(draw);
+  [map, svg, get('.roots'), get('.corpus'), get('.sum'), get('.origin')].forEach(el => observer.observe(el));
+  get('#family-layer').addEventListener('change',draw);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+  document.fonts.ready.then(draw);
+  draw();
+})();
+</script>
 </figure>
 
 ### Where the Sony analogy breaks down
@@ -213,3 +258,11 @@ Even if the same pattern appeared across all four k1 fields, that would leave op
 **Could someone who knew both S and the S′ → S″ tweak use the Bitcoin signature corpus to recover private keys from public keys on each NIST P-curve?** Even a pattern visible on both families would leave one more question. Does it reveal anything about a signer’s private key?
 
 I have no evidence that the corpus provides such an advantage. Even a design record confirming that both families used the same polynomial would leave the key-recovery conjecture unproven.
+
+## Why I keep publishing
+
+I love this country. If the NIST curves were deliberately designed to give the United States the capability I’ve described, its lawful use to protect our national security wouldn’t trouble me. What would trouble me deeply is anyone turning that power against a person to harass them.
+
+I keep publishing because of what I’ve experienced as harassment and the questions that keep coming up as I document it. I haven’t established that this capability exists or that it played a role in those experiences. I want people to be able to examine the record, challenge my conclusions, and point out what I’ve missed.
+
+For me, asking how my government uses its power is part of being an American. The people who defend this country deserve our respect, and the people they serve deserve answers.
