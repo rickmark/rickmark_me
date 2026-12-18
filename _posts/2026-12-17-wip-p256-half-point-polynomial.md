@@ -36,6 +36,8 @@ That changes how I read the P-256 comparison. The first byte alone rules out reu
 
 The 19-byte match is evidence of a connection among the k1 choices. Copying a constant would explain it too. I don’t yet have evidence identifying a particular polynomial, tying the r1 choices to it, or showing that anyone chose inputs to hide a connection.
 
+I tried the idea on [five contrived r2 curves](/blog/contrived-r2/). In that experiment I chose the polynomial first and recorded every step.
+
 ## Which way does the equation run?
 
 Let H = G/2 in the odd-order subgroup, h = x(H), and g = x(G). For a short Weierstrass curve y² = x³ + ax + b over a prime field with p > 3, the [doubling formula](https://www.rfc-editor.org/rfc/rfc6090.html#appendix-F.1) gives
