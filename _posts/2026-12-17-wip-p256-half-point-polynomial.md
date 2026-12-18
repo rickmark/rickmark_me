@@ -1,7 +1,8 @@
 ---
 title: "WIP: P-256, the missing nibble, and the polynomial for G/2"
 date: "2026-12-17 12:00:00 -0700"
-description: "Moving one hexadecimal digit puts the P-256 half-point on the same footing as the SEC 2 Koblitz comparison. What could a common polynomial tell us about the choice of G?"
+last_modified_at: 2026-12-17
+description: "Did the k1 and r1 designers use the same polynomial to choose H before doubling it? The four k1 half-points share 19 bytes. Different inputs could leave no such match on r1."
 tags:
   - working draft
   - cryptography
@@ -23,7 +24,17 @@ Here’s the same [P-256](https://doi.org/10.6028/NIST.SP.800-186) half-point bo
 2¹⁵⁶   2afa386b3f2bdcdb83f4d83f8 | fa3874d7b74dcb454bd644fdd6bf3d1f2da8db | 6
 ```
 
-With the December boundaries, the first byte of B on P-256 is `fa`. The shared Koblitz value begins with `8c`. That settles the narrow question of whether P-256 carries the same literal at the same offset. It leaves a question I find more interesting. Could a single polynomial have been used to choose different half-points?
+With the December boundaries, the first byte of B on P-256 is `fa`. The shared Koblitz value begins with `8c`.
+
+## One polynomial, different inputs?
+
+All **19 bytes** of B agree across secp160k1, secp192k1, secp224k1 and secp256k1. I can see that agreement by halving the published generators. What I’d like to know is whether I’m retracing a step their designers took.
+
+**My hypothesis is that the designers deliberately constructed H first and published G = 2H.** Suppose they used one polynomial to choose B, reused the same input across the four k1 curves, and gave each r1 curve a different input. In that account, halving G exposes the repeated value on k1. On r1 it would still recover H, but if the outputs differed, comparing B for equality would give us no way to link the curves.
+
+That changes how I read the P-256 comparison. The first byte alone rules out reuse of the entire k1 block at this offset. It leaves open whether the same rule produced both values.
+
+The 19-byte match is evidence of a connection among the k1 choices. Copying a constant would explain it too. I don’t yet have evidence identifying a particular polynomial, tying the r1 choices to it, or showing that anyone chose inputs to hide a connection.
 
 ## Which way does the equation run?
 
