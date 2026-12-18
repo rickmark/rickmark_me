@@ -44,6 +44,20 @@ Here **concealment** has a specific test. Compare the same 19 bytes in all five 
 
 That result leaves [the r1 branch](#r2-evidence) conjectural. The demonstration establishes what this comparison can miss. It gives no measure of how difficult the relationship would be to discover by other means.
 
+### Which polynomial defines a binary field?
+
+My [earlier observation about the ninth cyclotomic polynomial](/blog/concealment-not-security-free-generator/#what-would-make-this-structural-a-ladder-of-hypotheses) uses a different reading of x(H). Take the complete 166-bit integer shared by secp224k1 and secp256k1. Give bit i the coefficient of uⁱ in a polynomial X(u) over GF(2). That makes X a polynomial of degree 165.
+
+I checked that **f(u) = u⁶ + u³ + 1** divides X(u) exactly. I also checked every monic polynomial of degrees 1 through 3 over GF(2). None divides f. Any reducible polynomial of degree 6 must have a factor of degree at most 3, so f is irreducible.
+
+That gives a concrete binary field, **GF(2)[u] / (f) ≅ GF(64)**. Its elements are the 64 possible remainders of degree below six, including zero. The full X has f as a proper factor, so using X itself as the modulus would give a ring with zero divisors. The distinction matters when I ask what structure survives in [the r2 example](/blog/contrived-r2/#what-else-did-i-copy).
+
+### When does the choice of field affect security?
+
+For some elliptic curves defined over binary fields GF(2ᵐ) with composite extension degree m, [research on Weil descent](https://www.math.uwaterloo.ca/~ajmeneze/publications/publickey.pdf#page=23) describes a lower cost for the discrete logarithm problem than generic methods would suggest. [NIST SP 800-186](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf#page=12) also deprecates the binary curves it lists and recommends prime curves. That guidance alone does not establish a break of those curves.
+
+The k1, r1 and contrived r2 examples here all use prime fields. Reading the bits of one coordinate as polynomial coefficients leaves the curve’s arithmetic unchanged. The factor tells me something about the chosen integer. It supplies no evidence that a binary-field weakness carries over to these curves.
+
 ## Which way does the equation run?
 
 Let H = G/2 in the odd-order subgroup, h = x(H), and g = x(G). For a short Weierstrass curve y² = x³ + ax + b over a prime field with p > 3, the [doubling formula](https://www.rfc-editor.org/rfc/rfc6090.html#appendix-F.1) gives

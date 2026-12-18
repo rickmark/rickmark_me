@@ -438,6 +438,20 @@ Each panel supplies the y-coordinates, field modulus p and curve coefficient b i
 <details class="r2-data"><summary>Row 4 · Contrived r2-384</summary><samp>y(H) = 6f3bde788c19c69374801e941a7d98535f88f59d48d5db41690c803f23b73798403b205807e61c042378f7667c4972d9</samp><samp>y(G) = dc83478e8c489bbd81e5af30eda95d98a9fc5ddabef7adb29a797f9afb52f7d1d8a5a59e3fd996d452f443296179bd9d</samp><samp>p = fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec3</samp><samp>b = 367fbbfb11e0f4c2b275a4346e6de22fccd394ab7395eff8aff43cdcade5b1757895818fd19ea9833b85cf52770afc5d</samp></details>
 <details class="r2-data"><summary>Row 5 · Contrived r2-521</summary><samp>y(H) = 11d5470f817362f527ab293343fc6fb041c273b05b1387ca5084eedad2369348cd132ea4ba24b72e516b9967c1c87e3298c6de6231f2f21970fb4a33a1e24b05be2</samp><samp>y(G) = 1d2a9bb8ab3cd6d203338bfdabc9a34044d79fa3421106f897ccc1d5528943b8cf0fdace0baff5cfbed3515475898749945242aed3ff44b3dbb695a6f07a7646ea4</samp><samp>p = 1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff</samp><samp>b = 688fe3e123b4388154c5decac6d315a7dc8e192153bf4361c6ad36e6639767a58edc0cd5bb7ad79e0153990ccf05513d56501294007c7137a551e448ef7808a68b</samp></details>
 
+## What else did I copy?
+
+By copying all of x(H), I also copied a property of its bits. In the [binary polynomial comparison](/blog/wip-p256-half-point-polynomial/#which-polynomial-defines-a-binary-field), bit i supplies the coefficient of uⁱ. I divided each resulting polynomial by **f(u) = u⁶ + u³ + 1** over GF(2).
+
+| Bits interpreted as coefficients | Remainder |
+| --- | --- |
+| Shared 152-bit B alone | u⁵ + u³ + 1 |
+| Full x(H) for k1-192 and r2-192 | u⁴ + u³ + u + 1 |
+| Full x(H) for k1-224, k1-256 and r2-224 through r2-521 | 0 |
+
+The four r2 rows with zero remainder all contain the same 166-bit integer. They repeat one observation. The different remainder at 192 bits shows why matching B alone is insufficient.
+
+The irreducible factor f defines a 64-element binary field when used as a modulus. The full 166-bit polynomial is reducible. These curves still operate over their original prime fields. [Known concerns for some binary curves](/blog/wip-p256-half-point-polynomial/#when-does-the-choice-of-field-affect-security) do not follow from this encoding.
+
 ## Which polynomial came first?
 
 I used the quadratic before any of the curves existed. I fitted the two row polynomials after I had every coordinate. Both fits reproduce all five points exactly because their coefficients encode those very observations. Neither predicts a sixth curve.
