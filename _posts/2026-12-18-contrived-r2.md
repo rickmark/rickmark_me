@@ -414,11 +414,11 @@ The two reductions answer different questions. Reading the original S₀ as a bi
 
 The **S curve** is the proposed 1,024-bit curve on the outer purple torus. In this model a point on it has **x = S** before any reduction. Calling S a private input is a conjecture about how the curves were chosen. The lifted integers here can be reconstructed from public data.
 
-The **blue CRT layer** sits inside that shell. It combines the four k1 equations modulo their product M. Here the x-coordinate of HHHH is **S mod M = S_CRT**. The dashed link marks the proposed construction direction. The animation follows the reconstructed points on the blue and green layers.
+The **blue CRT layer** sits inside that shell. It combines the four k1 equations modulo their product M. Here the x-coordinate of H is **S mod M = S_CRT**. The dashed link marks the proposed construction direction. The animation follows the reconstructed points on the blue and green layers.
 
-**Compare the proposed 1024k1 variants.** The selector starts on **B**. Switch to A or C to compare the equation and the constant c in the proposed prime. The purple S label follows your selection. The short dashed link to blue marks a conjecture. The inner animation uses the same public coordinates in all three views.
+**Compare the proposed 1024k1 variants.** The selector starts on **B**. Switch to A or C to compare the equation and the constant c in the proposed prime. Select **Align H** and **Hold H** to see the purple H marker for each variant on the same reference line as CRT point H and the four green half-points. The alignment is a drawing convention. The short dashed link to blue marks a conjecture. The inner animation uses the same public coordinates in all three views.
 
-**Choose a green tube, then try Align H and Hold G.** The selected H residue on yellow, the green half-point and HHHH on blue share a starting line. Align G puts their G counterparts on the finishing line instead. The yellow scale rotates with the selection. Bright circles and diamonds identify the selected H and G residues. The other residues are dimmed.
+**Choose a green tube, then try Align H and Hold G.** The selected H residue on yellow, the green half-point and H on blue share a starting line. Align G puts their G counterparts on the finishing line instead. The yellow scale rotates with the selection. Bright circles and diamonds identify the selected H and G residues. The other residues are dimmed.
 
 **Follow the dashed line.** It joins the blue CRT marker to the four green markers in order of field width. Yellow stays separate. The line connects positions on the screen and makes no claim about an algebraic map.
 

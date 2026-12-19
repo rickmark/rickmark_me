@@ -145,11 +145,11 @@ The two reductions answer different questions. Reading the original S₀ as a bi
 
 The **S curve** is the proposed 1,024-bit curve on the outer purple torus. In this model a point on it has **x = S** before any reduction. Calling S a private input is a conjecture about how the curves were chosen. The lifted integers here can be reconstructed from public data.
 
-The **blue CRT layer** sits inside that shell. It combines the four k1 equations modulo their product M. Here the x-coordinate of HHHH is **S mod M = S_CRT**. The dashed link marks the proposed construction direction. The animation follows the reconstructed points on the blue and green layers.
+The **blue CRT layer** sits inside that shell. It combines the four k1 equations modulo their product M. Here the x-coordinate of H is **S mod M = S_CRT**. The dashed link marks the proposed construction direction. The animation follows the reconstructed points on the blue and green layers.
 
-**Compare the proposed 1024k1 variants.** The selector starts on **B**. Switch to A or C to compare the equation and the constant c in the proposed prime. The purple S label follows your selection. The short dashed link to blue marks a conjecture. The inner animation uses the same public coordinates in all three views.
+**Compare the proposed 1024k1 variants.** The selector starts on **B**. Switch to A or C to compare the equation and the constant c in the proposed prime. Select **Align H** and **Hold H** to see the purple H marker for each variant on the same reference line as CRT point H and the four green half-points. The alignment is a drawing convention. The short dashed link to blue marks a conjecture. The inner animation uses the same public coordinates in all three views.
 
-**Choose a green tube, then try Align H and Hold G.** The selected H residue on yellow, the green half-point and HHHH on blue share a starting line. Align G puts their G counterparts on the finishing line instead. The yellow scale rotates with the selection. Bright circles and diamonds identify the selected H and G residues. The other residues are dimmed.
+**Choose a green tube, then try Align H and Hold G.** The selected H residue on yellow, the green half-point and H on blue share a starting line. Align G puts their G counterparts on the finishing line instead. The yellow scale rotates with the selection. Bright circles and diamonds identify the selected H and G residues. The other residues are dimmed.
 
 **Follow the dashed line.** It joins the blue CRT marker to the four green markers in order of field width. Yellow stays separate. The line connects positions on the screen and makes no claim about an algebraic map.
 
@@ -173,7 +173,7 @@ S_CRT, S₀, S and the longer version all give the same x-coordinate modulo M. T
 
 Each k1 equation has the form y² = x³ + b. In width order the coefficients are 7, 3, 5 and 7. Their CRT representative b₍CRT₎ gives **Y² ≡ X³ + b₍CRT₎ (mod M)**. I checked that the discriminant is a unit modulo M. The combined curve is defined over the product ring, and its points correspond to tuples of component points.
 
-The **two pink dots** show the endpoints of the same move on all four curves. HHHH combines the four half-points and has X = S_CRT. Doubling it gives GGGG, which combines the four generators. Both satisfy the equation above.
+The **two pink dots** show the endpoints of the same move on all four curves. H combines the four half-points and has X = S_CRT. Doubling it gives G, which combines the four generators. Both satisfy the equation above.
 
 **How the windings line up.** With Align H, I start the four H markers together. On each tube I measure the shorter signed arc from y(H)/p to y(G)/p, with clockwise positive. Then I subtract one turn from each signed arc. That takes 192 the long way around and gives the other three an extra lap. All four move counterclockwise and arrive together at different speeds.
 
@@ -184,7 +184,7 @@ The **two pink dots** show the endpoints of the same move on all four curves. HH
 | 224 | −0.4758 | 1.4758 |
 | 256 | −0.4709 | 1.4709 |
 
-**Try the comparison.** Press Hold H to zero the counters and highlight HHHH. Press Play and watch the fractional turns accumulate. Hold G selects GGGG and freezes the final counts. The return trip unwinds the counters.
+**Try the comparison.** Press Hold H to zero the counters and highlight H. Press Play and watch the fractional turns accumulate. Hold G selects G and freezes the final counts. The return trip unwinds the counters.
 
 The added turn changes the path but preserves each endpoint. I chose it for the animation. The pink points use X/M and Y/M as angles in turns, with one common shift for the selected alignment. The winding convention influences the three intermediate comparisons.
 

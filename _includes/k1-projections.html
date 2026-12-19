@@ -159,7 +159,7 @@
 <div class="source-key"><span><b class="s-name">S · B</b> · 1,024 bits<small>x = S · unreduced</small></span><i aria-label="Conjectured link"></i><span>CRT · 832 bits<small>x = S mod M</small></span></div>
 <div style="position:relative;max-width:464px;margin:auto">
 <canvas class="torus-grid" width="1260" height="876" style="display:block;width:100%;height:auto" aria-hidden="true"></canvas>
-<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-231 -160.6 462 321.2" role="img" aria-label="Four nested teal k1 tubes between the blue CRT layer and gold GF(64) core. Pink dots mark HHHH and GGGG. Solid yellow circles mark H and diamonds mark G on 64 positions. The proposed purple S shell encloses CRT. A dashed line joins CRT and all four green markers. Yellow is separate by default.">
+<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-231 -160.6 462 321.2" role="img" aria-label="Four nested teal k1 tubes between the blue CRT layer and gold GF(64) core. Pink dots mark H and G. Solid yellow circles mark H and diamonds mark G on 64 positions. The proposed purple S shell encloses CRT. A dashed line joins CRT and all four green markers. Yellow is separate by default.">
 </svg>
 </div>
 <div class="gold-key">● H &nbsp; ◆ G &nbsp; <b></b> Yellow path</div>
@@ -168,7 +168,7 @@
 <small class="chord-note">CRT → 256 → 224 → 192 → 160 · Yellow is independent.</small>
 <button type="button" class="gold-toggle" aria-pressed="false">Isolate GF(64)</button>
 <div class="outer-controls">
-<div style="font-size:14px;margin-top:8px"><span style="color:#ff98b5">● HHHH and GGGG</span> · <span style="color:#8bcaff">━ CRT trace</span></div>
+<div style="font-size:14px;margin-top:8px"><span style="color:#ff98b5">● H and G</span> · <span style="color:#8bcaff">━ CRT trace</span></div>
 <div class="plot-controls"><button type="button" class="plot-toggle" aria-pressed="true">Hide CRT points</button><label>Inspect <select class="sample-picker"></select></label></div>
 <small>Component order · 160, 192, 224, 256</small>
 <details class="plot-details"><summary>Check the selected point</summary><code class="plot-values"></code><strong>b (CRT) · hex</strong><code class="plot-b">e5c5884b4feda1e950e6d176b3033271a643eb88b4f09561adb5757bd2b9b4fd7b74114c33e46e25cbc2c709bfbf1c59924e754b7b7272dd9aa8adcd2a71e20176c28c1c9cd1e8666dc209ecba603b4fbe68531a5f588bb8ec3cea5653cd562751c54d13350e5607</code></details>
@@ -182,7 +182,7 @@
 <div class="rem-crt"></div>
 <small style="display:block;color:#dfdfed;margin-top:5px">The 64 ticks run clockwise from the selected H or G residue at the alignment line. Solid points show full x-coordinate remainders modulo Φ₉. H₂₂₄ and H₂₅₆ share 0. White rings highlight the selected pair. The dimmer points belong to the other curves.</small>
 </div>
-<small>The purple shell represents a proposed 1,024-bit S curve with x = S unreduced. Its dashed link to the blue CRT layer marks a conjecture about origin. The purple marker is schematic. Selecting A, B or C changes the proposed parameters and shell label. The CRT animation stays fixed across variants. Align H and Align G act on the inner layers only. HHHH and GGGG belong to the four-curve CRT reconstruction.</small>
+<small>The purple shell represents a proposed 1,024-bit S curve with x = S unreduced. Its dashed link to the blue CRT layer marks a conjecture about origin. The purple marker is schematic. Selecting A, B or C changes the proposed parameters and shell label. The CRT animation stays fixed across variants. Choose Align H and Hold H to line up the selected S variant with CRT point H and the four green H markers. This visual alignment does not imply equal coordinates. Align G applies only to the inner layers. H and G belong to the four-curve CRT reconstruction.</small>
 
 <section class="lift73" aria-label="Zero lift comparison">
 <strong>Φ₉(2) = 73 · Two integers, one remainder</strong>
@@ -233,13 +233,13 @@
 </details>
 </section>
 <details><summary>Φ₉(2) = 73 · Why is the lift zero?</summary>
-<p>Over the integers, Φ₉(2) = 64 + 8 + 1 = 73. Compare the 831-bit CRT representative for HHHH with T, the 166-bit x(H) shared by k1-224 and k1-256.</p>
+<p>Over the integers, Φ₉(2) = 64 + 8 + 1 = 73. Compare the 831-bit CRT representative for H with T, the 166-bit x(H) shared by k1-224 and k1-256.</p>
 <samp>S<sub>CRT</sub> mod 73 = 71<br>T mod 73 = 71</samp>
 <p>The match holds at <strong>k = 0</strong> in S<sub>CRT</sub> + kM. The yellow ticks show polynomial remainders over GF(2) modulo Φ₉(u). The proposed algebraic correspondence remains conjectural. The integer 71 is not a yellow tick.</p>
 </details>
 
 <details><summary>How to read the optional three-point fit</summary>
-<p>Choose a width. Align H sets the common origin at its yellow H residue, the green H and blue HHHH. Align G uses the corresponding G points. The yellow scale rotates as a unit. The two CRT points receive a common shift. Neither change alters the underlying values.</p>
+<p>Choose a width. Align H sets the common origin at its yellow H residue, the green H and blue H. Align G uses the corresponding G points. The yellow scale rotates as a unit. The two CRT points receive a common shift. Neither change alters the underlying values.</p>
 <p>Hold the opposite endpoint to see the three comparisons. Each open circle marks where the fit crosses a green tube. The dotted line shows the gap on screen. The readout subtracts the fitted angles from the green marker’s angles and wraps the differences to ±180°. Positive ring angles run clockwise. Positive tube angles follow the drawing’s cross-section parameter.</p>
 <p>The aligned gaps are zero by construction. Intermediate positions illustrate motion between endpoints. These are geometric comparisons, not distances in a finite field.</p>
 </details>
@@ -384,6 +384,13 @@
   const sourceMark=svgItem('g',{class:'source-shell',fill:'#d8baff'})
   const rim=R*tilt+sourceShell.r
   const title=svgItem('text',{x:-42,y:-rim+11,'font-size':14,'font-weight':700,stroke:'#14182a','stroke-width':4,'paint-order':'stroke'})
+  // S has no computed trajectory. Only show its H reference at the aligned start.
+  const sourceH=svgItem('g',{class:'source-h',fill:'#d8baff'})
+  const hy=R*tilt-sourceShell.r
+  const hName=svgItem('text',{x:50,y:hy-14,'font-size':15,'font-weight':700,stroke:'#14182a','stroke-width':4,'paint-order':'stroke'})
+  sourceH.append(svgItem('path',{d:'M0 '+hy+' v'+(sourceShell.r-layers[0].r)+' M0 '+hy+' l31 -19 h15',fill:'none',stroke:'#dbbaff','stroke-width':2,'stroke-dasharray':'3 2'}),
+    svgItem('circle',{cx:0,cy:hy,r:4.3,stroke:'#14182a','stroke-width':1.5}),hName)
+  overlay.append(sourceH)
   const variantSpecs={
     A:{b:7,c:'73,367'},
     B:{b:7,c:'729,761'},
@@ -393,6 +400,7 @@
   function showVariant(id){
     const spec=variantSpecs[id]
     title.textContent='S · '+id
+    hName.textContent='H · S-'+id
     torus.querySelector('.s-name').textContent=title.textContent
     torus.querySelector('.s-spec').textContent='y² = x³ + '+spec.b+'   ·   c = '+spec.c
     for(const button of variantButtons)button.setAttribute('aria-pressed',String(button.dataset.variant===id))
@@ -496,10 +504,10 @@
     cycles.append(title,value)
   })
   const coefficient=BigInt('0x'+root.querySelector('.plot-b').textContent)
-  const examples=[["HHHH", "5d4bf67cebe215ab644f44675484a43621cbd7ca780997ef2f15ef47bb605c8f4f9fd95ae444afd9649bf280bbfc643b19b15a18d789455ec16ef1060c818f55a7f010f6583408d3a4a71db74b65decefaa718bf73d142c09d9dffa523dfc8816aed42c1e2882780", "2a5a73eb24b9446dca95066384ff1ee850fabacf8d2035fdd2f1e8e51e55816545161d8840e2ce255381106ad461e63a06cdc229a98002f280bb35c9812152fb08dd955bb5d5a6ee33ce0eee7f7472d096143a8db84bb72eafc7d8880f921df3a78e0fb141f20f44"], ["GGGG", "ee527e877f5e3e00e7af46453b7ad9e9581a64e611f789a0c585aeb5f027a7fe5ef89eadacdf8e248767d4fe67839a1be9f670c8bd10824328e90963bef36c5f38938ade0d6a2e4cd29dddca09a059e5042d6c0883e05aeba150ea161f839b84828647bc89810561", "55a797bd816b2d15b6b682a33aa8af92bbb11fee0297eb8b74c1ead0c99f21ae48e471549b3f00514f0e3318e7d3de19f842455d3e562f640d5a29e0977689d210722b77035057e97cc78d856d620324feaf3006d2b90011ae4692d99079c05f8d441d0537525015"]]
+  const examples=[["H", "5d4bf67cebe215ab644f44675484a43621cbd7ca780997ef2f15ef47bb605c8f4f9fd95ae444afd9649bf280bbfc643b19b15a18d789455ec16ef1060c818f55a7f010f6583408d3a4a71db74b65decefaa718bf73d142c09d9dffa523dfc8816aed42c1e2882780", "2a5a73eb24b9446dca95066384ff1ee850fabacf8d2035fdd2f1e8e51e55816545161d8840e2ce255381106ad461e63a06cdc229a98002f280bb35c9812152fb08dd955bb5d5a6ee33ce0eee7f7472d096143a8db84bb72eafc7d8880f921df3a78e0fb141f20f44"], ["G", "ee527e877f5e3e00e7af46453b7ad9e9581a64e611f789a0c585aeb5f027a7fe5ef89eadacdf8e248767d4fe67839a1be9f670c8bd10824328e90963bef36c5f38938ade0d6a2e4cd29dddca09a059e5042d6c0883e05aeba150ea161f839b84828647bc89810561", "55a797bd816b2d15b6b682a33aa8af92bbb11fee0297eb8b74c1ead0c99f21ae48e471549b3f00514f0e3318e7d3de19f842455d3e562f640d5a29e0977689d210722b77035057e97cc78d856d620324feaf3006d2b90011ae4692d99079c05f8d441d0537525015"]]
   // Recover the actual signed endpoints from the two CRT tuples.
   const tupleY=key=>BigInt('0x'+examples.find(row=>row[0]===key)[2])
-  const hY=tupleY('HHHH'),gY=tupleY('GGGG')
+  const hY=tupleY('H'),gY=tupleY('G')
   const counters=[]
   const directions=fields.map((p,i)=>{
     const h=hY%p,g=gY%p
@@ -740,6 +748,9 @@
   }
   function moveToG(t) {
     const phase=t-anchor
+    const alignedH=anchor===0&&t===0
+    sourceH.style.display=alignedH?'':'none'
+    sourceMark.style.display=alignedH?'none':''
     drawConnector(phase)
     for(const el of [spine,scan,pulse])el.style.opacity=phase===0&&!disconnected?1:0
     for(const outer of [layers[0],layers[5]])for(const el of [outer.label,outer.dot,outer.leader])el.style.opacity=phase===0?1:0
@@ -773,7 +784,7 @@
   function draw() {
     const phase=elapsed>9500?6-2*(elapsed-9500)/1500:Math.min(6,elapsed/1300)
     const q=Math.max(0,Math.min(1,(elapsed-5200)/2600,(11000-elapsed)/1500))
-    if(disconnected)alignLabel.textContent='S and four k1 markers'
+    if(disconnected)alignLabel.textContent='CRT and four k1 markers'
     else if(!anchor&&!q)wind(elapsed*9000/5200)
     else if(anchor)wind(q===1?4500:0)
     moveToG(q*q*(3-2*q))
@@ -825,8 +836,8 @@
   }
   root.querySelector('.align-now').onclick=()=>{elapsed=2600;running=false;sync()}
   const [holdH,holdG]=torus.querySelectorAll('.point-switch button')
-  holdH.onclick=()=>{picker.value='HHHH';pick();elapsed=5200;running=false;sync()}
-  holdG.onclick=()=>{picker.value='GGGG';pick();elapsed=8400;running=false;sync()}
+  holdH.onclick=()=>{picker.value='H';pick();elapsed=5200;running=false;sync()}
+  holdG.onclick=()=>{picker.value='G';pick();elapsed=8400;running=false;sync()}
   const localPlay=torus.querySelector('.torus-play')
   localPlay.onclick=toggle.onclick=()=>{running=!running;sync()}
   replay.onclick=()=>{elapsed=0;running=true;sync()}
