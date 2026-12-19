@@ -102,6 +102,16 @@
 #k1-projections .source-key small{display:block;font-size:.92em;font-weight:400}
 #k1-projections .source-key i{flex:1 1 18px;max-width:64px;border-top:2px dashed #cfb2ff}
 #k1-projections .gold-only .source-key{display:none}
+#k1-projections .s-variants{margin:12px auto 10px;max-width:448px;border-top:1px solid #3d4159;padding-top:10px}
+#k1-projections .s-choices{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;color:#decaff;font-weight:600;font-size:14px}
+#k1-projections .s-choices button{min-width:42px;min-height:36px;padding:5px 10px;border-color:#74698c}
+#k1-projections .s-choices button[aria-pressed=true]{background:#d5baff;color:#19102c;border-color:#d5baff}
+#k1-projections .s-choices button:focus-visible{outline:2px solid white;outline-offset:2px}
+#k1-projections .s-spec{display:block;font:13px/1.65 ui-monospace,monospace;margin-top:6px;color:#eee5ff}
+#k1-projections .s-variants small{display:block;color:#c1bfd6;line-height:1.35}
+#k1-projections .source-key i{position:relative}
+#k1-projections .source-key i::after{content:'?';position:absolute;left:50%;top:-1px;transform:translate(-50%,-50%);padding:0 3px;background:#151928;font-style:normal}
+#k1-projections .gold-only .s-variants{display:none}
 </style>
 <figure id="k1-projections">
 <figcaption><strong>k1 · 999 bits to four half-points</strong><br><small>Verified reconstruction · <a href="#r2-evidence">Compare k1, contrived r2 and r1</a></small></figcaption>
@@ -136,7 +146,17 @@
 <div class="select-crt" role="group" aria-label="Highlight one of the four k1 tubes"><button>160</button><button>192</button><button>224</button><button aria-pressed="true">256</button></div>
 <div class="anchor-choice" role="group" aria-label="Align the yellow, selected green and blue CRT points"><button type="button" aria-pressed="true">Align H</button><button type="button" aria-pressed="false">Align G</button></div>
 <div class="end-gap"><strong></strong><small class="fit-note">Green marker minus fitted point · degrees</small><div class="fit-gaps"></div><small>– – Fit &nbsp; ○ Crossing &nbsp; ● Marker &nbsp; ··· Gap</small></div>
-<div class="source-key"><span>S curve · 1,024 bits<small>x = S · unreduced</small></span><i aria-label="Conjectured link"></i><span>CRT · 832 bits<small>x = S mod M</small></span></div>
+<div class="s-variants">
+<div class="s-choices" role="group" aria-label="Proposed 1024k1 variant">
+<span>1024k1</span>
+<button type="button" aria-pressed="false" data-variant="A">A</button>
+<button type="button" aria-pressed="true" data-variant="B">B</button>
+<button type="button" aria-pressed="false" data-variant="C">C</button>
+</div>
+<output class="s-spec" aria-live="polite"></output>
+<small>Proposed variants · p = 2¹⁰²⁴ − 2³² − c</small>
+</div>
+<div class="source-key"><span><b class="s-name">S · B</b> · 1,024 bits<small>x = S · unreduced</small></span><i aria-label="Conjectured link"></i><span>CRT · 832 bits<small>x = S mod M</small></span></div>
 <div style="position:relative;max-width:464px;margin:auto">
 <canvas class="torus-grid" width="1260" height="876" style="display:block;width:100%;height:auto" aria-hidden="true"></canvas>
 <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-231 -160.6 462 321.2" role="img" aria-label="Four nested teal k1 tubes between the blue CRT layer and gold GF(64) core. Pink dots mark HHHH and GGGG. Solid yellow circles mark H and diamonds mark G on 64 positions. The proposed purple S shell encloses CRT. A dashed line joins CRT and all four green markers. Yellow is separate by default.">
@@ -162,7 +182,7 @@
 <div class="rem-crt"></div>
 <small style="display:block;color:#dfdfed;margin-top:5px">The 64 ticks run clockwise from the selected H or G residue at the alignment line. Solid points show full x-coordinate remainders modulo Φ₉. H₂₂₄ and H₂₅₆ share 0. White rings highlight the selected pair. The dimmer points belong to the other curves.</small>
 </div>
-<small>The purple shell represents a proposed 1,024-bit S curve with x = S unreduced. Its dashed link to the blue CRT layer marks a conjecture about origin. The purple marker is schematic. Align H and Align G act on the inner layers only. HHHH and GGGG belong to the four-curve CRT reconstruction.</small>
+<small>The purple shell represents a proposed 1,024-bit S curve with x = S unreduced. Its dashed link to the blue CRT layer marks a conjecture about origin. The purple marker is schematic. Selecting A, B or C changes the proposed parameters and shell label. The CRT animation stays fixed across variants. Align H and Align G act on the inner layers only. HHHH and GGGG belong to the four-curve CRT reconstruction.</small>
 
 <section class="lift73" aria-label="Zero lift comparison">
 <strong>Φ₉(2) = 73 · Two integers, one remainder</strong>
@@ -363,11 +383,25 @@
   // visual comparison of four independent reductions, not a map of fields.
   const sourceMark=svgItem('g',{class:'source-shell',fill:'#d8baff'})
   const rim=R*tilt+sourceShell.r
-  const title=svgItem('text',{x:-21,y:-rim+11,'font-size':14,'font-weight':700,stroke:'#14182a','stroke-width':4,'paint-order':'stroke'})
-  title.textContent='S'
-  sourceMark.append(svgItem('path',{d:'M0 '+(-rim)+' v11',stroke:'#e1cfff','stroke-width':2,'stroke-dasharray':'2 2'}),
+  const title=svgItem('text',{x:-42,y:-rim+11,'font-size':14,'font-weight':700,stroke:'#14182a','stroke-width':4,'paint-order':'stroke'})
+  const variantSpecs={
+    A:{b:7,c:'73,367'},
+    B:{b:7,c:'729,761'},
+    C:{b:5,c:'101,063'}
+  }
+  const variantButtons=torus.querySelectorAll('.s-choices button')
+  function showVariant(id){
+    const spec=variantSpecs[id]
+    title.textContent='S · '+id
+    torus.querySelector('.s-name').textContent=title.textContent
+    torus.querySelector('.s-spec').textContent='y² = x³ + '+spec.b+'   ·   c = '+spec.c
+    for(const button of variantButtons)button.setAttribute('aria-pressed',String(button.dataset.variant===id))
+  }
+  for(const button of variantButtons)button.onclick=()=>showVariant(button.dataset.variant)
+  showVariant('B')
+  sourceMark.append(svgItem('path',{d:'M0 '+(-rim)+' v'+(sourceShell.r-layers[0].r),stroke:'#e1cfff','stroke-width':2,'stroke-dasharray':'2 2'}),
     svgItem('circle',{cx:0,cy:-rim,r:4,stroke:'#17152d','stroke-width':1.5}),
-    svgItem('circle',{cx:0,cy:-rim+11,r:3,fill:'#80c7ff'}),title)
+    svgItem('circle',{cx:0,cy:-rim+sourceShell.r-layers[0].r,r:3,fill:'#80c7ff'}),title)
   overlay.append(sourceMark)
   const spine=svgItem('line',{x1:0,x2:0,y1:R*tilt-68,y2:R*tilt-12,stroke:'#fff','stroke-width':2})
   const scan=svgItem('line',{x1:0,x2:0,y1:R*tilt-68,stroke:'#ffdf91','stroke-width':3})
