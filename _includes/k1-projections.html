@@ -136,6 +136,32 @@
 #k1-projections .lift-base{background:#583d90}
 #k1-projections .lift-fixed{grid-area:1/2/4/3;display:grid;align-content:center;gap:5px;border-radius:7px;background:#173b40;color:#87ecdc}
 #k1-projections .lift-up{color:#dabfff;font-size:.95em}
+#synthetic-d{margin:20px auto;padding:clamp(10px,3vw,24px);border-radius:14px;background:#111827;color:#edf3ff;text-align:left;scroll-margin-top:6rem;--ta:#c6a4ff;--tb:#64e1c8;--tc:#ffd078}
+#synthetic-d .toy-head,#synthetic-d .toy-legend,#synthetic-d .toy-controls{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+#synthetic-d .toy-head{font:600 12px ui-monospace,monospace;color:#bcb4ee;letter-spacing:.08em;text-transform:uppercase}
+#synthetic-d h3{margin:9px 0 4px;color:#fff;font-size:1.35em}
+#synthetic-d p{margin:6px 0 14px;color:#c9d3e4;font-size:14px}
+#synthetic-d .toy-rule,#synthetic-d .toy-focus{font:600 clamp(12px,2.3vw,17px)/1.8 ui-monospace,monospace;text-align:center;overflow-wrap:anywhere}
+#synthetic-d b:nth-of-type(1){color:var(--ta)}
+#synthetic-d b:nth-of-type(2){color:var(--tb)}
+#synthetic-d b:nth-of-type(3){color:var(--tc)}
+#synthetic-d .toy-legend{font-size:13px;max-width:360px;margin:16px auto 6px}
+#synthetic-d .toy-rail{font:600 clamp(12px,2.6vw,19px) ui-monospace,monospace;display:grid;grid-template-columns:1fr repeat(4,3fr);gap:4px;padding:3px 0 26px;max-width:540px;margin:auto}
+#synthetic-d .toy-rail span{border-radius:6px;background:#242f45;height:40px;display:flex;align-items:center;justify-content:space-evenly;border:1px solid #41516d;transition:transform .5s ease,background .5s ease}
+#synthetic-d .toy-rail .peeled{transform:translateY(19px);background:#123a3c;border-color:#378278}
+#synthetic-d .toy-rail .latest{box-shadow:0 0 0 2px #9df4dd}
+#synthetic-d .toy-step{text-align:center;color:#b3c2da;font-size:13px;min-height:3em}
+#synthetic-d .toy-controls{justify-content:center;margin:8px 0 14px}
+#synthetic-d .toy-controls button{font-size:13px;border-color:#64738c;min-height:38px;padding:5px 9px}
+#synthetic-d button:first-child{background:#aaeade;color:#101828;font-weight:650;min-width:64px}
+#synthetic-d button:disabled{opacity:.45;cursor:default}
+#synthetic-d .toy-expansion{padding:12px 8px;background:#1b253a;border-radius:9px;text-align:center;font-size:13px;margin:12px auto}
+#synthetic-d .toy-identity{font:600 14px/1.7 ui-monospace,monospace;margin:8px auto;color:#c2f9ee;min-height:3.4em}
+#synthetic-d .toy-terms{display:grid;gap:4px;max-width:375px;margin:auto;font:13px/1.6 ui-monospace,monospace}
+#synthetic-d .toy-terms div{display:flex;justify-content:space-between;gap:4px;border-radius:5px;padding:4px 6px;color:#c1cee6}
+#synthetic-d .toy-terms .toy-current{background:#174746;color:white;box-shadow:inset 3px 0 #64e1c8}
+#synthetic-d .toy-note{margin:0;border-top:1px solid #354260;padding-top:12px;font-size:13px}
+@media(prefers-reduced-motion:reduce){#synthetic-d .toy-rail span{transition:none}}
 </style>
 <figure id="k1-projections">
 <figcaption><strong>S₀ · 999 bits to four k1 half-points</strong><br><small>Verified reconstruction · <a href="#r2-evidence">Compare k1, contrived r2 and r1</a></small></figcaption>
@@ -271,6 +297,23 @@
 </ol>
 <p>These observations concern coordinate values. The proposed common origin of the curves remains conjectural.</p>
 </section>
+<section id="synthetic-d" aria-label="Recursive decomposition of a synthetic polynomial">
+<div class="toy-head"><span>Synthetic example</span><output aria-live="polite">0 / 4</output></div>
+<h3>Inside a repeating D</h3>
+<p>I built this example with four identical blocks. Each step separates the lowest three coefficients and leaves a smaller polynomial of the same form.</p>
+<div class="toy-rule">P(x) = <b>2x²</b> + <b>5x</b> + <b>8</b><br>D₀(x) = 4<br>Dₙ(x) = x³ Dₙ₋₁(x) + P(x)</div>
+<div class="toy-legend"><span>Seed · 4</span><b>A · 2</b><b>B · 5</b><b>C · 8</b></div>
+<div class="toy-rail" aria-hidden="true"><span>4</span></div>
+<div class="toy-focus">D₄(10) = 4 258 258 258 258</div>
+<div class="toy-step">Start at the rightmost block.</div>
+<div class="toy-controls"><button type="button" data-act="play">Play</button><button type="button" data-act="back">Back</button><button type="button" data-act="next">Step</button><button type="button" data-act="reset">Reset</button></div>
+<div class="toy-expansion">
+<strong>One polynomial, four blocks</strong>
+<div class="toy-identity"></div>
+<div class="toy-terms"></div>
+</div>
+<p class="toy-note">At x = 10, dividing by 1,000 leaves 258 as the remainder at each step. The quotient becomes the next input. The repetition is built into this toy polynomial. It provides no evidence that the D in S₀ repeats.</p>
+</section>
 <section class="lift73" aria-label="Zero lift comparison">
 <strong>Φ₉(2) = 73 · Two integers, one remainder</strong>
 <svg viewBox="0 0 520 300" role="img" aria-label="Gold GF(64) and blue F₇₃ curve schematics. A dashed question mark link is conjectural. S CRT and T both reduce to 71 modulo 73 with no lift." text-anchor="middle" fill="#eef3ff">
@@ -364,6 +407,80 @@
 <script>
 (() => {
   const root=document.getElementById('k1-projections')
+  // Fixed decimal example, isolated from the projection data and playback.
+  function initToy(panel){
+    const rail=panel.querySelector('.toy-rail')
+    const buttons=panel.querySelectorAll('button')
+    const [play,back,next,reset]=buttons
+    const names=['D₀','D₁','D₂','D₃','D₄']
+    const blocks=names.slice(1).map(()=>{
+      const el=document.createElement('span')
+      el.innerHTML='<b>2</b><b>5</b><b>8</b>'
+      rail.append(el)
+      return el
+    })
+    const forms=[
+      'D₄(x) = 4x¹² + (x⁹ + x⁶ + x³ + 1)P(x)',
+      'D₄(x) = x³D₃(x) + P(x)',
+      'D₄(x) = x⁶D₂(x) + (x³ + 1)P(x)',
+      'D₄(x) = x⁹D₁(x) + (x⁶ + x³ + 1)P(x)',
+      'D₄(x) = 4x¹² + (x⁹ + x⁶ + x³ + 1)P(x)'
+    ]
+    const rows=[
+      ['P(x)','2x² + 5x + 8'],
+      ['x³P(x)','2x⁵ + 5x⁴ + 8x³'],
+      ['x⁶P(x)','2x⁸ + 5x⁷ + 8x⁶'],
+      ['x⁹P(x)','2x¹¹ + 5x¹⁰ + 8x⁹']
+    ].map(([name,terms])=>{
+      const row=document.createElement('div')
+      const label=document.createElement('span')
+      label.textContent=name
+      row.append(label,terms)
+      panel.querySelector('.toy-terms').prepend(row)
+      return row
+    })
+    const value=n=>'4'+' 258'.repeat(n)
+    let step=0,timer=null
+    function stop(){
+      clearInterval(timer)
+      timer=null
+    }
+    function render(){
+      const n=4-step
+      blocks.forEach((el,i)=>{
+        el.classList.toggle('peeled',i>=n)
+        el.classList.toggle('latest',i===n)
+      })
+      panel.querySelector('.toy-identity').textContent=forms[step]
+      rows.forEach((row,i)=>row.classList.toggle('toy-current',i===step-1))
+      panel.querySelector('output').textContent=step+' / 4'
+      panel.querySelector('.toy-focus').textContent=names[n]+'(10) = '+value(n)
+      panel.querySelector('.toy-step').textContent=step===0?'Start at the rightmost block.':value(n+1)+' ÷ 1,000 = '+value(n)+' with remainder 258'+(n===0?' · Seed reached':'')
+      play.textContent=timer?'Pause':n===0?'Replay':'Play'
+      back.disabled=step===0
+      next.disabled=n===0
+    }
+    function advance(){
+      step=Math.min(4,step+1)
+      if(step===4)stop()
+      render()
+    }
+    play.onclick=()=>{
+      if(timer)stop()
+      else{
+        if(step===4)step=0
+        else advance()
+        if(step<4)timer=setInterval(advance,1850)
+      }
+      render()
+    }
+    back.onclick=()=>{stop();step=Math.max(0,step-1);render()}
+    next.onclick=()=>{stop();advance()}
+    reset.onclick=()=>{stop();step=0;render()}
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();render()}})
+    render()
+  }
+  initToy(root.querySelector('#synthetic-d'))
   const paths=Array.from(root.querySelectorAll('.stage-crt path'))
   const dots=root.querySelectorAll('.stage-crt circle')
   const [toggle,replay]=root.querySelectorAll('.crt-strip button')
