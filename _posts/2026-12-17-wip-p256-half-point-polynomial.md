@@ -143,17 +143,19 @@ For a representative S_CRT + kM, **k = 0** already gives the match. That’s wha
 
 The two reductions answer different questions. Reading the original S₀ as a binary polynomial gives **S₀(u) mod Φ₉(u) = u⁴ + u² = 20**. The working S gives **52** and the 1,804-bit version gives **9**. B alone gives 41. The four full x(H) values give 33, 27, 0 and 0 in increasing field width. Changing the integer while preserving those coordinates leaves their remainders unchanged. Even a zero remainder for either 999-bit integer would describe its bit pattern and would give no evidence of reduced key security.
 
-I call the combined curve on the purple torus the **S curve**. The Chinese remainder theorem combines the four k1 equations over the ring of integers modulo M. The integer S gives the x-coordinate of HHHH after reduction modulo M.
+The **S curve** is the proposed 1,024-bit curve on the outer purple torus. In this model a point on it has **x = S** before any reduction. Calling S a private input is a conjecture about how the curves were chosen. The lifted integers here can be reconstructed from public data.
 
-**Choose a green tube, then try Align H and Hold G.** The selected H residue on yellow, the green half-point and HHHH on purple share a starting line. Align G puts their G counterparts on the finishing line instead. The yellow scale rotates with the selection. Bright circles and diamonds identify the selected H and G residues. The other residues are dimmed.
+The **blue CRT layer** sits inside that shell. It combines the four k1 equations modulo their product M. Here the x-coordinate of HHHH is **S mod M = S_CRT**. The dashed link marks the proposed construction direction. The animation follows the reconstructed points on the blue and green layers.
 
-**Follow the dashed line.** It joins the purple S marker to the four green markers in order of field width. Yellow stays separate. The line connects positions on the screen and makes no claim about an algebraic map.
+**Choose a green tube, then try Align H and Hold G.** The selected H residue on yellow, the green half-point and HHHH on blue share a starting line. Align G puts their G counterparts on the finishing line instead. The yellow scale rotates with the selection. Bright circles and diamonds identify the selected H and G residues. The other residues are dimmed.
 
-**Choose Show three-point fit for the earlier comparison.** I fit a quadratic in tube radius to each of the two drawing angles. It passes through yellow, the selected green tube and purple. On the other three tubes, open circles mark the fitted positions. Dotted lines connect them to the independently drawn markers. The two signed gaps are zero at the aligned end by construction. They measure the geometry of this display.
+**Follow the dashed line.** It joins the blue CRT marker to the four green markers in order of field width. Yellow stays separate. The line connects positions on the screen and makes no claim about an algebraic map.
+
+**Choose Show three-point fit for the earlier comparison.** I fit a quadratic in tube radius to each of the two drawing angles. It passes through yellow, the selected green tube and the blue CRT layer. On the other three tubes, open circles mark the fitted positions. Dotted lines connect them to the independently drawn markers. The two signed gaps are zero at the aligned end by construction. They measure the geometry of this display.
 
 ### What does the outer shell represent?
 
-The **CRT construction** gives S its arithmetic meaning. The **five-shell fit** asks a different question. Given the yellow winding and four green windings, where would a geometric extrapolation put the outer endpoint? The **288-bit extrapolation** extends the spacing of the green labels. Its proposed curves are hypothetical. The same drawing radius can carry all three interpretations without making them equivalent.
+The **CRT construction** recovers the intermediate layer. The **five-shell fit** asks a different question. Given the yellow winding and four green windings, where would a geometric extrapolation put the CRT endpoint? The **288-bit extrapolation** extends the spacing of the green labels. Its proposed curves are hypothetical. A drawing radius does not determine a field size.
 
 **A correction to the winding comparison.** The five-shell table reports −1.5278 ring turns, consistent with its wrapped value of 0.4722. The comparison with candidate 288-B used 1.3388 turns without specifying another fit. I’ve omitted the resulting 11.2° claim. This checks the table’s internal consistency only. I haven’t independently reproduced the fit.
 
@@ -163,7 +165,7 @@ The smaller winding magnitude is **87.63%** of the larger one. The proposed five
 
 <span id="verified-crt-points-on-the-purple-torus"></span>
 
-### The two endpoints on the S curve
+### The two endpoints on the CRT layer
 
 S_CRT, S₀, S and the longer version all give the same x-coordinate modulo M. To put a point on the combined curve I also need Y. I combined the four selected y(H) values by CRT, then repeated the calculation for the published generators.
 

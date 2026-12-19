@@ -19,7 +19,7 @@
 #k1-projections .nested-crt svg{width:100%;max-width:464px;height:auto;margin:auto;display:block}
 #k1-projections .select-crt button{border:1px solid #656780;margin:2px;padding:6px 10px;font-size:14px}
 #k1-projections .select-crt button[aria-pressed=true]{background:#5bd9d3;color:#101828;border-color:#5bd9d3}
-#k1-projections .legend-crt{display:flex;justify-content:center;gap:5px 14px;flex-wrap:wrap;font-size:13px;font-weight:600;color:#bd98ff}
+#k1-projections .legend-crt{display:flex;justify-content:center;gap:5px 14px;flex-wrap:wrap;font-size:13px;font-weight:600;color:#80c7ff}
 #k1-projections .legend-crt span:nth-child(2){color:#5bd9d3}
 #k1-projections .legend-crt span:last-child{color:#ffcb65}
 #k1-projections .nested-crt mark{background:#563884;color:white}
@@ -97,6 +97,11 @@
 #k1-projections .projection-readings p{margin:10px 0 4px}
 #k1-projections .projection-readings .proposal{border-left:3px dashed #a48ccb;padding-left:12px}
 #k1-projections .projection-readings .proposal::before{content:"Conjecture · ";font-weight:650}
+#k1-projections .source-key{display:flex;justify-content:center;align-items:center;gap:8px;margin:0 auto 12px;max-width:450px;font-size:clamp(12px,2vw,15px);font-weight:650;color:#d1adff}
+#k1-projections .source-key span:last-child{color:#88cbff}
+#k1-projections .source-key small{display:block;font-size:.92em;font-weight:400}
+#k1-projections .source-key i{flex:1 1 18px;max-width:64px;border-top:2px dashed #cfb2ff}
+#k1-projections .gold-only .source-key{display:none}
 </style>
 <figure id="k1-projections">
 <figcaption><strong>k1 · 999 bits to four half-points</strong><br><small>Verified reconstruction · <a href="#r2-evidence">Compare k1, contrived r2 and r1</a></small></figcaption>
@@ -129,34 +134,35 @@
 <small>D is the reconstructed source prefix. Gold marks a nonzero projected Dᵢ or a change in A or C. Each B ✓ matches all 19 bytes. Both 224 and 256 retain the full A, B, C block. The dashed question concerns the order of design. Each column uses its own prime and curve.</small>
 <div class="nested-crt detached">
 <div class="select-crt" role="group" aria-label="Highlight one of the four k1 tubes"><button>160</button><button>192</button><button>224</button><button aria-pressed="true">256</button></div>
-<div class="anchor-choice" role="group" aria-label="Align the yellow, selected green and purple S curve points"><button type="button" aria-pressed="true">Align H</button><button type="button" aria-pressed="false">Align G</button></div>
+<div class="anchor-choice" role="group" aria-label="Align the yellow, selected green and blue CRT points"><button type="button" aria-pressed="true">Align H</button><button type="button" aria-pressed="false">Align G</button></div>
 <div class="end-gap"><strong></strong><small class="fit-note">Green marker minus fitted point · degrees</small><div class="fit-gaps"></div><small>– – Fit &nbsp; ○ Crossing &nbsp; ● Marker &nbsp; ··· Gap</small></div>
+<div class="source-key"><span>S curve · 1,024 bits<small>x = S · unreduced</small></span><i aria-label="Conjectured link"></i><span>CRT · 832 bits<small>x = S mod M</small></span></div>
 <div style="position:relative;max-width:464px;margin:auto">
 <canvas class="torus-grid" width="1260" height="876" style="display:block;width:100%;height:auto" aria-hidden="true"></canvas>
-<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-210 -146 420 292" role="img" aria-label="Four nested teal k1 tubes between the purple S curve and gold GF(64) core. Pink dots mark HHHH and GGGG. Solid yellow circles mark H and diamonds mark G on 64 positions. A dashed line joins purple and all four green markers. Yellow is separate by default.">
+<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-231 -160.6 462 321.2" role="img" aria-label="Four nested teal k1 tubes between the blue CRT layer and gold GF(64) core. Pink dots mark HHHH and GGGG. Solid yellow circles mark H and diamonds mark G on 64 positions. The proposed purple S shell encloses CRT. A dashed line joins CRT and all four green markers. Yellow is separate by default.">
 </svg>
 </div>
 <div class="gold-key">● H &nbsp; ◆ G &nbsp; <b></b> Yellow path</div>
 <div class="gold-pair"></div>
 <button type="button" class="detach" aria-pressed="false">Show three-point fit</button>
-<small class="chord-note">S → 256 → 224 → 192 → 160 · Yellow is independent.</small>
+<small class="chord-note">CRT → 256 → 224 → 192 → 160 · Yellow is independent.</small>
 <button type="button" class="gold-toggle" aria-pressed="false">Isolate GF(64)</button>
 <div class="outer-controls">
-<div style="font-size:14px;margin-top:8px"><span style="color:#ff98b5">● HHHH and GGGG</span> · <span style="color:#dbbaff">━ Outer trace</span></div>
-<div class="plot-controls"><button type="button" class="plot-toggle" aria-pressed="true">Hide S curve points</button><label>Inspect <select class="sample-picker"></select></label></div>
+<div style="font-size:14px;margin-top:8px"><span style="color:#ff98b5">● HHHH and GGGG</span> · <span style="color:#8bcaff">━ CRT trace</span></div>
+<div class="plot-controls"><button type="button" class="plot-toggle" aria-pressed="true">Hide CRT points</button><label>Inspect <select class="sample-picker"></select></label></div>
 <small>Component order · 160, 192, 224, 256</small>
 <details class="plot-details"><summary>Check the selected point</summary><code class="plot-values"></code><strong>b (CRT) · hex</strong><code class="plot-b">e5c5884b4feda1e950e6d176b3033271a643eb88b4f09561adb5757bd2b9b4fd7b74114c33e46e25cbc2c709bfbf1c59924e754b7b7272dd9aa8adcd2a71e20176c28c1c9cd1e8666dc209ecba603b4fbe68531a5f588bb8ec3cea5653cd562751c54d13350e5607</code></details>
 </div>
 <div class="point-switch"><button type="button">Hold H</button> <button type="button">Hold G</button> <button type="button" class="torus-play">Play</button> <button class="skins-toggle" type="button" aria-pressed="true">Hide traces</button></div>
 <small>Live turns from H · counterclockwise</small>
 <div class="alignment" style="font-size:14px;margin-bottom:6px"></div>
-<div class="legend-crt"><span>S curve · 832-bit modulus</span><span>k1-256 · H</span><span>GF(64) · 6 bits</span></div>
+<div class="legend-crt"><span>CRT · 832-bit modulus</span><span>k1-256 · H</span><span>GF(64) · 6 bits</span></div>
 <div class="residues-crt" aria-label="Coordinate remainders and live winding counts"></div>
 <samp class="torus-hex"></samp>
 <div class="rem-crt"></div>
 <small style="display:block;color:#dfdfed;margin-top:5px">The 64 ticks run clockwise from the selected H or G residue at the alignment line. Solid points show full x-coordinate remainders modulo Φ₉. H₂₂₄ and H₂₅₆ share 0. White rings highlight the selected pair. The dimmer points belong to the other curves.</small>
 </div>
-<small>The purple torus represents the S curve, formed by combining the four k1 equations with the Chinese remainder theorem (CRT). Each teal tube stands for a prime field. Its winding line sketches the k1 curve over that field. Align H puts HHHH on the common start. Align G puts GGGG on the common finish. Hold H and Hold G control time independently. The dashed fit runs from the selected yellow residue through the selected green tube to the purple S curve. The other three green markers move independently.</small>
+<small>The purple shell represents a proposed 1,024-bit S curve with x = S unreduced. Its dashed link to the blue CRT layer marks a conjecture about origin. The purple marker is schematic. Align H and Align G act on the inner layers only. HHHH and GGGG belong to the four-curve CRT reconstruction.</small>
 
 <section class="lift73" aria-label="Zero lift comparison">
 <strong>Φ₉(2) = 73 · Two integers, one remainder</strong>
@@ -183,10 +189,10 @@
 <small>Each blue tick marks a field value. The two paths meet at x = 71 without adding M. Both tori are schematic. The dashed link to GF(64) is conjectural.</small>
 </section>
 <section class="projection-readings" aria-label="Three projections">
-<strong>Three ways to read the outer shell</strong>
+<strong>Three comparisons at the CRT layer</strong>
 <small>Open each comparison to see what it measures. Dashed links mark conjectures.</small>
 <details open><summary>1 · Geometry — five shells</summary>
-<p>The separate five-shell experiment includes yellow and all four green shells. It estimates the outer winding from the five inner windings. The default animation above simply joins the displayed S and k1 markers.</p>
+<p>The separate five-shell experiment includes yellow and all four green shells. It estimates the winding at the CRT layer from the five inner windings. The default animation above simply joins the displayed CRT and k1 markers.</p>
 <p><strong>Reported linear fit</strong> &nbsp; −1.5278 turns ≡ 0.4722 turns modulo 1. Adding two whole turns gives the same endpoint. The full winding counts differ.</p>
 <p><strong>Comparing proportions</strong></p>
 <div class="width-stack" aria-label="Bit lengths relative to the 999-bit lift">
@@ -198,11 +204,11 @@
 <p class="proposal">Could the two windings reflect different choices of scale? The larger lift sits above the five-component modulus in bit length, but that ordering alone cannot explain the winding difference.</p>
 </details>
 <details><summary>2 · Arithmetic — CRT and Φ₉</summary>
-<p>The purple S coordinate combines four integer residues. Both the least CRT representative and T give 71 modulo 73. The blue marker shows that shared remainder. Yellow instead represents binary polynomial remainders modulo Φ₉(u).</p>
+<p>The blue CRT coordinate combines four integer residues. Both the least CRT representative and T give 71 modulo 73. The blue marker shows that shared remainder. Yellow instead represents binary polynomial remainders modulo Φ₉(u).</p>
 <p class="proposal">The proposed link between the blue and yellow shells remains open. A matching count of elements would tell us nothing by itself about how addition or multiplication behaves.</p>
 </details>
 <details><summary>3 · Extrapolation — a hypothetical 288-bit shell</summary>
-<p>The green tubes are spaced 11 drawing units apart for each 32-bit step. Continuing those labels places 288 at radius 68, where the graphic already draws S. The proposed 288-bit examples depend on which selection rule is assumed.</p>
+<p>The green tubes are spaced 11 drawing units apart for each 32-bit step. Continuing those labels places 288 at radius 68, where the graphic draws CRT. The proposed 288-bit examples depend on which selection rule is assumed.</p>
 <p class="proposal">The shared drawing radius suggests a visual comparison. It supplies no evidence that the hypothetical curves and S share a construction.</p>
 </details>
 </section>
@@ -213,18 +219,18 @@
 </details>
 
 <details><summary>How to read the optional three-point fit</summary>
-<p>Choose a width. Align H sets the common origin at its yellow H residue, the green H and purple HHHH. Align G uses the corresponding G points. The yellow scale rotates as a unit. The two purple points receive a common shift. Neither change alters the underlying values.</p>
+<p>Choose a width. Align H sets the common origin at its yellow H residue, the green H and blue HHHH. Align G uses the corresponding G points. The yellow scale rotates as a unit. The two CRT points receive a common shift. Neither change alters the underlying values.</p>
 <p>Hold the opposite endpoint to see the three comparisons. Each open circle marks where the fit crosses a green tube. The dotted line shows the gap on screen. The readout subtracts the fitted angles from the green marker’s angles and wraps the differences to ±180°. Positive ring angles run clockwise. Positive tube angles follow the drawing’s cross-section parameter.</p>
 <p>The aligned gaps are zero by construction. Intermediate positions illustrate motion between endpoints. These are geometric comparisons, not distances in a finite field.</p>
 </details>
-<details class="field-cycles"><summary>How many field turns fit in one purple turn?</summary>
-<p>Let one purple turn advance an integer from 0 to M. A field wraps every pᵢ steps, so its exact turn count is M / pᵢ, the product of the other three primes. The smaller the field, the more often it wraps.</p>
+<details class="field-cycles"><summary>How many field turns fit in one CRT turn?</summary>
+<p>Let one CRT turn advance an integer from 0 to M. A field wraps every pᵢ steps, so its exact turn count is M / pᵢ, the product of the other three primes. The smaller the field, the more often it wraps.</p>
 <div></div>
 <p>These counts describe a sweep through the residue ring. The animation above follows the shorter trip between two selected points with an added turn for alignment. It does not play through M steps.</p>
 </details>
 <details><summary>How does alignment change the comparison?</summary>
 <p>I line up the chosen endpoint on all four tubes. On each one, I measure y as a fraction of its own field prime p. I subtract y(H)/p from y(G)/p and take the shorter signed arc. I then add a full counterclockwise revolution to each arc. All four markers now travel counterclockwise on the way to G. The counters include fractional turns and run back to zero on replay. The extra turn is a display choice.</p>
-<p>For each angle I fit a quadratic in tube radius through the yellow, selected green and purple positions. I choose whole turns for the two outer inputs so their angular displacements are closest to the selected green winding. The other three green markers play no part in the fit. Changing the winding convention can change their gaps.</p>
+<p>For each angle I fit a quadratic in tube radius through the yellow, selected green and CRT positions. I choose whole turns for the two outer inputs so their angular displacements are closest to the selected green winding. The other three green markers play no part in the fit. Changing the winding convention can change their gaps.</p>
 </details>
 <details><summary>Inspect both integers, the modulus and all four point pairs</summary>
 <strong>S₀ · 999 bits with A, B and C fixed · padded to 1,024 bits</strong>
@@ -310,7 +316,7 @@
   // Six coaxial tori, viewed along (0, vertical, -tilt).
   const R=125, tilt=.60, vertical=Math.sqrt(1-tilt*tilt), tau=2*Math.PI
   const layers=[
-    {r:68,color:'#bb95ff',opacity:.14},
+    {r:68,color:'#78bfff',opacity:.10},
     {r:57,color:'#36a8b9',opacity:.08},
     {r:46,color:'#45c9cc',opacity:.08},
     {r:35,color:'#65e1d4',opacity:.08},
@@ -322,9 +328,11 @@
     return [d*Math.cos(a),tilt*d*Math.sin(a)+vertical*r*Math.sin(v)]
   }
   const ctx=grid.getContext('2d')
-  ctx.setTransform(3,0,0,3,630,438)
+  ctx.setTransform(30/11,0,0,30/11,630,438)
   // Each layer is drawn once. The markers and their trails move in SVG.
-  for(const {r,color,opacity} of layers.slice().reverse()){
+  // The outer S shell is schematic and independent of the CRT motion.
+  const sourceShell={r:79,color:'#bf93ff',opacity:.055}
+  for(const {r,color,opacity} of [...layers.slice().reverse(),sourceShell]){
     ctx.strokeStyle=color
     ctx.lineJoin='round'
     function curve(sample,width,alpha) {
@@ -339,7 +347,7 @@
     curve(a=>surface(a,0,0),2*r,opacity)
     for(let i=0;i<32;i++)curve(v=>surface(tau*i/32,v,r),.6,.16)
     for(let i=0;i<6;i++)curve(a=>surface(a,tau*i/6,r),.6,.18)
-    for(const sign of (r===68?[1]:[-1,1]))curve(a=>{
+    for(const sign of (r>=68?[1]:[-1,1]))curve(a=>{
       const x=tilt*Math.cos(a),y=Math.sin(a)
       const scale=sign*r/Math.hypot(x,y)
       return [R*Math.cos(a)+scale*x,R*tilt*y+scale*y]
@@ -353,6 +361,14 @@
   }
   // Each H is on its own tube at the same cross-section. The scan is a
   // visual comparison of four independent reductions, not a map of fields.
+  const sourceMark=svgItem('g',{class:'source-shell',fill:'#d8baff'})
+  const rim=R*tilt+sourceShell.r
+  const title=svgItem('text',{x:-21,y:-rim+11,'font-size':14,'font-weight':700,stroke:'#14182a','stroke-width':4,'paint-order':'stroke'})
+  title.textContent='S'
+  sourceMark.append(svgItem('path',{d:'M0 '+(-rim)+' v11',stroke:'#e1cfff','stroke-width':2,'stroke-dasharray':'2 2'}),
+    svgItem('circle',{cx:0,cy:-rim,r:4,stroke:'#17152d','stroke-width':1.5}),
+    svgItem('circle',{cx:0,cy:-rim+11,r:3,fill:'#80c7ff'}),title)
+  overlay.append(sourceMark)
   const spine=svgItem('line',{x1:0,x2:0,y1:R*tilt-68,y2:R*tilt-12,stroke:'#fff','stroke-width':2})
   const scan=svgItem('line',{x1:0,x2:0,y1:R*tilt-68,stroke:'#ffdf91','stroke-width':3})
   const pulse=svgItem('circle',{cx:0,r:6,fill:'white',stroke:'#ffb742','stroke-width':2})
@@ -378,7 +394,7 @@
     const side=i%2===0?-1:1
     const dy=[-21,-13,-5,4,12,21][i]
     const label=svgItem('text',{x:side*52,y:y+dy+5,fill:layer.color,stroke:'#101624','stroke-width':4,'paint-order':'stroke','font-size':15,'font-weight':700,'text-anchor':side<0?'end':'start'})
-    label.textContent=['S curve','H₂₅₆','H₂₂₄','H₁₉₂','H₁₆₀','GF(64)'][i]
+    label.textContent=['CRT','H₂₅₆','H₂₂₄','H₁₉₂','H₁₆₀','GF(64)'][i]
     const leader=svgItem('polyline',{points:'0,'+y+' '+side*33+','+(y+dy)+' '+side*48+','+(y+dy),stroke:layer.color,'stroke-width':1.5,fill:'none'})
     const dot=svgItem('circle',{class:end?'endpoint':'h-marker',cx:x,cy:y,r:4.5,fill:layer.color,stroke:'#0d1524','stroke-width':1.5})
     overlay.append(leader,label,dot)
@@ -419,7 +435,7 @@
     return [0,1].map(k=>nodes.reduce((sum,node,i)=>sum+weights[i]*node[k],0)).concat(r)
   }
   const skins=[layers[0],layers[5]].map((shell,i)=>{
-    const ink=i===0?'#dbbaff':'#ffcf65'
+    const ink=i===0?'#8bcaff':'#ffcf65'
     const track=svgItem('polyline',{class:'skin-trace',fill:'none',stroke:ink,'stroke-width':3.2,'stroke-linecap':'round','stroke-linejoin':'round'})
     const tip=svgItem('circle',{class:'skin-tip',r:5.5,fill:ink,stroke:'#19152d','stroke-width':1.6})
     if(i===1){
@@ -498,12 +514,12 @@
   visibility.onclick=()=>{
     const show=visibility.getAttribute('aria-pressed')!=='true'
     visibility.setAttribute('aria-pressed',String(show))
-    visibility.textContent=show?'Hide S curve points':'Show S curve points'
+    visibility.textContent=show?'Hide CRT points':'Show CRT points'
     cloud.style.display=show?'':'none'
     picker.disabled=!show
   }
   pick()
-  // The selected residue uses the same angular origin as the green and purple markers.
+  // The selected residue uses the same angular origin as the green and CRT markers.
   const core=layers[5]
   const ring=svgItem('g',{class:'gf-ring'})
   const band=svgItem('ellipse',{class:'gf-band',cx:0,cy:0,rx:R,ry:R*tilt,fill:'none',stroke:'#e8ad41','stroke-width':2*core.r})
@@ -583,7 +599,7 @@
   let disconnected=true
   detach.onclick=()=>{
     disconnected=!disconnected
-    detach.textContent=disconnected?'Show three-point fit':'Show S and all four k1 markers'
+    detach.textContent=disconnected?'Show three-point fit':'Show CRT and all four k1 markers'
     detach.setAttribute('aria-pressed',String(!disconnected))
     torus.classList.toggle('detached',disconnected)
     torus.querySelector('.chord-note').hidden=!disconnected
@@ -629,9 +645,9 @@
       return fitAngles([yellow,green,purple],layers[k].r*(1-f)+layers[k+1].r*f)
     })
     comparisons.forEach(({cell},i)=>cell.hidden=i===3-active)
-    gapBox.querySelector('strong').textContent='Fit · GF(64) → k1-'+options[active].textContent+' → S curve'
+    gapBox.querySelector('strong').textContent='Fit · GF(64) → k1-'+options[active].textContent+' → CRT'
     anchorButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===anchor)))
-    layers[0].label.textContent='S curve'
+    layers[0].label.textContent='CRT'
   }
   function chooseCurve(i){
     select(i)
