@@ -112,6 +112,9 @@
 #k1-projections .source-key i{position:relative}
 #k1-projections .source-key i::after{content:'?';position:absolute;left:50%;top:-1px;transform:translate(-50%,-50%);padding:0 3px;background:#151928;font-style:normal}
 #k1-projections .gold-only .s-variants{display:none}
+#k1-projections .s-choices button[data-variant="A"]::before{content:"■ "}
+#k1-projections .s-choices button[data-variant="B"]::before{content:"● "}
+#k1-projections .s-choices button[data-variant="C"]::before{content:"▲ "}
 </style>
 <figure id="k1-projections">
 <figcaption><strong>k1 · 999 bits to four half-points</strong><br><small>Verified reconstruction · <a href="#r2-evidence">Compare k1, contrived r2 and r1</a></small></figcaption>
@@ -182,7 +185,7 @@
 <div class="rem-crt"></div>
 <small style="display:block;color:#dfdfed;margin-top:5px">The 64 ticks run clockwise from the selected H or G residue at the alignment line. Solid points show full x-coordinate remainders modulo Φ₉. H₂₂₄ and H₂₅₆ share 0. White rings highlight the selected pair. The dimmer points belong to the other curves.</small>
 </div>
-<small>The purple shell represents a proposed 1,024-bit S curve with x = S unreduced. Its dashed link to the blue CRT layer marks a conjecture about origin. The purple marker is schematic. Selecting A, B or C changes the proposed parameters and shell label. The CRT animation stays fixed across variants. Choose Align H and Hold H to line up the selected S variant with CRT point H and the four green H markers. This visual alignment does not imply equal coordinates. Align G applies only to the inner layers. H and G belong to the four-curve CRT reconstruction.</small>
+<small>The purple shell represents a proposed 1,024-bit S curve with x = S unreduced. Its dashed link to the blue CRT layer marks a conjecture about origin. The purple marker is schematic. Squares identify A, circles B and triangles C. These symbols distinguish the proposed variants on the same schematic shell. The CRT animation stays fixed across variants. Choose Align H and Hold H to line up the selected S variant with CRT point H and the four green H markers. This visual alignment does not imply equal coordinates. Align G applies only to the inner layers. H and G belong to the four-curve CRT reconstruction.</small>
 
 <section class="lift73" aria-label="Zero lift comparison">
 <strong>Φ₉(2) = 73 · Two integers, one remainder</strong>
@@ -396,21 +399,56 @@
     B:{b:7,c:'729,761'},
     C:{b:5,c:'101,063'}
   }
+  // Outline styles identify the variant. They encode no point coordinates.
+  const badge=svgItem('g',{class:'variant-rim','pointer-events':'none'})
+  overlay.insertBefore(badge,sourceH)
+  const rimStyles={
+    A:['#d4a0ff','M-5 -5H5V5H-5Z','■'],
+    B:['#ad93ff','M0 -6A6 6 0 1 0 0 6A6 6 0 1 0 0 -6','●'],
+    C:['#f09cff','M0 -7L7 5H-7Z','▲']
+  }
+  function edge(a,inset){
+    const x=tilt*Math.cos(a),y=Math.sin(a)
+    const k=(sourceShell.r-inset)/Math.hypot(x,y)
+    return [R*Math.cos(a)+k*x,R*tilt*y+k*y]
+  }
+  function paintVariant(id){
+    const [ink,shape,glyph]=rimStyles[id]
+    badge.replaceChildren()
+    badge.dataset.variantId=id
+    const stroke=(inset,width)=>badge.append(svgItem('polygon',{
+      points:Array.from({length:240},(_,j)=>edge(tau*j/240,inset).join(',')).join(' '),
+      fill:'none',stroke:ink,'stroke-width':width,opacity:.9
+    }))
+    stroke(0,id==='A'?4:2)
+    if(id==='B')stroke(4,1.7)
+    for(let j=0;j<12;j++){
+      const [x,y]=edge((j+.5)*tau/12,0)
+      badge.append(svgItem('path',{d:shape,transform:'translate('+x+' '+y+') scale(.78)',fill:ink,stroke:'#151928','stroke-width':1.6}))
+    }
+    for(const [parent,y] of [[sourceH,hy],[sourceMark,-rim]]){
+      parent.querySelector('.variant-symbol')?.remove()
+      parent.append(svgItem('path',{class:'variant-symbol',d:shape,transform:'translate(0 '+y+') scale(.79)',fill:ink,stroke:'#14182a','stroke-width':1.5}))
+    }
+    const name=torus.querySelector('.s-name')
+    name.textContent=glyph+' S · '+id
+    name.style.color=ink
+  }
   const variantButtons=torus.querySelectorAll('.s-choices button')
   function showVariant(id){
     const spec=variantSpecs[id]
     title.textContent='S · '+id
     hName.textContent='H · S-'+id
-    torus.querySelector('.s-name').textContent=title.textContent
+    paintVariant(id)
     torus.querySelector('.s-spec').textContent='y² = x³ + '+spec.b+'   ·   c = '+spec.c
     for(const button of variantButtons)button.setAttribute('aria-pressed',String(button.dataset.variant===id))
   }
   for(const button of variantButtons)button.onclick=()=>showVariant(button.dataset.variant)
-  showVariant('B')
   sourceMark.append(svgItem('path',{d:'M0 '+(-rim)+' v'+(sourceShell.r-layers[0].r),stroke:'#e1cfff','stroke-width':2,'stroke-dasharray':'2 2'}),
     svgItem('circle',{cx:0,cy:-rim,r:4,stroke:'#17152d','stroke-width':1.5}),
     svgItem('circle',{cx:0,cy:-rim+sourceShell.r-layers[0].r,r:3,fill:'#80c7ff'}),title)
   overlay.append(sourceMark)
+  showVariant('B')
   const spine=svgItem('line',{x1:0,x2:0,y1:R*tilt-68,y2:R*tilt-12,stroke:'#fff','stroke-width':2})
   const scan=svgItem('line',{x1:0,x2:0,y1:R*tilt-68,stroke:'#ffdf91','stroke-width':3})
   const pulse=svgItem('circle',{cx:0,r:6,fill:'white',stroke:'#ffb742','stroke-width':2})
