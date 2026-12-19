@@ -11,7 +11,7 @@ I copied the k1 half-point x-coordinates into five experimental curves. All five
 
 ## Three parts of the theory
 
-The fitted source S₀ ends in A = `3b7`, the 19 bytes of B and C = 3. Compare those three blocks at H, then select **Multiply** to see which survive at G. The k1 rows use reductions of S₀. The experimental r2 rows copy k1 starting coordinates. The dashed r1 path remains a conjecture.
+The original 999-bit fit S₀ ends in A = `3b7`, the 19 bytes of B and C = 3. Compare those three blocks at H, then select **Multiply** to see which survive at G. The k1 rows use reductions of S₀. The experimental r2 rows copy k1 starting coordinates. The dashed r1 path remains a conjecture.
 
 {% include curve-evidence.html %}
 
@@ -410,11 +410,11 @@ The [full k1 calculation](/blog/wip-p256-half-point-polynomial/#keeping-a-b-and-
 
 **A zero lift in the k1 comparison.** Evaluating Φ₉ over the integers gives **Φ₉(2) = 2⁶ + 2³ + 1 = 73**. The [least nonnegative k1 solution](/blog/wip-p256-half-point-polynomial/#why-no-lift-is-needed-modulo-73) and the 166-bit value T both leave remainder 71 modulo 73. In S_CRT + kM, the match already holds at **k = 0**. Copying T into a contrived r2 row copies its remainder too, so those rows give no independent evidence for the conjectured correspondence with GF(64).
 
-The two reductions answer different questions. Reading the original S₀ as a binary polynomial gives **S₀(u) mod Φ₉(u) = u⁴ + u² = 20**. The working S gives **52** and the 1,804-bit version gives **9**. B alone gives 41. The four full x(H) values give 33, 27, 0 and 0 in increasing field width. Changing the integer while preserving those coordinates leaves their remainders unchanged. Even a zero remainder for either 999-bit integer would describe its bit pattern and would give no evidence of reduced key security.
+The two reductions answer different questions. Reading the original S₀ as a binary polynomial gives **S₀(u) mod Φ₉(u) = u⁴ + u² = 20**. The separate comparison S₀ + 2M gives **52** and the 1,804-bit version gives **9**. B alone gives 41. The four full x(H) values give 33, 27, 0 and 0 in increasing field width. Changing the integer while preserving those coordinates leaves their remainders unchanged. Even a zero remainder for either 999-bit integer would describe its bit pattern and would give no evidence of reduced key security.
 
-The **S curve** is the proposed 1,024-bit curve on the outer purple torus. In this model a point on it has **x = S** before any reduction. Calling S a private input is a conjecture about how the curves were chosen. The lifted integers here can be reconstructed from public data.
+The **S curve** is the proposed 1,024-bit curve on the outer purple torus. The diagram uses **x = S₀** as its reference before reduction. Treating S₀ as a private input is a conjecture about how the curves were chosen. The lifted integers here can be reconstructed from public data.
 
-The **blue CRT layer** sits inside that shell. It combines the four k1 equations modulo their product M. Here the x-coordinate of H is **S mod M = S_CRT**. The dashed link marks the proposed construction direction. The animation follows the reconstructed points on the blue and green layers.
+The **blue CRT layer** sits inside that shell. It combines the four k1 equations modulo their product M. Here the x-coordinate of H is **S₀ mod M = S_CRT**. The dashed link marks the proposed construction direction. The animation follows the reconstructed points on the blue and green layers.
 
 **Compare the proposed 1024k1 variants.** The selector starts on **B**. Switch to A or C to compare the equation and the constant c in the proposed prime. Select **Align H** and **Hold H** to see the purple H marker for each variant on the same reference line as CRT point H and the four green half-points. The alignment is a drawing convention. The short dashed link to blue marks a conjecture. The inner animation uses the same public coordinates in all three views.
 
@@ -560,7 +560,7 @@ By copying all of x(H), I also copied a property of its bits. In the [binary pol
 | Bits interpreted as coefficients | Remainder |
 | --- | --- |
 | Original S₀ (999 bits) | u⁴ + u² = 20 |
-| Working S (999 bits) | u⁵ + u⁴ + u² = 52 |
+| S₀ + 2M (999 bits) | u⁵ + u⁴ + u² = 52 |
 | Longer version (1,804 bits) | u³ + 1 = 9 |
 | Shared 152-bit B alone | u⁵ + u³ + 1 = 41 |
 | Full x(H) for k1-160 | u⁵ + 1 = 33 |

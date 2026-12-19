@@ -115,9 +115,15 @@
 #k1-projections .s-choices button[data-variant="A"]::before{content:"■ "}
 #k1-projections .s-choices button[data-variant="B"]::before{content:"● "}
 #k1-projections .s-choices button[data-variant="C"]::before{content:"▲ "}
+#k1-projections .abc-lift{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:5px 10px;margin:14px auto;max-width:540px;color:#f2effd;background:#141928;padding:12px;border-radius:12px;text-align:center;font-size:clamp(12px,2vw,15px)}
+#k1-projections .abc-lift span{display:block}
+#k1-projections .lift-base,#k1-projections .lift-upper{padding:6px 2px;border-radius:7px;background:#302945}
+#k1-projections .lift-base{background:#583d90}
+#k1-projections .lift-fixed{grid-area:1/2/4/3;display:grid;align-content:center;gap:5px;border-radius:7px;background:#173b40;color:#87ecdc}
+#k1-projections .lift-up{color:#dabfff;font-size:.95em}
 </style>
 <figure id="k1-projections">
-<figcaption><strong>k1 · 999 bits to four half-points</strong><br><small>Verified reconstruction · <a href="#r2-evidence">Compare k1, contrived r2 and r1</a></small></figcaption>
+<figcaption><strong>S₀ · 999 bits to four k1 half-points</strong><br><small>Verified reconstruction · <a href="#r2-evidence">Compare k1, contrived r2 and r1</a></small></figcaption>
 <div class="past-crt">Conjecture · Did the designers use a private D to construct S₀?</div>
 <div class="crt-strip"><button type="button">Pause</button><button type="button">Replay</button><button type="button" class="align-now">Show blocks</button><span>Four exact reductions</span></div>
 <input type="range" min="0" max="1000" value="0" aria-label="Projection animation progress">
@@ -159,7 +165,7 @@
 <output class="s-spec" aria-live="polite"></output>
 <small>Proposed variants · p = 2¹⁰²⁴ − 2³² − c</small>
 </div>
-<div class="source-key"><span><b class="s-name">S · B</b> · 1,024 bits<small>x = S · unreduced</small></span><i aria-label="Conjectured link"></i><span>CRT · 832 bits<small>x = S mod M</small></span></div>
+<div class="source-key"><span><b class="s-name">S · B</b> · 1,024 bits<small>x = S₀ · unreduced</small></span><i aria-label="Conjectured link"></i><span>CRT · 832 bits<small>x = S₀ mod M</small></span></div>
 <div style="position:relative;max-width:464px;margin:auto">
 <canvas class="torus-grid" width="1260" height="876" style="display:block;width:100%;height:auto" aria-hidden="true"></canvas>
 <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-231 -160.6 462 321.2" role="img" aria-label="Four nested teal k1 tubes between the blue CRT layer and gold GF(64) core. Pink dots mark H and G. Solid yellow circles mark H and diamonds mark G on 64 positions. The proposed purple S shell encloses CRT. A dashed line joins CRT and all four green markers. Yellow is separate by default.">
@@ -185,13 +191,19 @@
 <div class="rem-crt"></div>
 <small style="display:block;color:#dfdfed;margin-top:5px">The 64 ticks run clockwise from the selected H or G residue at the alignment line. Solid points show full x-coordinate remainders modulo Φ₉. H₂₂₄ and H₂₅₆ share 0. White rings highlight the selected pair. The dimmer points belong to the other curves.</small>
 </div>
-<small>The purple shell represents a proposed 1,024-bit S curve with x = S unreduced. Its dashed link to the blue CRT layer marks a conjecture about origin. The purple marker is schematic. Squares identify A, circles B and triangles C. These symbols distinguish the proposed variants on the same schematic shell. The CRT animation stays fixed across variants. Choose Align H and Hold H to line up the selected S variant with CRT point H and the four green H markers. This visual alignment does not imply equal coordinates. Align G applies only to the inner layers. H and G belong to the four-curve CRT reconstruction.</small>
+<small>The purple shell represents a proposed 1,024-bit S curve with S₀ as the reference x-coordinate before reduction. Its dashed link to the blue CRT layer marks a conjecture about origin. The purple marker is schematic. Squares identify A, circles B and triangles C. These symbols distinguish the proposed variants on the same schematic shell. The CRT animation stays fixed across variants. Choose Align H and Hold H to line up the selected S variant with CRT point H and the four green H markers. This visual alignment does not imply equal coordinates. Align G applies only to the inner layers. H and G belong to the four-curve CRT reconstruction.</small>
 
 <section id="s-star" style="text-align:left;scroll-margin-top:6rem;border-top:1px solid var(--hairline);margin:18px 0;padding:14px 0">
-<strong>S⋆ · The 1,014-bit lift</strong>
-<p>S⋆ = S₀ + 11,316 · M · 2¹⁶⁸. Here M is the product of the four k1 field primes. This lift preserves both the four residues and the low 168 bits of S₀. The 999-bit working value S = S₀ + 2M is a separate example.</p>
+<strong>From S₀ to S⋆ · Only D changes</strong>
+<p>S⋆ = S₀ + 11,316 · M · 2¹⁶⁸. Here M is the product of the four k1 field primes. This lift preserves both the four residues and the low 168 bits of S₀. The factor 2¹⁶⁸ puts the entire increment above C, B and A. The projection animation uses S₀ throughout.</p>
+<div class="abc-lift" role="img" aria-label="From S₀ at the bottom to S⋆ above it, D grows from 831 to 846 bits. A, B and C stay fixed.">
+<div class="lift-upper"><b>S⋆ · 1,014 bits</b><span>D · 846 bits</span></div>
+<div class="lift-up">↑ + 11,316 · M · 2¹⁶⁸</div>
+<div class="lift-base"><b>S₀ · 999 bits</b><span>D · 831 bits</span></div>
+<div class="lift-fixed"><b>Same low 168 bits</b><span>A · 0x3b7</span><span>B · 19 bytes</span><span>C · 3</span></div>
+</div>
 <details>
-<summary>Exact value and 1,024-bit encoding</summary>
+<summary>S⋆ · Exact value and 1,024-bit encoding</summary>
 <p>Unpadded · 254 hexadecimal digits</p>
 <samp class="star-hex">0x2c346f2abe8b6e28a8f56e0150eb05894b26300bf2b5c6a56031329cc86cf7dd1ee21f889ddec787bc66c94defce1ad3df995410fe3c8eab272ada827b2ebfc761030d5c08a134b1724cd78dfe33f5ca5b3ff99aa678b9cb50c39392db3daa133f281052771de93df63b3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63</samp>
 <p>One 1,024-bit word · 256 hexadecimal digits · 10 leading zero bits</p>

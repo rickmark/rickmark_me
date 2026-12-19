@@ -8,13 +8,13 @@ tags:
 ---
 For each of the four SEC 2 k1 curves, I took the published generator G and found the point H that doubles to it. The same **19 bytes** appear in all four x(H) values, starting four bits from the right. On secp224k1 and secp256k1, the entire x-coordinate agrees.
 
-I can reproduce all four values by reducing [a 999-bit integer](#nine-projections) modulo four different primes. I fitted that integer to the points. The arithmetic leaves open how the designers chose G.
+I can reproduce all four values by reducing [the 999-bit value S₀](#nine-projections) modulo four different primes. I fitted that integer to the points. The arithmetic leaves open how the designers chose G.
 
 {% include curve-lifts.html %}
 
 ## Three parts of the theory
 
-The fitted source S₀ ends in A = `3b7`, the 19 bytes of B and C = 3. Compare those three blocks at H, then select **Multiply** to see which survive at G. The k1 rows use reductions of S₀. The experimental r2 rows copy k1 starting coordinates. The dashed r1 path remains a conjecture.
+The original 999-bit fit S₀ ends in A = `3b7`, the 19 bytes of B and C = 3. Compare those three blocks at H, then select **Multiply** to see which survive at G. The k1 rows use reductions of S₀. The experimental r2 rows copy k1 starting coordinates. The dashed r1 path remains a conjecture.
 
 {% include curve-evidence.html %}
 
@@ -141,11 +141,11 @@ S_CRT ≡ T ≡ 71 (mod 73)
 
 For a representative S_CRT + kM, **k = 0** already gives the match. That’s what I mean by *zero lift*. The remainder is 71. Whether this match reflects an algebraic correspondence with the binary field on the yellow torus remains conjectural.
 
-The two reductions answer different questions. Reading the original S₀ as a binary polynomial gives **S₀(u) mod Φ₉(u) = u⁴ + u² = 20**. The working S gives **52** and the 1,804-bit version gives **9**. B alone gives 41. The four full x(H) values give 33, 27, 0 and 0 in increasing field width. Changing the integer while preserving those coordinates leaves their remainders unchanged. Even a zero remainder for either 999-bit integer would describe its bit pattern and would give no evidence of reduced key security.
+The two reductions answer different questions. Reading the original S₀ as a binary polynomial gives **S₀(u) mod Φ₉(u) = u⁴ + u² = 20**. The separate comparison S₀ + 2M gives **52** and the 1,804-bit version gives **9**. B alone gives 41. The four full x(H) values give 33, 27, 0 and 0 in increasing field width. Changing the integer while preserving those coordinates leaves their remainders unchanged. Even a zero remainder for either 999-bit integer would describe its bit pattern and would give no evidence of reduced key security.
 
-The **S curve** is the proposed 1,024-bit curve on the outer purple torus. In this model a point on it has **x = S** before any reduction. Calling S a private input is a conjecture about how the curves were chosen. The lifted integers here can be reconstructed from public data.
+The **S curve** is the proposed 1,024-bit curve on the outer purple torus. The diagram uses **x = S₀** as its reference before reduction. Treating S₀ as a private input is a conjecture about how the curves were chosen. The lifted integers here can be reconstructed from public data.
 
-The **blue CRT layer** sits inside that shell. It combines the four k1 equations modulo their product M. Here the x-coordinate of H is **S mod M = S_CRT**. The dashed link marks the proposed construction direction. The animation follows the reconstructed points on the blue and green layers.
+The **blue CRT layer** sits inside that shell. It combines the four k1 equations modulo their product M. Here the x-coordinate of H is **S₀ mod M = S_CRT**. The dashed link marks the proposed construction direction. The animation follows the reconstructed points on the blue and green layers.
 
 **Compare the proposed 1024k1 variants.** The selector starts on **B**. Switch to A or C to compare the equation and the constant c in the proposed prime. Select **Align H** and **Hold H** to see the purple H marker for each variant on the same reference line as CRT point H and the four green half-points. The alignment is a drawing convention. The short dashed link to blue marks a conjecture. The inner animation uses the same public coordinates in all three views.
 
@@ -169,7 +169,7 @@ The smaller winding magnitude is **87.63%** of the larger one. The proposed five
 
 ### The two endpoints on the CRT layer
 
-S_CRT, S₀, S and the longer version all give the same x-coordinate modulo M. To put a point on the combined curve I also need Y. I combined the four selected y(H) values by CRT, then repeated the calculation for the published generators.
+S_CRT, S₀, S⋆ and S₀ + 2M all give the same x-coordinate modulo M. To put a point on the combined curve I also need Y. I combined the four selected y(H) values by CRT, then repeated the calculation for the published generators.
 
 Each k1 equation has the form y² = x³ + b. In width order the coefficients are 7, 3, 5 and 7. Their CRT representative b₍CRT₎ gives **Y² ≡ X³ + b₍CRT₎ (mod M)**. I checked that the discriminant is a unit modulo M. The combined curve is defined over the product ring, and its points correspond to tuples of component points.
 
