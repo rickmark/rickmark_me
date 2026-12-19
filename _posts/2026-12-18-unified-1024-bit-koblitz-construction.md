@@ -4,7 +4,7 @@ seo_title: "Unified 1,024-Bit SEC 2 Koblitz Model | Rick Mark-Penwell"
 date: "2026-12-18 17:30:00 -0700"
 last_modified_at: 2026-12-18
 permalink: /research/unified-1024-bit-koblitz-construction/
-description: "A working paper presenting a closed 1,024-bit Koblitz curve, a TRNG-conditioned private-key prefix model for D, and cross-family compatibility across all six SEC 2 and NIST r1 prime curves."
+description: "Four SEC 2 Koblitz half-points share 19 bytes. A fitted 1,024-bit model reproduces all four generators and leaves their historical origin open."
 tags:
   - working draft
   - cryptography
@@ -28,38 +28,32 @@ references:
   - {"title": "The 19 bytes shared by four k1 half-points", "url": "/blog/wip-p256-half-point-polynomial/", "type": "post"}
   - {"title": "Contrived r2: hiding shared half-points behind scalar tweaks", "url": "/blog/contrived-r2/", "type": "post"}
 ---
-*Working draft (v0.1).* See [About 'WIP'](/blog/about-wip/). Verification scripts and interactive figures accompany this draft at [/research/ecc-curve-research/](/research/ecc-curve-research/).
+*Working draft (v0.2).* See [About 'WIP'](/blog/about-wip/). Verification scripts and interactive figures accompany this draft at [/research/ecc-curve-research/](/research/ecc-curve-research/).
 
 ## Abstract
 
-The four prime-field Koblitz curves standardized in SEC 2 (`secp160k1`, `secp192k1`, `secp224k1`, and `secp256k1`) exhibit three undocumented regularities: every field prime p<sub>w</sub> = 2<sup>w</sup> − 2³² − c<sub>w</sub> satisfies p<sub>w</sub> ≡ 1 (mod 21) rather than only the endomorphism requirement p<sub>w</sub> ≡ 1 (mod 3); every curve coefficient b<sub>w</sub> is selected from {3, 5, 7} while skipping prime-order twists at b = 2; and halving each published base point G<sub>w</sub> in its prime-order group yields a point H<sub>w</sub> = ((n<sub>w</sub> + 1)/2)·G<sub>w</sub> with even y(H<sub>w</sub>) whose x-coordinate shares a fixed 152-bit middle block B across all four fields and an identical 166-bit coordinate T₁₆₆ on `secp224k1` and `secp256k1`, divisible as a binary polynomial over GF(2) by the ninth cyclotomic polynomial Φ₉(u) = u⁶ + u³ + 1. Earlier reconstruction work left two per-curve boundary deviations open: the high 19-bit prefix `0x55412` on `secp192k1`, the shifted framing `A = 0x004` on `secp160k1`, and the low nibbles (2, 6, 3, 3).
+Halve each of the four prime-field Koblitz generators in SEC 2 and the same 19 bytes appear in each x-coordinate. On `secp224k1` and `secp256k1`, the entire 166-bit x-coordinate matches. Can a single integer also account for the differences on the two smaller curves?
 
-We construct a closed forward generative model grounded in a 1,014-bit master integer S★ = D★·2¹⁶⁸ + T₁₆₆ = S₀ + 11316·M·2¹⁶⁸—where D is modeled as a secret private-key prefix drawn from a hardware True Random Number Generator (TRNG) and conditioned onto the `k1` residue lattice—together with a 1,024-bit parent prime-order Koblitz curve (`secp1024k1-B`, p₁₀₂₄ = 2¹⁰²⁴ − 2³² − 729761 ≡ 1 (mod 21), y² = x³ + 7). Under modular projection x(H<sub>w</sub>) = S★ mod p<sub>w</sub>, even-y selection, and point doubling G<sub>w</sub> = 2·H<sub>w</sub>, this specification reproduces every published parameter (p<sub>w</sub>, a<sub>w</sub>, b<sub>w</sub>, G<sub>w</sub>, n<sub>w</sub>, h<sub>w</sub>) of all four SEC 2 prime Koblitz curves with zero per-curve exceptions, while holding x(H₁₀₂₄) = S★ unreduced (S★ < p₁₀₂₄), preserving the low 168-bit (A, B, C) block verbatim, and vanishing in GF(64) ≅ GF(2)[u]/(Φ₉). At the same 1,024-bit prime p₁₀₂₄, the sextic twist b = 3 is 𝔽<sub>p</sub>-isomorphic to b = 7 (sharing identical prime group order n₁₀₂₄) and accepts T₁₆₆ directly, exhibiting an 858-bit drop in x-coordinate bit length from G to G/2.
+We fit a 1,014-bit integer, S★, to the four half-points derived from the published generators. The model reproduces all four generators and places S★ on a proposed 1,024-bit parent curve. On six `r1` curves the same integer gives valid points, but the construction does not recover their published generators.
 
-Crucially, S★ simultaneously projects onto quadratic residues—and hence full-group prime-order generators—across **all six** SEC 2 and NIST `r1` prime curves (`secp160r1`, `P-192`, `P-224`, `P-256`, `P-384`, and `P-521`), avoiding their composite-order quadratic twists and satisfying the exact algebraic precondition required for hidden scalar-tweak derivation (G<sub>r</sub> = [t<sub>r</sub>]·H★<sub>r</sub>) across the `a = −3` family. Moreover, we show that T₁₆₆ was *already* a valid curve x-coordinate on `secp192k1` (and T₁₆₆ mod 2¹⁶⁰ on `secp160k1`), ruling out quadratic-residuosity rejection as the cause of the `160`/`192` boundary shifts. Under a TRNG private-key source for D = D₀ + k·M, algorithmic incompressibility of D is expected by design, while the upper 24-bit TRNG subkey k ∈ [0, 2²⁴) is information-theoretically hidden from all four `k1` curves (leaving ≈ 2,048 indistinguishable 1,024-bit keys even after imposing all cross-family `Φ₉`, `r1`, and `secp1024k1-B` filters). Nothing in this model reduces the discrete-logarithm hardness of any prime-order curve examined.
+The fit establishes that one construction can reproduce the observations. The original designers’ procedure remains unknown.
 
----
+<a id="contributions"></a>
 
-## 1. Introduction
-
-Standardized elliptic curves fall along a spectrum of parameter rigidity. At one end, curves derived deterministically from compact nothing-up-my-sleeve constants leave minimal room for undisclosed parameter tuning (Bernstein and Lange, SafeCurves; Lochter and Merkle, RFC 5639). In the middle, the NIST prime-field `r1` curves in FIPS 186-5 and SP 800-186 publish a 160-bit seed that certifies the curve coefficient b via SHA-1 expansion while leaving both seed selection and base-point provenance uncertified. At the opposite end, the four prime-field Koblitz (`k1`) curves in SEC 2—`secp160k1`, `secp192k1`, `secp224k1`, and `secp256k1`, the last securing Bitcoin and related ecosystems—publish neither seeds nor base-point derivations, stating only that parameters admitting an efficiently computable endomorphism were selected repeatedly until prime-order curves were obtained.
-
-In earlier working drafts, we reconstructed the prime and coefficient selection rule for the SEC 2 `k1` family and observed that halving each generator G<sub>w</sub> yields an intermediate point H<sub>w</sub> = G<sub>w</sub> / 2 whose x-coordinate shares a 152-bit block B across all four fields, with `secp224k1` and `secp256k1` sharing their entire 166-bit coordinate T₁₆₆ = `0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63`. Reading T₁₆₆ as a polynomial in GF(2)[u] further revealed exact divisibility by Φ₉(u) = u⁶ + u³ + 1, situating the shared coordinate at the origin of GF(64) ≅ GF(2)[u]/(Φ₉). Two boundary discrepancies nevertheless remained outside a single closed formula: `secp192k1`'s non-zero 19-bit upper block `0x55412`, `secp160k1`'s altered framing digits `0x004` in place of `0x3b7`, and the low hexadecimal nibbles (2, 6, 3, 3).
-
-In this paper we ask whether all four SEC 2 `k1` curves, the GF(64) divisibility property, and an unreduced parent Koblitz curve over a larger prime field can be unified into a single exception-free mathematical object, and what such a unification does—and does not—prove about historical parameter generation.
-
-### Contributions
-
-1. **Outward multi-shell projections across characteristic 2 and prime fields (Sections 3–4).** Starting from the nested torus representation of GF(64) and the four `k1` fields, we derive an (a, b)-free Weierstrass doubling compatibility condition, solve the exact mod-M Weierstrass curve induced by a five-shell cubic-spline projection, identify a zero-lift arithmetic coincidence S<sub>CRT</sub> ≡ T₁₆₆ ≡ 71 (mod 73) at Φ₉(2) = 73 where y² ≡ x³ + 7 (mod 73) has group order 64 = |GF(64)|, and map the 288-bit continuation (`secp288k1`) where p ≡ 1 (mod 3) and p ≡ 1 (mod 21) diverge for the first time.
-2. **A 1,014-bit unified source S★ and full SEC 2 / NIST `r1` cross-family compatibility (Sections 5.1 and 6).** Within the exact 24-bit CRT equivalence lattice S<sub>k</sub> = S₀ + k·M·2¹⁶⁸ < p₁₀₂₄ preserving all four `k1` half-point residues and the low 168-bit (A, B, C) block, we isolate S★ = S₀ + 11316·M·2¹⁶⁸, which simultaneously satisfies Φ₉(u) | S★(u) over GF(2) and projects onto prime-order curve points across **all six** SEC 2 and NIST `r1` prime fields (`secp160r1`, `P-192`, `P-224`, `P-256`, `P-384`, `P-521`)—making all ten SEC 2 `k1` and `r1` prime curves rational projections of a single 1,014-bit integer and satisfying the rational-curve (non-twist) gatekeeper for hidden scalar tweaks G<sub>r</sub> = [t<sub>r</sub>]·H★<sub>r</sub>.
-3. **1,024-bit parent SEC 2 Koblitz domain parameters (`secp1024k1`, Sections 5.5–5.6), decompositions of `D` (Section 5.2), and field-polynomial / 1,024-bit cross-factor reductions (Sections 5.3–5.4).** We derive six exact decompositions of `D`, promote `D` to a polynomial containing explicit field terms across `(p₁₆₀..p₂₅₆)`, `ℤ[u]`, and `GF(64)[X]` (whose unique `GF(64)` root is `ω = u⁶ = 9`), continue the `(p₂₂₄ · p₂₅₆)` cross-factor chain with `p₁₀₂₄` to reduce `q★` from 366 bits down to thirteen 32-bit signed integers (`≤ 31` bits each), and construct `secp1024k1-B` (`c = 729761`), whose isomorphic twists `b = 7` and `b = 3` respectively host unreduced `S★` and exact 166-bit `T₁₆₆` (an 858-bit `G/2` drop).
-4. **TRNG private-key model for D and non-necessity of local `T₁₆₆` tweaks (Section 7).** We prove that T₁₆₆ was already a quadratic residue on `secp192k1` (and T₁₆₆ mod 2¹⁶⁰ on `secp160k1`), ruling out local curve-membership rejection as the source of the `160`/`192` edge shifts, and analyze the architecture in which D = D₀ + k·M is a selected private key from a TRNG source—explaining why D passes NIST SP 800-22 randomness tests and why its upper TRNG subkey k remains information-theoretically equivocal from `k1` data alone while acting directly on `r1` and `secp1024k1`.
+[Shared bytes](#1-the-shared-bytes) · [Reconstruction](#2-fitting-a-single-integer) · [Parent curve](#3-the-1024-bit-parent-curve) · [Other curves](#4-the-r1-comparison) · [Generation model](#5-a-proposed-generation-procedure) · [Security](#6-security-and-assurance) · [Conclusion](#7-what-the-fit-establishes) · [Appendices](#appendices)
 
 ---
 
-## 2. Preliminaries and Reconstructed SEC 2 Regularities
+<a id="1-introduction"></a>
+<a id="2-preliminaries-and-reconstructed-sec-2-regularities"></a>
 
-### 2.1 Prime-Field Koblitz Curves (j = 0)
+## 1. The shared bytes
+
+SEC 2 publishes the parameters of `secp160k1`, `secp192k1`, `secp224k1` and `secp256k1` without a derivation of their base points. Our [earlier reconstruction](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/) found a common pattern one step back from those points.
+
+<a id="21-prime-field-koblitz-curves-j--0"></a>
+
+### 1.1 Curve notation
 
 Throughout, a *prime-field Koblitz curve* (in the SEC 2 sense, distinct from anomalous binary curves over 𝔽<sub>2<sup>m</sup></sub>) is a short Weierstrass curve of j-invariant 0,
 
@@ -75,7 +69,9 @@ By Gauss and Cornacchia, every prime p ≡ 1 (mod 3) admits an essentially uniqu
 t_b ∈ { ±L,  ±(L + 9B)/2,  ±(L − 9B)/2 }.
 ```
 
-### 2.2 Summary of the Four Published SEC 2 Curves
+<a id="22-summary-of-the-four-published-sec-2-curves"></a>
+
+### 1.2 The four half-points
 
 For each bit width w ∈ {160, 192, 224, 256}, SEC 2 defines p<sub>w</sub> = 2<sup>w</sup> − 2³² − c<sub>w</sub>, coefficient b<sub>w</sub>, prime group order n<sub>w</sub> = #E<sub>b<sub>w</sub></sub>(𝔽<sub>p<sub>w</sub></sub>) (cofactor h<sub>w</sub> = 1), and generator G<sub>w</sub>. Because n<sub>w</sub> is an odd prime, multiplication by 2 is an automorphism of E<sub>b<sub>w</sub></sub>(𝔽<sub>p<sub>w</sub></sub>), so every G<sub>w</sub> has a unique half-point
 
@@ -98,13 +94,21 @@ with A<sub>w</sub> ∈ [0, 2¹²), B<sub>w</sub> ∈ [0, 2¹⁵²), and C<sub>w<
 | `secp224k1` | `6803` | `1` | **`2`**, `5, 6, 15, 18` | `5` | `0` | `3b7` | `8ce563f89a0ed9414f5aa28ad0d96d6795f9c6` | `3` | even | **`0`** |
 | `secp256k1` | `977` | `1` | `7, 12, 20, 23, 26` | `7` | `0` | `3b7` | `8ce563f89a0ed9414f5aa28ad0d96d6795f9c6` | `3` | even | **`0`** |
 
-All four curves share the 19-byte core B = `0x8ce563f89a0ed9414f5aa28ad0d96d6795f9c6` and select the even square root for y(H<sub>w</sub>), matching the documented base-point parity convention of the SEC 2 / NIST binary Koblitz curves while departing from minimal-x selection.
+In Table 1, each half-point has even y, and each B is `0x8ce563f89a0ed9414f5aa28ad0d96d6795f9c6`. The last two rows agree in every coordinate block. Write their shared x-coordinate as T₁₆₆ = `0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63`.
+
+The first two rows explain why copying T₁₆₆ is insufficient. On `secp160k1`, A is `004` and C is 2. On `secp192k1`, D is `55412` and C is 6. A reconstruction must account for those differences as well as the shared bytes.
 
 ---
 
-## 3. Algebraic Bridges: GF(64) and the Cyclotomic Prime Φ₉(2) = 73
+<a id="5-the-unified-1014-bit-source-s-and-1024-bit-parent-curves"></a>
 
-### 3.1 Binary-Polynomial Mapping into GF(64)
+## 2. Fitting a single integer
+
+We use the four x-coordinates as inputs. The Chinese remainder theorem (CRT) gives a family of integers that reproduce them. A separate condition on the binary digits of T₁₆₆ helps specify which member of the family we use.
+
+<a id="31-binary-polynomial-mapping-into-gf64"></a>
+
+### 2.1 The binary polynomial
 
 Map any nonnegative integer X = ∑ xᵢ·2ⁱ (xᵢ ∈ {0, 1}) to the binary polynomial X(u) = ∑ xᵢ·uⁱ ∈ GF(2)[u]. Let
 
@@ -112,9 +116,202 @@ Map any nonnegative integer X = ∑ xᵢ·2ⁱ (xᵢ ∈ {0, 1}) to the binary p
 Φ₉(u) = (u⁹ − 1) / (u³ − 1) = u⁶ + u³ + 1 ∈ GF(2)[u].
 ```
 
+The polynomial Φ₉ is irreducible over GF(2), so the quotient GF(2)[u]/(Φ₉) is a field with 64 elements. Direct division gives T₁₆₆(u) ≡ 0 (mod Φ₉(u)). [Appendix A](#appendix-a-exploratory-projections) collects the related field calculations and interactive figures.
+
+<a id="51-isolation-of-s-in-the-1024-bit-crt-lattice"></a>
+
+### 2.2 Fitting the four coordinates
+
+Let M = p₁₆₀·p₁₉₂·p₂₂₄·p₂₅₆ be the 832-bit odd product of the four SEC 2 `k1` primes. We seek an integer S ≥ 0 satisfying two conditions.
+
+1. S ≡ x(H<sub>w</sub>) (mod p<sub>w</sub>) for all w ∈ {160, 192, 224, 256}, and
+2. S ≡ T₁₆₆ (mod 2¹⁶⁸) (fixing A = `0x3b7`, all 19 bytes of B, and C = 3 in the low 168 bits).
+
+The two conditions fix S modulo M·2¹⁶⁸. Let S₀ be the least nonnegative solution. It has 999 bits, and the full family is
+
+```text
+S_k = S₀ + k · M · 2¹⁶⁸   (k ∈ Z_≥0).
+```
+
+For the [parent curve](#3-the-1024-bit-parent-curve), 2²⁴ candidates fit below p₁₀₂₄. We require the same zero remainder as T₁₆₆ and apply the [nine-field projection check](/blog/wip-p256-half-point-polynomial/#nine-projections) using the five NIST prime curves. The first qualifying index is **k = 11316** (`0x2c34`).
+
+```text
+S★ = S₀ + 11316 · M · 2¹⁶⁸
+   = 0x2c346f2abe8b6e28a8f56e0150eb05894b26300bf2b5c6a56031329cc86cf7dd1ee21f889ddec787bc66c94defce1ad3df995410fe3c8eab272ada827b2ebfc761030d5c08a134b1724cd78dfe33f5ca5b3ff99aa678b9cb50c39392db3daa133f281052771de93df63b3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63
+```
+
+S★ has 1,014 bits. Its low 168 bits contain T₁₆₆. The remaining 846 bits form the prefix D★. [Appendix B](#appendix-b-representations-of-d) gives the full breakdown and alternative representations of D.
+
+The fit also gives points on `secp160r1` and the proposed parent curve. The search did not use either curve to select k. The [generation procedure](#5-a-proposed-generation-procedure) includes both checks explicitly.
+
+---
+
+<a id="55-cornacchia-scan-of-1024-bit-parent-koblitz-curves-secp1024k1"></a>
+
+## 3. The 1,024-bit parent curve
+
+The 1,024-bit field is large enough to hold the 1,014-bit S★ unchanged. We call the proposed parent curve `secp1024k1-B`.
+
+Table 2 lists candidates from the scan over odd c with p = 2¹⁰²⁴ − 2³² − c and p ≡ 1 (mod 3), using Cornacchia’s algorithm and 16-base Miller–Rabin primality testing.
+
+| Candidate (`w = 1024`) | c | p mod 7 | p mod 4 | Prime-order b ∈ {2, 3, 5, 7} | Unreduced coordinates hosted on curve |
+| --- | ---: | :---: | :---: | :---: | --- |
+| `secp1024k1-A` (1st {3, 5, 7}) | `73367` | `5` | `1` | `7` | **S★ (1,014b)**, S₀ + 39M·2¹⁶⁸ (1,006b), S₀ (999b) |
+| `secp1024k1-C` (1st p ≡ 1 mod 21) | `101063` | **`1`** | `1` | `5` | S₀ + 39M·2¹⁶⁸ (1,006b), S₀ (999b) |
+| *Candidate #160* | `207437` | `6` | `3` | `5` | S₀ + 1780M (999b) |
+| *Candidate #346* | `475733` | `6` | `3` | `2, 5` | S★ (1,014b), S₀ + 39M·2¹⁶⁸ (1,006b) on b = 5 |
+| **`secp1024k1-B`** (mod 21 unified parent) | **`729761`** | **`1`** | **`3`** | **`3, 7`** *(isomorphic)* | **b = 7: S★ (1,014b), S₀ + 1780M (999b), S₀ (999b)**<br>**b = 3: exact 166-bit T₁₆₆ (858-bit `G/2` drop), S₀ + 39M·2¹⁶⁸, S₀ + 1780M** |
+
+<a id="56-domain-parameters-and-sextic-coset-isomorphism-at-c--729761"></a>
+
+### Two curves over the same field
+
+Candidate `secp1024k1-B` (p₁₀₂₄ = 2¹⁰²⁴ − 2³² − 729761) satisfies every number-theoretic congruence of the four SEC 2 `k1` primes (p₁₀₂₄ ≡ 1 mod 3, p₁₀₂₄ ≡ 1 mod 7, and p₁₀₂₄ ≡ 3 mod 4). Furthermore, (7·3⁻¹)<sup>(p₁₀₂₄−1)/6</sup> ≡ 1 (mod p₁₀₂₄), meaning 3 and 7 lie in the **same sextic coset** of 𝔽<sub>p₁₀₂₄</sub><sup>*</sup>. Consequently, E₇: y² = x³ + 7 and E₃: y² = x³ + 3 are isomorphic over 𝔽<sub>p₁₀₂₄</sub> and share the same 1,024-bit prime group order n₁₀₂₄.
+
+On the curve with b = 7, the half-point has x-coordinate S★. On the isomorphic curve with b = 3, it has x-coordinate T₁₆₆, the value shared by the two larger SEC 2 curves. [Appendix C](#appendix-c-parent-curve-parameters) lists the exact parameters and coordinates for both.
+
+---
+
+<a id="6-cross-family-compatibility-across-the-sec-2-and-nist-r1-suite"></a>
+
+## 4. The `r1` comparison
+
+The two families give different results. For the four `k1` curves, doubling the fitted half-points returns the published generators. For the six `r1` curves, the test asks only whether the projected x-coordinate belongs to a point on each curve.
+
+<a id="61-rational-curve-membership-vs-quadratic-twist-exclusion"></a>
+
+### 4.1 Curve membership
+
+The hidden-scalar-tweak model is illustrated on the companion [`contrived-r2` curves](/blog/contrived-r2/#r2-tweaks) and in the [two-family branch diagram](/blog/wip-p256-half-point-polynomial/#family-map). If a designer derives an `r1` base point G<sub>r</sub> from a shared master integer S by projecting x<sub>r</sub> = S mod p<sub>r</sub> to an anchor point H<sub>r</sub> = (x<sub>r</sub>, y<sub>r</sub>) and applying a curve-specific scalar multiplier G<sub>r</sub> = [t<sub>r</sub>]·H<sub>r</sub> (equivalently an additive offset G<sub>r</sub> = H<sub>r</sub> + Δ<sub>r</sub> with Δ<sub>r</sub> = [t<sub>r</sub> − 1]·H<sub>r</sub>), all visible byte blocks (A, B, C) and GF(64) remainders are completely scrambled at G<sub>r</sub>.
+
+**Proposition 1** shows that scalar-tweak derivation over 𝔽<sub>p<sub>r</sub></sub> is algebraically possible *if and only if* S passes the quadratic-residue filter on E<sub>r</sub>:
+
+**Proposition 1 (Twist gatekeeper for cross-family scalar tweaks).** *Let E<sub>r</sub> / 𝔽<sub>p<sub>r</sub></sub> : y² = x³ − 3x + b<sub>r</sub> be a prime-order curve (#E<sub>r</sub>(𝔽<sub>p<sub>r</sub></sub>) = n<sub>r</sub> prime, cofactor h<sub>r</sub> = 1) with published generator G<sub>r</sub> ∈ E<sub>r</sub>(𝔽<sub>p<sub>r</sub></sub>), and let x<sub>r</sub> = S mod p<sub>r</sub> with f<sub>r</sub>(x<sub>r</sub>) = x<sub>r</sub>³ − 3x<sub>r</sub> + b<sub>r</sub> mod p<sub>r</sub> ≠ 0.*
+
+1. *If (f<sub>r</sub>(x<sub>r</sub>) / p<sub>r</sub>) = −1 (non-square), then x<sub>r</sub> defines no point in E<sub>r</sub>(𝔽<sub>p<sub>r</sub></sub>); instead, it lifts to an 𝔽<sub>p<sub>r</sub></sub>-rational point on the **quadratic twist** E'<sub>r</sub> : d·y² = x³ − 3x + b<sub>r</sub> of composite group order n'<sub>r</sub> = 2p<sub>r</sub> + 2 − n<sub>r</sub> (divisible by small primes such as 23 on `P-192`, 3²·11·47 on `P-224`, 3·5·13 on `P-256`, and 5·7 on `P-521`). Because E<sub>r</sub> and E'<sub>r</sub> become isomorphic only over 𝔽<sub>p<sub>r</sub>²</sub>, **no** scalar multiple [t<sub>r</sub>] or 𝔽<sub>p<sub>r</sub></sub>-rational point offset + Δ<sub>r</sub> can map x<sub>r</sub> to G<sub>r</sub>.*
+2. *If (f<sub>r</sub>(x<sub>r</sub>) / p<sub>r</sub>) = +1 (square), then the even-y point H<sub>r</sub> = (x<sub>r</sub>, y<sub>r</sub>) ∈ E<sub>r</sub>(𝔽<sub>p<sub>r</sub></sub>) automatically has **full prime order n<sub>r</sub>** (since n<sub>r</sub> is prime and H<sub>r</sub> ≠ O), so there exists a **unique** scalar tweak t<sub>r</sub> = log<sub>H<sub>r</sub></sub>(G<sub>r</sub>) ∈ {1, …, n<sub>r</sub> − 1} and a **unique** point offset Δ<sub>r</sub> = G<sub>r</sub> − H<sub>r</sub> ∈ E<sub>r</sub>(𝔽<sub>p<sub>r</sub></sub>) such that G<sub>r</sub> = [t<sub>r</sub>]·H<sub>r</sub> = H<sub>r</sub> + Δ<sub>r</sub>.*
+
+Neither T₁₆₆ nor S₀ passes Proposition 1 across the `r1` suite: T₁₆₆ falls onto the quadratic twist on `P-192`, `P-224`, and `P-521` (3 of 6 fail), while S₀ falls onto the twist on `P-224` and `P-384` (2 of 6 fail). By contrast, **S★ passes Proposition 1(2) on all six SEC 2 / NIST `r1` prime curves simultaneously** (10 of 10 across `secp160k1`–`secp256k1` and `secp160r1`–`P-521`, plus `secp1024k1-B`), yielding the verified prime-order `r1` anchor generators H★<sub>r</sub> in Table 3.
+
+| SEC 2 / NIST `r1` curve | T₁₆₆ on curve? | S₀ on curve? | S★ (k = 11316) on curve? | Even-y anchor generator H★<sub>r</sub> : x<sub>r</sub> = S★ mod p<sub>r</sub> (verified n<sub>r</sub> · H★<sub>r</sub> = O) | H̄★<sub>r</sub> mod Φ₉ (x̄, ȳ) | 2·H̄★<sub>r</sub> mod Φ₉ x̄ |
+| --- | :---: | :---: | :---: | --- | :---: | :---: |
+| `secp160r1` | yes | yes | **yes** | `0x8c1a0b720fe04ac3424871069f329d49a5bb9a60` | `(57, 35)` | `42` |
+| `P-192` (`secp192r1`) | *twist* | yes | **yes** | `0x9a44315c77dc4266f5c3f8ad1f833fa7792bab5df411a9dd` | `(12, 14)` | `57` |
+| `P-224` (`secp224r1`) | *twist* | *twist* | **yes** | `0xbbe2ccc0b2f80ad565690f8d9c0aa96d41f29b8fc5f1fc1c4cced234` | `(14, 51)` | `44` |
+| `P-256` (`secp256r1`) | yes | yes | **yes** | `0x48802ae2d43d102791e7334b5b3e05f2448d30e16abacaddabcc183b85ccba1b` | `(27, 11)` | `37` |
+| `P-384` (`secp384r1`) | yes | *twist* | **yes** | `0x9fc4858d4f4631c95adafbdb…5567421019bc8886` *(384b)* | `(3, 19)` | `26` |
+| `P-521` (`secp521r1`) | *twist* | yes | **yes** | `0x00bfc7611927939e007a6886…2946f4632a6be6a0d9fa` *(520b)* | `(37, 2)` | `28` |
+
+<a id="62-sensitivity-separation-k1-invariance-vs-r1-dependence-on-d"></a>
+
+### 4.2 What changes with D
+
+Table 3 highlights a fundamental asymmetry between the `k1` and `r1` families across the lattice S<sub>k</sub> = (D₀ + k·M)·2¹⁶⁸ + T₁₆₆:
+
+- **Total invariance on the four SEC 2 `k1` curves:** Because M = p₁₆₀·p₁₉₂·p₂₂₄·p₂₅₆ divides (S<sub>k</sub> − S₀), **every** k ∈ ℤ produces the exact same four `k1` half-points H<sub>w</sub> and generators G<sub>w</sub>.
+- **Full sensitivity on all six `r1` curves, GF(64), and `secp1024k1`:** Because each `r1` prime p<sub>r</sub> is coprime to M·2¹⁶⁸, incrementing k shifts x<sub>r</sub>(k) = (x<sub>r</sub>(0) + k·(M·2¹⁶⁸ mod p<sub>r</sub>)) mod p<sub>r</sub> by an invertible step in 𝔽<sub>p<sub>r</sub></sub>. Thus **the upper bits of D actively select the `r1` anchor points H<sub>r</sub>(k) and `secp1024k1` half-generator H₁₀₂₄(k) while leaving all four `k1` curves frozen**. (If a designer additionally locks fixed coordinates across all six `r1` primes via Q₆ = ∏ p<sub>r</sub> (1,737 bits), the joint `k1 + r1 + ABC` modulus M·Q₆·2¹⁶⁸ has width **2,737 bits**, fitting comfortably inside a 3,072- or 4,096-bit master key.)
+
+---
+
+<a id="7-forward-closure-and-the-trng-private-key-architecture-for-d"></a>
+
+## 5. A proposed generation procedure
+
+So far we have worked backward from published values. Algorithm 1 reverses the direction. It assumes a hardware true random number generator (TRNG) supplies the private prefix D, subject to the stated conditions. This is a hypothesis about how a designer could generate the parameters.
+
+<a id="71-closed-forward-algorithm-under-trng-key-selection"></a>
+
+### 5.1 The forward model
+
+```text
+Algorithm 1: TRNG-Conditioned Master Key Selection and Multi-Family Projection
+Public framing block: T₁₆₆ = 0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63 (Φ₉ | T₁₆₆).
+Target suites:        W_k1 = {160, 192, 224, 256} (and parent w = 1024);
+                      W_r1 = {secp160r1, P-192, P-224, P-256, P-384, P-521}.
+
+Stage A — Curve Moduli and Coefficients (SEC 2 k1):
+  1. For each w ∈ W_k1 ∪ {1024}, select p_w = 2^w − 2^32 − c_w ≡ 1 (mod 21) admitting a
+     prime-order twist b_w ∈ {3, 5, 7} (using minimal b_w for W_k1, and unified parent
+     c_1024 = 729761, b_1024 = 7 at w = 1024). Let M = p_160 · p_192 · p_224 · p_256.
+
+Stage B — TRNG Private-Key Conditioning (S = D · 2^168 + T₁₆₆):
+  2. Sample B-preserving boundary residues (A_160, C_160) and (D_192, C_192) via TRNG
+     (requiring x_160³ + 7 ∈ QR(p_160) and x_192³ + 3 ∈ QR(p_192)), set x_224 = x_256 = T₁₆₆,
+     and assemble the unique 831-bit base prefix D₀ ∈ [0, M) with (D₀·2^168 + T₁₆₆) ≡ x_w (mod p_w).
+  3. Rejection-sample upper TRNG subkey k ← TRNG([0, 2^24)) (or [0, 2^λ) for (1000+λ)-bit S)
+     until D = D₀ + k·M and S = D·2^168 + T₁₆₆ satisfy:
+       (a) S(u) ≡ 0 (mod Φ₉(u)) in GF(64),
+       (b) (S mod p_r)³ − 3(S mod p_r) + b_r ∈ QR(p_r) for all r ∈ W_r1, and
+       (c) S³ + 7 ∈ QR(p_1024).
+
+Stage C — Deterministic Curve Point Generation:
+  4. On each k1 curve (w ∈ W_k1 ∪ {1024}): set x(H_w) = S mod p_w, choose even y(H_w),
+     and publish G_w = [2]H_w.
+  5. On each r1 curve (r ∈ W_r1): set x(H_r) = S mod p_r and even y(H_r) ∈ E_r(F_{p_r}),
+     yielding prime-order anchor H_r (from which any G_r = [t_r]H_r is reachable via secret t_r).
+```
+
+For the worked example, Step 3 uses `k = 11316`. This gives the four `k1` generators and the six points in Table 3. [Appendix D](#appendix-d-additional-checks) collects the sampling estimates and comparisons with other candidates.
+
+<a id="72-why-local-quadratic-residuosity-rejection-cannot-explain-secp192k1-or-secp160k1"></a>
+
+### 5.2 Could the two smaller curves have required adjustments?
+
+One possible explanation for the differing digits in Table 1 is that the shared coordinate failed a curve-membership test. We can check this directly.
+
+- **On `secp192k1` (`y² = x³ + 3`):** Direct evaluation modulo p₁₉₂ shows that **`T₁₆₆` itself (`D₁₉₂ = 0, A = 0x3b7, C = 3`) is already a quadratic residue** (`(T₁₆₆³ + 3) / p₁₉₂ = +1`, alongside `C ∈ {3, 7, 9, 10, 11}`)! Because `secp192k1` has prime order n₁₉₂ (cofactor 1), `(T₁₆₆, even y)` was already a valid generator half-point with `D₁₉₂ = 0` and `C = 3`, identical to `secp224k1` and `secp256k1`. **Nothing in `secp192k1`'s curve equation forced either the 19-bit prefix `D₁₉₂ = 0x55412` or the nibble shift `C = 3 → 6`.**
+- **On `secp160k1` (`y² = x³ + 7`):** Both the 160-bit truncation `T₁₆₆ mod 2¹⁶⁰` (`A = 0x007, C = 3`) and the modular residue `T₁₆₆ mod p₁₆₀` are **already quadratic residues** modulo p₁₆₀; even after shifting `A` to `0x004`, `C = 3` (`0x48ce563…c63`) was already a quadratic residue (`valid C ∈ {0, 1, 2, 3, 6, 12, 13, 15}`).
+
+Both values pass. A failed membership test alone therefore cannot explain the two changes. The historical reason for them remains open.
+
+---
+
+<a id="8-security-and-assurance-implications"></a>
+
+## 6. Security and assurance
+
+None of the findings in this paper weaken the discrete-logarithm problem (ECDLP) on `secp160k1`–`secp256k1`, `secp160r1`–`P-521`, or `secp1024k1-B`:
+
+- **Prime group order and cofactor h = 1:** Every `k1`, `r1`, and `1024k1` curve examined has verified prime order n, ruling out Pohlig–Hellman subgroup decomposition and small-cofactor attacks (and Proposition 1 specifically keeps all six `r1` projections off their composite-order quadratic twists).
+- **Non-anomalous trace (t ≠ 1):** None of the curves is Frobenius-anomalous (n ≠ p), excluding Smart–Satoh–Araki p-adic lifting.
+- **Large embedding degree:** As verified in the companion SEC 2 draft, `secp160k1` through `secp256k1` (and the `r1` curves) are ordinary (t ≢ 0 mod p) with astronomically large MOV/Frey–Rück embedding degrees; neither the p ≡ 1 (mod 7) congruence nor Φ₉(2) = 73 induces a low-degree pairing into 𝔽<sub>p<sup>k</sup></sub><sup>*</sup>.
+- **Chosen generator and unknown `r1` scalar tweaks in prime-order groups:** Knowing that G<sub>w</sub> = 2·H<sub>w</sub> on `k1` reveals only log<sub>H<sub>w</sub></sub>(G<sub>w</sub>) = 2, which conveys zero information about arbitrary public keys Q = d·G<sub>w</sub>. Conversely, on the `r1` curves, even though H★<sub>r</sub> and G<sub>r</sub> both generate E<sub>r</sub>(𝔽<sub>p<sub>r</sub></sub>), recovering the scalar tweak t<sub>r</sub> = log<sub>H★<sub>r</sub></sub>(G<sub>r</sub>) from (H★<sub>r</sub>, G<sub>r</sub>) is itself a full-sized ECDLP instance (and even knowing t<sub>r</sub> would relate two generators without exposing user signing keys unless a protocol also reused secret nonces).
+- **Representation boundary:** Interpreting an integer coordinate's binary expansion in GF(2)[u]/(Φ₉) or lifting coordinates into ℤ/Mℤ operates on integer encodings across coprime rings; because addition and multiplication in 𝔽<sub>p</sub> do not commute with projection into GF(2)[u], no group homomorphism connects E<sub>b</sub>(𝔽<sub>p<sub>w</sub></sub>) to E<sup>(2)</sup><sub>w</sub>(GF(64)).
+
+---
+
+<a id="9-conclusion-and-open-problems"></a>
+
+## 7. What the fit establishes
+
+The model reproduces the four `k1` generators, including the differing digits on `secp160k1` and `secp192k1`. Those digits were inputs to the fit. Agreement with them checks the reconstruction, but it cannot tell us whether the designers used a parent curve or a hardware random source.
+
+The strongest evidence would be a contemporaneous record of how the base points were chosen. Certicom or ANSI X9.62 implementation notes and test-vector generators from 1998–2000 could help answer three questions.
+
+1. How did the designers choose T₁₆₆ and the boundary digits on the smaller curves?
+2. Why did they pass over the b = 2 candidates for the 160- and 224-bit curves?
+3. Do the records connect the choice of `r1` base points to the `k1` procedure?
+
+A reproducible account of parameter selection would document how the designers chose both the coefficients and the base points.
+
+---
+
+## Appendices
+
+- [A. Exploratory projections](#appendix-a-exploratory-projections) · GF(64), the modulus 73, the torus model and the 288-bit continuation
+- [B. Representations of D](#appendix-b-representations-of-d) · the full decomposition catalog and polynomial forms
+- [C. Parent curve parameters](#appendix-c-parent-curve-parameters) · hexadecimal values for the two curves
+- [D. Additional checks](#appendix-d-additional-checks) · alternative fits, comparisons and sampling estimates
+
+<a id="3-algebraic-bridges-gf64-and-the-cyclotomic-prime-2--73"></a>
+
+## Appendix A. Exploratory projections
+
+### A.1 Doubling over GF(64)
+
 Testing all monic polynomials of degrees 1, 2, and 3 in GF(2)[u] (`u`, `u + 1`, `u² + u + 1`, `u³ + u + 1`, `u³ + u² + 1`) confirms none divides Φ₉(u). Hence Φ₉(u) is irreducible over GF(2), and the quotient GF(2)[u]/(Φ₉(u)) ≅ GF(64) is a field of 64 elements (represented below as integers 0 ≤ r < 64 via r = ∑ rᵢ·2ⁱ). For the 166-bit shared coordinate T₁₆₆, direct division over GF(2) gives T₁₆₆(u) ≡ 0 (mod Φ₉(u)).
 
-**Proposition 1 (Unique supersingular GF(64) doubling curves).** *For each w ∈ {160, 192, 224, 256}, let H̄<sub>w</sub> = (x̄₁, ȳ₁) and Ḡ<sub>w</sub> = (x̄₂, ȳ₂) denote (x(H<sub>w</sub>)(u) mod Φ₉, y(H<sub>w</sub>)(u) mod Φ₉) and (x(G<sub>w</sub>)(u) mod Φ₉, y(G<sub>w</sub>)(u) mod Φ₉) in GF(64)². Because x̄₁ = 0 on `secp224k1` and `secp256k1`, no ordinary characteristic-2 curve y² + xy = x³ + a₂x² + a₆ can satisfy 2·H̄<sub>w</sub> = Ḡ<sub>w</sub> for w ∈ {224, 256} (points with x = 0 have order 2). Exhaustive check also rules out ordinary curves for w ∈ {160, 192}. By contrast, each (H̄<sub>w</sub>, Ḡ<sub>w</sub>) determines a **unique** supersingular characteristic-2 curve (j = 0)*
+**Proposition A.1 (Unique supersingular GF(64) doubling curves).** *For each w ∈ {160, 192, 224, 256}, let H̄<sub>w</sub> = (x̄₁, ȳ₁) and Ḡ<sub>w</sub> = (x̄₂, ȳ₂) denote (x(H<sub>w</sub>)(u) mod Φ₉, y(H<sub>w</sub>)(u) mod Φ₉) and (x(G<sub>w</sub>)(u) mod Φ₉, y(G<sub>w</sub>)(u) mod Φ₉) in GF(64)². Because x̄₁ = 0 on `secp224k1` and `secp256k1`, no ordinary characteristic-2 curve y² + xy = x³ + a₂x² + a₆ can satisfy 2·H̄<sub>w</sub> = Ḡ<sub>w</sub> for w ∈ {224, 256} (points with x = 0 have order 2). Exhaustive check also rules out ordinary curves for w ∈ {160, 192}. By contrast, each (H̄<sub>w</sub>, Ḡ<sub>w</sub>) determines a **unique** supersingular characteristic-2 curve (j = 0)*
 
 ```text
 E^(2)_w / GF(64) :  y² + c · y = x³ + a₄ · x + a₆   (c ∈ GF(64)*)
@@ -122,7 +319,7 @@ E^(2)_w / GF(64) :  y² + c · y = x³ + a₄ · x + a₆   (c ∈ GF(64)*)
 
 *on which both H̄<sub>w</sub> and Ḡ<sub>w</sub> lie and 2·H̄<sub>w</sub> = Ḡ<sub>w</sub>.*
 
-*Proof.* On y² + cy = x³ + a₄x + a₆ over characteristic 2 with c ≠ 0, the doubling slope at (x₁, y₁) is λ = (x₁² + a₄)/c, with x₂ = λ² and y₂ = λ(x₁ + x₂) + y₁ + c. Since squaring is an automorphism on GF(2⁶), λ = x̄₂³² is uniquely determined, fixing c = λ(x̄₁ + x̄₂) + ȳ₁ + ȳ₂, a₄ = cλ + x̄₁², and a₆ = ȳ₁² + cȳ₁ + x̄₁³ + a₄x̄₁, provided c ≠ 0. Evaluating across Table 1 yields c ≠ 0 in all four cases (Table 2). ∎
+*Proof.* On y² + cy = x³ + a₄x + a₆ over characteristic 2 with c ≠ 0, the doubling slope at (x₁, y₁) is λ = (x₁² + a₄)/c, with x₂ = λ² and y₂ = λ(x₁ + x₂) + y₁ + c. Since squaring is an automorphism on GF(2⁶), λ = x̄₂³² is uniquely determined, fixing c = λ(x̄₁ + x̄₂) + ȳ₁ + ȳ₂, a₄ = cλ + x̄₁², and a₆ = ȳ₁² + cȳ₁ + x̄₁³ + a₄x̄₁, provided c ≠ 0. Evaluating across Table 1 yields c ≠ 0 in all four cases (Table A.1). ∎
 
 | Width w | H̄<sub>w</sub> = (x̄₁, ȳ₁) | Ḡ<sub>w</sub> = (x̄₂, ȳ₂) | Unique supersingular GF(64) curve (c, a₄, a₆) with 2·H̄<sub>w</sub> = Ḡ<sub>w</sub> |
 | --- | :---: | :---: | --- |
@@ -131,9 +328,11 @@ E^(2)_w / GF(64) :  y² + c · y = x³ + a₄ · x + a₆   (c ∈ GF(64)*)
 | `224` | `(0, 63)` | `(9, 53)` | `y² + 11y = x³ + 17x + 53` |
 | `256` | `(0, 55)` | `(55, 31)` | `y² + 60y = x³ + 28x + 30` |
 
-*(Note: Proposition 1 is a linear-algebraic uniqueness property of any point pair (H̄, Ḡ) with c ≠ 0 over GF(2<sup>m</sup>); it does not establish a ring homomorphism from 𝔽<sub>p<sub>w</sub></sub> to GF(64).)*
+*(Note: Proposition A.1 is a linear-algebraic uniqueness property of any point pair (H̄, Ḡ) with c ≠ 0 over GF(2<sup>m</sup>); it does not establish a ring homomorphism from 𝔽<sub>p<sub>w</sub></sub> to GF(64).)*
 
-### 3.2 Integer Evaluation Φ₉(2) = 73 and the Zero-Lift 5-Component CRT Ring
+<a id="32-integer-evaluation-2--73-and-the-zero-lift-5-component-crt-ring"></a>
+
+### A.2 Evaluation at 2 and the modulus 73
 
 Evaluating Φ₃(u) = u² + u + 1 and Φ₉(u) = u⁶ + u³ + 1 at the integer u = 2 yields the two prime factors of 2⁹ − 1 = 511 = 7 × 73:
 
@@ -152,17 +351,16 @@ S_CRT ≡ T₁₆₆ ≡ 71  (mod 73)
 
 holds with **zero multiple of M added (k = 0 in S<sub>CRT</sub> + kM)**. At x ≡ 71 (mod 73), x³ + b is a quadratic residue in 𝔽₇₃ for both b = 7 (even root y = 46 → 2·H₇₃ = (41, 69)) and prime-order b = 14 (even root y = 58 → 2·H₇₃ = (10, 49)), extending the four-curve CRT ring ℤ/Mℤ directly to an 839-bit five-component Koblitz product ring ℤ/(73M)ℤ without shifting X(H) = S<sub>CRT</sub>.
 
----
+<a id="4-outward-torus-projections-and-the-288-bit-continuation"></a>
+<a id="41-universal-weierstrass-doubling-compatibility-and-five-shell-extrapolation"></a>
 
-## 4. Outward Torus Projections and the 288-Bit Continuation
-
-### 4.1 Universal Weierstrass Doubling Compatibility and Five-Shell Extrapolation
+### A.3 Torus projections and five-shell extrapolation
 
 In the coaxial torus model, five inner shells sit at radii r ∈ {12, 24, 35, 46, 57}, representing GF(64) (r = 12) and `secp160k1` through `secp256k1` (r = 24, 35, 46, 57, advancing by Δr = 11 per 32-bit step), surrounded by an intermediate comparison shell at r = 68 and the 1,024-bit parent shell at r = 79.
 
 Suppose an outward geometric projection from the five inner shells predicts normalized coordinates G<sub>proj</sub> = (X₂, Y₂) from an aligned half-point H = (X₁, Y₁) over a ring ℤ/Nℤ in which 2Y₁ and X₁ − X₂ are units. Eliminating a and b from the short-Weierstrass doubling law yields an (a, b)-free compatibility identity:
 
-**Proposition 2 (Doubling compatibility identity).** *Points H = (X₁, Y₁) and G = (X₂, Y₂) with 2Y₁, X₁ − X₂ ∈ (ℤ/Nℤ)*<sup>*</sup> *lie on a common short Weierstrass curve y² ≡ x³ + ax + b (mod N) satisfying 2H = G if and only if*
+**Proposition A.2 (Doubling compatibility identity).** *Points H = (X₁, Y₁) and G = (X₂, Y₂) with 2Y₁, X₁ − X₂ ∈ (ℤ/Nℤ)*<sup>*</sup> *lie on a common short Weierstrass curve y² ≡ x³ + ax + b (mod N) satisfying 2H = G if and only if*
 
 ```text
 (X₂ + 2X₁)(X₁ − X₂)² ≡ (Y₁ + Y₂)²  (mod N),
@@ -170,7 +368,7 @@ Suppose an outward geometric projection from the five inner shells predicts norm
 
 *in which case λ ≡ (Y₁ + Y₂)(X₁ − X₂)⁻¹ (mod N), a ≡ 2Y₁λ − 3X₁² (mod N), and b ≡ Y₁² − X₁³ − aX₁ (mod N) are uniquely determined.*
 
-Table 3 summarizes the extrapolated ring winding Δa(68) (in turns) across linear least-squares, quadratic least-squares, and natural cubic-spline fits over r ∈ {12, 24, 35, 46, 57} → 68, showing explicit dependence on which curve's GF(64) residue pair anchors r = 12.
+Table A.2 summarizes the extrapolated ring winding Δa(68) (in turns) across linear least-squares, quadratic least-squares, and natural cubic-spline fits over r ∈ {12, 24, 35, 46, 57} → 68, showing explicit dependence on which curve's GF(64) residue pair anchors r = 12.
 
 | GF(64) anchor at r = 12 | Unwrapped r = 12 turns | Linear LSQ (r = 68) | Quadratic LSQ (r = 68) | Natural Cubic Spline (r = 68) |
 | --- | ---: | ---: | ---: | ---: |
@@ -181,9 +379,11 @@ Table 3 summarizes the extrapolated ring winding Δa(68) (in turns) across linea
 
 For the `k1-256`-anchored natural cubic spline (Δa = −1.2708 turns, Δv = −9.6621 turns), mapping Δa mod 1 onto ℤ/Mℤ from H = `HHHH` produces a target X<sub>2,proj</sub> for which X<sub>2,proj</sub> + 2X₁ is a quadratic residue modulo **all four** `k1` primes simultaneously (a 1/16 condition). Selecting the CRT square root λ closest to the spline's tube angle yields a nonsingular curve Y² ≡ X³ + a<sub>spline</sub>X + b<sub>spline</sub> (mod M) satisfying 2·`HHHH` = G<sub>spline</sub> with zero ring gap and a +10.6° tube residual.
 
-### 4.2 The 288-Bit Continuation (`secp288k1`): First Divergence of mod 3 and mod 21
+<a id="42-the-288-bit-continuation-secp288k1-first-divergence-of-mod-3-and-mod-21"></a>
 
-Continuing the linear shell spacing w(r) = 160 + (32/11)·(r − 24) places w = 288 at r = 68. Scanning primes p = 2²⁸⁸ − 2³² − c (p ≡ 1 mod 3) via Cornacchia's algorithm provides an out-of-sample test of the SEC 2 selection rule (Table 4):
+### A.4 The 288-bit continuation
+
+Continuing the linear shell spacing w(r) = 160 + (32/11)·(r − 24) places w = 288 at r = 68. Scanning primes p = 2²⁸⁸ − 2³² − c (p ≡ 1 mod 3) via Cornacchia's algorithm provides an out-of-sample test of the SEC 2 selection rule (Table A.3):
 
 | Candidate | c | p mod 7 | Prime-order b ≤ 30 | Selected b ∈ {3, 5, 7} | Valid half-point x(H) | CCW turns to G |
 | --- | ---: | :---: | --- | :---: | --- | ---: |
@@ -195,33 +395,16 @@ Continuing the linear shell spacing w(r) = 160 + (32/11)·(r − 24) places w = 
 
 Two structural features stand out at 288 bits. First, just as on `secp160k1` and `secp224k1`, the earliest prime admitting any small prime-order twist (c = 1163) requires b = 2 and is rejected under b ∈ {3, 5, 7}. Second, whereas on w ∈ {160, 192, 224, 256} the first {3, 5, 7}-workable prime automatically satisfied p ≡ 1 (mod 7), at w = 288 the two rules separate (`c = 12809` has p ≡ 5 mod 7 vs. `c = 61127` for p ≡ 1 mod 7).
 
-{% include k1-projections.html %}
+### A.5 Interactive figures
+
+{% capture projections %}{% include k1-projections.html %}{% endcapture %}
+{{ projections | replace: 'href="#r2-evidence"', 'href="/research/interactives/curve-evidence/"' }}
+
+[Back to the reconstruction](#2-fitting-a-single-integer) · [Appendices](#appendices)
 
 ---
 
-## 5. The Unified 1,014-Bit Source S★ and 1,024-Bit Parent Curves
-
-### 5.1 Isolation of S★ in the 1,024-Bit CRT Lattice
-
-Let M = p₁₆₀·p₁₉₂·p₂₂₄·p₂₅₆ be the 832-bit odd product of the four SEC 2 `k1` primes. Requiring an integer S ≥ 0 to satisfy both
-
-1. S ≡ x(H<sub>w</sub>) (mod p<sub>w</sub>) for all w ∈ {160, 192, 224, 256}, and
-2. S ≡ T₁₆₆ (mod 2¹⁶⁸) (fixing A = `0x3b7`, all 19 bytes of B, and C = 3 in the low 168 bits)
-
-uniquely determines S modulo M·2¹⁶⁸ (a 1,000-bit modulus), yielding the minimal 999-bit nonnegative representative S₀:
-
-```text
-S_k = S₀ + k · M · 2¹⁶⁸   (k ∈ Z_≥0).
-```
-
-Because each prime has Solinas form p<sub>w</sub> = W<sup>w/32</sup> − δ<sub>w</sub> in radix W = 2³² (with exponents 5, 6, 7, 8 and 33-bit deficits δ<sub>w</sub> = 2³² + c<sub>w</sub>), their product M = W²⁶ − δ₁₆₀·W²¹ − δ₁₉₂·W²⁰ − … begins with **127 consecutive `1`-bits** (2⁸³² − M is only 705 bits), and S₀ ≈ 0.434·2¹⁰⁰⁰. Consequently, **exact integer division confirms that S<sub>k</sub> < p₁₀₂₄ holds for and only for 0 ≤ k < 2²⁴**—that is, **exactly 16,777,216 = 2²⁴** nonnegative candidates fit inside the 1,024-bit parent field 𝔽<sub>p₁₀₂₄</sub>. Because integer addition S₀ + k·M·2¹⁶⁸ propagates base-2 carries across polynomial coefficients in GF(2)[u], the remainder S<sub>k</sub>(u) mod Φ₉(u) is not strictly periodic modulo 64; instead, it visits 0 ∈ GF(64) at irregular carry-dependent indices (`k = 39, 155, 227, 366, 589, 604, …`) with exact **asymptotic density 1/64** (verified via Monte Carlo sampling over k ∈ [0, 2²⁴): `4,020 / 262,144 = 0.01534` vs. `1/64 = 0.015625`).
-
-Imposing the cross-family compatibility filter from [the nine-field projection check](/blog/wip-p256-half-point-polynomial/#nine-projections)—requiring S<sub>k</sub>³ − 3S<sub>k</sub> + b<sub>r</sub> mod p<sub>r</sub> to be a quadratic residue across all five NIST `r1` prime fields (`P-192`, `P-224`, `P-256`, `P-384`, `P-521`, an independent 1/32 condition)—selects the minimal qualifying index **k = 11316** (`0x2c34`). Remarkably, without having been filtered for either `secp160r1` or `secp1024k1-B`, **k = 11316 simultaneously projects onto a quadratic residue on `secp160r1` (giving all six SEC 2 / NIST `r1` curves) and lies unreduced on `secp1024k1-B` (y² = x³ + 7)**, making it the unique earliest index in [0, 20000) satisfying all twelve field and polynomial conditions simultaneously:
-
-```text
-S★ = S₀ + 11316 · M · 2¹⁶⁸
-   = 0x2c346f2abe8b6e28a8f56e0150eb05894b26300bf2b5c6a56031329cc86cf7dd1ee21f889ddec787bc66c94defce1ad3df995410fe3c8eab272ada827b2ebfc761030d5c08a134b1724cd78dfe33f5ca5b3ff99aa678b9cb50c39392db3daa133f281052771de93df63b3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63
-```
+## Appendix B. Representations of `D`
 
 Its nibble-aligned decomposition S★ = D★·2¹⁶⁸ + A·2¹⁵⁶ + B·2⁴ + C has 10 leading zero bits in a 1,024-bit word:
 - **D★ (846 bits):** `0x2c346f2abe8b6e28a8f56e0150eb05894b26300bf2b5c6a56031329cc86cf7dd1ee21f889ddec787bc66c94defce1ad3df995410fe3c8eab272ada827b2ebfc761030d5c08a134b1724cd78dfe33f5ca5b3ff99aa678b9cb50c39392db3daa133f281052771de93df63b`
@@ -230,9 +413,9 @@ Its nibble-aligned decomposition S★ = D★·2¹⁶⁸ + A·2¹⁵⁶ + B·2⁴
 - **C (4 bits):** `3`
 - **GF(64) remainder:** S★(u) mod Φ₉(u) = 0.
 
-*(If the low-168-bit preservation constraint is relaxed to S₀ + kM, the smallest 999-bit Φ₉-divisible lift is S₀ + 55M, and the smallest 999-bit lift also landing on all five NIST `r1` curves is S₉₉₉ = S₀ + 1780M.)*
+<a id="52-exact-algebraic-word-radix-and-gf2u-decompositions-of-d"></a>
 
-### 5.2 Exact Algebraic, Word-Radix, and GF(2)[u] Decompositions of `D`
+### B.1 Algebraic, word-radix and binary polynomial decompositions
 
 Rather than behaving as an opaque 846-bit constant, every admissible prefix D<sub>k</sub> = D₀ + k·M admits six exact structural decompositions across ℤ, radix W = 2³², and GF(2)[u]:
 
@@ -283,7 +466,9 @@ where `g₃₂ = 0x1614660b1`, `g₃₇ = 0x3d0896cab9`, `g₄₆ = 0x55c9a3436f
 
 6. **GLV endomorphism lattice check on `secp1024k1-B`:** Decomposing D★ and S★ as scalars modulo n₁₀₂₄ against the reduced 2D GLV lattice `{(k₁, k₂) : k₁ + k₂·λ ≡ 0 (mod n₁₀₂₄)}` (`λ² + λ + 1 ≡ 0 mod n₁₀₂₄`) yields full-length balanced vectors `(|k₁|, |k₂|) = (510 bits, 510 bits)` for D★ and `(510 bits, 509 bits)` for S★, confirming no low-norm Eisenstein scalar shortcut.
 
-### 5.3 `D` as a Polynomial Containing Field Terms
+<a id="53-d-as-a-polynomial-containing-field-terms"></a>
+
+### B.2 Field terms in the polynomial for `D`
 
 In the hexadecimal framing `P(z) = D·z⁴² + A·z³⁹ + B·z + C` at `z = 16`, `D` was initially written as a single 846-bit scalar attached to `z⁴²`. Explicitly factoring the field-modulus product `(p₂₂₄ · p₂₅₆)` into the polynomial itself immediately reduces the active secret coefficient from 846 bits (`D★`) to **366 bits (`q★`, fitting inside a single 384-bit / `P-384`-sized TRNG private key)**:
 
@@ -346,7 +531,9 @@ D★_64(X) = (X + ω) · Q_{D,64}(X)   ∈ GF(64)[X],   with Q_{D,64}(x) ≠ 0 f
 
 Folding `D★_64(X) mod (X³ + 1)` into three 47-term `GF(64)` phase sums yields `(P₀, P₁, P₂) = (16, 38, 22)`, verifying `16 ⊕ (38 ⊗₆₄ ω) ⊕ (22 ⊗₆₄ ω²) = 16 ⊕ 50 ⊕ 34 = 0` in `GF(64)`. By comparison, `T₁₆₆_64(X)` (degree 27) has `GF(64)` roots `{ω, u⁻¹} = {9, 36}`, and `S★_64(X) = D★_64(X)·X²⁸ + T₁₆₆_64(X)` (degree 168) has `GF(64)` roots `{ω, 10, 22}` (sharing `22 = P₂`). *(Finally, for the post-reduction curve prefixes `D_w` across word widths `m = w/32 ∈ {5, 6, 7, 8}`, because `0x55412 = 2 · 7 · 24943` is even, Lagrange interpolation produces the exact integer cubic `D_obs(m) = 7 · 24943 · (m − 5)(m − 7)(m − 8) ∈ ℤ[m]`.)*
 
-### 5.4 Cross-Factor Polynomial Reduction with the 1,024-Bit Field `p₁₀₂₄`
+<a id="54-cross-factor-polynomial-reduction-with-the-1024-bit-field-p"></a>
+
+### B.3 Cross-factor reduction with the 1,024-bit field
 
 Continuing the `(p₂₂₄ · p₂₅₆)` cross-factorization to incorporate the 1,024-bit parent prime `p₁₀₂₄ = 2¹⁰²⁴ − 2³² − 729761 = z²⁵⁶ − z⁸ − 729761` (`z = 16`, `z⁸ = W = 2³²`) reduces the master polynomial in three complementary ways:
 
@@ -378,23 +565,15 @@ q★ =   11316 · (p₁₆₀ · p₁₉₂)
 
 *(Information-theoretic note: by Minkowski's theorem, expanding a 351-bit base residue `q₀` across 12 staggered basis polynomials of heights `32, 65, 96, …, 352` bits generically reduces coefficients to `≈ 351 / 12 ≈ 30` bits (`12 × 31 + 14 = 386 > 366` bits total). Thus this `int32` cross-factor representation achieves complete symbolic compactness—writing the 1,014-bit master polynomial purely from public field terms and thirteen 32-bit integers—without claiming sub-Minkowski entropy compression.)*
 
-### 5.5 Cornacchia Scan of 1,024-Bit Parent Koblitz Curves (`secp1024k1`)
+[Back to the reconstruction](#2-fitting-a-single-integer) · [Appendices](#appendices)
 
-Because S★ < 2¹⁰¹⁴ < 2¹⁰²⁴ − 2³² − c, any 1,024-bit SEC 2-form field prime p = 2¹⁰²⁴ − 2³² − c contains S★ **unreduced** (S★ mod p = S★). Scanning c = 1, 3, 5, … with p ≡ 1 (mod 3) via Cornacchia's algorithm and 16-base Miller–Rabin primality testing yields the prime-order candidates in Table 5:
+---
 
-| Candidate (`w = 1024`) | c | p mod 7 | p mod 4 | Prime-order b ∈ {2, 3, 5, 7} | Unreduced coordinates hosted on curve |
-| --- | ---: | :---: | :---: | :---: | --- |
-| `secp1024k1-A` (1st {3, 5, 7}) | `73367` | `5` | `1` | `7` | **S★ (1,014b)**, S₀ + 39M·2¹⁶⁸ (1,006b), S₀ (999b) |
-| `secp1024k1-C` (1st p ≡ 1 mod 21) | `101063` | **`1`** | `1` | `5` | S₀ + 39M·2¹⁶⁸ (1,006b), S₀ (999b) |
-| *Candidate #160* | `207437` | `6` | `3` | `5` | S₀ + 1780M (999b) |
-| *Candidate #346* | `475733` | `6` | `3` | `2, 5` | S★ (1,014b), S₀ + 39M·2¹⁶⁸ (1,006b) on b = 5 |
-| **`secp1024k1-B`** (mod 21 unified parent) | **`729761`** | **`1`** | **`3`** | **`3, 7`** *(isomorphic!)* | **b = 7: S★ (1,014b), S₀ + 1780M (999b), S₀ (999b)**<br>**b = 3: exact 166-bit T₁₆₆ (858-bit `G/2` drop!), S₀ + 39M·2¹⁶⁸, S₀ + 1780M** |
+## Appendix C. Parent curve parameters
 
-### 5.6 Domain Parameters and Sextic-Coset Isomorphism at c = 729761
+### C.1 The curve with b = 7
 
-Candidate `secp1024k1-B` (p₁₀₂₄ = 2¹⁰²⁴ − 2³² − 729761) satisfies every number-theoretic congruence of the four SEC 2 `k1` primes (p₁₀₂₄ ≡ 1 mod 3, p₁₀₂₄ ≡ 1 mod 7, and p₁₀₂₄ ≡ 3 mod 4). Furthermore, (7·3⁻¹)<sup>(p₁₀₂₄−1)/6</sup> ≡ 1 (mod p₁₀₂₄), meaning 3 and 7 lie in the **same sextic coset** of 𝔽<sub>p₁₀₂₄</sub><sup>*</sup>. Consequently, E₇: y² = x³ + 7 and E₃: y² = x³ + 3 are isomorphic over 𝔽<sub>p₁₀₂₄</sub> and share the identical 1,024-bit prime group order n₁₀₂₄:
-
-- **On E₇ / 𝔽<sub>p₁₀₂₄</sub> (y² = x³ + 7, `1024k1-B`):** x(H) = S★ lies unreduced in 𝔽<sub>p₁₀₂₄</sub>, with even y(H) and generator G = 2H verified via ((n₁₀₂₄ + 1)/2)·G = H and n₁₀₂₄·G = O:
+**On E₇ / 𝔽<sub>p₁₀₂₄</sub> (y² = x³ + 7, `1024k1-B`):** x(H) = S★ lies unreduced in 𝔽<sub>p₁₀₂₄</sub>, with even y(H) and generator G = 2H verified via ((n₁₀₂₄ + 1)/2)·G = H and n₁₀₂₄·G = O:
 
 ```text
 p  = 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffefff4dd5f
@@ -409,7 +588,9 @@ Gx = 0x975f2ed02f6a9d17718c63205b6974a70f6255326fc5bedffcce2a9b305e9f2d639cc115f
 Gy = 0xd52cfb5fb8ac23f012c2c386331e4fab7cf7a18d5aa53c9d8a4bd75a12838aa15fc8852560e2923f9253c7775541adcf89a139929f63cb63945d4a2c1f5ddae98bbab7f980791e25dc4cebce988cead507bcbd120f1a0be3f4a9690b8299d2998278ee5e46230294940840b9d5a2074624f30d5bbc589e01574baba03860c60d
 ```
 
-- **On the isomorphic twist E₃ / 𝔽<sub>p₁₀₂₄</sub> (y² = x³ + 3, `1024k1-B₃`):** Choosing the smallest qualifying coefficient b = 3 on the same prime p₁₀₂₄ and same group order n₁₀₂₄ reproduces the exact `G/2` bit-drop phenomenon of `secp224k1` and `secp256k1`: the 1,024-bit generator G₃ halves to x(G₃/2) = T₁₆₆ (166 bits, D = 0, an **858-bit drop**), with GF(64) x-residue moving from 0 at H₃ to 1 (the multiplicative identity) at G₃:
+### C.2 The curve with b = 3
+
+**On the isomorphic twist E₃ / 𝔽<sub>p₁₀₂₄</sub> (y² = x³ + 3, `1024k1-B₃`):** Choosing the smallest qualifying coefficient b = 3 on the same prime p₁₀₂₄ and same group order n₁₀₂₄ reproduces the exact `G/2` bit-drop phenomenon of `secp224k1` and `secp256k1`: the 1,024-bit generator G₃ halves to x(G₃/2) = T₁₆₆ (166 bits, D = 0, an **858-bit drop**), with GF(64) x-residue moving from 0 at H₃ to 1 (the multiplicative identity) at G₃:
 
 ```text
 Hx₃ = 0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63
@@ -418,96 +599,27 @@ Gx₃ = 0x863e2b7cb87f921a3bebfa296e56301972dcd8c4b7151a9dba94c09e342b26b61426f7
 Gy₃ = 0x41e7cc5352ce15c9dfe03f0eaec6a4f1b362efce5c3ab7a25deec2930632f4f18d916405428569e94660ed3bd8b19864efb4b319bbcc51749e9560e1d904393d40bfae5ee766ce8392cc23d83e851dd7f2a50e5db5e73e2205a996afdd3f62c3924fab2d7415e8a9e25ab3a09f6a84619d66f0b19f57eafafe10fc5563bba656
 ```
 
+[Back to the parent curve](#3-the-1024-bit-parent-curve) · [Appendices](#appendices)
+
 ---
 
-## 6. Cross-Family Compatibility Across the SEC 2 and NIST `r1` Suite
+## Appendix D. Additional checks
 
-A striking feature of S★ = D★·2¹⁶⁸ + T₁₆₆ is its simultaneous compatibility across **two algebraically disjoint standardized Weierstrass curve suites**:
+### D.1 Candidate counts and alternative fits
 
-1. **The SEC 2 `k1` family (`a = 0`, `j = 0`, CM by ℚ(√−3)):** Four curves y² = x³ + b<sub>w</sub> over p<sub>w</sub> = 2<sup>w</sup> − 2³² − c<sub>w</sub> (`secp160k1`, `secp192k1`, `secp224k1`, `secp256k1`), together with the 1,024-bit parent `secp1024k1-B` and the cyclotomic reduction E₇ / 𝔽₇₃.
-2. **The SEC 2 / NIST `r1` family (`a = −3`, generic `j ≠ 0`, SHA-1-derived `b`):** Six prime-order curves y² = x³ − 3x + b<sub>r</sub> over generalized Mersenne / Solinas primes—`secp160r1` (p = 2¹⁶⁰ − 2³¹ − 1), `secp192r1` / `P-192`, `secp224r1` / `P-224`, `secp256r1` / `P-256`, `secp384r1` / `P-384`, and Mersenne `secp521r1` / `P-521` (p = 2⁵²¹ − 1, where modular reduction literally folds the upper 493 bits of D★ onto the lower 521 bits via `(S★ mod 2⁵²¹) + ⌊S★ / 2⁵²¹⌋`).
+Because each prime has Solinas form p<sub>w</sub> = W<sup>w/32</sup> − δ<sub>w</sub> in radix W = 2³² (with exponents 5, 6, 7, 8 and 33-bit deficits δ<sub>w</sub> = 2³² + c<sub>w</sub>), their product M = W²⁶ − δ₁₆₀·W²¹ − δ₁₉₂·W²⁰ − … begins with **127 consecutive `1`-bits** (2⁸³² − M is only 705 bits), and S₀ ≈ 0.434·2¹⁰⁰⁰. Consequently, **exact integer division confirms that S<sub>k</sub> < p₁₀₂₄ holds for and only for 0 ≤ k < 2²⁴**—that is, **exactly 16,777,216 = 2²⁴** nonnegative candidates fit inside the 1,024-bit parent field 𝔽<sub>p₁₀₂₄</sub>. Because integer addition S₀ + k·M·2¹⁶⁸ propagates base-2 carries across polynomial coefficients in GF(2)[u], the remainder S<sub>k</sub>(u) mod Φ₉(u) is not strictly periodic modulo 64; instead, it visits 0 ∈ GF(64) at irregular carry-dependent indices (`k = 39, 155, 227, 366, 589, 604, …`) with exact **asymptotic density 1/64** (verified via Monte Carlo sampling over k ∈ [0, 2²⁴): `4,020 / 262,144 = 0.01534` vs. `1/64 = 0.015625`).
 
-*(By contrast, SEC 2's seventh prime curve, `secp160r2`, reuses the **exact same field prime** p₁₆₀ = 2¹⁶⁰ − 2³² − 21389 (`0xffff…fffeffffac73`) as `secp160k1`! Consequently, S<sub>k</sub> mod p<sub>160r2</sub> is locked to x(H₁₆₀) = `0x48ce563…c62` for every k ∈ ℤ, where x³ − 3x + b<sub>160r2</sub> is a non-square in 𝔽<sub>p₁₆₀</sub>, whereas T₁₆₆ mod p₁₆₀ is a square on both `secp160k1` and `secp160r2`.)*
+*(If the low-168-bit preservation constraint is relaxed to S₀ + kM, the smallest 999-bit Φ₉-divisible lift is S₀ + 55M, and the smallest 999-bit lift also landing on all five NIST `r1` curves is S₉₉₉ = S₀ + 1780M.)*
 
-### 6.1 Rational-Curve Membership vs. Quadratic-Twist Exclusion
+### D.2 Other projections and numerical coincidences
 
-Why is quadratic-residue compatibility of x<sub>r</sub> = S mod p<sub>r</sub> on every `r1` curve architecturally decisive? Recall the hidden-scalar-tweak model demonstrated on the companion [`contrived-r2` curves](/blog/contrived-r2/#r2-tweaks) and sketched in the [two-family branch diagram](/blog/wip-p256-half-point-polynomial/#family-map): if a designer derives an `r1` base point G<sub>r</sub> from a shared master integer S by projecting x<sub>r</sub> = S mod p<sub>r</sub> to an anchor point H<sub>r</sub> = (x<sub>r</sub>, y<sub>r</sub>) and applying a curve-specific scalar multiplier G<sub>r</sub> = [t<sub>r</sub>]·H<sub>r</sub> (equivalently an additive offset G<sub>r</sub> = H<sub>r</sub> + Δ<sub>r</sub> with Δ<sub>r</sub> = [t<sub>r</sub> − 1]·H<sub>r</sub>), all visible byte blocks (A, B, C) and GF(64) remainders are completely scrambled at G<sub>r</sub>.
-
-However, **Proposition 3** shows that scalar-tweak derivation over 𝔽<sub>p<sub>r</sub></sub> is algebraically possible *if and only if* S passes the quadratic-residue filter on E<sub>r</sub>:
-
-**Proposition 3 (Twist gatekeeper for cross-family scalar tweaks).** *Let E<sub>r</sub> / 𝔽<sub>p<sub>r</sub></sub> : y² = x³ − 3x + b<sub>r</sub> be a prime-order curve (#E<sub>r</sub>(𝔽<sub>p<sub>r</sub></sub>) = n<sub>r</sub> prime, cofactor h<sub>r</sub> = 1) with published generator G<sub>r</sub> ∈ E<sub>r</sub>(𝔽<sub>p<sub>r</sub></sub>), and let x<sub>r</sub> = S mod p<sub>r</sub> with f<sub>r</sub>(x<sub>r</sub>) = x<sub>r</sub>³ − 3x<sub>r</sub> + b<sub>r</sub> mod p<sub>r</sub> ≠ 0.*
-
-1. *If (f<sub>r</sub>(x<sub>r</sub>) / p<sub>r</sub>) = −1 (non-square), then x<sub>r</sub> defines no point in E<sub>r</sub>(𝔽<sub>p<sub>r</sub></sub>); instead, it lifts to an 𝔽<sub>p<sub>r</sub></sub>-rational point on the **quadratic twist** E'<sub>r</sub> : d·y² = x³ − 3x + b<sub>r</sub> of composite group order n'<sub>r</sub> = 2p<sub>r</sub> + 2 − n<sub>r</sub> (divisible by small primes such as 23 on `P-192`, 3²·11·47 on `P-224`, 3·5·13 on `P-256`, and 5·7 on `P-521`). Because E<sub>r</sub> and E'<sub>r</sub> become isomorphic only over 𝔽<sub>p<sub>r</sub>²</sub>, **no** scalar multiple [t<sub>r</sub>] or 𝔽<sub>p<sub>r</sub></sub>-rational point offset + Δ<sub>r</sub> can map x<sub>r</sub> to G<sub>r</sub>.*
-2. *If (f<sub>r</sub>(x<sub>r</sub>) / p<sub>r</sub>) = +1 (square), then the even-y point H<sub>r</sub> = (x<sub>r</sub>, y<sub>r</sub>) ∈ E<sub>r</sub>(𝔽<sub>p<sub>r</sub></sub>) automatically has **full prime order n<sub>r</sub>** (since n<sub>r</sub> is prime and H<sub>r</sub> ≠ O), so there exists a **unique** scalar tweak t<sub>r</sub> = log<sub>H<sub>r</sub></sub>(G<sub>r</sub>) ∈ {1, …, n<sub>r</sub> − 1} and a **unique** point offset Δ<sub>r</sub> = G<sub>r</sub> − H<sub>r</sub> ∈ E<sub>r</sub>(𝔽<sub>p<sub>r</sub></sub>) such that G<sub>r</sub> = [t<sub>r</sub>]·H<sub>r</sub> = H<sub>r</sub> + Δ<sub>r</sub>.*
-
-Neither T₁₆₆ nor S₀ passes Proposition 3 across the `r1` suite: T₁₆₆ falls onto the quadratic twist on `P-192`, `P-224`, and `P-521` (3 of 6 fail), while S₀ falls onto the twist on `P-224` and `P-384` (2 of 6 fail). By contrast, **S★ passes Proposition 3(2) on all six SEC 2 / NIST `r1` prime curves simultaneously** (10 of 10 across `secp160k1`–`secp256k1` and `secp160r1`–`P-521`, plus `secp1024k1-B`), yielding the verified prime-order `r1` anchor generators H★<sub>r</sub> in Table 6.
-
-| SEC 2 / NIST `r1` curve | T₁₆₆ on curve? | S₀ on curve? | S★ (k = 11316) on curve? | Even-y anchor generator H★<sub>r</sub> : x<sub>r</sub> = S★ mod p<sub>r</sub> (verified n<sub>r</sub> · H★<sub>r</sub> = O) | H̄★<sub>r</sub> mod Φ₉ (x̄, ȳ) | 2·H̄★<sub>r</sub> mod Φ₉ x̄ |
-| --- | :---: | :---: | :---: | --- | :---: | :---: |
-| `secp160r1` | yes | yes | **yes** | `0x8c1a0b720fe04ac3424871069f329d49a5bb9a60` | `(57, 35)` | `42` |
-| `P-192` (`secp192r1`) | *twist* | yes | **yes** | `0x9a44315c77dc4266f5c3f8ad1f833fa7792bab5df411a9dd` | `(12, 14)` | `57` |
-| `P-224` (`secp224r1`) | *twist* | *twist* | **yes** | `0xbbe2ccc0b2f80ad565690f8d9c0aa96d41f29b8fc5f1fc1c4cced234` | `(14, 51)` | `44` |
-| `P-256` (`secp256r1`) | yes | yes | **yes** | `0x48802ae2d43d102791e7334b5b3e05f2448d30e16abacaddabcc183b85ccba1b` | `(27, 11)` | `37` |
-| `P-384` (`secp384r1`) | yes | *twist* | **yes** | `0x9fc4858d4f4631c95adafbdb…5567421019bc8886` *(384b)* | `(3, 19)` | `26` |
-| `P-521` (`secp521r1`) | *twist* | yes | **yes** | `0x00bfc7611927939e007a6886…2946f4632a6be6a0d9fa` *(520b)* | `(37, 2)` | `28` |
+*(SEC 2's seventh prime curve, `secp160r2`, reuses the **exact same field prime** p₁₆₀ = 2¹⁶⁰ − 2³² − 21389 (`0xffff…fffeffffac73`) as `secp160k1`. Consequently, S<sub>k</sub> mod p<sub>160r2</sub> is locked to x(H₁₆₀) = `0x48ce563…c62` for every k ∈ ℤ, where x³ − 3x + b<sub>160r2</sub> is a non-square in 𝔽<sub>p₁₆₀</sub>, whereas T₁₆₆ mod p₁₆₀ is a square on both `secp160k1` and `secp160r2`.)*
 
 *(Notice that on `P-256`, x(H★<sub>P-256</sub>)(u) mod Φ₉(u) = 27 coincides with x(H₁₉₂)(u) mod Φ₉(u) = 27 on `secp192k1`, while on `secp160r1` the leading byte of x(H★<sub>160r1</sub>) is `0x8c`, matching the leading byte of B.)*
 
-### 6.2 Sensitivity Separation: `k1` Invariance vs. `r1` Dependence on `D`
+<a id="73-statistical-consistency-rejection-rate-and-key-equivocation-under-a-trng-source"></a>
 
-Table 6 highlights a fundamental asymmetry between the `k1` and `r1` families across the lattice S<sub>k</sub> = (D₀ + k·M)·2¹⁶⁸ + T₁₆₆:
-
-- **Total invariance on the four SEC 2 `k1` curves:** Because M = p₁₆₀·p₁₉₂·p₂₂₄·p₂₅₆ divides (S<sub>k</sub> − S₀), **every** k ∈ ℤ produces the exact same four `k1` half-points H<sub>w</sub> and generators G<sub>w</sub>.
-- **Full sensitivity on all six `r1` curves, GF(64), and `secp1024k1`:** Because each `r1` prime p<sub>r</sub> is coprime to M·2¹⁶⁸, incrementing k shifts x<sub>r</sub>(k) = (x<sub>r</sub>(0) + k·(M·2¹⁶⁸ mod p<sub>r</sub>)) mod p<sub>r</sub> by an invertible step in 𝔽<sub>p<sub>r</sub></sub>. Thus **the upper bits of D actively select the `r1` anchor points H<sub>r</sub>(k) and `secp1024k1` half-generator H₁₀₂₄(k) while leaving all four `k1` curves frozen**. (If a designer additionally locks fixed coordinates across all six `r1` primes via Q₆ = ∏ p<sub>r</sub> (1,737 bits), the joint `k1 + r1 + ABC` modulus M·Q₆·2¹⁶⁸ has width **2,737 bits**, fitting comfortably inside a 3,072- or 4,096-bit master key.)
-
----
-
-## 7. Forward Closure and the TRNG Private-Key Architecture for `D`
-
-### 7.1 Closed Forward Algorithm under TRNG Key Selection
-
-Presuming that the upper block D is a **selected secret/private key generated from a hardware True Random Number Generator (TRNG)** and conditioned for multi-curve compatibility yields the two-stage forward specification in **Algorithm 1**:
-
-```text
-Algorithm 1: TRNG-Conditioned Master Key Selection and Multi-Family Projection
-Public framing block: T₁₆₆ = 0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63 (Φ₉ | T₁₆₆).
-Target suites:        W_k1 = {160, 192, 224, 256} (and parent w = 1024);
-                      W_r1 = {secp160r1, P-192, P-224, P-256, P-384, P-521}.
-
-Stage A — Curve Moduli and Coefficients (SEC 2 k1):
-  1. For each w ∈ W_k1 ∪ {1024}, select p_w = 2^w − 2^32 − c_w ≡ 1 (mod 21) admitting a
-     prime-order twist b_w ∈ {3, 5, 7} (using minimal b_w for W_k1, and unified parent
-     c_1024 = 729761, b_1024 = 7 at w = 1024). Let M = p_160 · p_192 · p_224 · p_256.
-
-Stage B — TRNG Private-Key Conditioning (S = D · 2^168 + T₁₆₆):
-  2. Sample B-preserving boundary residues (A_160, C_160) and (D_192, C_192) via TRNG
-     (requiring x_160³ + 7 ∈ QR(p_160) and x_192³ + 3 ∈ QR(p_192)), set x_224 = x_256 = T₁₆₆,
-     and assemble the unique 831-bit base prefix D₀ ∈ [0, M) with (D₀·2^168 + T₁₆₆) ≡ x_w (mod p_w).
-  3. Rejection-sample upper TRNG subkey k ← TRNG([0, 2^24)) (or [0, 2^λ) for (1000+λ)-bit S)
-     until D = D₀ + k·M and S = D·2^168 + T₁₆₆ satisfy:
-       (a) S(u) ≡ 0 (mod Φ₉(u)) in GF(64),
-       (b) (S mod p_r)³ − 3(S mod p_r) + b_r ∈ QR(p_r) for all r ∈ W_r1, and
-       (c) S³ + 7 ∈ QR(p_1024).
-
-Stage C — Deterministic Curve Point Generation:
-  4. On each k1 curve (w ∈ W_k1 ∪ {1024}): set x(H_w) = S mod p_w, choose even y(H_w),
-     and publish G_w = [2]H_w.
-  5. On each r1 curve (r ∈ W_r1): set x(H_r) = S mod p_r and even y(H_r) ∈ E_r(F_{p_r}),
-     yielding prime-order anchor H_r (from which any G_r = [t_r]H_r is reachable via secret t_r).
-```
-
-*(Selecting the canonical minimal qualifying subkey `k = 11316` in Step 3 yields `S = S★` and `D = D★`, reproducing `secp160k1`, `secp192k1`, `secp224k1`, and `secp256k1` bit-for-bit alongside Table 6.)*
-
-### 7.2 Why Local Quadratic-Residuosity Rejection Cannot Explain `secp192k1` or `secp160k1`
-
-A crucial new algebraic test distinguishes downward reduction of `S = D·2¹⁶⁸ + T₁₆₆` from the naive local hypothesis ("copy `T₁₆₆` into every field and adjust the boundary digits only when `T₁₆₆` fails to land on the curve"):
-
-- **On `secp192k1` (`y² = x³ + 3`):** Direct evaluation modulo p₁₉₂ shows that **`T₁₆₆` itself (`D₁₉₂ = 0, A = 0x3b7, C = 3`) is already a quadratic residue** (`(T₁₆₆³ + 3) / p₁₉₂ = +1`, alongside `C ∈ {3, 7, 9, 10, 11}`)! Because `secp192k1` has prime order n₁₉₂ (cofactor 1), `(T₁₆₆, even y)` was already a valid generator half-point with `D₁₉₂ = 0` and `C = 3`, identical to `secp224k1` and `secp256k1`. **Nothing in `secp192k1`'s curve equation forced either the 19-bit prefix `D₁₉₂ = 0x55412` or the nibble shift `C = 3 → 6`.**
-- **On `secp160k1` (`y² = x³ + 7`):** Both the 160-bit truncation `T₁₆₆ mod 2¹⁶⁰` (`A = 0x007, C = 3`) and the modular residue `T₁₆₆ mod p₁₆₀` are **already quadratic residues** modulo p₁₆₀; even after shifting `A` to `0x004`, `C = 3` (`0x48ce563…c63`) was already a quadratic residue (`valid C ∈ {0, 1, 2, 3, 6, 12, 13, 15}`).
-
-Thus the `160` and `192` edge variations were **not** caused by curve-membership rejection of `T₁₆₆`. Instead, they arise naturally when a non-zero upper term `D·2¹⁶⁸` (divisible by `p₂₂₄·p₂₅₆` so that `D = q·p₂₂₄·p₂₅₆` vanishes on `224` and `256`) reduces modulo `p₁₉₂` and `p₁₆₀`, or from an explicit per-curve blinding draw in Stage B.2.
-
-### 7.3 Statistical Consistency, Rejection Rate, and Key Equivocation under a TRNG Source
+### D.3 Sampling estimates under the TRNG hypothesis
 
 Modeling `D` as a TRNG-sourced private key fundamentally alters the provenance analysis compared with searching for a nothing-up-my-sleeve hash or ASCII preimage:
 
@@ -516,7 +628,7 @@ Modeling `D` as a TRNG-sourced private key fundamentally alters the provenance a
    - **`D₀` (831 bits):** Monobit `442 / 831` ones (`0.5319`, `p = 0.066`), `423` runs vs. `414.8` expected (`p = 0.687`), hex-nibble `χ² = 15.69` (`15` d.f.).
    - **`B` (152 bits) and `T₁₆₆` (166 bits):** Monobit `78 / 152` (`p = 0.746`) and `88 / 166` (`p = 0.438`); runs `84` (`p = 0.418`) and `89` (`p = 0.559`).
 2. **Exact `2⁻¹³` (`1 / 8,192`) TRNG rejection-sampling cost:** In Stage B.3, drawing a uniform TRNG subkey `k ← TRNG` faces independent filters of `1/64` (`Φ₉ | S`), `1/64` (quadratic residuosity across all six SEC 2 / NIST `r1` curves), and `1/2` (quadratic residuosity on `secp1024k1-B`), for a combined acceptance probability of **`2⁻¹³ = 1 / 8,192`**—requiring only ~8,192 fast modular evaluations (< 50 ms in software) per valid master private key. Monte Carlo verification over `N = 262,144` uniform 24-bit TRNG draws confirms exact independence (`4,020` `Φ₉` hits vs. `4,096.0` expected; `69` `Φ₉ + 6-r1` hits vs. `64.0` expected; **`32` full `Φ₉ + 6-r1 + 1024k1-B` hits vs. `32.0` expected**).
-3. **Information-theoretic hiding (equivocation) of the private key `D`:** Table 7 summarizes what public observers can and cannot recover from the published `k1` parameters under the TRNG private-key model.
+3. **Information-theoretic hiding (equivocation) of the private key `D`:** Table D.1 summarizes what public observers can and cannot recover from the published `k1` parameters under the TRNG private-key model.
 
 | Component of master secret `S = D·2¹⁶⁸ + T₁₆₆` | Bit width | Observable from published SEC 2 `k1` curves? | Cross-family role & epistemic status |
 | --- | ---: | --- | --- |
@@ -527,26 +639,4 @@ Modeling `D` as a TRNG-sourced private key fundamentally alters the provenance a
 
 Consequently, if D = D₀ + k·M was selected using a TRNG source (especially at width 1000 + λ with λ ≥ 141 bits, giving ≥ 128 bits of post-filter min-entropy in k), **no computation on the four `k1` curves alone can ever identify which k was chosen**. Only external side information—such as observing a coupled `r1` anchor point H<sub>r</sub>(k) (or recovering a secret scalar tweak t<sub>r</sub>), observing G₁₀₂₄(k) on `secp1024k1-B`, or locating archival Certicom / NIST generation records—could pin down k uniquely within the equivalence lattice (where S★ at k = 11316 serves as the canonical minimal representative).
 
----
-
-## 8. Security and Assurance Implications
-
-None of the findings in this paper weaken the discrete-logarithm problem (ECDLP) on `secp160k1`–`secp256k1`, `secp160r1`–`P-521`, or `secp1024k1-B`:
-
-- **Prime group order and cofactor h = 1:** Every `k1`, `r1`, and `1024k1` curve examined has verified prime order n, ruling out Pohlig–Hellman subgroup decomposition and small-cofactor attacks (and Proposition 3 specifically keeps all six `r1` projections off their composite-order quadratic twists).
-- **Non-anomalous trace (t ≠ 1):** None of the curves is Frobenius-anomalous (n ≠ p), excluding Smart–Satoh–Araki p-adic lifting.
-- **Large embedding degree:** As verified in the companion SEC 2 draft, `secp160k1` through `secp256k1` (and the `r1` curves) are ordinary (t ≢ 0 mod p) with astronomically large MOV/Frey–Rück embedding degrees; neither the p ≡ 1 (mod 7) congruence nor Φ₉(2) = 73 induces a low-degree pairing into 𝔽<sub>p<sup>k</sup></sub><sup>*</sup>.
-- **Chosen generator and unknown `r1` scalar tweaks in prime-order groups:** Knowing that G<sub>w</sub> = 2·H<sub>w</sub> on `k1` reveals only log<sub>H<sub>w</sub></sub>(G<sub>w</sub>) = 2, which conveys zero information about arbitrary public keys Q = d·G<sub>w</sub>. Conversely, on the `r1` curves, even though H★<sub>r</sub> and G<sub>r</sub> both generate E<sub>r</sub>(𝔽<sub>p<sub>r</sub></sub>), recovering the scalar tweak t<sub>r</sub> = log<sub>H★<sub>r</sub></sub>(G<sub>r</sub>) from (H★<sub>r</sub>, G<sub>r</sub>) is itself a full-sized ECDLP instance (and even knowing t<sub>r</sub> would relate two generators without exposing user signing keys unless a protocol also reused secret nonces).
-- **Representation boundary:** Interpreting an integer coordinate's binary expansion in GF(2)[u]/(Φ₉) or lifting coordinates into ℤ/Mℤ operates on integer encodings across coprime rings; because addition and multiplication in 𝔽<sub>p</sub> do not commute with projection into GF(2)[u], no group homomorphism connects E<sub>b</sub>(𝔽<sub>p<sub>w</sub></sub>) to E<sup>(2)</sup><sub>w</sub>(GF(64)).
-
-The substantive implication remains one of **cryptographic assurance and standard transparency**: SEC 2's prime-field Koblitz generators were produced by an undisclosed shared-half-point procedure that a single TRNG-conditioned 1,024-bit parent model reproduces without exception—while simultaneously landing on prime-order anchor generators across all six SEC 2 / NIST `r1` prime curves—underscoring why modern curve standards require fully documented, reproducible generation transcripts for both curve coefficients and base points.
-
----
-
-## 9. Conclusion and Open Problems
-
-We have shown that the four SEC 2 prime Koblitz curves, their binary GF(64) cyclotomic divisibility, rational prime-order anchor compatibility across all six SEC 2 and NIST `r1` prime curves (`secp160r1` and `P-192` through `P-521`), and an unreduced 1,024-bit prime-order Koblitz parent curve (`secp1024k1-B`, together with its 𝔽<sub>p</sub>-isomorphic `G/2`-dropping twist `secp1024k1-B₃`) admit a single exception-free forward specification via S★ = D★·2¹⁶⁸ + T₁₆₆ = S₀ + 11316·M·2¹⁶⁸ under a TRNG-conditioned private-key model for D. Three concrete open problems remain:
-
-1. **Cross-family `r1` coupling and hidden-tweak tests:** Determine whether any structural invariant, ANSI X9.62 / FIPS 186 seed transcript, or auxiliary algebraic relation connects the `r1` anchor generators H★<sub>r</sub>(k) (for `k = 11316` or sibling TRNG keys in the `2⁻¹³`-filtered lattice) to the published `r1` base points G<sub>r</sub> and curve seeds.
-2. **Origin of T₁₆₆ and the b ≠ 2 exclusion:** Identify what procedure or TRNG/hash draw generated the 166-bit Φ₉-divisible core `0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63`—given our proof that `T₁₆₆` was already valid on `secp192k1` and `T₁₆₆ mod 2¹⁶⁰` on `secp160k1`—and why b = 2 was excluded on `secp160k1` (c = 18293) and `secp224k1` (c = 6803).
-3. **Historical documentation:** Locate contemporaneous Certicom / ANSI X9.62 / SEC 2 implementation notes or test-vector generators from 1998–2000 recording how the prime-field Koblitz and `r1` base points were selected.
+[Back to the generation procedure](#5-a-proposed-generation-procedure) · [Appendices](#appendices) · [Abstract](#abstract)
