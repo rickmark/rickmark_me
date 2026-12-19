@@ -12,6 +12,7 @@
 \usepackage{xcolor}
 \usepackage{fancyhdr}
 \usepackage{microtype}
+\usepackage{tikz}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 
 \newtheorem{proposition}{Proposition}
@@ -224,6 +225,33 @@ q^\star &= 11316 \, (p_{160} p_{192}) + 1865072267 \, p_{160}^2 + 1848158453 \, 
 
 \item \textbf{GLV endomorphism scalar-lattice check:} Projecting $D^\star$, $q^\star$, and $S^\star$ modulo $n_w$ onto the 2D GLV lattice $\mathcal{L}_w = \{(k_1, k_2) \in \mathbb{Z}^2 : k_1 + k_2 \lambda_w \equiv 0 \pmod{n_w}\}$ ($\lambda_w^2 + \lambda_w + 1 \equiv 0 \pmod{n_w}$) produces balanced full-entropy $\approx w/2$-bit vectors across all four SEC~2 \texttt{k1} curves and \texttt{secp1024k1-B}---specifically $(\lvert k_1 \rvert, \lvert k_2 \rvert) = (510\text{b}, 510\text{b})$ for $D^\star$ and $(510\text{b}, 509\text{b})$ for $S^\star$ on \texttt{secp1024k1-B}---ruling out any hidden low-weight Eisenstein scalar relation.
 \end{enumerate}
+
+\subsection{Coaxial Torus Geometry of the Security Decomposition}
+
+Figure~\ref{fig:torus} maps the field-eliminating polynomial~(8) onto the coaxial nested torus hierarchy (interactive edition at \url{https://rickmark.me/research/interactives/k1-projections/}). Each concentric shell corresponds to one algebraic quotient ring and security boundary: the outer purple shell ($r = 79$, $\mathbb{F}_{p_{1024}}$) holds $S^\star < p_{1024}$ unreduced on \texttt{secp1024k1-B} ($b = 7$) and realizes the 5-field $(p_{224} p_{256} p_{1024})$ annihilation ($x(H_3) = T_{166}$) on its isomorphic twist \texttt{secp1024k1-B$_3$} ($b = 3$); the intermediate blue shell ($r = 68$, $\mathbb{Z}/M\mathbb{Z}$) marks the key-equivocation boundary where $k M z^{42} \equiv 0 \pmod{M}$ hides all 24 bits of $k$ from \texttt{k1} while steering \texttt{r1}; the four inner teal shells ($r = 24, 35, 46, 57$) separate the $(p_{224} p_{256}) \equiv 0$ annihilator ($r = 46, 57$) from the orthogonal $\alpha_{160} p_{192}$ and $\alpha_{192} p_{160}$ terms ($r = 24, 35$); and the gold core ($r = 12$, $\mathrm{GF}(64) \cong \mathrm{GF}(2)[u]/(\Phi_9)$) marks the ring-homomorphism boundary separating carryless binary divisibility from prime-field ECDLP.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.84, every node/.style={font=\footnotesize}]
+  \draw[thick, fill=orange!10, draw=orange!80!black] (0,0) circle (0.62);
+  \draw[thick, draw=teal!75!black] (0,0) circle (1.10);
+  \draw[thick, draw=teal!75!black] (0,0) circle (1.54);
+  \draw[thick, draw=blue!70!black] (0,0) circle (1.98);
+  \draw[thick, draw=blue!70!black] (0,0) circle (2.42);
+  \draw[thick, dashed, draw=cyan!65!blue] (0,0) circle (2.88);
+  \draw[very thick, draw=violet!80!black] (0,0) circle (3.36);
+  \draw[->, thick, violet!80!black] (3.36,0) -- (1.10,0);
+  \node[align=left, anchor=west] at (3.72, 2.35) {\textbf{Coaxial Torus Security Decomposition of $P_k(z)$}};
+  \node[align=left, anchor=west] at (3.72, 1.75) {$r = 79$ ($\mathbb{F}_{p_{1024}}$): Unreduced $S^\star$ ($b\!=\!7$); $(p_{224}p_{256}p_{1024})$ drop to $T_{166}$ ($b\!=\!3$)};
+  \node[align=left, anchor=west] at (3.72, 1.25) {$r = 68$ ($\mathbb{Z}/M\mathbb{Z}$): Eliminates $k M z^{42} \equiv 0$ (0-bit leakage of $k$ to \texttt{k1})};
+  \node[align=left, anchor=west] at (3.72, 0.75) {$r = 46, 57$ ($\mathbb{F}_{p_{224}}, \mathbb{F}_{p_{256}}$): $(p_{224} \cdot p_{256}) \equiv 0$ annihilates $D_k \implies T_{166}$};
+  \node[align=left, anchor=west] at (3.72, 0.25) {$r = 24, 35$ ($\mathbb{F}_{p_{160}}, \mathbb{F}_{p_{192}}$): Orthogonal $\alpha_{160} p_{192}, \alpha_{192} p_{160}$ terms ($B$ cancels)};
+  \node[align=left, anchor=west] at (3.72,-0.25) {$r = 12$ ($\mathrm{GF}(64)$): $\Phi_9(u) \mid S^\star(u)$ (no homomorphism to $\mathbb{F}_{p_w}$ ECDLP)};
+  \node[align=left, anchor=west] at (3.72,-0.85) {\textbf{Orthogonal \texttt{r1} Branch:} $\gcd(p_r, M z^{42}) = 1 \implies k$ steers 6/6 \texttt{r1} anchors $H_r^\star$};
+\end{tikzpicture}
+\caption{Coaxial torus representation of the field-eliminating security decomposition $P_k(z) = [\alpha_{160} p_{192} + \alpha_{192} p_{160} + (k-1)p_{160}p_{192}](p_{224} p_{256}) z^{42} + T_{166}$, showing modulus annihilation, subkey equivocation ($k M z^{42} \equiv 0 \pmod{M}$), and the $\mathrm{GF}(64) / \mathbb{F}_p$ ring boundary.}
+\label{fig:torus}
+\end{figure}
 
 \section{1,024-Bit Parent Koblitz Curves (\texttt{secp1024k1})}
 

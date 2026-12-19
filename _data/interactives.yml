@@ -20,6 +20,7 @@ items:
     summary: "Reduce a fitted 999-bit integer into four k1 fields. Follow the winding counters from H to G on the nested tori."
     local_include: k1-projections.html
     posts:
+      - /research/unified-1024-bit-koblitz-construction/
       - /blog/wip-p256-half-point-polynomial/
       - /blog/contrived-r2/
   - slug: shapes-of-secp256k1

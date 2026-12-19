@@ -35,6 +35,7 @@ references:
   <div class="paper-bar-links">
     <a class="paper-pill paper-pill-primary" href="/assets/papers/unified-1024-bit-koblitz-construction.pdf">↓ Download PDF</a>
     <a class="paper-pill" href="/assets/papers/unified-1024-bit-koblitz-construction.tex">LaTeX (.tex)</a>
+    <a class="paper-pill" href="/research/interactives/k1-projections/">Interactive Torus ↗</a>
     <a class="paper-pill" href="https://github.com/rickmark/curve-walk" rel="noopener">GitHub Repo ↗</a>
   </div>
 </div>
@@ -198,6 +199,19 @@ $$\begin{aligned} q^\star &= 11316 \, (p_{160} p_{192}) + 1865072267 \, p_{160}^
 **Minkowski security assessment:** By Minkowski's convex-body theorem, expanding an arbitrary 351-bit target $q_0$ over 12 staggered basis integers of heights $32 \dots 352$ bits generically produces residual scalars of $\approx 351 / 12 \approx 30$ bits ($12 \times 31 + 14 = 386 > 366$ bits total). Thus (13) provides a compact `int32` representation built purely from public field polynomials while **confirming the absence of any anomalously short sub-Minkowski lattice vector in $q_0$ or $q^\star$**.
 
 3. **GLV endomorphism scalar-lattice check:** Projecting $D^\star$, $q^\star$, and $S^\star$ modulo $n_w$ onto the 2D GLV endomorphism lattice $\mathcal{L}_w = \{(k_1, k_2) \in \mathbb{Z}^2 : k_1 + k_2 \lambda_w \equiv 0 \pmod{n_w}\}$ ($\lambda_w^2 + \lambda_w + 1 \equiv 0 \pmod{n_w}$) yields full-length $\approx w/2$-bit balanced vectors across all four SEC 2 `k1` curves and `secp1024k1-B`—specifically $(\lvert k_1 \rvert, \lvert k_2 \rvert) = (510\text{b}, 510\text{b})$ for $D^\star$ and $(510\text{b}, 509\text{b})$ for $S^\star$ on `secp1024k1-B`—ruling out any hidden low-weight Eisenstein scalar relation.
+
+### 3.5 Coaxial Torus Geometry of the Security Decomposition
+
+The concentric torus visualization below encodes the entire field-eliminating security decomposition of $P_k(z)$ across its nested quotient rings:
+
+- **Outer purple torus ($r = 79$, $\mathbb{F}_{p_{1024}}$):** Hosts $x(H_{1024}) = P^\star(16) = S^\star < p_{1024}$ unreduced on `secp1024k1-B` ($b = 7$, prime order $n_{1024}$), while switching to its $\mathbb{F}_{p_{1024}}$-isomorphic twist `secp1024k1-B₃` ($b = 3$) extends field annihilation to $(p_{224} \cdot p_{256} \cdot p_{1024})$ ($x(H_3) = T_{166}$, an 858-bit $G \to G/2$ drop).
+- **Intermediate blue torus ($r = 68$, $\mathbb{Z}/M\mathbb{Z}$, $M = p_{160} p_{192} p_{224} p_{256}$):** Marks the key-equivocation boundary where the upper TRNG subkey term $k M z^{42} \equiv 0 \pmod{M}$ vanishes identically—leaking **zero bits** of $k$ to any `k1` observer while $k M z^{42} \not\equiv 0 \pmod{p_r}$ steers all six `r1` prime-order anchors.
+- **Four inner teal tori ($r = 24, 35, 46, 57$, $\mathbb{F}_{p_{160}} \times \mathbb{F}_{p_{192}} \times \mathbb{F}_{p_{224}} \times \mathbb{F}_{p_{256}}$):** On shells $r = 46, 57$, $(p_{224} \cdot p_{256}) \equiv 0$ annihilates all 846 bits of $D_k$ identically to leave $T_{166}$; on shells $r = 24, 35$, the orthogonal CRT terms $\alpha_{160} p_{192} (p_{224} p_{256})$ and $\alpha_{192} p_{160} (p_{224} p_{256})$ isolate `secp160k1` and `secp192k1` with all 152 bits of $B$ canceled from $D_0$.
+- **Inner gold core ($r = 12$, $\mathrm{GF}(64) \cong \mathrm{GF}(2)[u]/(\Phi_9)$):** Tracks the carryless cyclotomic kernel $S^\star(u) \equiv T_{166}(u) \equiv 0 \pmod{\Phi_9(u)}$, visually separating integer-encoding divisibility in $\mathrm{GF}(2)[u]$ from the prime-order $\mathbb{F}_{p_w}$ groups (no ring homomorphism crosses between the gold core and the teal/purple prime-field tori).
+
+<style>#k1-projections #synthetic-d{display:none}</style>
+{% capture projections %}{% include k1-projections.html %}{% endcapture %}
+{{ projections | replace: 'href="#r2-evidence"', 'href="/research/interactives/curve-evidence/"' }}
 
 ---
 
