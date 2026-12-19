@@ -8,6 +8,7 @@ import anchor from 'markdown-it-anchor';
 import hljs from 'highlight.js';
 import { LANGUAGES, ENGLISH } from '../workers/site/languages.js';
 import { heroFigure, thumbnails } from './curves.mjs';
+import { renderMathInMarkdown } from './math.mjs';
 
 const output = '_site';
 const site = parse(await readFile('site.yml', 'utf8'));
@@ -283,6 +284,7 @@ function seo(page) {
     // Google Scholar reads Highwire Press tags; give working papers and their reference lists.
     draft ? [meta('citation_title', name, 'name'), meta('citation_author', site.author.name, 'name'),
       meta('citation_publication_date', page.date.slice(0, 10).replace(/-/g, '/'), 'name'),
+      page.pdf ? meta('citation_pdf_url', absolute(page.pdf), 'name') : '',
       ...page.citations.map(ref => meta('citation_reference', [`citation_title=${ref.title}`, ...ref.authors.filter(a => a !== 'et al.').map(a => `citation_author=${a}`),
         ref.year && `citation_publication_date=${ref.year}`, ref.venue && `citation_journal_title=${ref.venue}`, ref.arxiv && `citation_arxiv_id=${ref.arxiv}`, ref.doi && `citation_doi=${ref.doi}`].filter(Boolean).join('; '), 'name'))].join('') : '',
     `<script type="application/ld+json">${json({'@context':'https://schema.org', '@graph': graph})}</script>`,
@@ -301,6 +303,7 @@ async function render(page) {
   const context = {site, page};
   let content = page.render_with_liquid === false ? page.body : await liquid.parseAndRender(page.body, context);
   page.markdown = content;
+  if (page.math) content = renderMathInMarkdown(content);
   if (page.file.endsWith('.md')) content = md.render(content);
   page.content = content;
   context.seo = seo(page);

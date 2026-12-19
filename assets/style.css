@@ -763,3 +763,180 @@ ol.references { margin: 0 0 var(--space-3); border-top: 0; padding-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   a { transition: none; }
 }
+
+/* Academic working-paper mathematics (MathML Core), theorems, algorithms and download bar */
+:root {
+  --font-math: "STIX Two Math", "Cambria Math", "Latin Modern Math", "STIX Two Text", "Apple Symbols", Georgia, serif;
+}
+math {
+  font-family: var(--font-math);
+  font-size: 1.05em;
+}
+math .math-hex, math .math-tt {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: var(--signal);
+}
+.math-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 20px 0;
+  padding: 14px 18px;
+  background: var(--surface-raised);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--signal);
+  border-radius: var(--radius-md);
+}
+.math-display:target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-tint);
+}
+.math-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 2px 0;
+  text-align: center;
+}
+.math-display math[display="block"] {
+  font-size: 1.12em;
+  line-height: 1.65;
+}
+.math-aligned mtd.align-r { text-align: right; padding: 3px 0.15em 3px 0; }
+.math-aligned mtd.align-l { text-align: left; padding: 3px 0 3px 0.15em; }
+.eq-tag {
+  flex: none;
+  font: 500 13px/1 var(--font-mono);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.paper-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 12px var(--space-2);
+  background: var(--surface-raised);
+  border: 1px solid var(--hairline);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  line-height: 22px;
+}
+.paper-bar-meta { color: var(--ink-muted); }
+.paper-bar-meta strong { color: var(--ink); }
+.paper-bar-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.paper-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 13px/18px var(--font-mono);
+}
+.paper-pill:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.paper-pill-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.paper-pill-primary:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.theorem-box {
+  margin: 22px 0;
+  padding: 14px 18px;
+  background: var(--surface-raised);
+  border: 1px solid var(--hairline);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-md);
+  max-width: 72ch;
+}
+.theorem-box > p:last-child, .theorem-box > ol:last-child { margin-bottom: 0; }
+.theorem-title {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--ink);
+}
+.proof-box {
+  margin: -8px 0 22px;
+  padding: 10px 18px;
+  border-left: 2px solid var(--hairline);
+  color: var(--ink);
+  max-width: 72ch;
+  font-size: 16px;
+}
+.proof-box > p:last-child { margin-bottom: 0; }
+
+.algorithm-box {
+  margin: 24px 0;
+  background: var(--surface-raised);
+  border-top: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  border-left: 1px solid var(--hairline);
+  border-right: 1px solid var(--hairline);
+  font-size: 15px;
+  line-height: 24px;
+}
+.algorithm-head {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--ink);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent-tint) 45%, var(--surface-raised));
+}
+.algorithm-io {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 14px;
+}
+.algorithm-io div { margin: 2px 0; }
+.algorithm-body { padding: 12px 16px; }
+.algorithm-body strong.stage-label {
+  display: block;
+  margin: 10px 0 4px;
+  font: 600 12px/18px var(--font-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+.algorithm-body strong.stage-label:first-child { margin-top: 0; }
+.algorithm-body ol { margin: 0 0 8px; padding-left: 1.5em; }
+.algorithm-body li { margin: 4px 0; }
+
+.param-card {
+  margin: 14px 0 20px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+.param-card summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font: 600 14px/20px var(--font-mono);
+  color: var(--signal);
+}
+.param-card pre {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  font-size: 12.5px;
+  line-height: 1.55;
+}

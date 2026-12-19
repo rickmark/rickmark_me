@@ -82,7 +82,7 @@ The same month I removed unsafe FFI and OpenSSL monkey patches from money-tree, 
 
 Dated December 18, 2026. Presents the 1,014-bit source S★ = S₀ + 11316·M·2¹⁶⁸, verified 1,024-bit parent domain parameters (`secp1024k1-B` and its isomorphic `G/2`-dropping twist `secp1024k1-B₃`), prime-order rational anchor compatibility across all six SEC 2 and NIST `r1` prime curves (`secp160r1` and `P-192` through `P-521`), and a TRNG-conditioned private-key analysis for `D`.
 
-[Read the working paper](/research/unified-1024-bit-koblitz-construction/)
+[Read the working paper](/research/unified-1024-bit-koblitz-construction/) · [Download the PDF](/assets/papers/unified-1024-bit-koblitz-construction.pdf) · [LaTeX source (.tex)](/assets/papers/unified-1024-bit-koblitz-construction.tex)
 
 ### Three Residues of One Undisclosed Procedure in the SEC 2 Koblitz Curves
 
