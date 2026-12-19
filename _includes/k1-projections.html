@@ -187,6 +187,41 @@
 </div>
 <small>The purple shell represents a proposed 1,024-bit S curve with x = S unreduced. Its dashed link to the blue CRT layer marks a conjecture about origin. The purple marker is schematic. Squares identify A, circles B and triangles C. These symbols distinguish the proposed variants on the same schematic shell. The CRT animation stays fixed across variants. Choose Align H and Hold H to line up the selected S variant with CRT point H and the four green H markers. This visual alignment does not imply equal coordinates. Align G applies only to the inner layers. H and G belong to the four-curve CRT reconstruction.</small>
 
+<section id="s-star" style="text-align:left;scroll-margin-top:6rem;border-top:1px solid var(--hairline);margin:18px 0;padding:14px 0">
+<strong>S⋆ · The 1,014-bit lift</strong>
+<p>S⋆ = S₀ + 11,316 · M · 2¹⁶⁸. Here M is the product of the four k1 field primes. This lift preserves both the four residues and the low 168 bits of S₀. The 999-bit working value S = S₀ + 2M is a separate example.</p>
+<details>
+<summary>Exact value and 1,024-bit encoding</summary>
+<p>Unpadded · 254 hexadecimal digits</p>
+<samp class="star-hex">0x2c346f2abe8b6e28a8f56e0150eb05894b26300bf2b5c6a56031329cc86cf7dd1ee21f889ddec787bc66c94defce1ad3df995410fe3c8eab272ada827b2ebfc761030d5c08a134b1724cd78dfe33f5ca5b3ff99aa678b9cb50c39392db3daa133f281052771de93df63b3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63</samp>
+<p>One 1,024-bit word · 256 hexadecimal digits · 10 leading zero bits</p>
+<samp class="star-word">002c346f2abe8b6e28a8f56e0150eb05894b26300bf2b5c6a56031329cc86cf7dd1ee21f889ddec787bc66c94defce1ad3df995410fe3c8eab272ada827b2ebfc761030d5c08a134b1724cd78dfe33f5ca5b3ff99aa678b9cb50c39392db3daa133f281052771de93df63b3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63</samp>
+</details>
+<details>
+<summary>Block layout · D, A, B and C</summary>
+<p>S⋆ = D · 2¹⁶⁸ + A · 2¹⁵⁶ + B · 2⁴ + C. The widths below include leading zeros within each block.</p>
+<strong>D · 846 bits</strong>
+<samp class="star-d">0x2c346f2abe8b6e28a8f56e0150eb05894b26300bf2b5c6a56031329cc86cf7dd1ee21f889ddec787bc66c94defce1ad3df995410fe3c8eab272ada827b2ebfc761030d5c08a134b1724cd78dfe33f5ca5b3ff99aa678b9cb50c39392db3daa133f281052771de93df63b</samp>
+<strong>A · 12 bits</strong>
+<samp>0x3b7</samp>
+<strong>B · 152 bits (19 bytes)</strong>
+<samp>0x8ce563f89a0ed9414f5aa28ad0d96d6795f9c6</samp>
+<strong>C · 4 bits</strong>
+<samp>3</samp>
+</details>
+<p><strong>What follows from the formula</strong></p>
+<ol>
+<li>Reducing S⋆ modulo each field prime gives the same x(H) as S₀ for secp160k1, secp192k1, secp224k1 and secp256k1.</li>
+<li>The low 168-bit block holds the 166-bit value T₁₆₆.<samp>0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63</samp></li>
+</ol>
+<p><strong>Additional reported properties</strong> · These checks have not been independently reproduced here.</p>
+<ol start="3">
+<li>Reading the bits as coefficients over GF(2), S⋆(u) has remainder zero modulo Φ₉(u) = u⁶ + u³ + 1.</li>
+<li>For each of P-192, P-224, P-256, P-384 and P-521, S⋆³ − 3S⋆ + b is reported to be a square modulo the corresponding field prime.</li>
+<li>The proposed 1024k1-A (c = 73,367) and 1024k1-B (c = 729,761, p ≡ 1 mod 21) both use b = 7. The reported points have x(H) = S⋆ &lt; p without reduction.</li>
+</ol>
+<p>These observations concern coordinate values. The proposed common origin of the curves remains conjectural.</p>
+</section>
 <section class="lift73" aria-label="Zero lift comparison">
 <strong>Φ₉(2) = 73 · Two integers, one remainder</strong>
 <svg viewBox="0 0 520 300" role="img" aria-label="Gold GF(64) and blue F₇₃ curve schematics. A dashed question mark link is conjectural. S CRT and T both reduce to 71 modulo 73 with no lift." text-anchor="middle" fill="#eef3ff">
