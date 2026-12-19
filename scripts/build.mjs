@@ -93,12 +93,14 @@ async function source(file) {
   if (!match) throw new Error(`Missing front matter: ${file}`);
   return { ...parse(match[1]), body: text.slice(match[0].length), file };
 }
-site.posts = await Promise.all((await readdir('_posts')).filter(f => f.endsWith('.md')).map(async file => {
+const allPosts = await Promise.all((await readdir('_posts')).filter(f => f.endsWith('.md')).map(async file => {
   const post = await source(`_posts/${file}`);
   const slug = file.slice(11, -3);
   return { ...post, layout: 'post', url: post.permalink || `/blog/${slug}/`, date: iso(post.date), tags: post.tags || [] };
 }));
-site.posts.sort((a,b) => b.date.localeCompare(a.date) || b.file.localeCompare(a.file));
+allPosts.sort((a,b) => b.date.localeCompare(a.date) || b.file.localeCompare(a.file));
+// Unlisted review copies render at their own URL without changing feeds or navigation.
+site.posts = allPosts.filter(post => !post.unlisted);
 for (const [i, post] of site.posts.entries()) {
   post.previous = site.posts[i+1];
   post.next = site.posts[i-1];
@@ -156,11 +158,12 @@ const referenceSchema = ref => ({
   ] } : {}),
 });
 const citedBy = new Map();
-for (const post of site.posts) {
+for (const post of allPosts) {
   post.citations = (post.references || []).map(entry => resolveReference(entry, post.file));
   post.references_html = post.citations.length
     ? `<section class="references" aria-labelledby="references">\n<h2 id="references">References</h2>\n<ol translate="no">\n${post.citations.map((ref, i) => referenceHtml(ref, [], ref.key || String(i + 1))).join('\n')}\n</ol>\n</section>`
     : '';
+  if (post.unlisted) continue;
   for (const ref of post.citations) if (ref.key) {
     if (!citedBy.has(ref.key)) citedBy.set(ref.key, []);
     citedBy.get(ref.key).push(post);
@@ -323,7 +326,7 @@ await writeFile(`${output}/assets/syntax.css`, `${lightSyntax}\n@media (prefers-
 for (const file of ['favicon.ico', 'facicon.ico']) await cp(file, `${output}/${file}`);
 await cp('CNAME', `${output}/CNAME`);
 await writeFile(`${output}/.nojekyll`, '');
-const pages = [...site.posts];
+const pages = [...allPosts];
 for (const [file, url] of Object.entries({'index.html':'/', 'about.md':'/about/', 'products.html':'/products/', 'blog/index.html':'/blog/', 'research/index.html':'/research/', 'research/references.html':'/research/references/', '404.md':'/404.html', 'robots.txt':'/robots.txt', 'llms.txt':'/llms.txt', 'blog/rss.html':'/blog/rss/', 'rss.html':'/rss/', 'blog/robots.txt':'/blog/robots.txt'})) {
   const page = await source(file);
   pages.push({...page, url:page.permalink || url});
