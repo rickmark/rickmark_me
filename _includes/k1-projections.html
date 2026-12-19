@@ -84,6 +84,17 @@
 #k1-projections .gold-target.muted:hover{opacity:.9}
 #k1-projections .gf-axis.muted{fill:#ac9980}
 #k1-projections .fit-note{display:block;color:#d8c6ff;margin:4px auto}
+#k1-projections .mode-bar,#k1-projections .outer-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:6px auto;max-width:476px}
+#k1-projections .mode-bar button,#k1-projections .outer-bar button{border:1px solid #656780;padding:5px 8px;font-size:12.5px;border-radius:6px}
+#k1-projections .mode-bar button[aria-pressed=true]{background:#ffce70;color:#151928;border-color:#ffce70;font-weight:600}
+#k1-projections .outer-bar button[aria-pressed=true]{background:#bb95ff;color:#161026;border-color:#bb95ff;font-weight:600}
+#k1-projections .bar-label{display:block;font-size:12px;color:#c9c4e3;margin:6px auto 2px;font-weight:600;letter-spacing:.02em}
+#k1-projections .outer-gap-summary{background:#1b1730;border:1px solid #6e559e;border-radius:6px;padding:5px 8px;margin:4px 0 6px;font:600 12.5px/1.5 monospace;color:#f3eaff}
+#k1-projections .outer-gap-summary b{color:#8bcaff}
+#k1-projections .fit-gaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));margin:6px 0;gap:4px}
+#k1-projections .gf-curve{display:block;font:500 12.5px/1.45 monospace;color:#ffd98e;margin:2px auto 6px}
+#k1-projections .jump-chip{border:1px solid #7d68ad;border-radius:5px;padding:4px 8px;font-size:12.5px;margin:6px 4px 2px 0;cursor:pointer}
+#k1-projections .jump-chip:hover{background:#563884;color:#fff}
 #k1-projections .lift73{background:#111726;color:#f5f6ff;border-radius:12px;margin:18px auto 0;padding:14px 8px;text-align:center}
 #k1-projections .lift73 svg{display:block;width:100%;height:auto;max-width:580px;margin:0 auto;font:600 19px system-ui}
 #k1-projections .lift73 button,#k1-projections .detach{border-color:#656780}
@@ -115,6 +126,10 @@
 #k1-projections .s-choices button[data-variant="A"]::before{content:"■ "}
 #k1-projections .s-choices button[data-variant="B"]::before{content:"● "}
 #k1-projections .s-choices button[data-variant="C"]::before{content:"▲ "}
+#k1-projections .s-choices button[data-variant="T"]::before{content:"◆ "}
+#k1-projections .s-domain{margin-top:6px;border-top:1px solid #3d4159;padding-top:6px;text-align:center}
+#k1-projections .s-domain summary{font-size:12.5px;color:#d8c4ff}
+#k1-projections .s-domain code{display:block;text-align:left;font:11.5px/1.55 monospace;overflow-wrap:anywhere;white-space:pre-wrap;background:none;color:#efe8ff;margin-top:4px}
 #k1-projections .abc-lift{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:5px 10px;margin:14px auto;max-width:540px;color:#f2effd;background:#141928;padding:12px;border-radius:12px;text-align:center;font-size:clamp(12px,2vw,15px)}
 #k1-projections .abc-lift span{display:block}
 #k1-projections .lift-base,#k1-projections .lift-upper{padding:6px 2px;border-radius:7px;background:#302945}
@@ -151,36 +166,58 @@
 <div class="crt-row" style="top:411px"><span class="node-crt">G<sub>160</sub></span><span class="node-crt">G<sub>192</sub></span><span class="node-crt">G<sub>224</sub></span><span class="node-crt">G<sub>256</sub></span></div>
 </div>
 <small>D is the reconstructed source prefix. Gold marks a nonzero projected Dᵢ or a change in A or C. Each B ✓ matches all 19 bytes. Both 224 and 256 retain the full A, B, C block. The dashed question concerns the order of design. Each column uses its own prime and curve.</small>
-<div class="nested-crt detached">
-<div class="select-crt" role="group" aria-label="Highlight one of the four k1 tubes"><button>160</button><button>192</button><button>224</button><button aria-pressed="true">256</button></div>
-<div class="anchor-choice" role="group" aria-label="Align the yellow, selected green and blue CRT points"><button type="button" aria-pressed="true">Align H</button><button type="button" aria-pressed="false">Align G</button></div>
-<div class="end-gap"><strong></strong><small class="fit-note">Green marker minus fitted point · degrees</small><div class="fit-gaps"></div><small>– – Fit &nbsp; ○ Crossing &nbsp; ● Marker &nbsp; ··· Gap</small></div>
+<div class="nested-crt">
+<span class="bar-label">Inner GF(64) anchor &amp; highlighted k1 tube</span>
+<div class="select-crt" role="group" aria-label="Highlight one of the four k1 tubes"><button type="button">160</button><button type="button">192</button><button type="button">224</button><button type="button" aria-pressed="true">256</button></div>
+<span class="bar-label">Projection mode (5 inner shells → r = 68, 3-point, or chord)</span>
+<div class="mode-bar" role="group" aria-label="Choose projection or fit mode">
+<button type="button" data-mode="spline5" aria-pressed="true">5-shell spline</button>
+<button type="button" data-mode="linear5" aria-pressed="false">5-shell linear</button>
+<button type="button" data-mode="quad5" aria-pressed="false">5-shell quad</button>
+<button type="button" data-mode="fit3" aria-pressed="false">3-point fit</button>
+<button type="button" data-mode="chord" aria-pressed="false">S + 4 k1</button>
+</div>
+<span class="bar-label">Intermediate blue ring curve (r = 68)</span>
+<div class="outer-bar" role="group" aria-label="Choose algebraic curve on the intermediate blue torus">
+<button type="button" data-outer="crt" aria-pressed="true">S · CRT M</button>
+<button type="button" data-outer="spline" aria-pressed="false">Spline 2H=G (M)</button>
+<button type="button" data-outer="crt73_7" aria-pressed="false">73M · b=7 (#64)</button>
+<button type="button" data-outer="crt73_14" aria-pressed="false">73M · b=14 (#67)</button>
+<button type="button" data-outer="288B" aria-pressed="false">288k1-B · b=7, T</button>
+<button type="button" data-outer="288D" aria-pressed="false">288k1-D · mod 21, T</button>
+<button type="button" data-outer="288A" aria-pressed="false">288k1-A · b=3, S₀</button>
+<button type="button" data-outer="288C" aria-pressed="false">288k1-C · mod 21, S₀</button>
+</div>
+<div class="anchor-choice" role="group" aria-label="Align the yellow, selected green, blue CRT and outer purple 1024k1 points"><button type="button" aria-pressed="true">Align H</button><button type="button" aria-pressed="false">Align G</button></div>
+<div class="end-gap"><strong></strong><div class="outer-gap-summary"></div><small class="fit-note">Curve marker minus fitted point · degrees</small><div class="fit-gaps"></div><small>– – Fit &nbsp; ○ Projected crossing &nbsp; ● Curve marker &nbsp; ··· Gap</small></div>
 <div class="s-variants">
-<div class="s-choices" role="group" aria-label="Proposed 1024k1 variant">
-<span>1024k1</span>
-<button type="button" aria-pressed="false" data-variant="A">A</button>
-<button type="button" aria-pressed="true" data-variant="B">B</button>
-<button type="button" aria-pressed="false" data-variant="C">C</button>
+<div class="s-choices" role="group" aria-label="Select 1024k1 curve drawn in the outer purple ring">
+<span>Outer purple · 1024k1</span>
+<button type="button" aria-pressed="false" data-variant="A">A · b=7, S★</button>
+<button type="button" aria-pressed="true" data-variant="B">B · mod 21, S★</button>
+<button type="button" aria-pressed="false" data-variant="C">C · b=5, S₁₀₀₆</button>
+<button type="button" aria-pressed="false" data-variant="T">B₃ · b=3, T₁₆₆</button>
 </div>
 <output class="s-spec" aria-live="polite"></output>
-<small>Proposed variants · p = 2¹⁰²⁴ − 2³² − c</small>
+<small>p = 2¹⁰²⁴ − 2³² − c · verified prime order n · curve winding, 48 orbit points k·H and 2H = G drawn on purple ring</small>
+<details class="s-domain"><summary>Inspect selected 1024k1 domain parameters (p, b, n, H, G = 2H)</summary><code class="s-params"></code></details>
 </div>
 <div class="source-key"><span><b class="s-name">S · B</b> · 1,024 bits<small>x = S₀ · unreduced</small></span><i aria-label="Conjectured link"></i><span>CRT · 832 bits<small>x = S₀ mod M</small></span></div>
 <div style="position:relative;max-width:464px;margin:auto">
 <canvas class="torus-grid" width="1260" height="876" style="display:block;width:100%;height:auto" aria-hidden="true"></canvas>
-<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-231 -160.6 462 321.2" role="img" aria-label="Four nested teal k1 tubes between the blue CRT layer and gold GF(64) core. Pink dots mark H and G. Solid yellow circles mark H and diamonds mark G on 64 positions. The proposed purple S shell encloses CRT. A dashed line joins CRT and all four green markers. Yellow is separate by default.">
+<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="-231 -160.6 462 321.2" role="img" aria-label="Four nested teal k1 tubes between the intermediate blue curve and gold GF(64) core. Pink dots mark the outer H and G endpoints. Solid yellow circles mark H and diamonds mark G on 64 positions. Dashed curves project outward from GF(64) and the four k1 shells to the intermediate blue ring.">
 </svg>
 </div>
 <div class="gold-key">● H &nbsp; ◆ G &nbsp; <b></b> Yellow path</div>
 <div class="gold-pair"></div>
-<button type="button" class="detach" aria-pressed="false">Show three-point fit</button>
-<small class="chord-note">CRT → 256 → 224 → 192 → 160 · Yellow is independent.</small>
+<small class="gf-curve"></small>
+<small class="chord-note" hidden>Outer → 256 → 224 → 192 → 160 · Yellow is independent.</small>
 <button type="button" class="gold-toggle" aria-pressed="false">Isolate GF(64)</button>
 <div class="outer-controls">
-<div style="font-size:14px;margin-top:8px"><span style="color:#ff98b5">● H and G</span> · <span style="color:#8bcaff">━ CRT trace</span></div>
-<div class="plot-controls"><button type="button" class="plot-toggle" aria-pressed="true">Hide CRT points</button><label>Inspect <select class="sample-picker"></select></label></div>
-<small>Component order · 160, 192, 224, 256</small>
-<details class="plot-details"><summary>Check the selected point</summary><code class="plot-values"></code><strong>b (CRT) · hex</strong><code class="plot-b">e5c5884b4feda1e950e6d176b3033271a643eb88b4f09561adb5757bd2b9b4fd7b74114c33e46e25cbc2c709bfbf1c59924e754b7b7272dd9aa8adcd2a71e20176c28c1c9cd1e8666dc209ecba603b4fbe68531a5f588bb8ec3cea5653cd562751c54d13350e5607</code></details>
+<div class="outer-legend" style="font-size:14px;margin-top:8px"><span style="color:#ff98b5">● H and G</span> · <span style="color:#8bcaff">━ Projected outer trace</span></div>
+<div class="plot-controls"><button type="button" class="plot-toggle" aria-pressed="true">Hide outer points</button><label>Inspect <select class="sample-picker"></select></label></div>
+<small class="outer-subnote">Component order · 160, 192, 224, 256</small>
+<details class="plot-details"><summary>Check the selected point</summary><code class="plot-values"></code><strong class="plot-eq-label">b (CRT) · hex</strong><code class="plot-b">e5c5884b4feda1e950e6d176b3033271a643eb88b4f09561adb5757bd2b9b4fd7b74114c33e46e25cbc2c709bfbf1c59924e754b7b7272dd9aa8adcd2a71e20176c28c1c9cd1e8666dc209ecba603b4fbe68531a5f588bb8ec3cea5653cd562751c54d13350e5607</code></details>
 </div>
 <div class="point-switch"><button type="button">Hold H</button> <button type="button">Hold G</button> <button type="button" class="torus-play">Play</button> <button class="skins-toggle" type="button" aria-pressed="true">Hide traces</button></div>
 <small>Live turns from H · counterclockwise</small>
@@ -191,7 +228,7 @@
 <div class="rem-crt"></div>
 <small style="display:block;color:#dfdfed;margin-top:5px">The 64 ticks run clockwise from the selected H or G residue at the alignment line. Solid points show full x-coordinate remainders modulo Φ₉. H₂₂₄ and H₂₅₆ share 0. White rings highlight the selected pair. The dimmer points belong to the other curves.</small>
 </div>
-<small>The purple shell represents a proposed 1,024-bit S curve with S₀ as the reference x-coordinate before reduction. Its dashed link to the blue CRT layer marks a conjecture about origin. The purple marker is schematic. Squares identify A, circles B and triangles C. These symbols distinguish the proposed variants on the same schematic shell. The CRT animation stays fixed across variants. Choose Align H and Hold H to line up the selected S variant with CRT point H and the four green H markers. This visual alignment does not imply equal coordinates. Align G applies only to the inner layers. H and G belong to the four-curve CRT reconstruction.</small>
+<small>The outer purple ring (r = 79) draws the selected 1,024-bit Koblitz curve (1024k1 A, B, C or B₃): its helical winding trace, 48 sampled subgroup points k·H computed in 1,024-bit arithmetic, and its live H → G doubling path (2H = G). Variants A, B and C hold x(H) = S unreduced; variant B₃ (y² = x³ + 3 at c = 729,761) exhibits the 858-bit G/2 drop to the 166-bit T₁₆₆. Its dashed link to the blue CRT layer (r = 68) marks a conjecture about origin. Align H lines up the selected 1024k1 H point with the blue CRT point, the four green k1 half-points and the selected yellow GF(64) residue; Align G lines up their G = 2H endpoints.</small>
 
 <section id="s-star" style="text-align:left;scroll-margin-top:6rem;border-top:1px solid var(--hairline);margin:18px 0;padding:14px 0">
 <strong>From S₀ to S⋆ · Only D changes</strong>
@@ -260,25 +297,29 @@
 </section>
 <section class="projection-readings" aria-label="Three projections">
 <strong>Three comparisons at the CRT layer</strong>
-<small>Open each comparison to see what it measures. Dashed links mark conjectures.</small>
-<details open><summary>1 · Geometry — five shells</summary>
-<p>The separate five-shell experiment includes yellow and all four green shells. It estimates the winding at the CRT layer from the five inner windings. The default animation above simply joins the displayed CRT and k1 markers.</p>
-<p><strong>Reported linear fit</strong> &nbsp; −1.5278 turns ≡ 0.4722 turns modulo 1. Adding two whole turns gives the same endpoint. The full winding counts differ.</p>
+<small>Open each comparison to see what it measures, or load any candidate onto the blue comparison layer above. Dashed links mark conjectures.</small>
+<details open><summary>1 · Geometry — five shells and solved Weierstrass curve</summary>
+<p>The five-shell projection includes yellow (r = 12) and all four green shells (r = 24, 35, 46, 57) and extrapolates the outer winding at r = 68. Its result depends on the fitting curve and on which k1 residue pair anchors r = 12.</p>
+<p><strong>Anchor dependence (5-shell linear fit)</strong> &nbsp; Anchoring r = 12 on k1-256 (0 → 55) gives −1.5278 turns ≡ 0.4722 turns modulo 1. Anchoring on k1-160 (33 → 58) gives −1.3388 turns (0.6612 mod 1); k1-192 gives −1.6853; k1-224 gives −1.6412. The 5-shell natural cubic spline gives −1.2708 turns on k1-256 (−1.2647 to −1.2781 across all four anchors) and solves an exact Weierstrass curve Y² ≡ X³ + aX + b (mod M) with 2·H = G (+10.6° tube gap).</p>
 <p><strong>Comparing proportions</strong></p>
 <div class="width-stack" aria-label="Bit lengths relative to the 999-bit lift">
 <strong>999-bit lift · 100%</strong><div style="height:7px;background:#ac89e5;border-radius:4px"></div>
 <strong>839-bit modulus · 83.98%</strong><div style="width:83.98%;height:7px;background:#579dd4;border-radius:4px"></div>
 </div>
-<samp>Winding magnitudes &nbsp; 1.3388 / 1.5278 ≈ 87.63%<br>Bit lengths &nbsp; 839 / 999 ≈ 83.98%</samp>
-<p>The gap is 3.65 percentage points. The 839-bit quantity is the proposed five-component modulus, while 999 bits describes a lifted integer. Their bit lengths alone do not give the ratio of their values. The comparison does not identify which inputs produced 1.3388.</p>
+<samp>Winding magnitudes (160 vs 256 linear anchors) &nbsp; 1.3388 / 1.5278 ≈ 87.63%<br>Bit lengths &nbsp; 839 / 999 ≈ 83.98%</samp>
+<p>The gap is 3.65 percentage points. The 839-bit quantity is the five-component modulus 73M, while 999 bits describes a lifted integer. Their bit lengths alone do not give the ratio of their values.</p>
+<div><button type="button" class="jump-chip" data-jump-mode="spline5" data-jump-outer="spline" data-jump-k1="3">Load Spline 2H=G (mod M)</button><button type="button" class="jump-chip" data-jump-mode="linear5" data-jump-outer="crt" data-jump-k1="3">Load 256-anchored linear (−1.5278)</button><button type="button" class="jump-chip" data-jump-mode="linear5" data-jump-outer="crt" data-jump-k1="0">Load 160-anchored linear (−1.3388)</button></div>
 <p class="proposal">Could the two windings reflect different choices of scale? The larger lift sits above the five-component modulus in bit length, but that ordering alone cannot explain the winding difference.</p>
 </details>
-<details><summary>2 · Arithmetic — CRT and Φ₉</summary>
-<p>The blue CRT coordinate combines four integer residues. Both the least CRT representative and T give 71 modulo 73. The blue marker shows that shared remainder. Yellow instead represents binary polynomial remainders modulo Φ₉(u).</p>
+<details><summary>2 · Arithmetic — 73M CRT, GF(64) curves and Φ₉ lifts</summary>
+<p>The blue CRT coordinate combines four integer residues. Over the integers, Φ₉(2) = 73 is prime and ≡ 1 (mod 3). On F₇₃, y² = x³ + 7 has exact group order 64 = |GF(64)|, while b = 14 gives prime order 67. Both S<sub>CRT</sub> and T give 71 modulo 73 at k = 0, extending the CRT ring to M₅ = 73M (839 bits). Over GF(64) itself, each (Hᵢ, Gᵢ) residue pair satisfies 2H = G on a unique supersingular curve y² + cy = x³ + a₄x + a₆. In GF(2)[u], S<sub>CRT</sub> + 4M (835 bits), S₀ + 55M (999 bits), S₀ + 1780M (999 bits, 5/5 r1 squares) and S₀ + 11316·M·2¹⁶⁸ (1,014 bits, ABC-preserving, 5/5 r1 squares) vanish modulo Φ₉(u).</p>
+<div><button type="button" class="jump-chip" data-jump-mode="spline5" data-jump-outer="crt73_7">Load 73M · b=7 (#E₇₃=64)</button><button type="button" class="jump-chip" data-jump-mode="spline5" data-jump-outer="crt73_14">Load 73M · b=14 (#E₇₃=67)</button></div>
 <p class="proposal">The proposed link between the blue and yellow shells remains open. A matching count of elements would tell us nothing by itself about how addition or multiplication behaves.</p>
 </details>
-<details><summary>3 · Extrapolation — a hypothetical 288-bit shell</summary>
-<p>The green tubes are spaced 11 drawing units apart for each 32-bit step. Continuing those labels places 288 at radius 68, where the graphic draws CRT. The proposed 288-bit examples depend on which selection rule is assumed.</p>
+<details><summary>3 · Extrapolation — hypothetical secp288k1 prime shells</summary>
+<p>The green tubes are spaced 11 drawing units apart for each 32-bit step. Continuing those labels places 288 at radius 68, where the graphic draws CRT. Scanning p = 2²⁸⁸ − 2³² − c (p ≡ 1 mod 3) via Cornacchia’s algorithm skips c = 1163 (b = 2) and separates the candidate rules:</p>
+<samp>288k1-A · c = 12809  (1st b ∈ {3,5,7}, p ≡ 5 mod 7) · b = 3 · x(H) = S₀ mod p · 0.6280 turns<br>288k1-B · c = 27623  (1st {3,5,7} with exact T₁₆₆)  · b = 7 · x(H) = T₁₆₆     · 1.3699 turns<br>288k1-C · c = 61127  (1st p ≡ 1 mod 21, {3,5,7})    · b = 5 · x(H) = S₀ mod p · 0.5465 turns<br>288k1-D · c = 230597 (1st p ≡ 1 mod 21 with T₁₆₆)   · b = 3 · x(H) = T₁₆₆     · 0.5167 turns</samp>
+<div><button type="button" class="jump-chip" data-jump-mode="spline5" data-jump-outer="288B" data-jump-k1="3">Load 288k1-B (b=7, T₁₆₆)</button><button type="button" class="jump-chip" data-jump-mode="linear5" data-jump-outer="288D" data-jump-k1="3">Load 288k1-D (mod 21, T₁₆₆)</button><button type="button" class="jump-chip" data-jump-mode="spline5" data-jump-outer="288A">Load 288k1-A</button><button type="button" class="jump-chip" data-jump-mode="spline5" data-jump-outer="288C">Load 288k1-C</button></div>
 <p class="proposal">The shared drawing radius suggests a visual comparison. It supplies no evidence that the hypothetical curves and S share a construction.</p>
 </details>
 </section>
@@ -345,7 +386,7 @@
   })
   let lastLanding
   let active=3,stage='H'
-  const options=torus.querySelectorAll('.select-crt:first-child button')
+  const options=torus.querySelectorAll('.select-crt button')
   function residue(hex){
     let r=0
     for(const bit of BigInt('0x'+hex).toString(2))r=((r<<1)&63)^(r&32?9:0)^Number(bit)
@@ -400,8 +441,8 @@
   const ctx=grid.getContext('2d')
   ctx.setTransform(30/11,0,0,30/11,630,438)
   // Each layer is drawn once. The markers and their trails move in SVG.
-  // The outer S shell is schematic and independent of the CRT motion.
-  const sourceShell={r:79,color:'#bf93ff',opacity:.055}
+  // The outer purple shell (r = 79) renders the selected 1024k1 curve.
+  const sourceShell={r:79,color:'#bf93ff',opacity:.11}
   for(const {r,color,opacity} of [...layers.slice().reverse(),sourceShell]){
     ctx.strokeStyle=color
     ctx.lineJoin='round'
@@ -430,77 +471,188 @@
     return el
   }
   // Each H is on its own tube at the same cross-section. The scan is a
-  // visual comparison of four independent reductions, not a map of fields.
-  const sourceMark=svgItem('g',{class:'source-shell',fill:'#d8baff'})
-  const rim=R*tilt+sourceShell.r
-  const title=svgItem('text',{x:-42,y:-rim+11,'font-size':14,'font-weight':700,stroke:'#14182a','stroke-width':4,'paint-order':'stroke'})
-  // S has no computed trajectory. Only show its H reference at the aligned start.
-  const sourceH=svgItem('g',{class:'source-h',fill:'#d8baff'})
-  const hy=R*tilt-sourceShell.r
-  const hName=svgItem('text',{x:50,y:hy-14,'font-size':15,'font-weight':700,stroke:'#14182a','stroke-width':4,'paint-order':'stroke'})
-  sourceH.append(svgItem('path',{d:'M0 '+hy+' v'+(sourceShell.r-layers[0].r)+' M0 '+hy+' l31 -19 h15',fill:'none',stroke:'#dbbaff','stroke-width':2,'stroke-dasharray':'3 2'}),
-    svgItem('circle',{cx:0,cy:hy,r:4.3,stroke:'#14182a','stroke-width':1.5}),hName)
-  overlay.append(sourceH)
-  const variantSpecs={
-    A:{b:7,c:'73,367'},
-    B:{b:7,c:'729,761'},
-    C:{b:5,c:'101,063'}
-  }
-  // Outline styles identify the variant. They encode no point coordinates.
-  const badge=svgItem('g',{class:'variant-rim','pointer-events':'none'})
-  overlay.insertBefore(badge,sourceH)
-  const rimStyles={
-    A:['#d4a0ff','M-5 -5H5V5H-5Z','■'],
-    B:['#ad93ff','M0 -6A6 6 0 1 0 0 6A6 6 0 1 0 0 -6','●'],
-    C:['#f09cff','M0 -7L7 5H-7Z','▲']
-  }
-  function edge(a,inset){
-    const x=tilt*Math.cos(a),y=Math.sin(a)
-    const k=(sourceShell.r-inset)/Math.hypot(x,y)
-    return [R*Math.cos(a)+k*x,R*tilt*y+k*y]
-  }
-  function paintVariant(id){
-    const [ink,shape,glyph]=rimStyles[id]
-    badge.replaceChildren()
-    badge.dataset.variantId=id
-    const stroke=(inset,width)=>badge.append(svgItem('polygon',{
-      points:Array.from({length:240},(_,j)=>edge(tau*j/240,inset).join(',')).join(' '),
-      fill:'none',stroke:ink,'stroke-width':width,opacity:.9
-    }))
-    stroke(0,id==='A'?4:2)
-    if(id==='B')stroke(4,1.7)
-    for(let j=0;j<12;j++){
-      const [x,y]=edge((j+.5)*tau/12,0)
-      badge.append(svgItem('path',{d:shape,transform:'translate('+x+' '+y+') scale(.78)',fill:ink,stroke:'#151928','stroke-width':1.6}))
-    }
-    for(const [parent,y] of [[sourceH,hy],[sourceMark,-rim]]){
-      parent.querySelector('.variant-symbol')?.remove()
-      parent.append(svgItem('path',{class:'variant-symbol',d:shape,transform:'translate(0 '+y+') scale(.79)',fill:ink,stroke:'#14182a','stroke-width':1.5}))
-    }
-    const name=torus.querySelector('.s-name')
-    name.textContent=glyph+' S · '+id
-    name.style.color=ink
-  }
-  const variantButtons=torus.querySelectorAll('.s-choices button')
-  function showVariant(id){
-    const spec=variantSpecs[id]
-    title.textContent='S · '+id
-    hName.textContent='H · S-'+id
-    paintVariant(id)
-    torus.querySelector('.s-spec').textContent='y² = x³ + '+spec.b+'   ·   c = '+spec.c
-    for(const button of variantButtons)button.setAttribute('aria-pressed',String(button.dataset.variant===id))
-  }
-  for(const button of variantButtons)button.onclick=()=>showVariant(button.dataset.variant)
-  sourceMark.append(svgItem('path',{d:'M0 '+(-rim)+' v'+(sourceShell.r-layers[0].r),stroke:'#e1cfff','stroke-width':2,'stroke-dasharray':'2 2'}),
-    svgItem('circle',{cx:0,cy:-rim,r:4,stroke:'#17152d','stroke-width':1.5}),
-    svgItem('circle',{cx:0,cy:-rim+sourceShell.r-layers[0].r,r:3,fill:'#80c7ff'}),title)
-  overlay.append(sourceMark)
-  showVariant('B')
-  const spine=svgItem('line',{x1:0,x2:0,y1:R*tilt-68,y2:R*tilt-12,stroke:'#fff','stroke-width':2})
-  const scan=svgItem('line',{x1:0,x2:0,y1:R*tilt-68,stroke:'#ffdf91','stroke-width':3})
-  const pulse=svgItem('circle',{cx:0,r:6,fill:'white',stroke:'#ffb742','stroke-width':2})
+  // visual comparison of independent reductions, not a map of fields.
   const turn=tau/4
   const angle=-Math.acos(-tilt)
+  function modP(a,m){return ((a%m)+m)%m}
+  function invP(a,m){
+    let t=0n,nt=1n,r=m,nr=modP(a,m)
+    while(nr!==0n){const q=r/nr;[t,nt]=[nt,t-q*nt];[r,nr]=[nr,r-q*nr]}
+    if(r!==1n)throw Error('Non-invertible 1024k1 residue')
+    return t<0n?t+m:t
+  }
+  function ecAddP(P,Q,p){
+    if(!P)return Q
+    if(!Q)return P
+    const [x1,y1]=P,[x2,y2]=Q
+    if(x1===x2){
+      if(modP(y1+y2,p)===0n)return null
+      const lam=modP(3n*x1*x1*invP(2n*y1,p),p)
+      const x3=modP(lam*lam-2n*x1,p)
+      return [x3,modP(lam*(x1-x3)-y1,p)]
+    }
+    const lam=modP((y2-y1)*invP(x2-x1,p),p)
+    const x3=modP(lam*lam-x1-x2,p)
+    return [x3,modP(lam*(x1-x3)-y1,p)]
+  }
+  const variantSpecs={
+    A:{
+      b:7n,c:'73,367',cNum:73367n,turns:-3,tag:'unreduced 1,014-bit S★ (p ≡ 5 mod 7)',
+      n:'fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeedf83d0bce5c11b0c25e1b3c8d87bafcb4a97529b66c07e58b324a6dfec2ee487b2ebff684becb53f21fa51b2bf8d4e689c10a9c759ec251cd7221ebe7dea833',
+      xH:BigInt('0x002c346f2abe8b6e28a8f56e0150eb05894b26300bf2b5c6a56031329cc86cf7dd1ee21f889ddec787bc66c94defce1ad3df995410fe3c8eab272ada827b2ebfc761030d5c08a134b1724cd78dfe33f5ca5b3ff99aa678b9cb50c39392db3daa133f281052771de93df63b3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63'),
+      yH:BigInt('0x24c09f340d8c5cce0b15ba23f8ed751e9813a84434f5b6a9530e35690a4d973ca6797fb4a15d01eed959f7d1b61da6c00b8e07d0f8412ac06bcbb9c892500da3a3e71ea0171bbc639d97f8672bb14103e4f20783b9f12627731e8bda220d8b7fb8300cef970c726e8274ecac7ccd62124e5da31fb454c95bbce5201e8a87b6f6'),
+      xG:BigInt('0x07649d072abcfac8bfb3376a7d16c5cd4e7e1677dcd21d050be664c240c0cd605c71e92c470b5d3acd9e762a544a2c66fa8f527c395fc8c70258ba1d8025e858ce4fec59ce8aa644ed4d3ea1f521682ded1a5b7fb66413905a23a78510bdf172100f150224c58df73a01e44ad1eed2afa17291de083447d6387ffdcf66e23fdb'),
+      yG:BigInt('0x1417e6042ef605389a8128607a625283718860ceec6c6a14aafabfb8accd33bc10872b56a1818ddb8bd7430029c96ff4cafc8730bf52307e88c5dc357373ed781dc91663e327625d6036bb45050b5c83c078b9e4556ee34a91e92cf39f9d297915335a7aa936de39f3c36c8f02f8e09d2770c109bdfda3335f64d641768e4765')
+    },
+    B:{
+      b:7n,c:'729,761',cNum:729761n,turns:3,tag:'unreduced 1,014-bit S★ (p ≡ 1 mod 21)',
+      n:'fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe7bc905337a37d7ac0f20bf133dd904437437cec08de97fde35ad05768e3f5aac5b4098bf9fd8fe567191c87d3e01f78ea1cadbb31e4a571670c17b349b2ae0f9',
+      xH:BigInt('0x002c346f2abe8b6e28a8f56e0150eb05894b26300bf2b5c6a56031329cc86cf7dd1ee21f889ddec787bc66c94defce1ad3df995410fe3c8eab272ada827b2ebfc761030d5c08a134b1724cd78dfe33f5ca5b3ff99aa678b9cb50c39392db3daa133f281052771de93df63b3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63'),
+      yH:BigInt('0xc2a8cce43ee3a6b3f0fd9361484799f80fc4fe17ce487a5c94b22489ccda2c217391dbd3cb379d4c8240a0eabe10d60d4fdfd9ee7bf6f14d23d68a51d84c1a4049d32deacc5469dad339e1d0de296b4f243048c007dda595ad1184637b4c753a27481944aed92bd9c361b25b55186bb64c7c3544dec985ca155a477668f5f522'),
+      xG:BigInt('0x975f2ed02f6a9d17718c63205b6974a70f6255326fc5bedffcce2a9b305e9f2d639cc115f08c935c0102a4fdf0d205e0220fd9a101c0fed6ffc22a005c010bcc74d8483d5d5c3a682ed439d598e5900111a35c22540dc7a97b4f77bc1cb23da00df82fdfe57eaedefcc22ee217e32483e3a434389a490e067279b976f52ffff8'),
+      yG:BigInt('0xd52cfb5fb8ac23f012c2c386331e4fab7cf7a18d5aa53c9d8a4bd75a12838aa15fc8852560e2923f9253c7775541adcf89a139929f63cb63945d4a2c1f5ddae98bbab7f980791e25dc4cebce988cead507bcbd120f1a0be3f4a9690b8299d2998278ee5e46230294940840b9d5a2074624f30d5bbc589e01574baba03860c60d')
+    },
+    C:{
+      b:5n,c:'101,063',cNum:101063n,turns:-2,tag:'unreduced 1,006-bit S₀+39M·2¹⁶⁸ (1st mod 21)',
+      n:'100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001ffe79244c0391605bf7153a6a7eac14ca7d77d71fe19443e3e0515ffe98ee2517ad85c6a4634c11f7b7e7fd0ef0fbe8dcbea3283314bb18fb7df9e940725ffc7',
+      xH:BigInt('0x0000276f2abe8b6e28a8f56e0150eb058977333e6c98ebc9b4ff73372f91f0f8853c7f1f8871d1b617a1fc047ddb64f65abb071e948169db79bec066f7b414d5ca1ab432cc47fa109adb450a74262a1b3d4cf5ebd92717b9cb24b67ce82fa896fca8ebb31ad97d391d91a83b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63'),
+      yH:BigInt('0xeed20ba8b5a2065a3447f8bb188acebe48bb86c9e1b7416d4f87d55f93c595c2ca526af8ebbdc936833e4a588a177702169811ac14d0d4b283b1bb6471dd9dbf48b7bf57a30b9b0fe3fdf4ebbde6796552dedbbfe897d67a8f2f0239f753c9c8bfacb3583d8063210082b46eb877ab2c9f26ade5f00889bd3fc385fd7f6df34e'),
+      xG:BigInt('0xc4dc807912d57913fef04c77fdd0b36f30a5fd8fd1fc5b697aea03ddab96163d8be9aa63f8b8d98c2566359ff8b894830e7fcaa507a5bbba79e7d87396f28b14218267aebe81591d60b1640ed2e43d60bfbf01523a0488cead2bb695d320de9d347b797d5b5a9d61d1a5229f22cbd56115a4910aa4f7f95927d46996bd049f40'),
+      yG:BigInt('0x672ad58e792a24911322ccdab8ff1e322b1a7e1d8bd62edc927079ecb0b837d9a57038974756a9da70777ef9972f3b88d8e8e959ac50c7ac4edb1f939d5375caf9a1d67c5d296572e6f98e8734b19e190d98661c48228be549ad7625de0f6a266107560d5885afab037480029567b714a938ed9a9364eaf30612593a0463aff7')
+    },
+    T:{
+      b:3n,c:'729,761',cNum:729761n,turns:2,tag:'858-bit G/2 drop · x(H) = 166-bit T₁₆₆ (p ≡ 1 mod 21)',
+      n:'fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe7bc905337a37d7ac0f20bf133dd904437437cec08de97fde35ad05768e3f5aac5b4098bf9fd8fe567191c87d3e01f78ea1cadbb31e4a571670c17b349b2ae0f9',
+      xH:BigInt('0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63'),
+      yH:BigInt('0xc968519220552caf281cada04e7c38704b2674626c6e353e8da05ac50a58c556312a4e6b379825ffbf7c374291d3e793eac7537280080c5303ad09fa7c1173c2e6959fccb65356c7dc510803beacc22e0946337ca6b2d10333645af43ee0d7107630e7b8f446d8dca499554ef56011315ab6b66c483177fb63dbda2e4e1389aa'),
+      xG:BigInt('0x863e2b7cb87f921a3bebfa296e56301972dcd8c4b7151a9dba94c09e342b26b61426f75c5940912fba01de0e1fc28dbe3e0feff4883186dfbce236c5fe035e63dad25a6c56955ffa686a105cbdb2657aaad959857a89e4841e0906a43f128ceb083d796ccccaedce2b59976697100cedf274eff3385eb40c9bd539eb88ee8a7d'),
+      yG:BigInt('0x41e7cc5352ce15c9dfe03f0eaec6a4f1b362efce5c3ab7a25deec2930632f4f18d916405428569e94660ed3bd8b19864efb4b319bbcc51749e9560e1d904393d40bfae5ee766ce8392cc23d83e851dd7f2a50e5db5e73e2205a996afdd3f62c3924fab2d7415e8a9e25ab3a09f6a84619d66f0b19f57eafafe10fc5563bba656')
+    }
+  }
+  const rimStyles={
+    A:['#d4a0ff','M-5 -5H5V5H-5Z','■'],
+    B:['#b794ff','M0 -5.6A5.6 5.6 0 1 0 0 5.6A5.6 5.6 0 1 0 0 -5.6','●'],
+    C:['#f09cff','M0 -6.5L6.5 5H-6.5Z','▲'],
+    T:['#e3b8ff','M0 -6.8L6.2 0L0 6.8L-6.2 0Z','◆']
+  }
+  const fracP=(n,p)=>tau*Number((modP(n,p)<<52n)/p)/2**52
+  for(const [id,sp] of Object.entries(variantSpecs)){
+    sp.p=(1n<<1024n)-(1n<<32n)-sp.cNum
+    if(modP(sp.yH*sp.yH-sp.xH**3n-sp.b,sp.p)!==0n)throw Error('1024k1 H off curve: '+id)
+    if(modP(sp.yG*sp.yG-sp.xG**3n-sp.b,sp.p)!==0n)throw Error('1024k1 G off curve: '+id)
+    const dbl=ecAddP([sp.xH,sp.yH],[sp.xH,sp.yH],sp.p)
+    if(!dbl||dbl[0]!==sp.xG||dbl[1]!==sp.yG)throw Error('1024k1 2H!=G: '+id)
+    const dy=((sp.yG-sp.yH+sp.p+sp.p/2n)%sp.p)-sp.p/2n
+    sp.dir=tau*(Number(dy)/Number(sp.p)-1)
+    sp.gfH=residue(sp.xH.toString(16))
+    sp.gfG=residue(sp.xG.toString(16))
+    // Precompute 48 real curve points ±k·H (k = 1..24) on this 1024-bit curve.
+    sp.orbit=[]
+    let cur=null
+    const base=[sp.xH,sp.yH]
+    for(let k=1;k<=24;k++){
+      cur=ecAddP(cur,base,sp.p)
+      sp.orbit.push({k,a:fracP(cur[1],sp.p),v:fracP(cur[0],sp.p)})
+      sp.orbit.push({k:-k,a:fracP(sp.p-cur[1],sp.p),v:fracP(cur[0],sp.p)})
+    }
+  }
+  // SVG layers inside the outer purple ring (r = 79): helical guide, 48-point orbit, swept H→G arc and live marker.
+  const purpleGuide=svgItem('polyline',{class:'curve-trace purple-guide',fill:'none',stroke:'#b794ff','stroke-opacity':.86,'stroke-width':2.2})
+  const purpleOrbit=svgItem('g',{class:'purple-orbit'})
+  const purpleTrack=svgItem('polyline',{class:'skin-trace purple-track',fill:'none',stroke:'#e0c4ff','stroke-width':3.2,'stroke-linecap':'round','stroke-linejoin':'round'})
+  const purpleEndpoints=svgItem('g',{class:'purple-endpoints'})
+  const purpleBridge=svgItem('line',{x1:0,x2:0,y1:R*tilt-sourceShell.r,y2:R*tilt-layers[0].r,stroke:'#dbbaff','stroke-width':1.8,'stroke-dasharray':'3 2'})
+  const purpleLeader=svgItem('polyline',{fill:'none',stroke:'#d8baff','stroke-width':1.5})
+  const purpleLabel=svgItem('text',{fill:'#e5d0ff',stroke:'#101624','stroke-width':4,'paint-order':'stroke','font-size':14,'font-weight':700})
+  const purpleTip=svgItem('path',{fill:'#d8baff',stroke:'#14182a','stroke-width':1.6})
+  overlay.append(purpleGuide,purpleOrbit,purpleTrack,purpleBridge,purpleEndpoints,purpleLeader,purpleLabel,purpleTip)
+  let currentVariant='B',currentT=0
+  const variantButtons=torus.querySelectorAll('.s-choices button')
+  function renderPurpleOrbit(){
+    const sp=variantSpecs[currentVariant]
+    const [ink,shape]=rimStyles[currentVariant]
+    const refA=fracP( currentT>=0&&typeof anchor!=='undefined'&&anchor?sp.yG:sp.yH ,sp.p)
+    const refV=fracP( currentT>=0&&typeof anchor!=='undefined'&&anchor?sp.xG:sp.xH ,sp.p)
+    purpleOrbit.replaceChildren()
+    for(const pt of sp.orbit){
+      const [x,y]=surface(turn+(pt.a-refA),angle+(pt.v-refV),sourceShell.r)
+      const dot=svgItem('circle',{cx:x.toFixed(2),cy:y.toFixed(2),r:Math.abs(pt.k)<=2?3.4:2.1,fill:ink,'fill-opacity':Math.abs(pt.k)<=2?.95:.52,stroke:'#141024','stroke-width':.9})
+      const tt=svgItem('title',{})
+      tt.textContent=(pt.k===1?'H = 1·H':pt.k===2?'G = 2·H':pt.k+'·H')+' on secp1024k1-'+currentVariant
+      dot.append(tt)
+      purpleOrbit.append(dot)
+    }
+    purpleEndpoints.replaceChildren()
+    const oppSign=(typeof anchor!=='undefined'&&anchor)?-1:1
+    for(const [idx,s] of [[0,anchor?-1:0],[1,anchor?0:1]]){
+      const [ex,ey]=surface(turn+s*sp.dir,angle+s*sp.turns*sp.dir,sourceShell.r)
+      const g=svgItem('path',{d:shape,transform:'translate('+ex.toFixed(2)+' '+ey.toFixed(2)+') scale('+(s===0?.92:.76)+')',fill:idx===1?'#ff98b5':ink,stroke:'#141024','stroke-width':1.5})
+      const tt=svgItem('title',{})
+      tt.textContent=(idx===0?'H':'G = 2H')+' · secp1024k1-'+currentVariant
+      g.append(tt)
+      purpleEndpoints.append(g)
+    }
+  }
+  function updatePurpleMotion(t){
+    currentT=t
+    const aRef=typeof anchor!=='undefined'?anchor:0
+    const phase=t-aRef
+    const sp=variantSpecs[currentVariant]
+    const [ink,shape,glyph]=rimStyles[currentVariant]
+    const delta=phase*sp.dir
+    const [x,y]=surface(turn+delta,angle+sp.turns*delta,sourceShell.r)
+    purpleTip.setAttribute('d',shape)
+    purpleTip.setAttribute('fill',ink)
+    purpleTip.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+') scale(.95)')
+    const showTrail=phase!==0&&typeof showSkins!=='undefined'&&showSkins
+    purpleTrack.style.display=showTrail?'':'none'
+    if(showTrail){
+      const pts=Array.from({length:161},(_,j)=>{
+        const d=delta*j/160
+        return surface(turn+d,angle+sp.turns*d,sourceShell.r).join(',')
+      }).join(' ')
+      purpleTrack.setAttribute('points',pts)
+      purpleTrack.setAttribute('stroke',ink)
+    }
+    purpleBridge.style.opacity=phase===0?1:0
+    const dx=phase===0?56:(x<0?28:-28)
+    const dy=phase===0?-12:(y<0?20:-18)
+    const lx=Math.max(-218,Math.min(218,x+dx))
+    const ly=Math.max(-148,Math.min(148,y+dy))
+    purpleLabel.setAttribute('x',lx)
+    purpleLabel.setAttribute('y',ly+4)
+    purpleLabel.setAttribute('fill',ink)
+    purpleLabel.setAttribute('text-anchor',phase===0?'start':(dx>0?'start':'end'))
+    purpleLabel.textContent=(t===0?'H':t===1?'G':'')+'₁₀₂₄-'+currentVariant
+    purpleLeader.setAttribute('stroke',ink)
+    purpleLeader.setAttribute('points',x.toFixed(1)+','+y.toFixed(1)+' '+((x+lx)/2).toFixed(1)+','+ly.toFixed(1)+' '+(lx-(dx>0?3:-3)).toFixed(1)+','+ly.toFixed(1))
+    purpleLabel.style.opacity=purpleLeader.style.opacity=t===0||t===1?1:0
+    const liveTurns=(t*Math.abs(sp.dir)/tau).toFixed(4)
+    torus.querySelector('.s-spec').textContent='y² = x³ + '+sp.b+' · c = '+sp.c+' · '+sp.tag+'\nGF(64) H='+sp.gfH+' → G='+sp.gfG+' · CCW turns '+liveTurns
+  }
+  function showVariant(id){
+    currentVariant=id
+    const sp=variantSpecs[id]
+    const [ink,,glyph]=rimStyles[id]
+    purpleGuide.setAttribute('stroke',ink)
+    purpleGuide.setAttribute('points',Array.from({length:241},(_,j)=>{
+      const a=j*tau/240
+      return surface(a,angle+sp.turns*(a-turn),sourceShell.r).join(',')
+    }).join(' '))
+    const name=torus.querySelector('.s-name')
+    name.textContent=glyph+' 1024k1-'+id
+    name.style.color=ink
+    const pad=n=>n.toString(16).padStart(256,'0')
+    torus.querySelector('.s-params').textContent=
+      'p  = 0x'+pad(sp.p)+'\na  = 0x0\nb  = 0x'+sp.b.toString(16)+'\nn  = 0x'+sp.n+'\nh  = 0x01\nHx = 0x'+sp.xH.toString(16)+'\nHy = 0x'+pad(sp.yH)+'\nGx = 0x'+pad(sp.xG)+'\nGy = 0x'+pad(sp.yG)
+    for(const button of variantButtons)button.setAttribute('aria-pressed',String(button.dataset.variant===id))
+    renderPurpleOrbit()
+    updatePurpleMotion(currentT)
+  }
+  for(const button of variantButtons)button.onclick=()=>{showVariant(button.dataset.variant);if(typeof calibrate==='function'){calibrate();draw()}}
+  const spine=svgItem('line',{x1:0,x2:0,y1:R*tilt-sourceShell.r,y2:R*tilt-12,stroke:'#fff','stroke-width':2})
+  const scan=svgItem('line',{x1:0,x2:0,y1:R*tilt-sourceShell.r,stroke:'#ffdf91','stroke-width':3})
+  const pulse=svgItem('circle',{cx:0,r:6,fill:'white',stroke:'#ffb742','stroke-width':2})
   // The section faces the viewer. Each guide follows one shell all around.
   for(const [i,layer] of layers.entries()){
     const guide=svgItem('polyline',{fill:'none',stroke:layer.color,'stroke-opacity':.78,'stroke-width':1.25})
@@ -542,7 +694,7 @@
   }
   function wind(time) {
     const progress=(1-Math.cos(tau*time/9000))/2
-    const y=R*tilt-68+56*progress
+    const y=R*tilt-sourceShell.r+(sourceShell.r-12)*progress
     scan.setAttribute('y2',y)
     pulse.setAttribute('cy',y)
     const inward=time<4500
@@ -589,10 +741,108 @@
     cycles.append(title,value)
   })
   const coefficient=BigInt('0x'+root.querySelector('.plot-b').textContent)
-  const examples=[["H", "5d4bf67cebe215ab644f44675484a43621cbd7ca780997ef2f15ef47bb605c8f4f9fd95ae444afd9649bf280bbfc643b19b15a18d789455ec16ef1060c818f55a7f010f6583408d3a4a71db74b65decefaa718bf73d142c09d9dffa523dfc8816aed42c1e2882780", "2a5a73eb24b9446dca95066384ff1ee850fabacf8d2035fdd2f1e8e51e55816545161d8840e2ce255381106ad461e63a06cdc229a98002f280bb35c9812152fb08dd955bb5d5a6ee33ce0eee7f7472d096143a8db84bb72eafc7d8880f921df3a78e0fb141f20f44"], ["G", "ee527e877f5e3e00e7af46453b7ad9e9581a64e611f789a0c585aeb5f027a7fe5ef89eadacdf8e248767d4fe67839a1be9f670c8bd10824328e90963bef36c5f38938ade0d6a2e4cd29dddca09a059e5042d6c0883e05aeba150ea161f839b84828647bc89810561", "55a797bd816b2d15b6b682a33aa8af92bbb11fee0297eb8b74c1ead0c99f21ae48e471549b3f00514f0e3318e7d3de19f842455d3e562f640d5a29e0977689d210722b77035057e97cc78d856d620324feaf3006d2b90011ae4692d99079c05f8d441d0537525015"]]
-  // Recover the actual signed endpoints from the two CRT tuples.
-  const tupleY=key=>BigInt('0x'+examples.find(row=>row[0]===key)[2])
-  const hY=tupleY('H'),gY=tupleY('G')
+  const baseExamples=[["H", "5d4bf67cebe215ab644f44675484a43621cbd7ca780997ef2f15ef47bb605c8f4f9fd95ae444afd9649bf280bbfc643b19b15a18d789455ec16ef1060c818f55a7f010f6583408d3a4a71db74b65decefaa718bf73d142c09d9dffa523dfc8816aed42c1e2882780", "2a5a73eb24b9446dca95066384ff1ee850fabacf8d2035fdd2f1e8e51e55816545161d8840e2ce255381106ad461e63a06cdc229a98002f280bb35c9812152fb08dd955bb5d5a6ee33ce0eee7f7472d096143a8db84bb72eafc7d8880f921df3a78e0fb141f20f44"], ["G", "ee527e877f5e3e00e7af46453b7ad9e9581a64e611f789a0c585aeb5f027a7fe5ef89eadacdf8e248767d4fe67839a1be9f670c8bd10824328e90963bef36c5f38938ade0d6a2e4cd29dddca09a059e5042d6c0883e05aeba150ea161f839b84828647bc89810561", "55a797bd816b2d15b6b682a33aa8af92bbb11fee0297eb8b74c1ead0c99f21ae48e471549b3f00514f0e3318e7d3de19f842455d3e562f640d5a29e0977689d210722b77035057e97cc78d856d620324feaf3006d2b90011ae4692d99079c05f8d441d0537525015"]]
+  function modPos(a,m){return ((a%m)+m)%m}
+  function invMod(a,m){
+    let t=0n,nt=1n,r=m,nr=modPos(a,m)
+    while(nr!==0n){const q=r/nr;[t,nt]=[nt,t-q*nt];[r,nr]=[nr,r-q*nr]}
+    if(r!==1n)throw Error('Non-invertible residue')
+    return t<0n?t+m:t
+  }
+  function crt73(valM,val73){
+    const k=modPos((val73-modPos(valM,73n))*invMod(modulus,73n),73n)
+    return valM+k*modulus
+  }
+  const hX0=BigInt('0x'+baseExamples[0][1]),hY0=BigInt('0x'+baseExamples[0][2])
+  const gX0=BigInt('0x'+baseExamples[1][1]),gY0=BigInt('0x'+baseExamples[1][2])
+  const M73=73n*modulus
+  const outerModels={
+    crt:{
+      short:'CRT',legend:'CRT · 832-bit CRT M',sub:'Component order · 160, 192, 224, 256',
+      kind:'ring',mod:modulus,a:0n,b:coefficient,eqLabel:'Y² ≡ X³ + b (mod M) · b hex',
+      pts:[['H',hX0,hY0],['G',gX0,gY0]]
+    },
+    spline:{
+      short:'Spline 2H=G',legend:'Spline Weierstrass · 832-bit M',sub:'Solved 2·H = G at 5-shell cubic spline ring target',
+      kind:'ring',mod:modulus,
+      a:BigInt('0x433c14e176a0cc39a0618345b8b5ba1011e006bcbebf02c0f3b3183159256ff5cc9e90b91b37ca05439c266eaaf0c74b646b889eedb5edc0368e4270450508580b3aafc2b42a844a685b74a4781cf2e0ac70c51cdb7d49932808fb489c24969568555ed5d106ed52'),
+      b:BigInt('0xc801f8d846015b91f04df820155a95c9818b0977c7ca64be878976927c99b3144f2de4b1f1a1e3e7c9bb2f2fd9ef4a7c3f21420c0121dc4e6d21bd97a19243d037e58c1d96b390f5a6dab41586de745d8b6a4b57e2679c886ce752cd5e52244c6bb8515f5c7261e1'),
+      eqLabel:'Y² ≡ X³ + aX + b (mod M) · a & b hex',
+      pts:[['H',hX0,hY0],['G_spline',
+        BigInt('0x17f77c920da5f5ab644f44675484a436672068562ea883154390828fbe29f3f27d07a2b4c2663a7ca0fe2e568fabef5873cb39d4828566d7650c5fcc8e1e458876369cb770470fd2ea7ec44099c1ccb5625134d71c9e6361fea8c20da6eff5cda11a43d8168ac7e1'),
+        BigInt('0x8867257ac7f6537899a392f15047b19dbd7d7d48d49ce01073c060cb54e8e505e9b5aa021b2cdeee01ea567b3830c51c63200a07b70e23170e71996b40cc746210b5d70febc9c3428544b6a68ed1f3ed20a07fd63880d6556d1463baf45326da4c62072a1028655f')]]
+    },
+    crt73_7:{
+      short:'73M (b₇₃=7)',legend:'Φ₉(2)·M = 73M · 839-bit (#E₇₃ = 64)',sub:'Components · F₇₃ (y²=x³+7, #E=64) + 160, 192, 224, 256 · zero lift X(H)=S_CRT',
+      kind:'ring',mod:M73,a:0n,b:crt73(coefficient,7n),eqLabel:'Y² ≡ X³ + B₅ (mod 73M) · B₅ hex',
+      pts:[['HHHHH',crt73(hX0,71n),crt73(hY0,46n)],['GGGGG',crt73(gX0,41n),crt73(gY0,69n)]]
+    },
+    crt73_14:{
+      short:'73M (b₇₃=14)',legend:'Φ₉(2)·M = 73M · 839-bit (#E₇₃ = 67 prime)',sub:'Components · F₇₃ (y²=x³+14, #E=67) + 160, 192, 224, 256 · zero lift X(H)=S_CRT',
+      kind:'ring',mod:M73,a:0n,b:crt73(coefficient,14n),eqLabel:'Y² ≡ X³ + B₅ (mod 73M) · B₅ hex',
+      pts:[['HHHHH',crt73(hX0,71n),crt73(hY0,58n)],['GGGGG',crt73(gX0,10n),crt73(gY0,49n)]]
+    },
+    '288B':{
+      short:'288k1-B',legend:'secp288k1-B · 288-bit prime (b = 7, T₁₆₆)',sub:'p = 2²⁸⁸ − 2³² − 27623 (p ≡ 3 mod 7) · exact 166-bit x(H) = T · 1.3699 CCW turns',
+      kind:'prime',mod:(1n<<288n)-(1n<<32n)-27623n,a:0n,b:7n,
+      order:'1000000000000000000000000000000000001f4325fe587f3c164d46e1d8873843844f5c7',
+      eqLabel:'y² ≡ x³ + 7 (mod p₂₈₈) · p & prime order n',
+      pts:[['H₂₈₈-B',BigInt('0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63'),BigInt('0xb0573a90699c50ef6b1c2413468337d1e457a59e78f8b06d725cc175defca83575d9f7ca')],
+           ['G₂₈₈-B',BigInt('0x74c78b25f79c1b8968ec8c27b0bfacb58f6c2b4fe439b4016e4983c0e5d75849e669d3ff'),BigInt('0x51a61eb404cca61564bbf6696a251db93a3756d27dfae39d3b27b4939b1e26d6d68b922e')]]
+    },
+    '288D':{
+      short:'288k1-D',legend:'secp288k1-D · 288-bit prime (p ≡ 1 mod 21, T₁₆₆)',sub:'p = 2²⁸⁸ − 2³² − 230597 (p ≡ 1 mod 3 & 7) · exact 166-bit x(H) = T · 0.5167 CCW turns',
+      kind:'prime',mod:(1n<<288n)-(1n<<32n)-230597n,a:0n,b:3n,
+      order:'fffffffffffffffffffffffffffffffffffec671f58afa033d88fbf7ff1012bd923006af',
+      eqLabel:'y² ≡ x³ + 3 (mod p₂₈₈) · p & prime order n',
+      pts:[['H₂₈₈-D',BigInt('0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63'),BigInt('0xe6a7bf18d409968adea980179a84da125a6730f07cee91fd2ae2e6c0f57f5771dd32668')],
+           ['G₂₈₈-D',BigInt('0xd98eec6e7ce98da4b2e687402377634b5f173570302f4f64cb1a61aeddbbdb20c6be854d'),BigInt('0x8a25bba6d5dbb064808b0a381ff3bc829183dbeac07ed3968e5e3ab0a24e1c5237efc3bb')]]
+    },
+    '288A':{
+      short:'288k1-A',legend:'secp288k1-A · 288-bit prime (1st {3,5,7}, b = 3)',sub:'p = 2²⁸⁸ − 2³² − 12809 (p ≡ 5 mod 7) · x(H) = S₀ mod p · 0.6280 CCW turns',
+      kind:'prime',mod:(1n<<288n)-(1n<<32n)-12809n,a:0n,b:3n,
+      order:'fffffffffffffffffffffffffffffffffffe048c98e6536cc57624ad53d8cecc5276afef',
+      eqLabel:'y² ≡ x³ + 3 (mod p₂₈₈) · p & prime order n',
+      pts:[['H₂₈₈-A',BigInt('0xdc3cae08a23155bbdd06799d5455e96ed9de523aa97af7c77cfd34afc15fb14f36a5e977'),BigInt('0xa0c9bad65c9c45b21cd2bd7484a9c03802d6b6dc299d79b73e2639b191343b5fb1744d06')],
+           ['G₂₈₈-A',BigInt('0x9bb365d17d2a4eb9060a61642a5888ef3490c62f1fa46bb7d58269298e87386252bb0a5e'),BigInt('0x3ab55cd25743f1effa4e78dd9b3469a29955eb0954882c185e1870dd5854618020d6c')]]
+    },
+    '288C':{
+      short:'288k1-C',legend:'secp288k1-C · 288-bit prime (1st p ≡ 1 mod 21, b = 5)',sub:'p = 2²⁸⁸ − 2³² − 61127 (p ≡ 1 mod 3 & 7) · x(H) = S₀ mod p · 0.5465 CCW turns',
+      kind:'prime',mod:(1n<<288n)-(1n<<32n)-61127n,a:0n,b:5n,
+      order:'fffffffffffffffffffffffffffffffffffe1ef5243a638f54309797353a927764496f07',
+      eqLabel:'y² ≡ x³ + 5 (mod p₂₈₈) · p & prime order n',
+      pts:[['H₂₈₈-C',BigInt('0xc0f7c9d93459fd098494922cc1728a78a3aa060a38a14b86e5b32baa5fb24f1db84b5e44'),BigInt('0x311350dc6f6308e08301cc010b4aaf28c50a5df4e60cf93111d275ef84a28af0ea8b8f7a')],
+           ['G₂₈₈-C',BigInt('0x365ce95c29c1cd69a71c13afcac3aa92571c7c37545b080c8ded5afb580bd26f7cd01643'),BigInt('0xa52cfd2c04d5e1cd1e91e90efb735ae4b2a41a9c04bb3443a1ce7245e12fddd34169d9f5')]]
+    }
+  }
+  // Algebraically verify every outer model (curve equation + 2H = G) at startup.
+  for(const [id,m] of Object.entries(outerModels)){
+    for(const [name,x,y] of m.pts){
+      if(modPos(y*y-x*x*x-m.a*x-m.b,m.mod)!==0n)throw Error('Curve check failed: '+id+' '+name)
+    }
+    const [,x1,y1]=m.pts[0],[,x2,y2]=m.pts[1]
+    const lam=modPos((3n*x1*x1+m.a)*invMod(2n*y1,m.mod),m.mod)
+    const dx2=modPos(lam*lam-2n*x1,m.mod),dy2=modPos(lam*(x1-dx2)-y1,m.mod)
+    if(dx2!==x2||dy2!==y2)throw Error('Doubling check failed: '+id)
+  }
+  // Verify the four unique supersingular GF(64) 2H = G curves y² + cy = x³ + a₄x + a₆.
+  function gfMul(a,b){
+    let r=0
+    for(let i=0;i<6;i++)if((b>>i)&1)r^=a<<i
+    for(let i=11;i>=6;i--)if((r>>i)&1)r^=73<<(i-6)
+    return r
+  }
+  function gfPow(a,e){let r=1,x=a;while(e){if(e&1)r=gfMul(r,x);x=gfMul(x,x);e>>=1}return r}
+  const hY=hY0,gY=gY0
+  const gfCurves=fields.map((p,i)=>{
+    const x1=residues.H[i],y1=residue((hY%p).toString(16)),x2=residues.G[i],y2=residue((gY%p).toString(16))
+    const lam=gfPow(x2,32) // sqrt(x2) in GF(2^6)
+    const c=gfMul(lam,x1^x2)^y1^y2
+    const a4=gfMul(c,lam)^gfMul(x1,x1)
+    const a6=gfMul(y1,y1)^gfMul(c,y1)^gfPow(x1,3)^gfMul(a4,x1)
+    if(gfMul(lam,lam)!==x2||(gfMul(y2,y2)^gfMul(c,y2)^gfPow(x2,3)^gfMul(a4,x2)^a6)!==0)throw Error('GF(64) curve check failed')
+    return {c,a4,a6,y1,y2}
+  })
   const counters=[]
   const directions=fields.map((p,i)=>{
     const h=hY%p,g=gY%p
@@ -609,43 +859,57 @@
   const picker=torus.querySelector('.sample-picker')
   const visibility=torus.querySelector('.plot-toggle')
   const inspect=torus.querySelector('.plot-details')
-  const scale=n=>tau*Number((n<<52n)/modulus)/2**52
-  const points=examples.map(([key,xHex,yHex],i)=>{
-    const x=BigInt('0x'+xHex),y=BigInt('0x'+yHex)
-    const remainder=(y*y-x*x*x-coefficient)%modulus
-    if(remainder!==0n)throw Error('Invalid CRT sample '+key)
-    const [cx,cy]=surface(scale(x),scale(y),layers[0].r)
-    const dot=svgItem('circle',{cx,cy,fill:'#ff789b',stroke:'#260f28','stroke-width':1.6,r:4.5,'data-key':key})
+  const scaleMod=(n,m)=>tau*Number((modPos(n,m)<<52n)/m)/2**52
+  let outerKey='crt'
+  const points=[0,1].map(i=>{
+    const dot=svgItem('circle',{cx:0,cy:0,fill:'#ff789b',stroke:'#260f28','stroke-width':1.6,r:4.5})
     const title=svgItem('title',{})
-    title.textContent=key
     dot.append(title)
     dot.style.cursor='pointer'
-    dot.onclick=()=>{picker.value=key;pick()}
+    dot.onclick=()=>{picker.selectedIndex=i;pick()}
     cloud.append(dot)
-    picker.add(new Option(key,key))
     return dot
   })
+  function refreshOuterUI(){
+    const m=outerModels[outerKey]
+    const prevIdx=Math.max(0,picker.selectedIndex)
+    picker.replaceChildren(...m.pts.map(([name])=>new Option(name,name)))
+    picker.selectedIndex=Math.min(prevIdx,m.pts.length-1)
+    points.forEach((dot,i)=>{
+      dot.dataset.key=m.pts[i][0]
+      dot.querySelector('title').textContent=m.pts[i][0]
+    })
+    torus.querySelector('.outer-legend span:first-child').textContent='● '+m.pts[0][0]+' and '+m.pts[1][0]
+    torus.querySelector('.outer-subnote').textContent=m.sub
+    torus.querySelector('.legend-crt span:first-child').textContent=m.legend
+    inspect.querySelector('.plot-eq-label').textContent=m.eqLabel
+    const bHex=m.b.toString(16)
+    inspect.querySelector('.plot-b').textContent=m.a?('a = '+m.a.toString(16)+'\nb = '+bHex):m.order?('p = '+m.mod.toString(16)+'\nn = '+m.order+'\nb = '+bHex):('M = '+m.mod.toString(16)+'\nb = '+bHex)
+    pick()
+  }
   function pick(){
-    const [key,x,y]=examples[picker.selectedIndex]
-    points.forEach(dot=>{
-      const chosen=dot.dataset.key===key
+    const m=outerModels[outerKey]
+    const idx=Math.max(0,picker.selectedIndex)
+    const [key,x,y]=m.pts[idx]
+    points.forEach((dot,i)=>{
+      const chosen=i===idx
       dot.setAttribute('stroke',chosen?'#fff':'#260f28')
       dot.setAttribute('r',chosen?7:4.5)
       dot.setAttribute('stroke-width',chosen?2.5:1.6)
       if(chosen)cloud.append(dot)
     })
-    inspect.querySelector('.plot-values').textContent=key+' · hex\nX = '+x+'\nY = '+y
-    inspect.querySelector('summary').textContent=key+' · equation remainder 0'
+    inspect.querySelector('.plot-values').textContent=key+' · hex\nX = '+x.toString(16)+'\nY = '+y.toString(16)
+    inspect.querySelector('summary').textContent=key+' · equation remainder 0 · 2H = G ✓'
   }
   picker.onchange=pick
   visibility.onclick=()=>{
     const show=visibility.getAttribute('aria-pressed')!=='true'
     visibility.setAttribute('aria-pressed',String(show))
-    visibility.textContent=show?'Hide CRT points':'Show CRT points'
+    visibility.textContent=show?'Hide outer points':'Show outer points'
     cloud.style.display=show?'':'none'
     picker.disabled=!show
   }
-  pick()
+  refreshOuterUI()
   // The selected residue uses the same angular origin as the green and CRT markers.
   const core=layers[5]
   const ring=svgItem('g',{class:'gf-ring'})
@@ -694,7 +958,9 @@
       mark.group.classList.toggle('muted',!chosen)
       if(chosen)ring.append(mark.group)
     }
-    torus.querySelector('.gold-pair').textContent='k1-'+options[i].textContent+' · H = '+residues.H[i]+' · G = '+residues.G[i]
+    const gfc=gfCurves[i]
+    torus.querySelector('.gold-pair').textContent='k1-'+options[i].textContent+' · H = ('+residues.H[i]+', '+gfc.y1+') · G = ('+residues.G[i]+', '+gfc.y2+')'
+    torus.querySelector('.gf-curve').textContent='GF(64) 2H = G curve · y² + '+gfc.c+'y = x³ + '+gfc.a4+'x + '+gfc.a6+' (mod Φ₉)'
   }
   const isolate=torus.querySelector('.gold-toggle')
   isolate.onclick=()=>{
@@ -704,9 +970,84 @@
     picker.disabled=only||visibility.getAttribute('aria-pressed')==='false'
     visibility.disabled=only
   }
+  // Natural cubic spline on non-uniform 5-shell radii [12, 24, 35, 46, 57], tangent-extrapolated to r = 68.
+  function naturalSpline5(xs,ys){
+    const n=xs.length-1
+    const h=Array.from({length:n},(_,i)=>xs[i+1]-xs[i])
+    const alpha=Array(n+1).fill(0)
+    for(let i=1;i<n;i++)alpha[i]=3*(ys[i+1]-ys[i])/h[i]-3*(ys[i]-ys[i-1])/h[i-1]
+    const l=[1,...Array(n).fill(0)],mu=Array(n+1).fill(0),z=Array(n+1).fill(0)
+    for(let i=1;i<n;i++){
+      l[i]=2*(xs[i+1]-xs[i-1])-h[i-1]*mu[i-1]
+      mu[i]=h[i]/l[i]
+      z[i]=(alpha[i]-h[i-1]*z[i-1])/l[i]
+    }
+    l[n]=1
+    const c=Array(n+1).fill(0),b=Array(n).fill(0),d=Array(n).fill(0)
+    for(let j=n-1;j>=0;j--){
+      c[j]=z[j]-mu[j]*c[j+1]
+      b[j]=(ys[j+1]-ys[j])/h[j]-h[j]*(c[j+1]+2*c[j])/3
+      d[j]=(c[j+1]-c[j])/(3*h[j])
+    }
+    return x=>{
+      if(x<=xs[0])return ys[0]+b[0]*(x-xs[0])
+      if(x>=xs[n]){
+        const dx=xs[n]-xs[n-1],slope=b[n-1]+2*c[n-1]*dx+3*d[n-1]*dx*dx
+        return ys[n]+slope*(x-xs[n])
+      }
+      for(let i=0;i<n;i++)if(x>=xs[i]&&x<=xs[i+1]){
+        const dx=x-xs[i]
+        return ys[i]+b[i]*dx+c[i]*dx*dx+d[i]*dx*dx*dx
+      }
+      return ys[n]
+    }
+  }
+  function polyFitEval(xs,ys,deg){
+    const m=deg+1
+    const A=Array.from({length:m},(_,j)=>Array.from({length:m},(_,k)=>xs.reduce((s,x)=>s+x**(j+k),0)))
+    const B=Array.from({length:m},(_,j)=>xs.reduce((s,x,idx)=>s+ys[idx]*(x**j),0))
+    for(let i=0;i<m;i++){
+      let piv=i
+      for(let r=i+1;r<m;r++)if(Math.abs(A[r][i])>Math.abs(A[piv][i]))piv=r
+      ;[A[i],A[piv]]=[A[piv],A[i]];[B[i],B[piv]]=[B[piv],B[i]]
+      for(let r=i+1;r<m;r++){
+        const f=A[r][i]/A[i][i]
+        for(let col=i;col<m;col++)A[r][col]-=f*A[i][col]
+        B[r]-=f*B[i]
+      }
+    }
+    const coeffs=Array(m).fill(0)
+    for(let i=m-1;i>=0;i--){
+      let sum=0
+      for(let col=i+1;col<m;col++)sum+=A[i][col]*coeffs[col]
+      coeffs[i]=(B[i]-sum)/A[i][i]
+    }
+    return x=>coeffs.reduce((s,c,j)=>s+c*(x**j),0)
+  }
+  function outerRawDelta(m){
+    const [,x1,y1]=m.pts[0],[,x2,y2]=m.pts[1]
+    if(m.kind==='prime'){
+      const p=m.mod
+      const dy=((y2-y1+p+p/2n)%p)-p/2n
+      const dx=((x2-x1+p+p/2n)%p)-p/2n
+      return [tau*(Number(dy)/Number(p)-1),tau*(Number(dx)/Number(p))]
+    }
+    return [scaleMod(x2,m.mod)-scaleMod(x1,m.mod),scaleMod(y2,m.mod)-scaleMod(y1,m.mod)]
+  }
+  const wrapDeg=d=>Number((Math.atan2(Math.sin(d),Math.cos(d))*360/tau).toFixed(1))
+  const fmtDeg=n=>(n>0?'+':'')+n+'°'
   const anchorButtons=torus.querySelectorAll('.anchor-choice button')
+  const modeButtons=torus.querySelectorAll('.mode-bar button')
+  const outerButtons=torus.querySelectorAll('.outer-bar button')
   const gapBox=torus.querySelector('.end-gap')
-  const crtAngles=examples.map(([,x,y])=>[scale(BigInt('0x'+x)),scale(BigInt('0x'+y))])
+  const outerSummary=gapBox.querySelector('.outer-gap-summary')
+  // Intermediate blue gap marker (open crossing circle + dotted line to outer curve marker).
+  const outerGapGroup=svgItem('g',{class:'fit-gap outer-fit-gap','pointer-events':'none'})
+  const outerGapShadow=svgItem('line',{stroke:'#101326','stroke-width':3.8,'stroke-opacity':.86})
+  const outerGapLine=svgItem('line',{stroke:'#8bcaff','stroke-width':2.4,'stroke-dasharray':'1 4','stroke-linecap':'round'})
+  const outerGapDot=svgItem('circle',{r:6.2,fill:'#16192c',stroke:'#8bcaff','stroke-width':2.4})
+  outerGapGroup.append(outerGapShadow,outerGapLine,outerGapDot)
+  overlay.insertBefore(outerGapGroup,cloud)
   const comparisons=fieldLayers.map((layer,j)=>{
     const width=options[3-j].textContent
     const group=svgItem('g',{class:'fit-gap','data-width':width,'pointer-events':'none'})
@@ -722,31 +1063,84 @@
     gapBox.querySelector('.fit-gaps').prepend(cell)
     return {group,shadow,line,dot,cell,values:cell.querySelectorAll('span')}
   })
-  const detach=torus.querySelector('.detach')
-  let disconnected=true
-  detach.onclick=()=>{
-    disconnected=!disconnected
-    detach.textContent=disconnected?'Show three-point fit':'Show CRT and all four k1 markers'
-    detach.setAttribute('aria-pressed',String(!disconnected))
+  let fitMode='spline5',disconnected=false
+  let sampled,skinEndpoints,purpleActual,showSkins=true
+  const at=([a,v,r],s)=>surface(turn+a*s,angle+v*s,r)
+  const innerRadii=[12,24,35,46,57]
+  function setMode(nextMode){
+    fitMode=nextMode
+    disconnected=fitMode==='chord'
+    modeButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mode===fitMode)))
     torus.classList.toggle('detached',disconnected)
     torus.querySelector('.chord-note').hidden=!disconnected
     calibrate()
     draw()
   }
-  let sampled,skinEndpoints,showSkins=true
-  const at=([a,v,r],s)=>surface(turn+a*s,angle+v*s,r)
+  function setOuter(nextOuter){
+    outerKey=nextOuter
+    outerButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.outer===outerKey)))
+    refreshOuterUI()
+    calibrate()
+    draw()
+  }
+  modeButtons.forEach(btn=>btn.onclick=()=>setMode(btn.dataset.mode))
+  outerButtons.forEach(btn=>btn.onclick=()=>setOuter(btn.dataset.outer))
+  root.querySelectorAll('.jump-chip').forEach(btn=>btn.onclick=()=>{
+    if(btn.dataset.jumpK1!==undefined)select(Number(btn.dataset.jumpK1))
+    if(btn.dataset.jumpOuter){
+      outerKey=btn.dataset.jumpOuter
+      outerButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.outer===outerKey)))
+      refreshOuterUI()
+    }
+    if(btn.dataset.jumpMode){
+      fitMode=btn.dataset.jumpMode
+      disconnected=fitMode==='chord'
+      modeButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===fitMode)))
+      torus.classList.toggle('detached',disconnected)
+      torus.querySelector('.chord-note').hidden=!disconnected
+    }
+    calibrate()
+    elapsed=8400;running=false;sync()
+    torus.scrollIntoView({behavior:'smooth',block:'nearest'})
+  })
   function calibrate(){
+    const m=outerModels[outerKey]
+    const rawOuter=outerRawDelta(m)
     const layer=layers[4-active]
     const direction=directions[active]
     const green=[direction,direction*layer.turns,layer.r]
-    const near=(d,k)=>d+tau*Math.round((green[k]-d)/tau)
-    const yellow=[near(tau*(residues.G[active]-residues.H[active])/64,0),near(0,1),core.r]
-    const purple=[0,1].map(k=>{
-      const d=crtAngles[1][k]-crtAngles[0][k]
-      return disconnected?d:near(d,k)
+    // 5-shell inner inputs ordered inward-to-outward: [12, 24, 35, 46, 57].
+    const k1Ring=[0,1,2,3].map(idx=>directions[idx])
+    const k1Tube=[0,1,2,3].map(idx=>directions[idx]*layers[4-idx].turns)
+    const rawGf=tau*(residues.G[active]-residues.H[active])/64
+    const gf5=[rawGf+tau*Math.round((k1Ring[0]-rawGf)/tau),tau*Math.round(k1Tube[0]/tau),core.r]
+    const nearSel=(d,k)=>d+tau*Math.round((green[k]-d)/tau)
+    const yellow3=[nearSel(rawGf,0),nearSel(0,1),core.r]
+    let aroundFn,acrossFn
+    if(fitMode==='spline5'){
+      aroundFn=naturalSpline5(innerRadii,[gf5[0],...k1Ring])
+      acrossFn=naturalSpline5(innerRadii,[gf5[1],...k1Tube])
+    }else if(fitMode==='linear5'||fitMode==='quad5'){
+      const deg=fitMode==='linear5'?1:2
+      aroundFn=polyFitEval(innerRadii,[gf5[0],...k1Ring],deg)
+      acrossFn=polyFitEval(innerRadii,[gf5[1],...k1Tube],deg)
+    }
+    const is5=Boolean(aroundFn)
+    const projOuter=is5?[aroundFn(layers[0].r),acrossFn(layers[0].r),layers[0].r]:null
+    purpleActual=rawOuter.map((d,k)=>{
+      if(disconnected)return d
+      const ref=is5?projOuter[k]:green[k]
+      return d+tau*Math.round((ref-d)/tau)
     }).concat(layers[0].r)
+    // Update intermediate blue guide helix to reflect the active outer curve's winding ratio.
+    const rawRatio=Math.abs(purpleActual[0])>1e-6?purpleActual[1]/purpleActual[0]:0
+    const guideTurns=Math.max(-4,Math.min(4,Math.round(rawRatio)))
+    layers[0].guide.setAttribute('points',Array.from({length:241},(_,j)=>{
+      const a=j*tau/240
+      return surface(a,angle+guideTurns*(a-turn),layers[0].r).join(',')
+    }).join(' '))
     points.forEach((dot,i)=>{
-      const [x,y]=at(purple,i-anchor)
+      const [x,y]=at(purpleActual,i-anchor)
       dot.setAttribute('cx',x)
       dot.setAttribute('cy',y)
     })
@@ -763,18 +1157,55 @@
         el.setAttribute('cy',y)
       }
     }
-    skinEndpoints=[purple,yellow]
-    sampled=disconnected?[purple,...fieldLayers.map((layer,i)=>{
-      const d=directions[3-i]
-      return [d,d*layer.turns,layer.r]
-    })]:Array.from({length:321},(_,j)=>{
-      const k=Math.min(4,Math.floor(j/64)),f=j/64-k
-      return fitAngles([yellow,green,purple],layers[k].r*(1-f)+layers[k+1].r*f)
+    if(disconnected){
+      sampled=[purpleActual,...fieldLayers.map((l,i)=>{
+        const d=directions[3-i]
+        return [d,d*l.turns,l.r]
+      })]
+      skinEndpoints=[purpleActual,yellow3]
+    }else if(is5){
+      sampled=Array.from({length:321},(_,j)=>{
+        const k=Math.min(4,Math.floor(j/64)),f=j/64-k
+        const rad=layers[k].r*(1-f)+layers[k+1].r*f
+        return [aroundFn(rad),acrossFn(rad),rad]
+      })
+      skinEndpoints=[sampled[0],sampled[320]]
+    }else{
+      sampled=Array.from({length:321},(_,j)=>{
+        const k=Math.min(4,Math.floor(j/64)),f=j/64-k
+        return fitAngles([yellow3,green,purpleActual],layers[k].r*(1-f)+layers[k+1].r*f)
+      })
+      skinEndpoints=[purpleActual,yellow3]
+    }
+    // Populate static & live gap boxes.
+    const modeTitle={
+      spline5:'5-shell spline · GF(64)['+options[active].textContent+'] + 4 k1 → r = 68',
+      linear5:'5-shell linear · GF(64)['+options[active].textContent+'] + 4 k1 → r = 68',
+      quad5:'5-shell quadratic · GF(64)['+options[active].textContent+'] + 4 k1 → r = 68',
+      fit3:'3-point fit · GF(64) → k1-'+options[active].textContent+' → '+m.short,
+      chord:'Piecewise chord · '+m.short+' and 4 k1 tubes'
+    }[fitMode]
+    gapBox.querySelector('strong').textContent=modeTitle
+    if(is5){
+      const oppSign=anchor?-1:1
+      const rGap=wrapDeg(oppSign*(purpleActual[0]-projOuter[0]))
+      const tGap=wrapDeg(oppSign*(purpleActual[1]-projOuter[1]))
+      const projTurns=(projOuter[0]/tau).toFixed(4)
+      const mod1=(((projOuter[0]/tau)%1)+1)%1
+      outerSummary.hidden=false
+      outerSummary.innerHTML='<b>Outer '+m.short+' vs 5-shell fit</b> · Ring '+fmtDeg(rGap)+' · Tube '+fmtDeg(tGap)+'<br>Projected ring '+projTurns+' turns ('+mod1.toFixed(4)+' mod 1)'
+    }else{
+      outerSummary.hidden=true
+    }
+    const hideGreenGaps=fitMode==='spline5'||disconnected
+    gapBox.querySelector('.fit-gaps').style.display=hideGreenGaps?'none':''
+    gapBox.querySelector('.fit-note').textContent=fitMode==='spline5'?'Exact through all 5 inner shells · outer gap shown at opposite endpoint':'Curve marker minus fitted point · degrees'
+    comparisons.forEach(({cell},i)=>{
+      cell.hidden=hideGreenGaps||(fitMode==='fit3'&&i===3-active)
     })
-    comparisons.forEach(({cell},i)=>cell.hidden=i===3-active)
-    gapBox.querySelector('strong').textContent='Fit · GF(64) → k1-'+options[active].textContent+' → CRT'
     anchorButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===anchor)))
-    layers[0].label.textContent='CRT'
+    layers[0].label.textContent=m.short
+    renderPurpleOrbit()
   }
   function chooseCurve(i){
     select(i)
@@ -786,6 +1217,7 @@
     calibrate()
     draw()
   })
+  showVariant('B')
   select(active)
   calibrate()
   function drawConnector(t){
@@ -804,11 +1236,25 @@
       tip.setAttribute('cx',x)
       tip.setAttribute('cy',y)
     })
+    // Draw intermediate blue gap (projected crossing ○ to actual outer marker ●) in 5-shell modes.
+    const showOuterGap=(fitMode==='spline5'||fitMode==='linear5'||fitMode==='quad5')&&t!==0
+    outerGapGroup.style.display=showOuterGap?'':'none'
+    if(showOuterGap){
+      const [fx,fy]=at(sampled[0],t)
+      const [ax,ay]=at(purpleActual,t)
+      outerGapDot.setAttribute('cx',fx)
+      outerGapDot.setAttribute('cy',fy)
+      for(const [k,v] of Object.entries({x1:fx,y1:fy,x2:ax,y2:ay})){
+        outerGapLine.setAttribute(k,v)
+        outerGapShadow.setAttribute(k,v)
+      }
+    }
   }
   function showGap(i,phase,x,y,delta){
     const {group,shadow,line,dot,values}=comparisons[i]
-    group.style.display=disconnected||phase===0||i===3-active?'none':''
-    if(disconnected||i===3-active)return
+    const skip=disconnected||fitMode==='spline5'||(fitMode==='fit3'&&i===3-active)
+    group.style.display=skip||phase===0?'none':''
+    if(skip)return
     const fit=sampled[(i+1)*64]
     const [fx,fy]=at(fit,phase)
     dot.setAttribute('cx',fx)
@@ -819,8 +1265,8 @@
     }
     const offsets=[delta-phase*fit[0],delta*fieldLayers[i].turns-phase*fit[1]]
     offsets.forEach((d,j)=>{
-      const n=Number((Math.atan2(Math.sin(d),Math.cos(d))*360/tau).toFixed(1))
-      const text=(j?'Tube ':'Ring ')+(n>0?'+':'')+n+'°'
+      const n=wrapDeg(d)
+      const text=(j?'Tube ':'Ring ')+fmtDeg(n)
       if(values[j].textContent!==text)values[j].textContent=text
     })
   }
@@ -833,9 +1279,7 @@
   }
   function moveToG(t) {
     const phase=t-anchor
-    const alignedH=anchor===0&&t===0
-    sourceH.style.display=alignedH?'':'none'
-    sourceMark.style.display=alignedH?'none':''
+    updatePurpleMotion(t)
     drawConnector(phase)
     for(const el of [spine,scan,pulse])el.style.opacity=phase===0&&!disconnected?1:0
     for(const outer of [layers[0],layers[5]])for(const el of [outer.label,outer.dot,outer.leader])el.style.opacity=phase===0?1:0
@@ -921,8 +1365,8 @@
   }
   root.querySelector('.align-now').onclick=()=>{elapsed=2600;running=false;sync()}
   const [holdH,holdG]=torus.querySelectorAll('.point-switch button')
-  holdH.onclick=()=>{picker.value='H';pick();elapsed=5200;running=false;sync()}
-  holdG.onclick=()=>{picker.value='G';pick();elapsed=8400;running=false;sync()}
+  holdH.onclick=()=>{picker.selectedIndex=0;pick();elapsed=5200;running=false;sync()}
+  holdG.onclick=()=>{picker.selectedIndex=1;pick();elapsed=8400;running=false;sync()}
   const localPlay=torus.querySelector('.torus-play')
   localPlay.onclick=toggle.onclick=()=>{running=!running;sync()}
   replay.onclick=()=>{elapsed=0;running=true;sync()}

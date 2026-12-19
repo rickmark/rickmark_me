@@ -18,4 +18,10 @@
 <p>What if I also keep the three r1 coordinates that already worked? Let Q be the product of the P-192, P-256 and P-521 field primes. <strong>S₀ + 6MQ</strong> keeps those three residues and all four k1 residues. Its projections also give points on P-224 and P-384.</p>
 <samp style="display:block;overflow-wrap:anywhere;margin:0.75em 0">0xbfffffff40000000bffffffffffffffe7fffc157c0003150bfffbabec00003ba00002d96bfffd927c45af6344226d32b002b70580462eb6dfe10be77421a4a7a35aa0605d2aa54ca3d5a2b718b63923e28ad7b985e5a1df65dec0b879c6b8cb4d0cda33fef0a1b246dbbc0d3df880e6f9d1fbc5049edefdbff7aae7668960e8aa1a4ce0e651acc0312142d178d87dcb416f7f7b1393b65d7ef0e3c21c0aec8fd5206f2a41f9e1419ab848999c92469f2e0d948e361ef57893f2fc32b36c4dff418f84130e6503f9b69a19cbb6ae576821a72b450590b9f01e7b611182758bbc59a9</samp>
 </details>
+<details>
+<summary>Lifts divisible by Φ₉(u) in GF(64) that also land on all five r1 fields</summary>
+<p><strong>S₀ + 1780M</strong> stays 999 bits, vanishes modulo Φ₉(u) = u⁶ + u³ + 1 over GF(2), preserves all four k1 half-points, and lands on squares across all five NIST r1 primes. <strong>S₀ + 11316·M·2¹⁶⁸</strong> (1,014 bits) additionally preserves the full low 168-bit block (A = <code>3b7</code>, all 19 bytes of B, and C = 3) and lands on squares across all six SEC 2 and NIST r1 prime curves (<code>secp160r1</code> and <code>P-192</code> through <code>P-521</code>).</p>
+<samp style="display:block;overflow-wrap:anywhere;margin:0.75em 0">S₀ + 1780M = 0x6f2abe8b6e28a8f56e0150eb0589775a3e795394bdb7b53937339e7cf885d1561f8871a3c205ecc2ca0c02f21c065e1b95fcfc8b9d1df9bc4b872767ea3cac83d7ce9135b81e5fc9ed35ad118867f4149d82438d4047f238b6b2737710cefa357a163e925adfa8167f78ce5d338d34d75ad786341abb2d347f31e6efef</samp>
+<samp style="display:block;overflow-wrap:anywhere;margin:0.75em 0">S₀ + 11316·M·2¹⁶⁸ = 0x2c346f2abe8b6e28a8f56e0150eb05894b26300bf2b5c6a56031329cc86cf7dd1ee21f889ddec787bc66c94defce1ad3df995410fe3c8eab272ada827b2ebfc761030d5c08a134b1724cd78dfe33f5ca5b3ff99aa678b9cb50c39392db3daa133f281052771de93df63b3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63</samp>
+</details>
 </section>

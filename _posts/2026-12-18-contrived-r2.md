@@ -420,15 +420,13 @@ The **blue CRT layer** sits inside that shell. It combines the four k1 equations
 
 **Choose a green tube, then try Align H and Hold G.** The selected H residue on yellow, the green half-point and H on blue share a starting line. Align G puts their G counterparts on the finishing line instead. The yellow scale rotates with the selection. Bright circles and diamonds identify the selected H and G residues. The other residues are dimmed.
 
-**Follow the dashed line.** It joins the blue CRT marker to the four green markers in order of field width. Yellow stays separate. The line connects positions on the screen and makes no claim about an algebraic map.
-
-**Choose Show three-point fit for the earlier comparison.** I fit a quadratic in tube radius to each of the two drawing angles. It passes through yellow, the selected green tube and the blue CRT layer. On the other three tubes, open circles mark the fitted positions. Dotted lines connect them to the independently drawn markers. The two signed gaps are zero at the aligned end by construction. They measure the geometry of this display.
+**Switch projection modes and outer curves.** Use **5-shell spline**, **5-shell linear** or **5-shell quad** to extrapolate outward from the yellow GF(64) anchor and all four green tubes to radius 68, and compare **S · CRT M**, **Spline 2H=G (M)**, **73M** (b = 7 or 14) and the four **288k1** candidates on the blue comparison shell. Choose **S + 4 k1** to join the outer marker to the four green markers independently of yellow, or **3-point fit** for the quadratic through yellow, the selected green tube and the outer marker.
 
 ### What was chosen in advance?
 
-In the r2 example I chose T before constructing the points. The **CRT projection** starts with observed coordinates and reconstructs an integer. The **five-shell projection** starts with drawing angles and depends on the fitting method. The **hypothetical 288-bit extension** starts with a choice of parameter-selection rule. A match built into one of those choices cannot independently confirm the others.
+In the r2 example I chose T before constructing the points. The **CRT projection** starts with observed coordinates and reconstructs an integer. The **five-shell projection** starts with drawing angles and depends on the fitting method and GF(64) anchor. The **hypothetical 288-bit extension** starts with a choice of parameter-selection rule. A match built into one of those choices cannot independently confirm the others.
 
-For the geometric comparison I use the [reported signed winding](/blog/wip-p256-half-point-polynomial/#what-does-the-outer-shell-represent) of −1.5278 turns, or 0.4722 modulo one turn. The separate 1.3388 figure has no documented fit in the comparison, so I draw no conclusion about proximity to candidate 288-B. The winding magnitudes have a ratio of **87.63%**. The 839- and 999-bit widths have a ratio of **83.98%**. Neither comparison establishes a common scale for the underlying values.
+In **5-shell linear**, anchoring r = 12 on `k1-256` gives [−1.5278 turns](/blog/wip-p256-half-point-polynomial/#what-does-the-outer-shell-represent) (0.4722 modulo one turn), while anchoring on `k1-160` gives −1.3388 turns. Both run live in the interactive below. The winding magnitudes have a ratio of **87.63%**, and the 839- and 999-bit widths have a ratio of **83.98%**. Neither comparison establishes a common scale for the underlying values.
 
 {% include k1-projections.html %}
 

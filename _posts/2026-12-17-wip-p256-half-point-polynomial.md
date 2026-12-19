@@ -151,15 +151,13 @@ The **blue CRT layer** sits inside that shell. It combines the four k1 equations
 
 **Choose a green tube, then try Align H and Hold G.** The selected H residue on yellow, the green half-point and H on blue share a starting line. Align G puts their G counterparts on the finishing line instead. The yellow scale rotates with the selection. Bright circles and diamonds identify the selected H and G residues. The other residues are dimmed.
 
-**Follow the dashed line.** It joins the blue CRT marker to the four green markers in order of field width. Yellow stays separate. The line connects positions on the screen and makes no claim about an algebraic map.
-
-**Choose Show three-point fit for the earlier comparison.** I fit a quadratic in tube radius to each of the two drawing angles. It passes through yellow, the selected green tube and the blue CRT layer. On the other three tubes, open circles mark the fitted positions. Dotted lines connect them to the independently drawn markers. The two signed gaps are zero at the aligned end by construction. They measure the geometry of this display.
+**Switch projection modes and outer curves.** Use **5-shell spline**, **5-shell linear** or **5-shell quad** to extrapolate outward from the yellow GF(64) anchor and all four green tubes to radius 68, and switch the intermediate blue curve between **S · CRT M**, **Spline 2H=G (M)**, **73M** (b = 7 or 14) and the four **288k1** candidates. Choose **S + 4 k1** to join the outer marker to the four green markers independently of yellow, or **3-point fit** for the quadratic passing through yellow, the selected green tube and the outer marker.
 
 ### What does the outer shell represent?
 
 The **CRT construction** recovers the intermediate layer. The **five-shell fit** asks a different question. Given the yellow winding and four green windings, where would a geometric extrapolation put the CRT endpoint? The **288-bit extrapolation** extends the spacing of the green labels. Its proposed curves are hypothetical. A drawing radius does not determine a field size.
 
-**A correction to the winding comparison.** The five-shell table reports −1.5278 ring turns, consistent with its wrapped value of 0.4722. The comparison with candidate 288-B used 1.3388 turns without specifying another fit. I’ve omitted the resulting 11.2° claim. This checks the table’s internal consistency only. I haven’t independently reproduced the fit.
+**Anchor dependence in the winding comparison.** In **5-shell linear**, anchoring r = 12 on `k1-256` (0 → 55) gives −1.5278 ring turns (0.4722 modulo 1), while anchoring on `k1-160` (33 → 58) gives −1.3388 turns (0.6612 modulo 1). Both fits now run live in the figure above. Because the outer prediction shifts with both the fitting curve and the chosen GF(64) residue anchor, proximity to candidate `288k1-B` or `288k1-D` under one anchor does not independently establish a shared construction.
 
 The smaller winding magnitude is **87.63%** of the larger one. The proposed five-component modulus has **839 bits**, or **83.98%** of the 999-bit lift’s width. Comparing widths measures the size of the representations. It leaves the ratio of the integer values undetermined.
 

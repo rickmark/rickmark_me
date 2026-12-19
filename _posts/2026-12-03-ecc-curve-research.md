@@ -78,6 +78,12 @@ The same month I removed unsafe FFI and OpenSSL monkey patches from money-tree, 
 
 ## Papers and computational notes
 
+### A Unified 1,024-Bit Generative Model for the SEC 2 Prime-Field Koblitz Curves
+
+Dated December 18, 2026. Presents the 1,014-bit source S★ = S₀ + 11316·M·2¹⁶⁸, verified 1,024-bit parent domain parameters (`secp1024k1-B` and its isomorphic `G/2`-dropping twist `secp1024k1-B₃`), prime-order rational anchor compatibility across all six SEC 2 and NIST `r1` prime curves (`secp160r1` and `P-192` through `P-521`), and a TRNG-conditioned private-key analysis for `D`.
+
+[Read the working paper](/research/unified-1024-bit-koblitz-construction/)
+
 ### Three Residues of One Undisclosed Procedure in the SEC 2 Koblitz Curves
 
 Dated November 9, 2026. This working paper examines regularities in the primes, curve coefficients and generator coordinates, and proposes possible parameter-generation rules. It discusses earlier observations and unresolved questions; proposed explanations remain hypotheses.
