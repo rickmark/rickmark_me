@@ -119,6 +119,11 @@ ecc-curve-research:
   authors: [Rick Mark-Penwell]
   url: https://github.com/rickmark/ecc-curve-research
   type: software
+curve-walk:
+  title: "curve-walk: verification code and curve-projection scripts"
+  authors: [Rick Mark-Penwell]
+  url: https://github.com/rickmark/curve-walk
+  type: software
 
 # --- LLM security and interpretability -------------------------------------------
 greshake-2023:

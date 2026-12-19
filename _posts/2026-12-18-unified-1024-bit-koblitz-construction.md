@@ -23,6 +23,7 @@ references:
   - fips-186-5
   - sp-800-186
   - rfc5639
+  - curve-walk
   - ecc-curve-research
   - {"title": "An Undisclosed Generation Procedure in the SEC 2 Prime Koblitz Curves", "url": "/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/", "type": "post"}
   - {"title": "Concealment, Not Security: the Free Generator and the Verifiably-Random Coefficient", "url": "/blog/concealment-not-security-free-generator/", "type": "post"}
@@ -30,10 +31,11 @@ references:
   - {"title": "Contrived r2: hiding shared half-points behind scalar tweaks", "url": "/blog/contrived-r2/", "type": "post"}
 ---
 <div class="paper-bar">
-  <div class="paper-bar-meta"><strong>Working draft (v0.3)</strong> · Dec 18, 2026 · See <a href="/blog/about-wip/">About 'WIP'</a> &amp; <a href="/research/ecc-curve-research/">ECC Research Archive</a></div>
+  <div class="paper-bar-meta"><strong>Working draft (v0.3)</strong> · Dec 18, 2026 · See <a href="/blog/about-wip/">About 'WIP'</a> &amp; <a href="/research/ecc-curve-research/">ECC Research Archive</a><br>• <strong>GitHub Repository:</strong> <a href="https://github.com/rickmark/curve-walk" rel="noopener">https://github.com/rickmark/curve-walk</a></div>
   <div class="paper-bar-links">
     <a class="paper-pill paper-pill-primary" href="/assets/papers/unified-1024-bit-koblitz-construction.pdf">↓ Download PDF</a>
     <a class="paper-pill" href="/assets/papers/unified-1024-bit-koblitz-construction.tex">LaTeX (.tex)</a>
+    <a class="paper-pill" href="https://github.com/rickmark/curve-walk" rel="noopener">GitHub Repo ↗</a>
   </div>
 </div>
 
@@ -43,7 +45,7 @@ The four prime-field Koblitz curves standardized in SEC 2 (`secp160k1`, `secp192
 
 We present a closed generative specification grounded in a 1,014-bit master polynomial $P^\star(z) = q^\star (p_{224} \cdot p_{256}) z^{42} + A z^{39} + B z + 3$ evaluated at $z = 16$ ($S^\star = P^\star(16) = S_0 + 11316 \cdot M \cdot 2^{168}$, where $M = p_{160} p_{192} p_{224} p_{256}$), paired with a 1,024-bit parent prime-order Koblitz curve (`secp1024k1-B`, $p_{1024} = 2^{1024} - 2^{32} - 729761 \equiv 1 \pmod{21}$, $y^2 = x^3 + 7$). Explicit inclusion of the field-modulus factor $(p_{224} \cdot p_{256})$ annihilates the upper 846-bit prefix $D^\star = q^\star (p_{224} p_{256})$ identically modulo $p_{224}$ and $p_{256}$, cancels $B$ completely from $D_0$, compresses the active prefix to a 366-bit integer $q^\star$, and isolates the orthogonal `secp160k1` and `secp192k1` boundary terms. Under modular reduction $x(H_w) = S^\star \bmod p_w$, even-$y$ selection, and doubling $G_w = 2 H_w$, this single polynomial reproduces all four SEC 2 `k1` curves with zero exceptions, holds $x(H_{1024}) = S^\star$ unreduced in $\mathbb{F}_{p_{1024}}$ (while its $\mathbb{F}_{p_{1024}}$-isomorphic twist $b = 3$ hosts $T_{166}$ directly with an 858-bit $G/2$ drop), and projects onto full prime-order points across **all six** SEC 2 and NIST `r1` prime curves (`secp160r1` and `P-192` through `P-521`), avoiding their composite-order quadratic twists.
 
-We further prove with zero fitted parameters that $T_{166}$ was *already* a quadratic residue on `secp192k1` (and $T_{166} \bmod 2^{160}$ on `secp160k1`), ruling out local curve-membership rejection as the cause of the `160`/`192` boundary shifts. Modeling $D = D_0 + k M$ as a conditioned hardware-TRNG private key shows that the upper 24-bit subkey $k$ leaks zero bits to the four `k1` curves while steering `r1` and `secp1024k1-B`, and lattice checks across both the 1,024-bit cross-factor basis and the GLV endomorphism ring confirm no sub-Minkowski or discrete-logarithm weakness on any curve examined.
+We further prove with zero fitted parameters that $T_{166}$ was *already* a quadratic residue on `secp192k1` (and $T_{166} \bmod 2^{160}$ on `secp160k1`), ruling out local curve-membership rejection as the cause of the `160`/`192` boundary shifts. Modeling $D = D_0 + k M$ as a conditioned hardware-TRNG private key shows that the upper 24-bit subkey $k$ leaks zero bits to the four `k1` curves while steering `r1` and `secp1024k1-B`, and lattice checks across both the 1,024-bit cross-factor basis and the GLV endomorphism ring confirm no sub-Minkowski or discrete-logarithm weakness on any curve examined. Companion verification code is available at [https://github.com/rickmark/curve-walk](https://github.com/rickmark/curve-walk).
 
 ---
 
