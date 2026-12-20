@@ -1,0 +1,147 @@
+{
+  "revision": "d4ae0dd9cc167c485ba8c7a6a255763dd00f6e7c",
+  "paths": 1208,
+  "blobs": 1207,
+  "bytes": 230381975,
+  "links": 1,
+  "submodules": 1,
+  "distinctBlobs": 1203,
+  "groups": {
+    ".github": {
+      "paths": 14,
+      "bytes": 14293
+    },
+    "(root)": {
+      "paths": 21,
+      "bytes": 81921
+    },
+    ".idea": {
+      "paths": 21,
+      "bytes": 81749
+    },
+    ".vscode": {
+      "paths": 1,
+      "bytes": 142
+    },
+    "_data": {
+      "paths": 594,
+      "bytes": 71329058
+    },
+    "_data/(root)": {
+      "paths": 56,
+      "bytes": 18426858
+    },
+    "_data/asn1": {
+      "paths": 11,
+      "bytes": 241785
+    },
+    "_data/baseband": {
+      "paths": 3,
+      "bytes": 15890
+    },
+    "_data/certificates": {
+      "paths": 336,
+      "bytes": 398912
+    },
+    "_data/curves": {
+      "paths": 1,
+      "bytes": 143318
+    },
+    "_data/devices": {
+      "paths": 154,
+      "bytes": 26357434
+    },
+    "_data/keybags": {
+      "paths": 32,
+      "bytes": 25707610
+    },
+    "_data/launchd": {
+      "paths": 1,
+      "bytes": 37251
+    },
+    "_docs": {
+      "paths": 156,
+      "bytes": 759286
+    },
+    "_docs/(root)": {
+      "paths": 47,
+      "bytes": 176242
+    },
+    "_docs/code": {
+      "paths": 2,
+      "bytes": 4366
+    },
+    "_docs/formats": {
+      "paths": 17,
+      "bytes": 445
+    },
+    "_docs/images": {
+      "paths": 4,
+      "bytes": 201123
+    },
+    "_docs/rickmark": {
+      "paths": 86,
+      "bytes": 377110
+    },
+    "_includes": {
+      "paths": 5,
+      "bytes": 3545
+    },
+    "_packages": {
+      "paths": 58,
+      "bytes": 348424
+    },
+    "_packages/node": {
+      "paths": 16,
+      "bytes": 288561
+    },
+    "_packages/python": {
+      "paths": 12,
+      "bytes": 17201
+    },
+    "_packages/ruby": {
+      "paths": 30,
+      "bytes": 42662
+    },
+    "_plugins": {
+      "paths": 2,
+      "bytes": 4102
+    },
+    "_schemas": {
+      "paths": 2,
+      "bytes": 4
+    },
+    "bin": {
+      "paths": 1,
+      "bytes": 833
+    },
+    "lib": {
+      "paths": 14,
+      "bytes": 97856
+    },
+    "sig": {
+      "paths": 9,
+      "bytes": 7124
+    },
+    "spec": {
+      "paths": 6,
+      "bytes": 14577
+    },
+    "symbols": {
+      "paths": 266,
+      "bytes": 154092637
+    },
+    "tasks": {
+      "paths": 28,
+      "bytes": 38580
+    },
+    "tmp": {
+      "paths": 1,
+      "bytes": 0
+    },
+    "wip": {
+      "paths": 8,
+      "bytes": 3507844
+    }
+  }
+}

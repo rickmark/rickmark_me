@@ -853,3 +853,21 @@ cabf-baseline:
   authors: [CA/Browser Forum]
   url: https://cabforum.org/working-groups/server/baseline-requirements/
   type: standard
+
+ak-snapshot: {title: "Apple Knowledge, revision d4ae0dd9cc16", authors: [Hack Different contributors], type: software, year: 2026, url: "https://github.com/hack-different/apple-knowledge/tree/d4ae0dd9cc167c485ba8c7a6a255763dd00f6e7c"}
+
+ak-devices: {title: "Device records at revision d4ae0dd9cc16", authors: [Hack Different contributors], type: software, year: 2026, url: "https://github.com/hack-different/apple-knowledge/tree/d4ae0dd9cc167c485ba8c7a6a255763dd00f6e7c/_data/devices"}
+
+restore298: {title: "Support restore of T2 devices in DFU, issue 298", authors: [Rick Mark], year: 2019, type: software, url: "https://github.com/libimobiledevice/idevicerestore/issues/298"}
+
+restore300: {title: "Allow T2 and non-screen devices restore, pull request 300", authors: [Rick Mark], year: 2019, type: software, url: "https://github.com/libimobiledevice/idevicerestore/pull/300"}
+
+t8012-team: {title: "The T2 Development Team", authors: [Team t8012], type: article, url: "https://t8012.dev/"}
+
+lovejoy-t2: {title: "T2 exploit team demos a cable that hacks Mac w/o user action", authors: [Ben Lovejoy], year: 2020, venue: 9to5Mac, type: article, url: "https://9to5mac.com/2020/10/13/t2-exploit-team/"}
+
+tamarin-credit: {title: "Tamarin-C project acknowledgments", authors: [Thomas Roth], type: software, url: "https://github.com/stacksmashing/tamarin-c/tree/f8309af2d733e23cb9e7a154dad8322a8239ab00"}
+
+ak-formats: {title: "Apple Knowledge data format guidance", authors: [Hack Different contributors], type: software, year: 2026, url: "https://github.com/hack-different/apple-knowledge/blob/d4ae0dd9cc167c485ba8c7a6a255763dd00f6e7c/_docs/Data_Formats.md"}
+
+ak-tests: {title: "Apple Knowledge data file tests", authors: [Hack Different contributors], type: software, year: 2026, url: "https://github.com/hack-different/apple-knowledge/blob/d4ae0dd9cc167c485ba8c7a6a255763dd00f6e7c/spec/apple_data/data_file_spec.rb"}

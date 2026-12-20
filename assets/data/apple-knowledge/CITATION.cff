@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+type: dataset
+title: "Apple Knowledge: Repository census and device records at d4ae0dd9cc16"
+message: "Cite this inventory alongside the original Hack Different repository at the revision below."
+authors:
+  - family-names: Mark-Penwell
+    given-names: Rick
+    orcid: "https://orcid.org/0009-0004-0843-5452"
+version: "2026-12-19"
+license: MIT
+url: "https://rickmark.me/blog/apple-knowledge-device-inventory/"
+references:
+  - type: data
+    title: "Apple Knowledge"
+    authors:
+      - name: Hack Different contributors
+    url: "https://github.com/hack-different/apple-knowledge/tree/d4ae0dd9cc167c485ba8c7a6a255763dd00f6e7c"

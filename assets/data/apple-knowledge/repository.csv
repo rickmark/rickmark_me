@@ -1,0 +1,1209 @@
+path,mode,object_type,object_id,bytes
+".github/labeler.yml",100644,blob,91593fdbe6a18212fe360fd94f39d0c6b9c546c4,340
+".github/workflows/build-ci.yml",100644,blob,7d7222e3636eff20db0e9cd87bf27f27847a8664,569
+".github/workflows/build-jekyll.yml",100644,blob,bfd82859d613c1b66a2d655a0aaae4e0454ab2be,1051
+".github/workflows/build-node.yml",100644,blob,48b74a11da73db77dfa458f6aa60205959c11499,1417
+".github/workflows/build-python.yml",100644,blob,51c430f94650d4e5abbdd89057f77edddbf1ab34,1799
+".github/workflows/build-ruby.yml",100644,blob,1157f029e5201aa15562808ab2f4bcdb68e07f8a,1202
+".github/workflows/build-test.yml",100644,blob,ae87b9ea652cbc50ef8208e1ee46f0a55ad90dda,962
+".github/workflows/greetings.yml",100644,blob,aa93563cdd5fdebe987d768e99b88e16fd5e784e,648
+".github/workflows/label.yml",100644,blob,5d3f5c34604ec08967ddbe3237aff78effa527ec,292
+".github/workflows/publish-gem.yml",100644,blob,7f56fb9388cbb1911ff65fe3140be8e268037561,700
+".github/workflows/publish-npm.yml",100644,blob,a6c2c8b0d0d9c876e792cea9ed4b099528680443,964
+".github/workflows/publish-pypi.yml",100644,blob,03ff020d36c13671a8063eea9933e93c998997eb,786
+".github/workflows/publish-site.yml",100644,blob,45e1dcbe344c62e037c8ad369909125c01f8939e,810
+".github/workflows/update.yml",100644,blob,a90460264432530982af37feed58726571f91fd1,2753
+".gitignore",100644,blob,ecc6d93c1e233c2a21459c8f4b63ed69a0b20484,1316
+".gitmodules",100644,blob,6ea55060966754f853331d4eda7ed4142ff6f9d9,99
+".idea/.gitignore",100644,blob,9e5fde2e227cfca0a4e36602ebb9e5a4e952bdf1,190
+".idea/apple-knowledge.iml",100644,blob,de512e50ae5645d7ba7935943047072bb7bf69c5,47259
+".idea/aws.xml",100644,blob,b63b642cfb4254fc0f7058903abc5b481895c4ef,294
+".idea/codeStyles/Project.xml",100644,blob,919ce1f1f77253454105acb2aad9997c1047a0e6,263
+".idea/codeStyles/codeStyleConfig.xml",100644,blob,a55e7a179bde3e4e772c29c0c85e53354aa54618,149
+".idea/codestream.xml",100644,blob,4645aae51a2b2d44902030e42742e4b1016825b1,1889
+".idea/dictionaries/project.xml",100644,blob,f426888fc1eb515b17b2bc9e569bb604cc281b66,436
+".idea/discord.xml",100644,blob,d8e9561668720df93b3f31794ece7217fb8ff4b0,222
+".idea/inspectionProfiles/Project_Default.xml",100644,blob,03d9549ea8e4ada36fb3ecbc30fef08175b7d728,251
+".idea/jsonSchemas.xml",100644,blob,4dd317c7b909631a62e488f7126d4643c2c143f0,1519
+".idea/misc.xml",100644,blob,15b55547aac9e2c62666cf8dd0c216f99b574873,281
+".idea/modules.xml",100644,blob,85ebcbb28b4762494a49b6a7c08cb2c064cd4caa,653
+".idea/modules/.iml",100644,blob,9bb0f81490c0656be202f02f3414a97f54c12319,18694
+".idea/modules/bundler-install_dash_docs-0.1.iml",100644,blob,e6f203f884893ed9dd345b52e50566d07acd6c19,3165
+".idea/modules/specifications.iml",100644,blob,9641b8d7d265fae5891bc6ff4dcb40371d8189f3,883
+".idea/poetry.xml",100644,blob,e0f6e257b8a82d2da713de23666ab5d9c9a9b28f,321
+".idea/runConfigurations/AppleData_Specs.xml",100644,blob,86043381ed024666d9cdbd60bcd18058246bf89a,2288
+".idea/runConfigurations/Jekyll__Build.xml",100644,blob,0f1db4671aeafcea8da2c6afd8a202201a6095bf,1464
+".idea/scala_settings.xml",100644,blob,c6de73e96d5863c3077e48c1f46a4ddb416a7f18,890
+".idea/vcs.xml",100644,blob,c9a9cbccd1104f688a719d5bc055e0e226faa137,234
+".idea/webResources.xml",100644,blob,11b42a9569f4fa5449306f7c43c0476b0c8b30b9,404
+".mdlrc",100644,blob,94c479c080301f8dfbfa231fee17db5cb52acf4b,43
+".overcommit.yml",100644,blob,6b0af7c8a81fa4c000025e2c5e7e9dfa520d71e7,1511
+".rspec",100644,blob,c99d2e7396e14ac072c63ec8419d9b8fede28d86,22
+".rubocop.yml",100644,blob,a9c9c064006c3be2244076e8fd5c714217644292,1062
+".ruby-version",100644,blob,7636e75650d437ffe0ab5f1e269cc6f5d3095546,6
+".style.rb",100644,blob,4f9948b5fda526ed5a93f291ccaa1e5405a7d5e3,251
+".vscode/extensions.json",100644,blob,57b062678e1c7538ae3a35cc65dcdc0daa1cacf0,142
+"404.html",100644,blob,5e1bb168349e53609c37cef05b142dfe23212141,444
+"BUILD.md",100644,blob,a47024ad4962c5bf9a203c67e0e65c7313d60cb5,1448
+"CNAME",100644,blob,4132f8adef6a58d8703a4c0905f4ce20df1e925a,19
+"CREDITS.md",100644,blob,1d302d0bb84853979c0f6bed8d5d11d027558f25,174
+"Gemfile",100644,blob,9547fdba4c6530449d562531fcce413107cb75df,2260
+"Gemfile.lock",100644,blob,40fa7b2ddd14f9ed52bd49abf555a1bf8f1d4592,36623
+"LICENSE",100644,blob,87beb3affe4e62c52de1be15e449adb512af1574,1073
+"NOTES.md",100644,blob,2b21ef59d62739a24948e6b02cc7d56a2cad2969,506
+"README.md",100644,blob,5b35554873cde807e372d417502806825ad94a87,31344
+"Rakefile",100755,blob,9f87c0774329d1760fc38ff26c7d654a5ec023ad,957
+"SECURITY.md",100644,blob,27216e507a997ec1911742c510dae5632af817d8,423
+"Steepfile",100644,blob,dde0f483e143f9263797ef7730c2b8749b63425d,206
+"_config.yml",100644,blob,1be13a826f37e5ed801fa320ed4dee552467c180,2134
+"_data/apns.yaml",100644,blob,6c03bc065c23d66ddafd9b3305e9fce4b3fc79a3,34151
+"_data/asn1/ANSI-X9-62.asn",100644,blob,c6dacfeaec6009bf63d4dfa46deea18a5e5610d3,13745
+"_data/asn1/apple_img4.asn",100644,blob,95e09e3b4511e329ce9b5bde408de1a306760858,2212
+"_data/asn1/apple_mdm_configuration.asn",100644,blob,f22ac9f0be5611bfdc5be2dfcc289cc2919bcc03,293
+"_data/asn1/apple_provisioning_extensions.asn",100644,blob,17e3871d4492b60dde3683f23dfb5a47da24f240,222
+"_data/asn1/apple_receipt_contents.asn",100644,blob,4787eba4aeedaa3556977502de94ca8c1603265a,291
+"_data/asn1/apple_sep_key_descriptor.asn",100644,blob,82a373e826ed43eeb49082b91c7b0dd8e66c2ec5,357
+"_data/asn1/pkcs12.asn",100644,blob,6a66055dfb9c8573b8c7fbabff6bd8abe7ffbe0b,5686
+"_data/asn1/pkcs8.asn",100644,blob,e6289ce9c5859302e54b426b4af39b7f6d61a283,416
+"_data/asn1/x509_explicit.asn",100644,blob,8400d6a56723444a7c053b11d7ac5becfad5953c,22847
+"_data/asn1/x509_implicit.asn",100644,blob,ae7bd9078ae42c7dd221cdd5f1603a12f883ff46,10812
+"_data/asn1/x509_wip.asn",100644,blob,7ccf798073b4ffa2a5a14720aa415a08d0103620,184904
+"_data/backup.yaml",100644,blob,80077a53967bd25768c82002e1626932d66fda22,1817
+"_data/baseband.yaml",100644,blob,88434581acaa83fd9b1d4d080085dcd85bcd7a46,10205
+"_data/baseband/qualcomm/mav13.yaml",100644,blob,16cffe43655e2c16855077fd7623731004cc3984,611
+"_data/baseband/qualcomm/mav20.yaml",100644,blob,ec81fe798aefc9726b80775b1a301cd2f3a41154,491
+"_data/baseband/qualcomm/mav21.yaml",100644,blob,dede3a234ef79814c42f81698b9ffcc16b7533c3,14788
+"_data/bluetooth.yaml",100644,blob,347ead6a520b1dd530becea29e54822646052d14,1975
+"_data/boot_args.yaml",100644,blob,1e31b16521812d42345c47c3713d4da08baeecb5,15763
+"_data/bridgeos.yaml",100644,blob,e2180c25903c709d26509a29a3164bd603785df3,4688
+"_data/bundles.yaml",100644,blob,624a5daeefb965d9cfce702144481a06d63d9bf2,2900
+"_data/certificates/apple/00002002-006480003C854733.der",100644,blob,4c4924ab6fbb5b0f9bd344c145ce079efb56ca87,1237
+"_data/certificates/apple/005A-00.der",100644,blob,b4a7fef8df57f3881d7f75e96abbcdc245fb3ca5,328
+"_data/certificates/apple/054f69945258844bfcd99dda3e63088fa6eb923e.der",100644,blob,aa77c8633d0410c0ec7627006b0268c1acf066df,637
+"_data/certificates/apple/054f69945258844bfcd99dda3e63088fa6eb923e.pem",100644,blob,401a8225a6526d46ae6497518503f8bc95523e66,920
+"_data/certificates/apple/14_9d_99_85_45_2e_172.19.203.44.der",100644,blob,bf3757a0387b22e6ca30e943c9dc7a7c969a4756,1285
+"_data/certificates/apple/14_9d_99_88_3b_62_172.29.215.195.der",100644,blob,b0e2c4bf6e2c2c67689afde19979e4874d8b2c2f,1285
+"_data/certificates/apple/14_9d_99_88_3f_3f_172.29.216.191.der",100644,blob,34e00ee4e2889e5a284e474ed4dfdbc4a4b59651,1279
+"_data/certificates/apple/AAD8B40A7F8EDF1474BEB5368899030381B049D41CC1E2F8799B1589300BDBEF.der",100644,blob,c01da4a3653ed7adaa7c6202ccf36984c02f0b25,616
+"_data/certificates/apple/APPLE.der",100644,blob,674a6e8db7965c5c8eca5e4b8d858b1af5f8c7a4,1110
+"_data/certificates/apple/AVP Secure Boot Root CA - G1.der",100644,blob,ed8aa039f0700f74ef98ff15b9efe940cfa4cd63,1431
+"_data/certificates/apple/AVP Secure Boot Root CA - G1.pem",100644,blob,4ea10b11435c4e8bec7be2ca00e828fb4ab9ed79,1992
+"_data/certificates/apple/Accessories Software Authentication Root CA.der",100644,blob,fadad77f25f70af3504eae427f4f58732ec09c12,573
+"_data/certificates/apple/Apple Accessories Certification Authority - 00000000.der",100644,blob,87e5f3d9969c7f1fb9f24f767a17ab53f59323ca,618
+"_data/certificates/apple/Apple Accessories Certification Authority - 00000000_1.der",100644,blob,cf7a34876e97db8d675cd2fdf92079dc34b42ef8,618
+"_data/certificates/apple/Apple Accessories Certification Authority - 00000001.der",100644,blob,943850295438b0e435dff3f35b6dcebf9c10600e,588
+"_data/certificates/apple/Apple Accessories Certification Authority - 00000001_1.der",100644,blob,06df2da7bf994cee827e10420057eb982d09a46b,618
+"_data/certificates/apple/Apple Accessories Certification Authority - 00000002.der",100644,blob,db8af7756849862d648e4c0266cba12f4efb93c5,618
+"_data/certificates/apple/Apple Accessories Certification Authority - 00000003.der",100644,blob,c3661558aa41558d04525b8d9240da578764cb82,556
+"_data/certificates/apple/Apple Accessories Certification Authority - 00000006.der",100644,blob,69b000500f0e10630bbfbf6e62f652d74eff837d,555
+"_data/certificates/apple/Apple Accessory Host Attestation Authority - 00000001.der",100644,blob,43a4c4e3c648c6013fa41bdbb8f9d26faefc7a92,557
+"_data/certificates/apple/Apple Accessory Host Attestation Authority - 00000002.der",100644,blob,10b8f149bf94ee952ee7936297653bc7d820e594,556
+"_data/certificates/apple/Apple Accessory Host Attestation Authority - 00000006.der",100644,blob,96e154066c2d54a32d17bc4d4e72b6843690fe68,555
+"_data/certificates/apple/Apple Accessory Root CA - 00000000.der",100644,blob,223384b1136a3a8c48a838a0bfdcb2c3858496bb,505
+"_data/certificates/apple/Apple Accessory Root CA - 00000001.der",100644,blob,d1fb89d70438ca37df685076b1c27ec2e8ee44bf,504
+"_data/certificates/apple/Apple Code Signing Certification Authority.der",100644,blob,1fc69f3d30345690bc08f80e7b6835f05b98fb8d,1042
+"_data/certificates/apple/Apple Code Signing Certification Authority.pem",100644,blob,47720b3260c61c8822760d3249e377cfff32855f,1468
+"_data/certificates/apple/Apple DDI Secure Boot Root CA - G1.der",100644,blob,f0d2692e6ee02facb2e624310e3e42cd499d430d,1394
+"_data/certificates/apple/Apple DDI Secure Boot Root CA - G1.pem",100644,blob,3582096da068633c948fd827fb941c85355f402f,1944
+"_data/certificates/apple/Apple External EC Root.der",100644,blob,825a2fabd60f11b60ff410764f095305a53074a1,519
+"_data/certificates/apple/Apple External EC Root.pem",100644,blob,6890122d216e6e6f78f2ff6bb33f3c15caab0748,757
+"_data/certificates/apple/Apple Extra Content Global Root CA - G1.der",100644,blob,27c53a755200bc83d9d3fba051acbdd749bc4916,1404
+"_data/certificates/apple/Apple Extra Content Global Root CA - G1.pem",100644,blob,6e1bbbd01ac9837fcd9431cd90ae6450fd4fe06b,1956
+"_data/certificates/apple/Apple FU L3.der",100644,blob,2c36df9ba13ad42c1ecc9a511c9558d9da45413d,1125
+"_data/certificates/apple/Apple FairPlay AAA Certification Authority.der",100644,blob,d914b398e34aff465291ab2d9ea7e0623123e152,889
+"_data/certificates/apple/Apple FairPlay Certificate Authority.der",100644,blob,9b17529806286b5082a644cf21b0a1b2141b0da2,952
+"_data/certificates/apple/Apple FairPlay Certification Authority.der",100644,blob,f25fe3936816ab48452f8fc4142d3bc73f45be22,885
+"_data/certificates/apple/Apple Root CA - G2.der",100644,blob,739b8141312801fc4e88396bf4366075e2711173,1430
+"_data/certificates/apple/Apple Root CA - G2.pem",100644,blob,b18fdb6f81debf257089bfb7251251377947d4c0,1992
+"_data/certificates/apple/Apple Root CA - G3.der",100644,blob,228bfa39cbd5acfe53fb9d196e3c1bbbd28649f8,583
+"_data/certificates/apple/Apple Root CA - G3.pem",100644,blob,561fc80d23e1a9a67a33e1f9f340f2ee08f511d0,847
+"_data/certificates/apple/Apple Root CA.der",100644,blob,8a9ff247419dd22a07c837ba7394aeabdd0f14e2,1215
+"_data/certificates/apple/Apple Root CA.pem",100644,blob,a27252d0a1d777569a079ce9829a79112309708c,1700
+"_data/certificates/apple/Apple Root Certificate Authority.der",100644,blob,8ccb85c5e90e419865b0ee0fa1879d118972f878,1470
+"_data/certificates/apple/Apple Secure Boot Certification Authority.der",100644,blob,50f1925c2d7d3fcc500de6a9f82c434b94ab7041,1020
+"_data/certificates/apple/Apple Secure Boot Certification Authority.pem",100644,blob,f1b25ec1c5db75fb2bfe4443db079bd4ce5cc9e9,1436
+"_data/certificates/apple/Apple Secure Boot Root CA - G2.der",100644,blob,01208904d329b13fe3a71e0bc920795f69b37c0b,1374
+"_data/certificates/apple/Apple Secure Boot Root CA - G2.pem",100644,blob,922040d06ab9d10b81be6d82cd551fb9f5be69f2,1915
+"_data/certificates/apple/Apple Secure Boot Root CA - G3.der",100644,blob,7b7ec9ecdca9d7de914fd648e812ff0d59f911e7,1118
+"_data/certificates/apple/Apple Secure Boot Root CA - G3.pem",100644,blob,e6b3015d92d79bfdeda152cc0ee98f7f6f52c9bb,1570
+"_data/certificates/apple/Apple Secure Boot Root CA - G6.der",100644,blob,aff15abb6b6b293205dd4febb26d381436d56f13,1382
+"_data/certificates/apple/Apple Secure Boot Root CA - G6.pem",100644,blob,1d01a6722b17953ba200fa473832bfcb487deade,1927
+"_data/certificates/apple/Apple Server Authentication CA.der",100644,blob,2cd4bebd152beaa70d254295b8d0b2ddd86f62bc,1020
+"_data/certificates/apple/Apple Server Authentication CA.pem",100644,blob,ca136cbe7fbcf90d9b74fe9961d0edc221303357,1436
+"_data/certificates/apple/Apple Server CA.der",100644,blob,44c09ffe7bbc22a84aef3646fd5e3014ec18d1ee,1190
+"_data/certificates/apple/Apple Server CA.pem",100644,blob,26fcd8c14af6f3867697778bfed0a0979be94388,1667
+"_data/certificates/apple/Apple Wireless Secure Boot Root CA - G1.der",100644,blob,252195510c6a387878ee196de0c0712da479ec6c,1404
+"_data/certificates/apple/Apple Wireless Secure Boot Root CA - G1.pem",100644,blob,0e7d6d7055e3117b8d626aa6ead3a9e596845b72,1956
+"_data/certificates/apple/Apple Worldwide Developer Relations Certification Authority.der",100644,blob,d2bb1da64122c864c872d9b711b176d042462748,1062
+"_data/certificates/apple/Apple Worldwide Developer Relations Certification Authority.pem",100644,blob,35e707e9734094b806fc3b9cfd0794b4ab2a0f5b,1493
+"_data/certificates/apple/Apple X86 Secure Boot Root CA - G1.der",100644,blob,02bdc9ac410ee57fb48a3f13b6660f742c009530,1382
+"_data/certificates/apple/Apple X86 Secure Boot Root CA - G1.pem",100644,blob,99b41d322fcb18c4a7c502dc7d486929fedacd7b,1927
+"_data/certificates/apple/Apple iPhone Certification Authority.der",100644,blob,c6849621d8e5b36ead6142b5114848dafa03b52e,1015
+"_data/certificates/apple/Apple iPhone Certification Authority.pem",100644,blob,e814a2a9e40321f6b3711cb2f427b7402333e010,1432
+"_data/certificates/apple/Apple iPhone Device CA.der",100644,blob,fac79ff89daf7520aec9adafa728f34524663bac,877
+"_data/certificates/apple/Apple iPhone Device CA.pem",100644,blob,7cf55de00cc69aa384f62d545853be266e6b8333,1245
+"_data/certificates/apple/Apple iPod Accessories Certificate Authority.der",100644,blob,eb847b2d306ab27cabd6382e98c72177c6faf04f,1091
+"_data/certificates/apple/Apple iPod Accessories Certification Authority.der",100644,blob,aca838d31b8a6b507bcfd0c70d21391224b6cef9,1026
+"_data/certificates/apple/Basic Attestation SEP App Sub CA1.der",100644,blob,17469540317bd35589a6b1dabcfe8b1424aa9124,594
+"_data/certificates/apple/Basic Attestation System Root CA.der",100644,blob,127b49c288db1575e3d976c13cdedfa7e5e98063,548
+"_data/certificates/apple/Basic Attestation System Root CA.pem",100644,blob,08f4b1b985ebcffa903a23ad3c7cb452b25c54b4,798
+"_data/certificates/apple/Basic Attestation User Root CA.der",100644,blob,57b735c55d23391422a6fc59c133b7c8a255dfdb,542
+"_data/certificates/apple/Basic Attestation User Root CA.pem",100644,blob,26f257ddce7f070d1fd91f8c3cecbf305e4b7d7d,790
+"_data/certificates/apple/Basic Attestation User Sub CA2 copy.der",100644,blob,f11851d10581eb1e88e0f6b0648ed962d6b27239,587
+"_data/certificates/apple/Basic Attestation User Sub CA2.der",100644,blob,1d818cff973f18dda408ebe011e87ef457ecc5c4,2019
+"_data/certificates/apple/Battery CA.der",100644,blob,1efd4b0dc8c63102ccd9e3784f564b32a1d53ef4,524
+"_data/certificates/apple/Component Root CA.der",100644,blob,bb0c324799e4ecebaf494ebcc311b3020710894c,512
+"_data/certificates/apple/Component Root CA_1.der",100644,blob,a8ede00dd54bb842ed787c1b1e217713ce49f19b,517
+"_data/certificates/apple/Components Attestation CA.der",100644,blob,d9cdd33f70d77b9d43a12f6579a075a366f8e396,418
+"_data/certificates/apple/DP2700A0.ACI.der",100644,blob,fc703487efbaac3f22b67add1486c05903466560,877
+"_data/certificates/apple/DP2700A0.ACI.pem",100644,blob,4cdd9cb78e001c9b3240f9d605ff8aeab7cd99cd,1245
+"_data/certificates/apple/DUMCA1.der",100644,blob,94ee5b914232c1bb98e0ea89bbd228d466423ea0,306
+"_data/certificates/apple/Development Birch L3 Leaf Certificate for Factory.der",100644,blob,c2a48545d291907565d5fc82ad97235816af9115,1162
+"_data/certificates/apple/Effaceable Service Root CA.der",100644,blob,1a31b8a1167ed75af54509dc52f32053b0ef1010,988
+"_data/certificates/apple/Effaceable Service Root CA.pem",100644,blob,b739edc2847364f07b62c2c5c3d580292572ae58,1395
+"_data/certificates/apple/Escrow Service Root CA.der",100644,blob,5b2d73c4f529b469a5c9643642e8a69b138a3624,980
+"_data/certificates/apple/Escrow Service Root CA.pem",100644,blob,289e18f05abebdb3ac4ef8605df9132b076165fe,1383
+"_data/certificates/apple/Escrow Service Root CA_1.der",100644,blob,a042a9b4bbe70ccfe2af4946abd4071f55da6e1e,980
+"_data/certificates/apple/Escrow Service Root CA_1.pem",100644,blob,a4ec4c49d80406920870dc20e9c43448f2de1429,1383
+"_data/certificates/apple/Escrow Service Root CA_2.der",100644,blob,474d79bb5dd3d7ace27327fc11fc4e36793a6974,980
+"_data/certificates/apple/Escrow Service Root CA_2.pem",100644,blob,f6083f9764a3a6b9b0210848b9b3de7c356f0cd9,1383
+"_data/certificates/apple/Escrow Service Root CA_3.der",100644,blob,7cdc1676cf2c54f8ff4279dc1bb2d7316b69d66d,980
+"_data/certificates/apple/Escrow Service Root CA_3.pem",100644,blob,0fd4e4d2d093b6af17db68e7eb826d6ab146d2f3,1383
+"_data/certificates/apple/Escrow Service Root CA_4.der",100644,blob,45d2e55cb35298e2b6e92cc26cd2d680578fccff,981
+"_data/certificates/apple/Escrow Service Root CA_4.pem",100644,blob,9ab93edbd439d46eeb6cd9d934342ff0e406eee0,1383
+"_data/certificates/apple/Escrow Service Root CA_5.der",100644,blob,1e0ac838b08a4790ad1a94f417dc621d2c8101a1,981
+"_data/certificates/apple/Escrow Service Root CA_5.pem",100644,blob,29e6876ffc9b10d2338ededaa91b698485129d25,1383
+"_data/certificates/apple/Eureka Root CA 9.der",100644,blob,02ad160b5f7479acba41bb8729e3b861c55aa5b2,880
+"_data/certificates/apple/FDR Sealing Server CA 1.der",100644,blob,9e9482d6d6a96e414bbb9db1f3ef9e11a97a2380,1376
+"_data/certificates/apple/FDR Sealing Server CA 1.pem",100644,blob,ec8ff15e15bd1bc634be6c36cff97120065f369f,1919
+"_data/certificates/apple/FDR-CA1-ROOT-CM 86BD5BAECBA4D9EC4C7A9BFEFD3B7A14379A15E5FB3603BCE6905073EC060A3F.der",100644,blob,9666e6ef4ef388ffd116c3e229715c1c20a1fc00,1500
+"_data/certificates/apple/FDR-DC-SSL-ROOT.der",100644,blob,c23816c5f1762c435b593b93f8da5dc00cd8428d,1462
+"_data/certificates/apple/FDR-DC-SSL-ROOT.pem",100644,blob,362dd4951bbf2c1f089d01f29979b9a97975274f,2037
+"_data/certificates/apple/FDR-LOCAL-V1.der",100644,blob,ebd8d9b00b06ddfd1804619b807428c9bff6976e,1069
+"_data/certificates/apple/FDR-LOCAL-V1.pem",100644,blob,86f4fbdf9f31e60b20159f09f4fa24099b9a364c,1505
+"_data/certificates/apple/FDR-LOCAL.der",100644,blob,fdc41a47f39d7eeb3cd634d930ec69a37a1985e0,976
+"_data/certificates/apple/FDR-LOCAL.pem",100644,blob,69f83323b4a5036fe8b684deeabe78b6ba4d98eb,1379
+"_data/certificates/apple/FDR-SS-CM-E1.der",100644,blob,6ada82808bc97280c2b13655c2068ab6f8f6eb7e,1550
+"_data/certificates/apple/FDRDC-UCRT-SUBCA.der",100644,blob,3965bf6e602bb944e736fdd0d517e0d19379fd53,539
+"_data/certificates/apple/FDRDC-UCRT-SUBCA.pem",100644,blob,a35def36a98077ea39c49dabc75a2cd2f7948c24,786
+"_data/certificates/apple/FG985120068L4YP2K-8F710A00.der",100644,blob,7bf3ab392284832631f8b160d964d91e09e806bb,531
+"_data/certificates/apple/FG9851200HNL4YP26-DDA60A00.der",100644,blob,8df0cef444c5406aa8e853646c0da1285b1121b0,531
+"_data/certificates/apple/FG9851200KCL4YP2A-787F0A00.der",100644,blob,22837a3f272838a5335a96dc110b5e23689ce547,531
+"_data/certificates/apple/FG9851200KGL4YP26-96C90A00.der",100644,blob,5e00449b78751c6d7f1d47aafbe16be485cda8b2,532
+"_data/certificates/apple/Fake Apple DDI Secure Boot Root CA - G1.der",100644,blob,68e93673636238c98e4938a86f9ea8802d549868,1425
+"_data/certificates/apple/Fake Apple DDI Secure Boot Root CA - G1.pem",100644,blob,5ed647224083bf0b4408cd6c4b3bcc534d56a734,1984
+"_data/certificates/apple/Fake Apple Extra Content Global Root CA - G1.der",100644,blob,a91b1df934ea54675e8006fe03d260da593c487e,1435
+"_data/certificates/apple/Fake Apple Extra Content Global Root CA - G1.pem",100644,blob,c4b3eb7a72541babc0796f2dcff015d1c9d663af,2000
+"_data/certificates/apple/GTE CyberTrust Global Root.der",100644,blob,e37fa29b1df9b2542fa399b40a0c7c8c03ae045b,606
+"_data/certificates/apple/GTE CyberTrust Global Root.pem",100644,blob,82ae5e1bec73721c63187da720df87a0a7d25cc8,875
+"_data/certificates/apple/H6-LocalSigningTool-ManifestKey-RevB.der",100644,blob,85de474196b999df97ea938f170e4bb3412428e5,1193
+"_data/certificates/apple/H6-LocalSigningTool-ManifestKey-RevB.pem",100644,blob,bdafbf1540b424f3f6051935bc80db437a7f0c9a,1671
+"_data/certificates/apple/H6-LocalSigningTool-ManifestKey.der",100644,blob,c98e574b4f25ab41502e43a31a56e67e982d0e22,1017
+"_data/certificates/apple/H6-LocalSigningTool-ManifestKey.pem",100644,blob,f0dac3c8f15ebfbe7296329c9ac4b3deb6f84740,1432
+"_data/certificates/apple/H6-Mfg-LocalSigningTool-ManifestKey-RevC.der",100644,blob,c80f8f02bbcd8bf7903511cec0b688e7c71af942,1136
+"_data/certificates/apple/H6-Mfg-LocalSigningTool-ManifestKey-RevC.pem",100644,blob,0cff961ef26a20417deeee1035d4ca9fd9843c8a,1594
+"_data/certificates/apple/ICE Root CA 14.der",100644,blob,a8c48bab0b9530ca7af811aee40abdce256d5f74,828
+"_data/certificates/apple/ICE Root CA 14.pem",100644,blob,0c2c069284bff88516410c1f32e35c4a5d4eff79,1176
+"_data/certificates/apple/ICE Root CA.der",100644,blob,5f1baf259ede2744be2f2b18242933c24a277f67,450
+"_data/certificates/apple/ICE Root CA.pem",100644,blob,4b0f864a9da47f94422a143d70c997a95c3c2a3a,664
+"_data/certificates/apple/ICE Test Leaf Local Cert.der",100644,blob,9c818e00b27d2cb3af6c2b89284f4e026f5f634e,818
+"_data/certificates/apple/ICE Test Leaf Local Cert.pem",100644,blob,a8d04796d0669d5d854ca0d02e2226ee44b03f40,1164
+"_data/certificates/apple/ICE Test Leaf Local Cert_1.der",100644,blob,d4f377890dc7f4a7bdd090f138cab7a4fc88169d,463
+"_data/certificates/apple/ICE Test Leaf Local Cert_1.pem",100644,blob,a7c7a493cf4f7a08fd5e45b1ff172b0e4b651c17,684
+"_data/certificates/apple/IPA_4ADB26BC448EFF12131415166CF70281.der",100644,blob,9c14dfb72019ffcb1968bef7441112b5874abb53,568
+"_data/certificates/apple/Local Policy rsa4kSha384 Hacktivate Leaf Certificate.der",100644,blob,43d4c72f77d6599b3b6d4603224ee871154dbb6e,1677
+"_data/certificates/apple/Local Policy rsa4kSha384 Hacktivate Leaf Certificate.pem",100644,blob,714a0e8777d28244242692e704848fc0ac80a5cc,2325
+"_data/certificates/apple/Local rsa4K Root Certificate Authority.der",100644,blob,536213ec6f269ec1ed0d744577a72c7b009c3cd9,1442
+"_data/certificates/apple/Local rsa4K Root Certificate Authority.pem",100644,blob,595f8d7e0b99fcb3d7c867e8cab9e04d1f420902,2009
+"_data/certificates/apple/Lynx.der",100644,blob,8d6258d10a586da9e60ada1888bba80795b2dc49,606
+"_data/certificates/apple/MAV-Local-RevB-DataCenter.der",100644,blob,828b9cb632c4f06a7f5dfe3b28f3e72b04f2726a,672
+"_data/certificates/apple/MAV-Local-RevC-Factory.der",100644,blob,37bb13d0e7aaeca575084099bf0766bad5e0e394,669
+"_data/certificates/apple/MAV-Local-RevC-Factory.pem",100644,blob,1468855a193a00995c3965408d54afcc7862d796,960
+"_data/certificates/apple/MAV-SWID0-RootCA9-Local.der",100644,blob,ac9f509d12b39d8705eea2eac8f91b61a8cbfce1,852
+"_data/certificates/apple/Mav Local Leaf Certificate.der",100644,blob,d588f7faed8f42b70192bdd614d415cc71aec18c,600
+"_data/certificates/apple/Mav Local Root Certificate.der",100644,blob,f90a619b98b704f7360ca76bf3c67b07c68204d1,558
+"_data/certificates/apple/Null Root Certificate Authority.der",100644,blob,8a30e2cf0a79d3e9fc20890df7bfad9a194a9d1c,1414
+"_data/certificates/apple/Null Root Certificate Authority.pem",100644,blob,b8c1f53326c78b5db13e13e52e75d3ad9757e4ca,1972
+"_data/certificates/apple/Redwood Server CA.der",100644,blob,fca6277a57703badac115936e1f3356604c11927,1197
+"_data/certificates/apple/S5L8702 Secure Boot.der",100644,blob,3665d26292d6ca7b43e789b0331661726df32a8e,847
+"_data/certificates/apple/S5L8702 Secure Boot_1.der",100644,blob,d30fb7dcb6490ddddf1001250ea98dc41f2c57a8,847
+"_data/certificates/apple/S5L8900 Secure Boot.der",100644,blob,d604cdf608051228e6f97425c85c2c05c196b171,847
+"_data/certificates/apple/S5L8900 Secure Boot_1.der",100644,blob,4b0157cf119b4eff36aceffbd06a4a2ed28e34df,847
+"_data/certificates/apple/S5L8960-TssLive-ManifestKey-RevB-DataCenter.der",100644,blob,8d303614e999d6560604929fd1616e37bfc1bb20,1242
+"_data/certificates/apple/S8000-TssLive-RevA-DataCenter.der",100644,blob,f2a5801b3b9441876505bbe9323c7e1537fb886f,1228
+"_data/certificates/apple/S8001-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,5c5087413c85466d618bd4b79618620bce239d5f,1246
+"_data/certificates/apple/S8003-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,dd707aea620a2b60e0dbaa62f254558229d79bf7,1246
+"_data/certificates/apple/S8003-TssLive-ManifestKey-RevA-Factory.der",100644,blob,ab713a572c708db46955cdc0ca42319784e5f68e,1243
+"_data/certificates/apple/SE73-Local-ManifestKey-RevA.der",100644,blob,b884d6dbadb122101522a95d524d155b373958fc,622
+"_data/certificates/apple/SE73-Local-ManifestKey-RevA.pem",100644,blob,a43c5939f1043573aa1c146608792b0d12ce0a4e,899
+"_data/certificates/apple/SEP Root CA.der",100644,blob,939755e440049f8b844da7a4246f7a6c0471d171,504
+"_data/certificates/apple/SEP Root CA.pem",100644,blob,f8881f15c58ed12a76eb58d2bc7dd91bc111abfc,737
+"_data/certificates/apple/SE_SE310S-Local-ManifestKey-RevA-DC.der",100644,blob,338b2f72d3bedaf9833b4b4dc7d5da9745ab61c7,736
+"_data/certificates/apple/SE_SE310S-Local-ManifestKey-RevA-DC.pem",100644,blob,500b885b79f8db79494c8749b0ac723d82b3b7f6,1054
+"_data/certificates/apple/SE_SN100V-Local-ManifestKey-RevA.der",100644,blob,6b385e8679a39184ca464c54f03bb9511383d836,628
+"_data/certificates/apple/SE_SN100V-Local-ManifestKey-RevA.pem",100644,blob,df287b50dce1bc96640cf4d2d978006e91a6e6a8,908
+"_data/certificates/apple/SE_SN210V-Local-ManifestKey-RevA.der",100644,blob,350c50b88ca2041e10d8ab629f8fe239aec477a6,630
+"_data/certificates/apple/SE_SN210V-Local-ManifestKey-RevA.pem",100644,blob,a4b3da74e2f4542201290c90ab93ebc90c41abf5,908
+"_data/certificates/apple/SE_SN300B21-Local-ManifestKey-RevA-DC.der",100644,blob,9110c3f3d23c007ad0c44c8955ed3b3c4b25dc3f,739
+"_data/certificates/apple/SE_SN300B21-Local-ManifestKey-RevA-DC.pem",100644,blob,210008da55042015e9397fc9c602a45a816bf613,1058
+"_data/certificates/apple/SE_SN300V-Local-ManifestKey-RevA-LocalMachine.der",100644,blob,cc544d34670808c9f4e1ed46c37097ed3d5ccd86,798
+"_data/certificates/apple/SE_SN300V-Local-ManifestKey-RevA-LocalMachine.pem",100644,blob,c6d1a0cd782f9df263390874664299e0d5258ced,1135
+"_data/certificates/apple/SHATTERSPHERE Root Certificate Authority.der",100644,blob,70f5553fe5a14595643920af42adcad0a80860bb,1432
+"_data/certificates/apple/SHATTERSPHERE Root Certificate Authority.pem",100644,blob,cd7063c6e4f5e1bb69d1b4f0bc60bea793317959,1996
+"_data/certificates/apple/Skank Secure Boot.der",100644,blob,a4240114f90e92bc43115d2fa35c6d72a2c60736,1727
+"_data/certificates/apple/Skank Secure Boot.pem",100644,blob,9647b1a62b937167ca0787fcbf142f5aeeacd69d,2394
+"_data/certificates/apple/Skank Secure Boot_1.der",100644,blob,8c4728ab00deb420f9e5ef847b9b16a6ffbdd465,1727
+"_data/certificates/apple/Skank Secure Boot_1.pem",100644,blob,5f16f711bf91eeb0c5de004c21aec8fad3a3d47c,2394
+"_data/certificates/apple/Software Signing.der",100644,blob,dca3db2894be42916d53f016b57b6d0183e98a86,1208
+"_data/certificates/apple/Software Signing.pem",100644,blob,f9c9050468e5a1e10fa48d04881bddadc5af7542,1692
+"_data/certificates/apple/Software Update.der",100644,blob,a465f2b2b55efbae6c8978525ca1ef3bb9c7d398,892
+"_data/certificates/apple/T2002-TssLive-ManifestKey-RevB2-DataCenter.der",100644,blob,0fe112b7c3501e431d06f8bd46824b18a4e100be,1431
+"_data/certificates/apple/T2002-TssLive-ManifestKey-RevE2-DataCenter.der",100644,blob,c31d7fd038f70438b8f98cc586df504de1bce35b,1431
+"_data/certificates/apple/T2002-TssLive-ManifestKey-RevF2-DataCenter.der",100644,blob,6ff2bfe72cf6b13a1153705e440bfbd98ac61ca8,1431
+"_data/certificates/apple/T2002-TssLive-ManifestKey-RevG2-DataCenter.der",100644,blob,84c6da2f04dfdc2c1fba7a21a4bee079c7f506bf,1431
+"_data/certificates/apple/T2026-SDOM1-TssLive-ManifestKey-Global-RevA-DC.der",100644,blob,56222349715a785d7fb98e4cafaf5192d8b9c069,1772
+"_data/certificates/apple/T6000-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,058b182d0dd8e5643f97bd3929c2d9bee54f3a47,1655
+"_data/certificates/apple/T6000-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,daec0470f2c94488ef41e1d3ecc4c6ef079b1820,1728
+"_data/certificates/apple/T6001-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,1def1da5f4fbca61727ea59e446ffcac1c402701,1655
+"_data/certificates/apple/T6001-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,799ff958cda2456ca34ba03fbc457584f5519a71,1728
+"_data/certificates/apple/T6002-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,c50ce722ab9ec4b1571ebbffee1dd1bff547ef5c,1655
+"_data/certificates/apple/T6002-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,49834dfeea869f9b031f92618965300aa7b2a748,1728
+"_data/certificates/apple/T6020-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,d753b861bc938142af3a7c88a7341a7aaf983508,1655
+"_data/certificates/apple/T6020-SDOM1-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,f4a9a0484047579083fe3fc82cc405bde2b8d90e,1746
+"_data/certificates/apple/T6020-SDOM1-TssLive-ManifestKey-RevA-Factory.der",100644,blob,7b7f4d1f6f9e6ee1d47f7141579aa4a773183b15,1743
+"_data/certificates/apple/T6021-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,819cff6c0615085755d725b8b90adc4cedb50483,1655
+"_data/certificates/apple/T6021-SDOM1-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,ff4330f6c06c90536d751eb60a554c68237c7524,1742
+"_data/certificates/apple/T6022-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,c6f1c6ff26d04e287c9a3a636b0c80182a143ec4,1655
+"_data/certificates/apple/T6022-SDOM1-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,42bc61f0d60c0a6861c4e9d387fc272ac3a12c38,1742
+"_data/certificates/apple/T6022-SDOM1-TssLive-ManifestKey-RevA-Factory.der",100644,blob,7ac160ab26b153a94c365174c10f75e708a821c3,1739
+"_data/certificates/apple/T6030-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,ef1a73e69b60adb08be6eb7879d5075c768240dc,1655
+"_data/certificates/apple/T6031-SDOM1-RecoveryBoot-RevA-Factory.der",100644,blob,c335df8f03194c698e299ea8ffce60623cd2e6fc,2023
+"_data/certificates/apple/T6031-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,90cf46868a15b25b9b4fc39d79004cb8b6669ca0,1655
+"_data/certificates/apple/T6031-SDOM1-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,f1850df77e80e8017d0c0d89c20cb6fbd7d19883,1784
+"_data/certificates/apple/T6031-SDOM1-TssLive-ManifestKey-RevA-Factory.der",100644,blob,044bc9d2ba95671556e83f7aaa355363da09ff55,1781
+"_data/certificates/apple/T6032-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,87260d519a700b7ed4720e475b066faae44352e9,1655
+"_data/certificates/apple/T6034-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,e823ce0fd57e3d54410a9aaf7cca0d2888629887,1655
+"_data/certificates/apple/T6040-SDOM1-TssLive-ManifestKey-Global-RevA.der",100644,blob,736e36d2d975d19631dd96955fea23bbde72f889,1644
+"_data/certificates/apple/T6041-SDOM1-RecoveryBoot-RevA-DataCenter.der",100644,blob,6dba81af201e8181955b25edc146dd4e7e543f5c,2026
+"_data/certificates/apple/T6041-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,651e16d1cbec521e41854d18233ca17d0b1ad2dd,1655
+"_data/certificates/apple/T6041-SDOM1-TssLive-ManifestKey-RevA-DataCenter.crt",100644,blob,1ae9c3fbc3a41f53d17274d7d4f5ea06730516f3,1803
+"_data/certificates/apple/T6050-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,87bb2eafe04244699984524e19d43cb3982dd1d2,1655
+"_data/certificates/apple/T7000-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,2d4a00a7f2d181222740469203b9f6fdbb47e05b,1239
+"_data/certificates/apple/T7001-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,879ee3ec855b5b53fe43d83c2c4b2d7d0b10793e,1239
+"_data/certificates/apple/T8002-TssLive-ManifestKey-RevB-DataCenter.der",100644,blob,b8d013db6f72f51d67a671d56912dde6b46e6a59,1710
+"_data/certificates/apple/T8004-TssLive-ManifestKey-RevB-DataCenter.der",100644,blob,0dda03f64c5e31364ffca32c8ad1a98529f7eb3b,1710
+"_data/certificates/apple/T8006-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,a5191b76368703dd2e5dfded4612789c05ce1a81,1710
+"_data/certificates/apple/T8010-TssLive-ManifestKey-RevB-DataCenter.der",100644,blob,e9e1f48ef1494c6799ce1b7d8ab367bd96556c4c,1710
+"_data/certificates/apple/T8010-TssLive-ManifestKey-RevB-Factory.der",100644,blob,adebbc82585fd579a6dc720635dcdbec7b385936,1707
+"_data/certificates/apple/T8011-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,8e81b904ed48b724e206b9c1ef2a2c5fc1977214,1710
+"_data/certificates/apple/T8012-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,ab044c1b651978191aaf4fa290fa173d62611ab4,1710
+"_data/certificates/apple/T8015-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,46881ba860ddbe58f7548ba27061e45fe639f3d6,1710
+"_data/certificates/apple/T8015-TssLive-ManifestKey-RevA-Factory.der",100644,blob,8a075c8d0ef2857a2656742761493d1af47243a8,1707
+"_data/certificates/apple/T8020-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,f33e4c019f2c54e5562edc51b95d8ef1284cb8d3,1710
+"_data/certificates/apple/T8020-TssLive-ManifestKey-RevA-Factory.der",100644,blob,3d15724b8f5fd485bd5e2eeb47bef8003bb9da63,1707
+"_data/certificates/apple/T8027-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,a7a055a5fc8c68df71898d4c9fa40ca1c7432874,1710
+"_data/certificates/apple/T8030-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,a803fb2ae0381fab31711f864984471999548c24,1710
+"_data/certificates/apple/T8030-TssLive-ManifestKey-RevA-Factory.der",100644,blob,60a2dd65d7ad3330dc2845c57885dcf84f185b5e,1707
+"_data/certificates/apple/T8101-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,5cb828290d9d798908c032c29e717cb09a21b7bf,1718
+"_data/certificates/apple/T8101-TssLive-ManifestKey-RevA-Factory.der",100644,blob,6cc12a3a15a2acdc0b300a721300d879caae86cd,1715
+"_data/certificates/apple/T8103-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,4bfd8711ee1a6a128c33a7ee3261b58483d12bce,1656
+"_data/certificates/apple/T8103-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,201c9ac6ca20f64b5f29097109da1cca8df2a68b,1729
+"_data/certificates/apple/T8103-TssLive-ManifestKey-RevA-Factory.der",100644,blob,447910d7c1df3616357ab7aa4c6fd78832aa8395,1726
+"_data/certificates/apple/T8110-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,be1b4de8e7b316aedc3295f5e0dad841168c5121,1729
+"_data/certificates/apple/T8110-TssLive-ManifestKey-RevA-Factory.der",100644,blob,9974ae15a0459f66637caa728c6bbd2de2a51e8a,1726
+"_data/certificates/apple/T8112-SDOM1-ManifestKey-TssLive-RevA-DataCenter.der",100644,blob,3de852eb85b4473867d1eab884a4f1a10e99e4ae,1743
+"_data/certificates/apple/T8112-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,fa3a79f6fbdc69a1b93a454769ed9dfff0884ebc,1656
+"_data/certificates/apple/T8120-SDOM1-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,20a1d33529059bbdb3b329a501234a8a60f956a8,1781
+"_data/certificates/apple/T8122-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,a524dcf874fa0944788e33617ef9ce3badddbecf,1656
+"_data/certificates/apple/T8132-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,28f2c762a7c145bec2d6bbfc1da518367c895cf4,1656
+"_data/certificates/apple/T8140-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,9a846ca76a1a238daf5eeb6a9224d8bcf0056344,1656
+"_data/certificates/apple/T8142-SDOM1-TssLive-ManifestKey-Global-RevA-DC.der",100644,blob,ede0f39e0c8ec5dce58e0a9650e2756c49fe6ce3,1648
+"_data/certificates/apple/T8301-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,17f430286ee7a48c97fc97157d57716f77867b9a,1718
+"_data/certificates/apple/TEST UCRT ATTESTATION ROOT CA.der",100644,blob,503a6f697aea6c4b2e13117d4e8fd47a7aa2ba56,540
+"_data/certificates/apple/TEST UCRT ATTESTATION ROOT CA.pem",100644,blob,90883b08e7c340e8787b8ddc991340377d67b29e,786
+"_data/certificates/apple/TSTWPC1.der",100644,blob,3107f72e53ca1ff6e0fc695a01c64848e351a28c,305
+"_data/certificates/apple/Test Accessories Software Authentication Root CA.der",100644,blob,aaf4895e3da67c57841c258057bbf8db71159863,584
+"_data/certificates/apple/Test Apple External EC Root.der",100644,blob,9cdd96c49b3dc40396b4132fe93f4d20f09fdb53,530
+"_data/certificates/apple/Test Apple External EC Root.pem",100644,blob,11cfc3fc35dc5f96db9f86a72a2f43e54799f05b,774
+"_data/certificates/apple/Test Apple Global Root CA.der",100644,blob,6bf7899fb749df376a9c1eea9fbabcd480a6c037,630
+"_data/certificates/apple/Test Apple Global Root CA.pem",100644,blob,cba6e911509a0ec95ff03149676e60c3947003fc,908
+"_data/certificates/apple/Test Apple Root CA - G3.der",100644,blob,782883ad18080a70ac39c15bafca77261d97d3af,592
+"_data/certificates/apple/Test Apple Root CA - G3.pem",100644,blob,974fa953d423d9ae44c44b2591b8add71c51966a,859
+"_data/certificates/apple/Test Apple Root CA.der",100644,blob,7b905a910de1c3a329271234d221baea6591f2f5,1232
+"_data/certificates/apple/Test Apple Root CA.pem",100644,blob,81b0dad09b1f71b5b35c9f695e40d5b34428d1e3,1724
+"_data/certificates/apple/Test Attestation CA (951f939b-bbbc-4574-99f5-4a17c7874c1d).der",100644,blob,0f821323d45646cff06e1e664a50e886a47e3591,883
+"_data/certificates/apple/Test Attestation Cert (fb15372d-a992-4994-b604-7a915902699a).der",100644,blob,1765b66a6682a19a004aa18c7d7fb10ce3b756d3,929
+"_data/certificates/apple/Test DBL Attestation Cert (ab116bac-07f6-48aa-a0ca-e6ef9a5f5a95).der",100644,blob,25708df523b21c8eb3946443415d602d689525d7,933
+"_data/certificates/apple/Test Eureka SOC Root CA 35 Leaf.pem",100644,blob,e25e4a143af17dff7db53add68eaa62fb32aa5e1,798
+"_data/certificates/apple/Test Eureka SOC Root CA 35.pem",100644,blob,2d927a9b07a9c068708693ab61f99b835610616a,786
+"_data/certificates/apple/Test Root CA (c19f8f9d-84c1-4107-b084-47caf02e5cb7).der",100644,blob,0498bc0cb89496a07013c34476184c77374c4200,876
+"_data/certificates/apple/Test Root CA (c19f8f9d-84c1-4107-b084-47caf02e5cb7).pem",100644,blob,9cce38403bf4a4e55a3ca01534a88d021f74dd72,1241
+"_data/certificates/apple/Thawte Premium Server CA.der",100644,blob,4625ba5229224150b4d8608ceadee9a20fe0ca87,826
+"_data/certificates/apple/Thawte Premium Server CA.pem",100644,blob,d3a4cd2313d33037d03486b5950e60f5d1a4fbca,1176
+"_data/certificates/apple/WPCCA1.der",100644,blob,89697d9c86ab3b71ac9be653e3ab8f4c3a70e230,304
+"_data/certificates/apple/WPCCAX.der",100644,blob,d9359ab465737bcec7746cb7582333385c55a487,304
+"_data/certificates/apple/ZFE00-A00-SDOM1-TssLive-ManifestKey-RevA-DataCenter.der",100644,blob,d66414b429dda04e82f55660f8a9a00e67ab0fa8,1755
+"_data/certificates/apple/ZFE00-SDOM1-TssLive-ManifestKey-Global-RevA-DataCenter.der",100644,blob,8e8a51f6838b6e37529b44c2b7f3352a6cd4cf07,1656
+"_data/certificates/apple/ZFF10-SDOM1-TssLive-ManifestKey-ExtraContent-Global-RevA-DataCenter.der",100644,blob,1749d8e3881efa4b7a5e2afe4fce4005766cd953,1817
+"_data/certificates/apple/ZFF10-TssLive-ManifestKey-ExtraContent-DeviceClass-Global-RevA-DC.der",100644,blob,9ae3eaddd1bd5c891cf72f3882e9a5616fd685dc,1815
+"_data/certificates/apple/ZFF10-TssLive-ManifestKey-ExtraContent-DeviceClass-RevA-DC.der",100644,blob,739c4f4e92231f9e85cc86d25a5a8331055934ff,1784
+"_data/certificates/apple/ZFF11-TssLive-ManifestKey-Exclave-X86-Global-RevA-DC.der",100644,blob,e71ebcffccad12961302c38958b39615d62ab1f2,1876
+"_data/certificates/apple/ds.apple.com.der",100644,blob,28fd943e081d20cf9f38ce7bdd507000fc8f3fda,1087
+"_data/certificates/apple/f2602d98d307fd9312e3ef1ad37ec173.der",100644,blob,486719406a983d6f2a05aae4b3436d0f7c5be37d,1230
+"_data/certificates/apple/factory/APPLE.pem",100644,blob,75345da925fb50aeb823facece50f554089e2b02,1558
+"_data/certificates/apple/factory/Apple FU L3.pem",100644,blob,51e0578b899f36220ab70e9158f76da8b233ce7c,1578
+"_data/certificates/apple/factory/Development Birch L3 Leaf Certificate for Factory.pem",100644,blob,a6e54cc17f9296e473080af8c042e409a13e399e,1631
+"_data/certificates/apple/factory/Eureka Root CA 9.pem",100644,blob,e62909c40cd3e0c4e0a3741d71d9eff917406e53,1249
+"_data/certificates/apple/factory/MAV-Local-RevB-DataCenter.pem",100644,blob,138a93073dd308953d294176a65b46c76479cb0c,964
+"_data/certificates/apple/factory/MAV-SWID0-RootCA9-Local.pem",100644,blob,eb4e3f732db313fe5b03ccabeda98b87424b4413,1208
+"_data/certificates/apple/factory/Mav Local Leaf Certificate.pem",100644,blob,80b3439eff094df0294a94c587bac30caeb26a02,867
+"_data/certificates/apple/factory/Mav Local Root Certificate.pem",100644,blob,d091c22b5a979b49ac1baded4be5b35fb6f9f74c,810
+"_data/certificates/apple/factory/Redwood Server CA.pem",100644,blob,206a9f962aa8544d81146ce9c92c2c9961a02cd5,1675
+"_data/certificates/apple/factory/Test Attestation CA (951f939b-bbbc-4574-99f5-4a17c7874c1d).pem",100644,blob,55d13b0001472bbb57ff3e658984a61ba8986593,1253
+"_data/certificates/apple/factory/Test Attestation Cert (fb15372d-a992-4994-b604-7a915902699a).pem",100644,blob,f899586b3a43e5b13f017e5eeabe913035bdc4a2,1314
+"_data/certificates/apple/factory/Test DBL Attestation Cert (ab116bac-07f6-48aa-a0ca-e6ef9a5f5a95).pem",100644,blob,6d31d2f9300ff0d6d2f7716d0ccc44eea8bded6d,1318
+"_data/certificates/apple/factory/baseband_ap_binding_key.pem",100644,blob,45384d0992d4316b84caa8a24973a030c0d84715,1675
+"_data/certificates/apple/factory/birch_key.pem",100644,blob,84c8881e4ff2f3deb7d21883512a30c0e8631b52,1679
+"_data/certificates/apple/factory/monet_attestation_baseband_ticket_key.pem",100644,blob,7d4d0ddcb6329b5c440bb599e2ba8c554e3a44ac,887
+"_data/certificates/apple/factory/monet_attestation_sbl_key.pem",100644,blob,1ba1a3caa9a27e835ff0efba9303a4a56c7183f3,1679
+"_data/certificates/apple/factory/monet_attestation_sbl_mav18_key.pem",100644,blob,8ecbd2e91ab728da849217cdf77978252ac45057,288
+"_data/certificates/apple/factory/monet_attestation_sbl_mav20_key.pem",100644,blob,48eb61f2353be8918dccded6864d72fda86db4f4,288
+"_data/certificates/apple/factory/monet_attestaton_dbl_cert_key.pem",100644,blob,6a863a8e21e0560a9653f90c8cd3c3036fe24ed9,1675
+"_data/certificates/apple/factory/monet_baseband_ticket_mav20_key.pem",100644,blob,6077b0be9e1079517296b3b5f60d93ab62e2db8f,288
+"_data/certificates/apple/factory/monet_provisioning_a1_pub.pem",100644,blob,a866f2b440b1ee717a1f7875d155c5f0218d2756,272
+"_data/certificates/apple/factory/monet_provisioning_a2_pub.pem",100644,blob,153e919c13853ebd968db1b239ea93fab24d0834,272
+"_data/certificates/apple/factory/monet_provisioning_a3_pub.pem",100644,blob,cb95f17cf620537ed264b18ae12d8bc23d211d8a,451
+"_data/certificates/apple/factory/monet_provisioning_c1_pub.pem",100644,blob,d5b972d2361f5b5bc2ac4f98f06741127c480c34,272
+"_data/certificates/apple/factory/monet_provisioning_c2_pub.pem",100644,blob,eee27abe41e42f9b5a45f5b5c9153a98391133cf,272
+"_data/certificates/apple/factory/monet_provisioning_p2_pub.pem",100644,blob,52236c4d12823681beca4d93382070dd67c6930c,272
+"_data/certificates/apple/factory/monet_provisioning_p3_pub.pem",100644,blob,d8ccbf5db29c70222ea27f4fc9f872d2c3e95c19,451
+"_data/certificates/apple/factory/monet_root_baseband_mav18_key.pem",100644,blob,8d261f554db3ffa23233d6bdabcb19b44747b8a5,288
+"_data/certificates/apple/factory/monet_ticket_activation_private_key.pem",100644,blob,6d5e4397905eab31c0d9b18dfb9569c4e26f274c,891
+"_data/certificates/apple/factory/monet_ticket_calibration_key.pem",100644,blob,ddefa4ad55846f68c2351141b73581b950f94f62,887
+"_data/certificates/apple/factory/monet_ticket_provisioning_key.pem",100644,blob,818fba658f5a91154d6a56fd660967e3f7f4f66d,887
+"_data/certificates/apple/factory/monet_ticket_root_key.pem",100644,blob,3791ebc94e3c1087ddd195a9b7b1a94ad0dacf94,887
+"_data/certificates/apple/factory/monet_ticket_root_private_key_epoch3.pem",100644,blob,0b36778f431586700f74195e5e44bb9df4e12c48,1679
+"_data/certificates/apple/factory/rambrandt_ticket_root_ice18_ec_key.pem",100644,blob,256c0cb798733408138b51fbcc6d760dae7a1cd1,288
+"_data/certificates/apple/factory/redwood_key.pem",100644,blob,7ec4e7936d66f232f1a1b0e11e4faa531b7a4d45,1675
+"_data/certificates/apple/factory/rembrandt_ticket_root_key.pem",100644,blob,ac6c49b1ad452386a972b796629d52544079ad27,1679
+"_data/certificates/apple/factory/rembrandt_ticket_root_x509.pem",100644,blob,48beb096daa66fbdee622a1df0f10ed9a79c28d6,1679
+"_data/certificates/apple/factory/sim_gold_leaf_key.pem",100644,blob,600daa8f14fcfe64e40e67355ec08953ee90f12c,1679
+"_data/certificates/apple/factory/sim_gold_leif_cert.pem",100644,blob,0728b32514ea611475bd5efea84cf9ecc076edf7,1675
+"_data/certificates/apple/factory/sim_gold_leif_ice18_ec_key.pem",100644,blob,ae0301cd5e3349d245da7b9d540642eacb4d0f22,288
+"_data/certificates/apple/fdruca-auth.apple.com.der",100644,blob,8df2226af0bbb1bc57d205b24f9980334c911d7b,1279
+"_data/certificates/apple/img4 test secp256r1 Root Certificate Authority.der",100644,blob,37d51426a4462bfd8616857c04dd0b653f6ff20e,551
+"_data/certificates/apple/img4 test secp256r1 Root Certificate Authority.pem",100644,blob,3fe70291e67a93965e274d00cc3caedd77506158,802
+"_data/certificates/apple/img4 test secp384r1 Root Certificate Authority.der",100644,blob,72356e9252f0bd7f33e4e5993ab42e20acd5cb45,610
+"_data/certificates/apple/img4 test secp384r1 Root Certificate Authority.pem",100644,blob,424815ca2641366059cd2c6eb026b976f9e9343d,883
+"_data/certificates/apple/sik-00006041-000A61DE3E50801C-35FED78004203F714E46B067E57689B0DAD61663B4EF9BC7C56728A9DAC8F5180C3434A7CEF829FABE23D03434D06DD6.der",100644,blob,dfd7f7f25142f290fa0faefb5de7ef6f9ae8ed8c,1351
+"_data/certificates/apple/sik-00006041-000A61DE3E50801C-35FED78004203F714E46B067E57689B0DAD61663B4EF9BC7C56728A9DAC8F5180C3434A7CEF829FABE23D03434D06DD6_1.der",100644,blob,0fda34cfdbb72e33024beb3b45c7996eebb314ca,1888
+"_data/certificates/apple/sik-00006041-000A61DE3E50801C-35FED78004203F714E46B067E57689B0DAD61663B4EF9BC7C56728A9DAC8F5180C3434A7CEF829FABE23D03434D06DD6_2.der",100644,blob,aa4210066073ac3aab7d90b323e06f03c5349fb4,1364
+"_data/certificates/apple/sik-00006041-000A61DE3E50801C-35FED78004203F714E46B067E57689B0DAD61663B4EF9BC7C56728A9DAC8F5180C3434A7CEF829FABE23D03434D06DD6_3.der",100644,blob,c22ae4380486de142e01131194ec97b0630aafd7,1546
+"_data/certificates/apple/sik-00006041-000A61DE3E50801C-35FED78004203F714E46B067E57689B0DAD61663B4EF9BC7C56728A9DAC8F5180C3434A7CEF829FABE23D03434D06DD6_4.der",100644,blob,5e52abdf6312fcc049ab208e92286a9d63036c8d,1247
+"_data/certificates/apple/sik-00006041-000A61DE3E50801C-35FED78004203F714E46B067E57689B0DAD61663B4EF9BC7C56728A9DAC8F5180C3434A7CEF829FABE23D03434D06DD6_5.der",100644,blob,da6fc981e967fcaa01701576ca3cedf22a7d265a,1281
+"_data/certificates/apple/sik-00006041-000A61DE3E50801C-35FED78004203F714E46B067E57689B0DAD61663B4EF9BC7C56728A9DAC8F5180C3434A7CEF829FABE23D03434D06DD6_6.der",100644,blob,e33a104c17d56e359f21a9c9733e3845bd5d5ff9,1286
+"_data/certificates/apple/sik-00006041-000A61DE3E50801C-35FED78004203F714E46B067E57689B0DAD61663B4EF9BC7C56728A9DAC8F5180C3434A7CEF829FABE23D03434D06DD6_7.der",100644,blob,7db0fb0177a81fd04275d8aa72ec51b32d88e5c7,1763
+"_data/certificates/apple/sik-00006041-000A61DE3E50801C-35FED78004203F714E46B067E57689B0DAD61663B4EF9BC7C56728A9DAC8F5180C3434A7CEF829FABE23D03434D06DD6_8.der",100644,blob,2c27224b80408dde1d4da76221833f797f0e5b39,1490
+"_data/certificates/qualcomm/CASS - SBL3.cer",100644,blob,eaa5870346d7d3d152cf559448707198cbee5f00,620
+"_data/certificates/qualcomm/CASS - SBL3_1.cer",100644,blob,ee76e343e42af2618d9fe7db0ad5568e82930c79,624
+"_data/certificates/qualcomm/Eureka Secure Boot Root CA 2.cer",100644,blob,2a364ceb28744b674d28cfe2764993a107ee4f34,524
+"_data/certificates/qualcomm/QSEE Attestation Root CA 4 SubCA 1.cer",100644,blob,95ea0673ad766041a14eb74ad855e172b428eae6,673
+"_data/certificates/qualcomm/QSEE Attestation Root CA 4.cer",100644,blob,5f4044a4e9b9475d673323a2e03b0805f93560e9,616
+"_data/certificates/qualcomm/Test Eureka SOC Root CA 35 Leaf.cer",100644,blob,9b6606ad92d1cdefe716e19ff4e3193483eb9146,548
+"_data/certificates/qualcomm/Test Eureka SOC Root CA 35.cer",100644,blob,f31e4b3ea626d7c02efdd65d4f9821c0d8ac00dc,539
+"_data/certificates/qualcomm/XBL Sec Attestation Root CA 4 Sub CA 1.cer",100644,blob,0bd84c2d37c2856fff949c8cc39d519435fd50b7,676
+"_data/certificates/qualcomm/XBL Sec Attestation Root CA 4.cer",100644,blob,da763465235aeebdf39b5299f6839df777198010,621
+"_data/coprocessor.yaml",100644,blob,a379495220b7dfd08d7a7756a46623a45a710c4e,26679
+"_data/cores.yaml",100644,blob,102d8e9d08224d63ab9e42ddad275ad2cc06cdd7,50880
+"_data/credits.yaml",100644,blob,98a9563baab3177c621984058748a74d96d6f61e,934465
+"_data/cryptex.yaml",100644,blob,a77aa14a79958c84370325fb3e12cbefd903c206,1731
+"_data/cryptography.yml",100644,blob,f4a6b2e34ae65010229bdf75d51eb2053677c569,67376
+"_data/curves.yaml",100644,blob,43834f248a405ebe1f58cc8c664e06009944716a,110
+"_data/curves/hashes.yml",100644,blob,b6ee086f4da170715535271bba0783a442734b6f,143318
+"_data/debug.yaml",100644,blob,afef4be80cced800ef3cae4dc73350854f2e7ad5,393
+"_data/defaults.yaml",100644,blob,c74a65fef2f87ce9703e9dc20ab0f03e39540940,76
+"_data/device_tree.yaml",100644,blob,659264f2ae4eb94b8d1d9ffb8a7901c03199a630,105
+"_data/devices/ADP3,1.yaml",100644,blob,403f19a87c6f760f50804ee1dbd21afaa3f6d8d7,282176
+"_data/devices/ADP3,2.yaml",100644,blob,6f197ebcabdac33258f918980988ec681405156f,282219
+"_data/devices/AppleTV5,3.yaml",100644,blob,5f988d26e6188ef9b58bcd2c549ac691ce5cbb29,82715
+"_data/devices/AudioAccessory5,1.yaml",100644,blob,0a3e8fd2020baad03aed8fb5090f9c4b1912f79e,111456
+"_data/devices/MacBookAir10,1.yaml",100644,blob,32539f897cd1a68eabeca96244717686d0dc125c,334847
+"_data/devices/MacBookPro17,1.yaml",100644,blob,bad8fff6f7682eecfe7011334bdf6a8c6a105fb4,342793
+"_data/devices/MacBookPro18,1.yaml",100644,blob,e87cdc9809dd30c15362adab2408fa3023c052ba,279808
+"_data/devices/MacBookPro18,2.yaml",100644,blob,473dad0da3eb83bb4d945ba315f31e005c0b4e27,309479
+"_data/devices/MacBookPro18,3.yaml",100644,blob,143057ff11a9dcb33f854109284b0c8916ad89df,279896
+"_data/devices/MacBookPro18,4.yaml",100644,blob,ba7b514d925de3b806432adb3a39c4dcc7dfae78,309559
+"_data/devices/Macmini9,1.yaml",100644,blob,5382b4fd9fecc7ed445e2babfbea1274fb3cbdef,321949
+"_data/devices/VirtualMac2,1.yaml",100644,blob,7c1278688ce5b154b335e5c0c13bd90bc47252a7,43121
+"_data/devices/Watch3,1.yaml",100644,blob,ad47a3bf861c4ec8396bddf2bd9daf14514d25cd,115766
+"_data/devices/Watch3,2.yaml",100644,blob,6ff00a9eaff0994fdb6fe344d809deb4b330d7cf,115766
+"_data/devices/Watch3,3.yaml",100644,blob,5a4c027661b2b71eb24024f5601bbb679ce8be9c,110796
+"_data/devices/Watch3,4.yaml",100644,blob,67d63f3eb341813d376bc02f974ba8575042da47,110796
+"_data/devices/Watch4,1.yaml",100644,blob,7ede999d52eb0b833f4d5f20c108678148f54739,144742
+"_data/devices/Watch4,2.yaml",100644,blob,3a9647691df5552d7224326dab97fe80778e69ec,144757
+"_data/devices/Watch4,3.yaml",100644,blob,834291d75937837d623b8a4c5a7e5fcae348af27,151463
+"_data/devices/Watch4,4.yaml",100644,blob,7333c48872ca40a9d7fefa6003db93aaec47e719,151478
+"_data/devices/Watch5,1.yaml",100644,blob,e996d987396aff3304eeebeb733d5c940fc24d23,154228
+"_data/devices/Watch5,10.yaml",100644,blob,ba24e62ccc85ad5cefef0f2e39b4cefdc3ce9f5f,154627
+"_data/devices/Watch5,11.yaml",100644,blob,65d5ed9e8138e524376b86a7f83a54b65158b604,161390
+"_data/devices/Watch5,12.yaml",100644,blob,97b46aba2eb05d4c6af10d8c9591bd95fee86059,161646
+"_data/devices/Watch5,2.yaml",100644,blob,36ee802c787676e783c814e0f25cc0b7fcc2d1e4,154484
+"_data/devices/Watch5,3.yaml",100644,blob,786aa2e7b2946f5bb31e59bf1240c7d40af21ca5,161209
+"_data/devices/Watch5,4.yaml",100644,blob,4d6a445f1457acd122ee420461120a3efcf4d456,161465
+"_data/devices/Watch5,9.yaml",100644,blob,2f00b3c5baa5f124cece0ecd24ded487721faed1,154368
+"_data/devices/Watch6,1.yaml",100644,blob,cb63f215d234baa341aecaa2265a44f19900ac15,166329
+"_data/devices/Watch6,2.yaml",100644,blob,0c5566a4151fb005fbf19a5d6b4ea2559285be37,166339
+"_data/devices/Watch6,3.yaml",100644,blob,e77e8c2d63cba7b39b909315d755eee0841af2ed,173162
+"_data/devices/Watch6,4.yaml",100644,blob,17532b4884dde50019a18ae32a68ae3d1b4d9159,173172
+"_data/devices/Watch6,6.yaml",100644,blob,24849236bbabf19cc6ece370d0bd109c970fd80f,167246
+"_data/devices/Watch6,7.yaml",100644,blob,6c198b978760687e0151c18739d6c22ebb5269ef,166771
+"_data/devices/Watch6,8.yaml",100644,blob,293a4c399284b742208ab6710b7c2c2db0e2d0ec,174046
+"_data/devices/Watch6,9.yaml",100644,blob,0dbcaecbbb31596d68d9e209bad26a861047706d,173571
+"_data/devices/iBridge2,1.yaml",100644,blob,a6eaa8521f60120bbf1c8fc9f7bd51ece8debb55,114251
+"_data/devices/iBridge2,10.yaml",100644,blob,4caf13d394e5e65fd6f383c628bf81672fe944b2,128771
+"_data/devices/iBridge2,11.yaml",100644,blob,812ccb5b16d6504cfd9a405f03ea8c6b93a4396a,126939
+"_data/devices/iBridge2,12.yaml",100644,blob,7d9881e5080f27a9472555ef57b732dc8ba64a8b,121361
+"_data/devices/iBridge2,13.yaml",100644,blob,d719e85e67c249413ffb702c8eefa64382fd5aeb,134920
+"_data/devices/iBridge2,14.yaml",100644,blob,5ad374697c0536fe8cf8fc7d162e8911efb48c5f,136980
+"_data/devices/iBridge2,15.yaml",100644,blob,6584adec92a58e8175459d2880d0d42d3aa2012a,127897
+"_data/devices/iBridge2,16.yaml",100644,blob,ee9bbf1518202cd85b4bdac11fa50238a743846c,135744
+"_data/devices/iBridge2,19.yaml",100644,blob,c5c642cf84677cd70a39ffd1b73935b885491f4e,125791
+"_data/devices/iBridge2,20.yaml",100644,blob,8ac4d3c3085677a548aefddf4517a9b0da2df426,125793
+"_data/devices/iBridge2,21.yaml",100644,blob,9c76bb9b06b929cc8833d3401d7d632452a25292,135377
+"_data/devices/iBridge2,22.yaml",100644,blob,6a94ca2031ba641bfae5803b0f9c2e6ff524a377,136979
+"_data/devices/iBridge2,3.yaml",100644,blob,11c236ab7378a0a29ef57de090d218ef79048a00,130045
+"_data/devices/iBridge2,4.yaml",100644,blob,7cf6ca62dec819b0b81b9a61b09115c223e7f55f,128245
+"_data/devices/iBridge2,5.yaml",100644,blob,507316867986571b1274edb67a86d70ba2b5011c,98345
+"_data/devices/iBridge2,6.yaml",100644,blob,16713ed9b415564fb745cab4b39fe0a31339f0a3,106198
+"_data/devices/iBridge2,7.yaml",100644,blob,c9f3c66c2552946a4d2adfa69dc5103f35fd0e3b,130045
+"_data/devices/iBridge2,8.yaml",100644,blob,eef97cc2a9e36101bae89cc70a3a79cdaac55f6e,120709
+"_data/devices/iMac21,1.yaml",100644,blob,b86588f8e9e479b128d79e8cb17d1989b9a14268,337475
+"_data/devices/iMac21,2.yaml",100644,blob,161388b210ba711240cb75a46bc57dab26c092cd,332768
+"_data/devices/iPad11,1.yaml",100644,blob,03f979c7e1a72663d6d292158f79d1aadc58724b,170377
+"_data/devices/iPad11,2.yaml",100644,blob,c2ce959016516da1b2e5c05eaf10b8b63161e171,174051
+"_data/devices/iPad11,3.yaml",100644,blob,e2e3fe1ba213b1b10bd4bcd97ccd5a477dfd8f6f,176302
+"_data/devices/iPad11,4.yaml",100644,blob,e428446242ac17b4504f4ea54798028ba1e98550,179971
+"_data/devices/iPad11,6.yaml",100644,blob,cb356103bc536c37623f2927ccd8a4879fe8c772,167965
+"_data/devices/iPad11,7.yaml",100644,blob,96ba0ddeac252cf9f13c834a65b7e72734d9ad04,171601
+"_data/devices/iPad12,1.yaml",100644,blob,2608f4e9db964f93daaf94b11e2f86db0c1fe9e9,176049
+"_data/devices/iPad12,2.yaml",100644,blob,2d439a7d79cc1f92ec900573856c6193a9db8113,180987
+"_data/devices/iPad13,1.yaml",100644,blob,bbba89fee22e6a7dfbd15aa9e7bd3cef08587dd2,193131
+"_data/devices/iPad13,10.yaml",100644,blob,1f687139928d1e653ef17f1eacd2329f851ff4ce,236654
+"_data/devices/iPad13,11.yaml",100644,blob,d43a7baff1151e70447be08329799dadb264bdea,236659
+"_data/devices/iPad13,16.yaml",100644,blob,683919c56c0808e1d75a7db086584d3127f3fe8f,194681
+"_data/devices/iPad13,17.yaml",100644,blob,0a62f66807f6c93de484324a9b55890410d2d9c7,198931
+"_data/devices/iPad13,2.yaml",100644,blob,1ca23ce79c9db0f3bad9fc4805dade65a2f568c9,197158
+"_data/devices/iPad13,4.yaml",100644,blob,9256110deff907d139bf6e9a79a41eb39f508d72,225403
+"_data/devices/iPad13,5.yaml",100644,blob,7944066d05eda8a23dff2ae8d99c0966889281ff,225407
+"_data/devices/iPad13,6.yaml",100644,blob,acb0b9f856ecd01a5f3726cd32e038a31e67466f,229466
+"_data/devices/iPad13,7.yaml",100644,blob,2cf424e90d7604f9efc3256c7a39be3f0caad0ef,229470
+"_data/devices/iPad13,8.yaml",100644,blob,e68e1222cdb6ff56231882ba0f17e23a15e0db89,232586
+"_data/devices/iPad13,9.yaml",100644,blob,30fb2cf2c3fd1b8ad52e6bd067a0c064459b5214,232591
+"_data/devices/iPad14,1.yaml",100644,blob,786ebe49ff953fbd3411afaaf406d089bc09aed2,197858
+"_data/devices/iPad14,2.yaml",100644,blob,a4b206f7d0bbc31511ef807b97ceb4be5b2b9e11,201811
+"_data/devices/iPad4,1.yaml",100644,blob,df4bfa7d1b42930a2cdddaf025c528b67012505f,98004
+"_data/devices/iPad4,2.yaml",100644,blob,0fb89c966a7740925dce920ceaef3b01e20746bb,100950
+"_data/devices/iPad4,3.yaml",100644,blob,47a3eb2c54635d938607a29df70a8d73990b5679,100950
+"_data/devices/iPad4,4.yaml",100644,blob,d4a64e75c2cfe4ec7d41601a5cb99ef4641a0bfa,99053
+"_data/devices/iPad4,5.yaml",100644,blob,cffd028e41639bb16f688b1fdfc3f40511e2bee1,100918
+"_data/devices/iPad4,6.yaml",100644,blob,f070391dd9eaabd09a71de0dd880d889eb4cabf1,100918
+"_data/devices/iPad4,7.yaml",100644,blob,fb4f1fbe024233631504a52d6817144c81d9fde6,100516
+"_data/devices/iPad4,8.yaml",100644,blob,655c3fd0998631c8a1fe6a341ab055a0c56e9921,102562
+"_data/devices/iPad4,9.yaml",100644,blob,3b4d1a3f11b32f64cf8632ec657c5c59858cd3a1,102562
+"_data/devices/iPad5,1.yaml",100644,blob,ae0dd432b63e599356a580d17d480ea1252a2c98,158200
+"_data/devices/iPad5,2.yaml",100644,blob,eafb11e139fe15bc663dd93dea8dd5424969b35c,161257
+"_data/devices/iPad5,3.yaml",100644,blob,9db1baeb198b693017f6a5b47de16423fb981ba8,119997
+"_data/devices/iPad5,4.yaml",100644,blob,625a302feeb21ed4e56aa1fc2d4ced96fbd1d3b5,123043
+"_data/devices/iPad6,11.yaml",100644,blob,4718aa44a024ed6d33f26d2b564e6a9c0e848e1f,119534
+"_data/devices/iPad6,12.yaml",100644,blob,68a5dd2c53af9b36391fdcfa2199266e18a53f1e,122823
+"_data/devices/iPad6,3.yaml",100644,blob,5a91c1791dafd9a801dcb11de44eb07325947243,158050
+"_data/devices/iPad6,4.yaml",100644,blob,1bf393ab6c4244fc0f969cf58a574ba1b57bd3fa,160402
+"_data/devices/iPad6,7.yaml",100644,blob,b748a6273a4ffd8a6c3e55cb6a187b552d5b7f99,156167
+"_data/devices/iPad6,8.yaml",100644,blob,b90f00b63edd7746600ba1d270fcba6a1774acf0,159418
+"_data/devices/iPad7,1.yaml",100644,blob,816bf36346cb5e304047384de66a2af1d93c315b,161758
+"_data/devices/iPad7,11.yaml",100644,blob,6e6d78f775164a1aa4df345821b6387708c558bc,147692
+"_data/devices/iPad7,12.yaml",100644,blob,718a7f5a857add7f1f56bb8c5667b11795cb72bb,150654
+"_data/devices/iPad7,2.yaml",100644,blob,475215ab443e2e2ba9f8e0a026b3cb83aa88d7ff,165815
+"_data/devices/iPad7,3.yaml",100644,blob,ab2dcc8026eb127010ea867253bdcfc82c4ae071,161854
+"_data/devices/iPad7,4.yaml",100644,blob,e961192d2994dc73616d7881799eb7ae3fafeb0d,165911
+"_data/devices/iPad7,5.yaml",100644,blob,2486da68f273085ecd1b4076ad3f6ef8570044cc,131384
+"_data/devices/iPad7,6.yaml",100644,blob,117b20f38c37cd8f1b83f930105bc950676b9063,134041
+"_data/devices/iPad8,1.yaml",100644,blob,6d6fb6da82464759a103b331c8f39f5bbd0a2a53,187349
+"_data/devices/iPad8,10.yaml",100644,blob,5397fcd1a7e7dfb1f29358bf6c9860eb459729db,190219
+"_data/devices/iPad8,11.yaml",100644,blob,7a629b762f1aaebad0d996077aabc605279d9ecc,188558
+"_data/devices/iPad8,12.yaml",100644,blob,d9185c3861febd0621fcf5b173020fc8e81b74d8,192119
+"_data/devices/iPad8,2.yaml",100644,blob,8ba17f97dd21f39910131082f4b0e15d8b5ed859,187351
+"_data/devices/iPad8,3.yaml",100644,blob,9a6aa29013d5deb33eccb74913cd1dcfbdb1bf34,191103
+"_data/devices/iPad8,4.yaml",100644,blob,4304072faea2440fa1db437c00c0d39cac322eab,191105
+"_data/devices/iPad8,5.yaml",100644,blob,8bd5d24cf0fbceb2eb4920b213679526da6ddb97,187393
+"_data/devices/iPad8,6.yaml",100644,blob,70b78613b4c2f691cf5665ddbd4e73a01d463096,187395
+"_data/devices/iPad8,7.yaml",100644,blob,39b5e51ebd316d3f1519d3a56c43767879fb2cdc,191147
+"_data/devices/iPad8,8.yaml",100644,blob,e1dc7f29eb4e4586bcdc74deed97bc04408bf48e,191149
+"_data/devices/iPad8,9.yaml",100644,blob,6a3c8983d82616db3467dfa306adb56845652646,188539
+"_data/devices/iPhone10,1.yaml",100644,blob,01621a226b7ecff5c902002d4ae985e577f53168,171942
+"_data/devices/iPhone10,2.yaml",100644,blob,776c585d68f82d15790abb5c7e8c766bd911b62f,172050
+"_data/devices/iPhone10,3.yaml",100644,blob,2e4111d1b34e1ad1b45019bc6cc9e396210926ad,157966
+"_data/devices/iPhone10,4.yaml",100644,blob,77dd16d6be84acae93405aaf21b88585718e8514,172944
+"_data/devices/iPhone10,5.yaml",100644,blob,9a4092083629f7891d47736f6ab3a64a56fa8f05,173052
+"_data/devices/iPhone10,6.yaml",100644,blob,938871e0bf759975388290153c16277fe91560da,159034
+"_data/devices/iPhone11,2.yaml",100644,blob,a3d22676d8f8c6edbd602683f4eb6de0d9fd4fad,184158
+"_data/devices/iPhone11,4.yaml",100644,blob,f76761c8c721d4a8177460a3ae24592c02fd79e4,184182
+"_data/devices/iPhone11,6.yaml",100644,blob,7dbcce07ffb1beff7604505be60733b683e526b3,184180
+"_data/devices/iPhone11,8.yaml",100644,blob,6dfc42bc726f917a3831345354e3d5c414159324,183600
+"_data/devices/iPhone12,1.yaml",100644,blob,fc1e7b4cc3ccf3fdcf02a944faff62ef8f9e9246,200524
+"_data/devices/iPhone12,3.yaml",100644,blob,ea0d43548d21c5ec0ec50873fc33cace596c2e99,203756
+"_data/devices/iPhone12,5.yaml",100644,blob,e3af1b98c27ac3a53f0b0064581e73eb91aa86f3,207630
+"_data/devices/iPhone12,8.yaml",100644,blob,e2ac8cdc6ba64d98f770c78ffe0ebd9ea615243f,204304
+"_data/devices/iPhone13,1.yaml",100644,blob,876ce9d6e3db113e489d6762a07ca40e869aab4c,217315
+"_data/devices/iPhone13,2.yaml",100644,blob,5081826b84beb2139539c48e49245c9ceb311808,226288
+"_data/devices/iPhone13,3.yaml",100644,blob,9efc94d23c7611edcbf2b311911e8a17fa3af8a1,226324
+"_data/devices/iPhone13,4.yaml",100644,blob,df7db19128a0d2bde0191e3b9ffae84cc60be1c9,217330
+"_data/devices/iPhone14,2.yaml",100644,blob,84569613dd6b4c09c73bdc5e335bb4f5167c40f7,228723
+"_data/devices/iPhone14,3.yaml",100644,blob,88432cb7b93d27cf1f91e0114d9caeabc7e1e8cc,228718
+"_data/devices/iPhone14,4.yaml",100644,blob,96f91bcfe5eb28794561a2577f02e7b50e860f6f,231220
+"_data/devices/iPhone14,5.yaml",100644,blob,3a079631f1e27ac81140281499a97e863adeb145,234724
+"_data/devices/iPhone14,6.yaml",100644,blob,01c637d241d57af9f78ce18d3f6108d9d945a409,224487
+"_data/devices/iPhone6,1.yaml",100644,blob,4e3d4ea81e10afd26ffa8c79269a1eb8bd7441a8,100846
+"_data/devices/iPhone6,2.yaml",100644,blob,6a58218068ad7687605d65baa89ccef7c20d01cf,100844
+"_data/devices/iPhone7,1.yaml",100644,blob,a1436c7a1773533f34df7a9ac4f1ea5aa48aa65c,115295
+"_data/devices/iPhone7,2.yaml",100644,blob,7d7c69bc2f00ce3f059cd12d0f5afffc3c540f8e,115127
+"_data/devices/iPhone8,1.yaml",100644,blob,2871d1bf7f89c5b923b105d428dba4a5574ed4ed,132046
+"_data/devices/iPhone8,2.yaml",100644,blob,338308fe83bde4df311f24b5d6bd88b3866b0b45,132795
+"_data/devices/iPhone8,4.yaml",100644,blob,8992797d7d0628fa1f8f8e051861ac4b0edc1c15,132276
+"_data/devices/iPhone9,1.yaml",100644,blob,f28ed7d46c7fe0ead4f5143df2978a926f356ac6,138344
+"_data/devices/iPhone9,2.yaml",100644,blob,795e2c4611985203e5c6f5d6bca8d6d0c8d0baaa,138946
+"_data/devices/iPhone9,3.yaml",100644,blob,a21012f5711635e0f8b6cd42f19716e3d49d3309,139241
+"_data/devices/iPhone9,4.yaml",100644,blob,f3a6303f17d223d276cc01a848518aa9ab42cf91,139848
+"_data/devices/iPod7,1.yaml",100644,blob,c00157d38fc1e6ff13c2aaa0ab8313753c062b5e,101711
+"_data/devices/iPod9,1.yaml",100644,blob,974573cc4698ddff2cd6638ed7aa0cfa268cfc91,126767
+"_data/devices/iProd99,1.yaml",100644,blob,af503cecc798629055b29b8074d8850da5aa4cd6,297660
+"_data/dnssd.yaml",100644,blob,3da52954eef211ac024c8c7c323b55b0807c4fe4,5726
+"_data/entitlements.yaml",100644,blob,c723b152d36851140296f161f78910eb7e0d2b75,225196
+"_data/environment_variables.yaml",100644,blob,23108242bcc6f06109fa49522ed98b4e398da7db,11003
+"_data/esim.yaml",100644,blob,1243827587cda31dbdb6042423a38091cf610261,101
+"_data/fdr.yaml",100644,blob,5b1dfe8c6d30e94adbc073661578f7d7a72565a7,4680
+"_data/firmware.yaml",100644,blob,e51054d0cabac4e3ee1aaed1e7acb131cc2319b1,37396
+"_data/homekit.yaml",100644,blob,5abab380779f2efdecdc05d1257b8df43ab66140,459
+"_data/iboot.yaml",100644,blob,03d50e3f249cafab11416fcc6c0997a0aa300eee,6785
+"_data/icloud.yaml",100644,blob,5323d903182cd99fc261fe556be3e1a4fecc4151,418
+"_data/img4.yaml",100644,blob,dadfb069f06b61517530a68acf3805f066ace7ba,45211
+"_data/ioreg.yaml",100644,blob,7d7be393e580e35b4b02c9722c2e68fa0ce8e2a2,113219
+"_data/ipsw.yaml",100644,blob,980c7154d8f6a0330ca031032be6d53b44a1e7df,10647312
+"_data/kext.yaml",100644,blob,f1bf7fd76cdee5a731a6a15b0a3e283c502393ba,87629
+"_data/keybags/7000.yaml",100644,blob,aeddb31b020cf6b2d420f5004bf50e6baecba32d,2651756
+"_data/keybags/7001.yaml",100644,blob,e1d3b4b05031ff0c62a1e8400fd18e831f897aac,888914
+"_data/keybags/7002.yaml",100644,blob,e2871593b735b737bf3ebd7af34152ce5dffd1d2,12774
+"_data/keybags/8000.yaml",100644,blob,8be646c472a2eef5770cc2d7ba92116806cac1f4,4121185
+"_data/keybags/8001.yaml",100644,blob,5750d38f5a15ac3f20bf8c1c8e9255ea7df52611,1380910
+"_data/keybags/8004.yaml",100644,blob,8281657bd9c829d6a8b928051a8a316c3c4f3c5a,12542
+"_data/keybags/8006.yaml",100644,blob,af35f006e3ffa8a9b07aac8318e85ca4a7f5fdfc,2546
+"_data/keybags/8010.yaml",100644,blob,f087c8a85899d9b1061ad164c45a3884222714fe,1452646
+"_data/keybags/8011.yaml",100644,blob,73d5ffeccb7c75a618d245824a3b002e7e0a9684,204888
+"_data/keybags/8012.yaml",100644,blob,52c90c39c4fa3f960d1170371f7022dd20a4bb54,190058
+"_data/keybags/8015.yaml",100644,blob,ae62a16edf30a5c1a3cbb848cd3ec2c92a1a12ab,1316705
+"_data/keybags/8020.yaml",100644,blob,d0cc0fe50e398ed3875259fa16cf52cb7d5434f3,192288
+"_data/keybags/8027.yaml",100644,blob,93fa0fa73803e2691dd335aaac4e708fbd06e82e,9087
+"_data/keybags/8030.yaml",100644,blob,cdae8dc21b46dbf867bc9b3a7a61a5a90a1b9e20,374756
+"_data/keybags/8101.yaml",100644,blob,2d244ed8dff282451ce05f4bedd095eb55027aa6,495517
+"_data/keybags/8103.yaml",100644,blob,e70c26648a1ccd10db7275efeae4a979aab8e45a,5012
+"_data/keybags/8110.yaml",100644,blob,1f72733e46c3e57d0b356c68dd498e428011bd32,7103
+"_data/keybags/8112.yaml",100644,blob,504970a285aba97423e5bfec648aaf5d9fe099f7,5891
+"_data/keybags/8120.yaml",100644,blob,fde03af2c95ada634d9ce58cb206a919f1011c52,1560
+"_data/keybags/8301.yaml",100644,blob,3fb50ec7e0c2fb5abd06f2816510667ae6778bac,65152
+"_data/keybags/8720.yaml",100644,blob,d1d85fbd4d568310dc1b00dc3b2b6ea83adb7081,79908
+"_data/keybags/8900.yaml",100644,blob,04bb4f391ddbe200e42775bf256b68c36a79b1b7,171176
+"_data/keybags/8920.yaml",100644,blob,17017a7a38d72c1311ac39073ed0f9837bbf7514,303266
+"_data/keybags/8922.yaml",100644,blob,c4d79337e0d43cb53ed2103d72d98cc4ba0bd12b,147462
+"_data/keybags/8930.yaml",100644,blob,9535c5af65abd4c0f4dd644b9a3ff5a1b59a9bdd,972339
+"_data/keybags/8940.yaml",100644,blob,0127033f5cbcc7587707a81ac93b98926ff25a08,1721932
+"_data/keybags/8942.yaml",100644,blob,8962ea19b61999ebed3d960aca7d0920c8cf1bea,824656
+"_data/keybags/8945.yaml",100644,blob,e38d879b71ff2b505de6efa918d62c1787fb00b1,1114868
+"_data/keybags/8947.yaml",100644,blob,0fdd4137cfbbbef6d2f4cb3edc425d8718cb4671,63172
+"_data/keybags/8950.yaml",100644,blob,44d8b227c2f7ecfb52f528638264aa81291bd8d6,777056
+"_data/keybags/8955.yaml",100644,blob,16bae9b003a8378f1f4402691474a983c5880738,2436692
+"_data/keybags/8960.yaml",100644,blob,bcb640a8f27af41633865fdfacf12755ad468c2c,3703793
+"_data/keys.yaml",100644,blob,ead4aa3bcf962dc3da5c02a007db3d81fb306793,1967
+"_data/launchd/services_bridgeOS_6.1.yaml",100644,blob,8efad72db7d3a2d5f9dbd51c109a721a3590ed80,37251
+"_data/lightning.yaml",100644,blob,1a23d6f288586cec22f5679e2be64c233995ff88,1102
+"_data/local_policy.yaml",100644,blob,b89893ccfa3d3eb32783d1d352233df59ab518e0,155
+"_data/lockdownd.yaml",100644,blob,fc846f00f9e755e2d643cc910f25b5175c88f70c,28658
+"_data/mach_o.yaml",100644,blob,d82f88d3a821c49e811322d291062aaa4420d4e5,15819
+"_data/mobile_assets.yaml",100644,blob,9e240ffc9c5ad67b20796f6c39f0cb8eb10a571e,88165
+"_data/mobile_gestalt.yaml",100644,blob,c2062b7a99fc18fbd6ff649a7a56441103ce7467,55026
+"_data/nvram.yaml",100644,blob,785ae56f62fbda20cbb739c44299991ae1f93fd1,11073
+"_data/ota.yaml",100644,blob,79fd1a1907da791317c52a42b5d4441b299fbc8d,278
+"_data/pallas.yaml",100644,blob,5b4ae601f05f3819282647651d8650d70b4db80b,94
+"_data/pki.yaml",100644,blob,7dbf46c501940ce9957e61f5abbd213614050a38,16046
+"_data/platforms.yaml",100644,blob,5fe7b7cdd48a7153c9ed7907e501b160a6d96266,479
+"_data/pmu.yaml",100644,blob,73e5828a2673e2d6b017c4304abf058cf2ef53be,986
+"_data/registers.yaml",100644,blob,0e5f963d68377b98e6154e61792d46e6f95759da,187180
+"_data/resources.yaml",100644,blob,be23294a3a0d586e1948ed929241b97dbb35decf,12605
+"_data/sandbox.yaml",100644,blob,0222c06d5a7a19b3b5c00cfd3ab2b30926ca27b7,271
+"_data/sep.yaml",100644,blob,d62fe720b1295e775768a1e729f6f6af63c56138,6049
+"_data/services.yaml",100644,blob,11f334c9e3572d9b86063b89262d49070e965f60,21919
+"_data/sip.yaml",100644,blob,4899a41adcfa9f07d8b2959622d499b71a042c09,2836
+"_data/smc.yaml",100644,blob,a82110eb8dfa6e89be689c147fb3cc3f1e5eb941,84
+"_data/storage.yaml",100644,blob,fa9ffb9394c86eed60caf5a4ee79a3bc99e3ceb9,1083
+"_data/syscfg.yaml",100644,blob,2fb6681eff16651d10f65bfd22c78eebe4574610,1871
+"_data/terms.yaml",100644,blob,f1c30a56331b23015155eccbd93a5d1915049a37,24833
+"_data/tipw_sync.yaml",100644,blob,fce194c1e3533775623d3c809b6efb707e7c9be0,5605153
+"_data/usbpd.yaml",100644,blob,a9dc61f603ea60f5b47358d838a5ed08cf8c9bf2,2022
+"_data/uuid.yaml",100644,blob,d8eb8461288c3c0b052c3b0c9116051159f8ce59,309
+"_data/vmapple.yaml",100644,blob,e8a2944f3fd8765e0c87b974ee2d090b3218a67a,2346
+"_docs/4CC.md",100644,blob,151a0a1bb3d4d338f02b22c532532f5ab9dd6ea7,212
+"_docs/ASi_Boot.md",100644,blob,54f6e73f2cc2bd78ce38be531138b63a04770487,1168
+"_docs/Baseband_Intel.md",100644,blob,4476a864309ec65b0e65e44a5b31bdd7e6a9982b,490
+"_docs/Baseband_Qualcomm.md",100644,blob,d95611a69dc1f5e4852698595e32884bc14dcde8,14533
+"_docs/Binary_Tooling.md",100644,blob,c986dfca7a01d7208dd8f4bc48b66eead1dc194d,566
+"_docs/Bypassing-AMFI.md",100644,blob,b68f9332bccde179ed75417cd4623a4f8711cdaa,2308
+"_docs/DFU_and_Update.md",100644,blob,2c34bfbaa77c31890b0d49b001e90729bca40420,1024
+"_docs/Data_Formats.md",100644,blob,8e17a32ec583b5eabff23f18fe6f02870da3eec4,2308
+"_docs/Devices.md",100644,blob,f3d9bfa4b503cac0b0e46d667889eca8285c0d13,48
+"_docs/Dumping-iBoot.md",100644,blob,e52da82da363fbe535cf48f5c0a086a80957f416,1283
+"_docs/EALF.md",100644,blob,b41e25b4b937aca4c4c15adc6a66339045ca6b31,640
+"_docs/EFI.md",100644,blob,74a1ee48f5a5bb32a8a7d0c4e70f41c317cb2305,2323
+"_docs/FDR.md",100644,blob,59223f009824e2652351991e6c50e1f553bdff62,2061
+"_docs/Factory_Firmware_Payloads.md",100644,blob,f070d40559e300d2916f3efa30d7ae06b83e1cb3,805
+"_docs/Firmwares-and-Keys.md",100644,blob,f7e3e1533cab04172e7a2a489ce8a53e61d3b940,2095
+"_docs/GIFTS.md",100644,blob,d3ea45c2888cc83983810e6de544831e6dd22edf,1163
+"_docs/History-of-iOS-Mitigations.md",100644,blob,d23556509288d126155e1c6f33302b2d8b2ce0fb,2119
+"_docs/Human_Compatible.md",100644,blob,31b5ae676e33ed947babe63e491fb8f31b6c21d5,96
+"_docs/IOKit-RE.md",100644,blob,22b93aaa2c35353fe2a1c4055fa5ed8d45b88246,5922
+"_docs/Internet_Recovery.md",100644,blob,a03da48b8c98842e4519cad2ba5553fa06766f3d,3241
+"_docs/KDK.md",100644,blob,cd6af88476ac30d46cb01a76d2c7e644c954919c,4975
+"_docs/Kernel-Patch-Protection-(KPP).md",100644,blob,57683b47bec82b06f02d8bb231931010f7a80efa,1056
+"_docs/Kernels.md",100644,blob,098fe4a8c32bc6cf66a188af9f6df18f3169c126,906
+"_docs/M1_Boot_Policy.md",100644,blob,a482ef2516f7a34e0478f6559b7ef689134d2fb9,1758
+"_docs/M1_Security.md",100644,blob,f32c7ed9012925703fa8a46c2f695c8059cbaea9,4921
+"_docs/Mach-O.md",100644,blob,0769ca2dae30a6f72635c779beaaedd60f7e16b3,11039
+"_docs/MachO.md",100644,blob,650abc0bf1dd7edf226da591e42380322ceb0e90,143
+"_docs/Mach_and_BSD.md",100644,blob,a06923440fc041682ff518d9721a9856af775427,11894
+"_docs/Mobile_Assets.md",100644,blob,72dd996a82e8171f3c80ce0360151cf1d91a1dfd,73
+"_docs/NVRAM.md",100644,blob,838463f227b93cd2c6505d476d09ce30cbe2d8b1,111
+"_docs/PNG.md",100644,blob,ffcee018ab16fbbeae0eaad4cf61314df498ba49,4501
+"_docs/Prototypes.md",100644,blob,380e441fea3e3607f61c8ea59255c1ed5f10019b,1215
+"_docs/RTKit.md",100644,blob,5572c5242057225d47433fdf500153997e88337c,1876
+"_docs/SEP.md",100644,blob,a3a1e53cd93d09b72d653eb58e289210ef520f27,2332
+"_docs/SEP_memmap.md",100644,blob,01392a3e7a7482a923e4667a81412a2dadf6d106,4726
+"_docs/T2.md",100644,blob,5c7f07c111f54809b942c32f8d96a866cf27ac0c,1085
+"_docs/UARP_and_FOTA.md",100644,blob,20fc76ada0da0b5937fd1d72ab4066ee9e2fbc8c,5783
+"_docs/USB_Modes.md",100644,blob,145e364cdc475f3927de6725909fae0368d823a4,1984
+"_docs/WebKit-Exploitation.md",100644,blob,e2f01975229ed7cbece0df0b486ae840f80a5a17,568
+"_docs/Yonkers_Savage_FW.md",100644,blob,159ad53e5247c8e29abdea12a1ffd7411f5810aa,2356
+"_docs/ace.md",100644,blob,65ae7b0a4b6f43f37f1db9923df14da2c1749418,28501
+"_docs/code/ipc/client.c",100644,blob,f56fe173b7a7d0bc5027a6a8a74606f1bf3f2ec4,2331
+"_docs/code/ipc/server.c",100644,blob,262d6b55036c1f3aab591e3e9dba75e08ce89322,2035
+"_docs/factory_data.md",100644,blob,b47b907fe372833505a56b94023c4f41af69b8f2,1698
+"_docs/formats/4cc.md",100644,blob,7896e9bd43d5ea5e866cddd51d051daa3aefdcc5,6
+"_docs/formats/bluetooth.md",100644,blob,e15160d81a6f1375d733213f365b1f4cdcba1c4f,12
+"_docs/formats/boot-args.md",100644,blob,0519b4dad8b2c23372ffd54cb64b587bdef2b6b2,12
+"_docs/formats/bridgeos.md",100644,blob,6d639da899bb7343ea1bce133ddf6bdf1f1a1ba9,11
+"_docs/formats/bundles.md",100644,blob,5447c56cbffb8e4a31c89acc1cf6e2469b8d4e54,10
+"_docs/formats/credits.md",100644,blob,36a2d5f6ac45815200e05cf536bffd398bcf2b5e,10
+"_docs/formats/devices.md",100644,blob,8bba447dc825ba03113f9e63ca55d8a4d2561754,10
+"_docs/formats/homekit.md",100644,blob,97270d6d704ff3c11a6f06a8033156fcaded657b,10
+"_docs/formats/icloud.md",100644,blob,e1c1c7b21d109877322b9c534529899ae3c817df,9
+"_docs/formats/img4.md",100644,blob,73c2483f409789e1ab1e599743bf374790507e9d,7
+"_docs/formats/ipsw.md",100644,blob,4056e8bdb076bec9ca423b40891e1e0ece0570ba,7
+"_docs/formats/kext.md",100644,blob,c51dae2b4b97862d086260f2b20065785ee77830,7
+"_docs/formats/mach-o.md",100644,blob,1b143652bc10a76eb72f21290246fa7ba9dfd834,293
+"_docs/formats/mobile_assets.md",100644,blob,30d62dd80a6dbb237533f8948c023b9a368a896f,16
+"_docs/formats/nvram.md",100644,blob,9ffa6875ac7881c5b31ffdfc5734668e280ba8b2,8
+"_docs/formats/sep.md",100644,blob,6a9c3228f9a1436fb755e6f6ecb99a7eff5d34fb,6
+"_docs/formats/services.md",100644,blob,a0b12d7124bc6a32db730730cc998fd095088c1e,11
+"_docs/iBoot-RE.md",100644,blob,a7d6818e2abc673655ca2c91c87729c09703241a,7289
+"_docs/images/HandleAppleVDM.png",100644,blob,95afb16239a74474b22e796bba9cfe9aa5ada2ac,73864
+"_docs/images/TPS65986_block.png",100644,blob,11b0d9011f456ec18fa35efab0f8100d81906f31,103340
+"_docs/images/mach_o_segments.png",100644,blob,539187046ace22eb07b2ba966d712e2d86363e7e,7098
+"_docs/images/s-l400-2.jpg",100644,blob,d83312ec45c1348f5d42ce3d8c4348a417d374d0,16821
+"_docs/plug_n_pwn.md",100644,blob,9daf4916accfef9095b0173fba34c57061249205,6694
+"_docs/rickmark/ACE_Reversing_Notes.md",100644,blob,6c9630b2df6c8f5d3787b87266b31a5ebf26ecaa,282
+"_docs/rickmark/AWDD_Format_Specification.md",100644,blob,68c26ce49a086ec7044778498e76914a22198a93,6761
+"_docs/rickmark/A_Method_for_Realtime_iDevice_System_Forensics.md",100644,blob,287deb92a8f33d80028e64b437868eb8f2df8976,1583
+"_docs/rickmark/A_Proposal_For_Sane_Software_Layouts.md",100644,blob,a56a93c7f9ce4722d07b755ca0bb678384a03de8,2387
+"_docs/rickmark/A_Very_Naughty_Baseband….md",100644,blob,f0280068889040526b7937076cd56f63e8c083e5,6971
+"_docs/rickmark/Abusing_EFI_Variables_and_the_AMT.md",100644,blob,aba5956feb04298c57edecee919b326c7bc9d575,23713
+"_docs/rickmark/Abusing_the_Titan.md",100644,blob,154b7495bd6695d561da37661ed2eb310cd9c93a,2167
+"_docs/rickmark/Advanced_Analysis_of_Apple_Wireless_Diagnostics.md",100644,blob,63b0eb0acab60d252f542afa88b035bcaaf5e1cb,660
+"_docs/rickmark/An_Open_Letter_to_Consumer_Electronics.md",100644,blob,8b5c36a6c4511a79db665bba1739dca8d2db73db,448
+"_docs/rickmark/Apple_Documentation_Project.md",100644,blob,9a5eb5086e9cfa08faae13177abf8ec2c70b07a8,1268
+"_docs/rickmark/Apple_Recovery_is_Non-Atomic.md",100644,blob,a10f56b332752283b8d702c8cf831ea63a1b7f7a,310
+"_docs/rickmark/Apple_USB_Target_Disk_Mode.md",100644,blob,3e06920c43be6889d565780c2d6eb2b03414c457,10066
+"_docs/rickmark/Avoiding_System_Protections_by_Living_in_an_Update.md",100644,blob,e8d38c4c782c12aa535e452990d372c97d6f7965,4437
+"_docs/rickmark/Cisco_DPH-154_Disclosure.md",100644,blob,0889773342882b4e80e35940a5acbb6ac5d1948c,248
+"_docs/rickmark/Cloud_Based_Security_Camera_Safety_Risks.md",100644,blob,4173ab0af6a001f53fc75641f39adfbe7c61fee4,3420
+"_docs/rickmark/Code_With_Me_iDetect.md",100644,blob,f0c9aa51460d2b564c230769729d6825a11f36a7,4575
+"_docs/rickmark/Commentary_on_bridgeOS_T2_Research.md",100644,blob,76ef8416ee8e3f877b4ac133d5dad1c4dbb491dc,10052
+"_docs/rickmark/Creating_ASOP_Builds.md",100644,blob,b812dc81f4a867813602211c3528b401a48d39c1,770
+"_docs/rickmark/Creating_a_FOSS_macOS_Installer.md",100644,blob,03891e01bdf9364ca4f85b338535ad93df6e00de,2172
+"_docs/rickmark/DataMigration_iOS_Mitigations.md",100644,blob,96f9cc611fcff9ec2838ea6dc79d8b566c566fb2,7041
+"_docs/rickmark/Design_Hybrid_PROM_SPI_Flash.md",100644,blob,8828199430cdae9290e2ed15e3cf762f274842b4,7563
+"_docs/rickmark/Design_Surface_Area_Reduction_of_the_CS_ME_by_Usi.md",100644,blob,0dcfc4d3d7061a90bffaf384f98d2c78585c8d8e,1333
+"_docs/rickmark/Design_Z-Wave,_Zigbee,_LoRa,_Bluetooth,_WiFi_and.md",100644,blob,2aa8533971ffb5266a1dc6b82c318e1d3e255b57,1977
+"_docs/rickmark/Dynamic_Library_Hardening_-_Read_Only_Thunks.md",100644,blob,5dea0862755a97d5043c4e5f343cdd2c92a12f62,2078
+"_docs/rickmark/Existing_T2_Coverage.md",100644,blob,31f0779fa956d9f1e8be20136b696a26270f2c57,1019
+"_docs/rickmark/Experimental_Design_Use_of_Personal_Assistant_Dev.md",100644,blob,cacf50c7b396766e0c1940efc98bef90cfc3c012,1325
+"_docs/rickmark/Forbes_Corrections.md",100644,blob,b718d9330eb0797119b351babcf955df1c1ffdc3,209
+"_docs/rickmark/Full_DF_Using_Four_Antenna_Spacial_Duplexing_and_F.md",100644,blob,8b51db89767f357b1d40b3dd0b1c5ef466d32004,1318
+"_docs/rickmark/Hardening_Chromebook_EC.md",100644,blob,e88e25eb184d6ae392c3f41ed7d105a766d0baca,456
+"_docs/rickmark/Hidden_Gems_of_APFS.md",100644,blob,cb27bc6c1d6dc603d38ea64e4b5177fc18e8498e,2030
+"_docs/rickmark/How_Apple_Gets_Security_Wrong.md",100644,blob,f74a01486258a4edfbf087382737d15775ee9324,1512
+"_docs/rickmark/How_Minimalism_Hurts_Security.md",100644,blob,e61d74bc6563881d0f1db20aca9e9a96bc67f017,1604
+"_docs/rickmark/How_To_Bypass_T-Mobile_SIM_block,_steal_all_their.md",100644,blob,1c1342ebf2cc71f2d96c644c6f5f3d56531d77ee,3203
+"_docs/rickmark/How_To_Steal_or_Borrow_a_2021_BMW.md",100644,blob,558c4990a0e0d71d24e15e2e05f72a602588c562,1835
+"_docs/rickmark/Industry_bridgeOS_checkra1n_Questions.md",100644,blob,e5404de29c94ef51267dd487bc5487087d22b1fb,5934
+"_docs/rickmark/Intel_x64_Hierarchy_of_Privilege.md",100644,blob,aa23daa1ce66ed2de30c3a8eeeac39833ac177cf,4219
+"_docs/rickmark/Is_This_Thing_On.md",100644,blob,824c2072c020e61c49261eeed5edb554ad64d2c4,721
+"_docs/rickmark/Jailbreaking_the_T2_with_checkra1n.md",100644,blob,34ac336cf280c0e92f5a44f7997e1f343dbc610a,3948
+"_docs/rickmark/Linux_Command_Parameters.md",100644,blob,574a2bb14fb77ff4aa4b2a68f37dcc4223c1fd49,1033
+"_docs/rickmark/Linux_Open_Network_Name_API.md",100644,blob,90d295616ccf6f449fae2e67545d39c64a82092b,470
+"_docs/rickmark/Loki.md",100644,blob,0d8db190a0d0fdcd856cef5dc328dcbcdbfce691,2145
+"_docs/rickmark/M1_Root-kiting_via_USB_Kernel_Debugging.md",100644,blob,47a22b0231a925c74cbb9e079dc099fabc9ff356,4193
+"_docs/rickmark/Modern_Apple_Threat_Models.md",100644,blob,4d808037c7c8b3f09d7c38fceef23ca1ba33957a,399
+"_docs/rickmark/Modern_Defense_Against_the_Dark_Arts_AKA_2024_SEC.md",100644,blob,fbbf96f4827a3067a3110129350fd0a467a4e738,933
+"_docs/rickmark/More_Then_SecureBoot_PKI_Based_Device_Identity.md",100644,blob,d37f9f96d60ad6babe69461951f5efc447f1d95f,1897
+"_docs/rickmark/NOTES_Crouching_T2_Hidden_Danger.md",100644,blob,e1f4691765fb67d988148a0a4a598870b637e2cf,1285
+"_docs/rickmark/OUCHbar.md",100644,blob,1c2a16e5df56794d44c47b28c296c0bd4cd5a7ca,11124
+"_docs/rickmark/Open_Apple_CVEs.md",100644,blob,ff589e3aa1727e852a9df973bc24586a9e2f9705,5849
+"_docs/rickmark/Open_Letter_to_FBI.md",100644,blob,186a2b483a2d2c96130b387b5ba2bc5be1a592a1,1191
+"_docs/rickmark/PlugNPwn_Connect_Here_to_Jailbreak.md",100644,blob,6758116f8f4df006ec0a11c20a633375f96ab781,11240
+"_docs/rickmark/PlugNPwn_Reporting_and_Corrections.md",100644,blob,0d49c18b5d3ae1ed0084fa8cd3018167ed5377cf,1629
+"_docs/rickmark/Puppeteer_with_ChromeOS.md",100644,blob,fd6562fe715973a231a5f8e419262118dbe273e6,6699
+"_docs/rickmark/QEMU_Gadget_Device_USB_Stack.md",100644,blob,90659cb236f4dcf5b2d2a1b27edeb00e45b9cf9d,5553
+"_docs/rickmark/Removing_Shame_and_Aligning_Security_Incentives.md",100644,blob,87f8a36b6f1e8fd22c84528c45607e6f7287a62d,2647
+"_docs/rickmark/Ricks_Basic_Forensics_Toolset.md",100644,blob,8d945aff8d74973cbcb05a6e1ce444619a0e5802,5423
+"_docs/rickmark/Securing_the_Pi.md",100644,blob,31d1142c5c0bc6c36c9b43455f1f8e5aca838f76,247
+"_docs/rickmark/Security_Critical_Kernel_Object_Confidentiality_an.md",100644,blob,26da77afbef95f5bff1bf8e1d491074592720b29,11159
+"_docs/rickmark/Security_Defects_in_the_iOS_Restore_Process.md",100644,blob,ffc7a54bc0d21bff5ec7afa4dcad6f94ec1e669a,26032
+"_docs/rickmark/SystemD_-_TrustD.md",100644,blob,c3154a74666c13807624b2a64c6e9080288b310f,1409
+"_docs/rickmark/T2_Wiki_Policy.md",100644,blob,872ac51220da46fb65cc8fca64186392c8560d88,589
+"_docs/rickmark/Taking_Apart_an_Android.md",100644,blob,6e344766adaf188ad768bcab16070a294151ae7f,20772
+"_docs/rickmark/The_Security_Weakness_of_the_M1.md",100644,blob,44e69e95687d03df93437aa69817d8e7a4ed2dba,3898
+"_docs/rickmark/Titan.md",100644,blob,847e930ff5ea18c13d9d63841edbe2d32cae349a,859
+"_docs/rickmark/Transitioning_from_ACE_to_digital_subpoenas.md",100644,blob,1925a9dd6dd8d53f6a24e66672ecb907ce2587a7,288
+"_docs/rickmark/Trust_in_Computing_Projects_in_Flight.md",100644,blob,a5727b69197f4661b0ee5c9eb710f852afb072f6,19383
+"_docs/rickmark/USB-PD_Condom.md",100644,blob,3c6106328aa91c8cd8612f36344d518129ebe9d9,392
+"_docs/rickmark/USB_Security_in_the_Linux_Kernel.md",100644,blob,c1a07f8eed5c784271c877d356ad06e6be9afff2,7129
+"_docs/rickmark/Ubiquity_U6-Lite_Deep_Dive.md",100644,blob,d9b7fe644860b03b273d8d1b84e5aacb433996bb,5298
+"_docs/rickmark/UniversalMac_vs_iPad.md",100644,blob,2c30c662187e402d241d7f073a8aa7975913f264,50
+"_docs/rickmark/Using_a_EdgeRouter_Lite_to_Act_as_a_VPN_Gateway.md",100644,blob,702f9f006069d1f8a310dbcfa76811d812f769bc,590
+"_docs/rickmark/Using_the_T2_for_Detection_and_Forensics.md",100644,blob,f79f4d256b23223e15bd35afff8fce7edf40d1c2,3445
+"_docs/rickmark/WIP_Amazon_Alpine_v2_Breaking_the_Secure_Boot-C.md",100644,blob,94e3d91d27321073a839f600cee6a5689b570ed8,740
+"_docs/rickmark/WIP_Broken_APFS_Seals_and_Abusing_Update.md",100644,blob,eee09232af49cbb0635150431223828af5657f46,746
+"_docs/rickmark/WIP_From_the_Citadel_to_the_Dauntless.md",100644,blob,e283f3d27053e07055d48515a1f5c96868add389,3841
+"_docs/rickmark/WIP_Intel_Goauld_Dark_Symbiote.md",100644,blob,2ce1a0a724741d8dcd232fb5a9d4bb403196419d,24552
+"_docs/rickmark/WIP_Rewriting_the_Titan-M_Root-of-Trust.md",100644,blob,e744808bb3659c2c5668990f163966ed37a3ba2a,3067
+"_docs/rickmark/WIP_Rosetta_2_Carries_Forward_Security_Risk.md",100644,blob,ae917cb88e7322ebb493382ae05b81fa86171b89,379
+"_docs/rickmark/WIP_Ubiquity_UniFi_Security_and_Boot-chain_Analys.md",100644,blob,b36e79c2e2c146f4d733f1af0f77c64a1d14bbdd,21278
+"_docs/rickmark/Why_Checkm8_is_More_then_an_Endgame.md",100644,blob,d5a74212157e611df2285209c6b69ca7c4d5a2d4,208
+"_docs/rickmark/Wireless_Full_Capture_Rig.md",100644,blob,ea803ede4fe6607b845632b9fa1791532100cdb6,810
+"_docs/rickmark/Z-Wave_Based_Security_Systems.md",100644,blob,3e622e0b5c7d07e73f1567287ea95d3d2a7c6999,409
+"_docs/rickmark/bridgeOS_FAQ.md",100644,blob,d99c10f62d87594f7cbfa24cb0627a24c2bc097b,4071
+"_docs/rickmark/checkra_in_-_bridgeOS.md",100644,blob,b55953e70f67331f26153d5b82c4b2895679646a,5301
+"_docs/rickmark/iCloud_Audit_Logs_and_iSnitch.md",100644,blob,517763782e42539ae50ea15c65651329858238d2,608
+"_docs/rickmark/iCloud_Keychain_Poisoning.md",100644,blob,a68b78cfcb3fd6f6ec7f110cabc598b4f90dc0fd,14068
+"_docs/rickmark/webmuxd.md",100644,blob,43089db5715136483c5bc31b4c7a596c49b44b18,167
+"_docs/rootkit_made_in_cupertino.md",100644,blob,ff47834b9d020e56611b69627be8d17aee81491d,8699
+"_docs/t2_reporting.md",100644,blob,d841babeffd349e2069db2f8298f2644b6cffeae,9757
+"_docs/vmapple.md",100644,blob,62ec2f687e8ee069fe73e4545126e69c06272c32,5897
+"_includes/4cc_table.html",100644,blob,2de974156ed315f8bb3d7023aea795b6c1e21862,257
+"_includes/bputil_sep_commands.html",100644,blob,5119c5ff715c7bd1bf10c77b68aa1c2bc8538b12,2342
+"_includes/devices_table.html",100644,blob,2c10e225cc32f74c9e4fdd101597ef6332d2acad,420
+"_includes/mobile_assets_table.html",100644,blob,d1285c8051cf646c342a9055bf7913a439e88e2d,266
+"_includes/nvram_table.html",100644,blob,0657077b46c3817129c90f2fe0bed5735a929bb1,260
+"_packages/node/.gitignore",100644,blob,486b78bc61a99762c9e3ee0c04c03b1e2c722e6f,31
+"_packages/node/README.md",100644,blob,69d2a1c074278f840d9d5a8b161a0638a4dc3ea1,937
+"_packages/node/babel.config.js",100644,blob,9127806efff59e2173e2862b3bc83f2313244d03,140
+"_packages/node/bun.lock",100644,blob,e965d7b7523e2f4e6ae95a00e699d0f325512808,112515
+"_packages/node/node.iml",100644,blob,5da05787b638b8332a9e6f25c38326ec88290bec,966
+"_packages/node/package.json",100644,blob,e95348aaeb47f2d8f8081b51f141dfb030efc17f,1272
+"_packages/node/share/.gitkeep",100644,blob,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,0
+"_packages/node/src/build.ts",100644,blob,b70e4b76a5bbace53f30fc98e6544f46a9dae7cf,2593
+"_packages/node/src/main.ts",100644,blob,e52dcbb4fdd2e3b460e7ce3876182d8d15b1d5e5,475
+"_packages/node/tests/client.test.js",100644,blob,a0cd526d351d7146f4c31b10c7aa8f2ab707b63c,246
+"_packages/node/tests/client.test.ts",100644,blob,171fea3393f7e677a68a2a71c217506de7aff1c2,239
+"_packages/node/tests/files.test.js",100644,blob,146338b9d0eb2e1654a200b8d6a5735dff73c093,613
+"_packages/node/tests/files.test.ts",100644,blob,96ad9c8222238495c81aa2943b753068a670f67e,335
+"_packages/node/tsconfig.json",100644,blob,5ca2295c868e903226d5e20690fed8a7d1fa9acb,365
+"_packages/node/types/package-json.d.ts",100644,blob,a055371a58aa1bf395e9b30fc7460067bbb9ba37,20357
+"_packages/node/yarn.lock",100644,blob,8a737bd271f886bf45f6fd6faa427a11991d58a6,147477
+"_packages/python/.gitignore",100644,blob,4547b914d25faecf315f6cf69a67a3cf59bbf80d,100
+"_packages/python/README.md",100644,blob,ca36d56d81ff711bdf5e546b88759381e0d1d98f,728
+"_packages/python/apple_data/__init__.py",100644,blob,16829952673b7d64a1a84aabc0a5979945ca3c78,668
+"_packages/python/apple_data/py.typed",100644,blob,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,0
+"_packages/python/apple_data/share",120000,blob,f2d0b20356b56edbcabd6bb35ed088bdc7af7708,8
+"_packages/python/build.py",100644,blob,18647b9349280a9abff2bca8b0a45caf3a529838,1711
+"_packages/python/poetry.lock",100644,blob,1f02d00e759e062e81f5ad4fd4fdac735e618673,11419
+"_packages/python/pyproject.toml",100644,blob,e88e8449291794cf378e13a0f490aa2c4c4d089f,484
+"_packages/python/python.iml",100644,blob,0f99003fa9d781c18f5489611309c78e72696d71,1163
+"_packages/python/share/.gitkeep",100644,blob,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,0
+"_packages/python/tests/test_smoke.py",100644,blob,9609f96cf0162f04d855ab1bcf48d5d5718f1c44,357
+"_packages/python/update_version.py",100644,blob,cb996e97e8ea39129d14a4ef1d575db829801253,563
+"_packages/ruby/.gitignore",100644,blob,86339a0c1972b99820a5e876f3be64a4da79b942,5
+"_packages/ruby/Gemfile",100644,blob,c89bbdb3f3c86b98c5e64fb77b7f2b872e2465cb,258
+"_packages/ruby/Gemfile.lock",100644,blob,550ea5f90b4e27d3aeb67c6fc9c6965253d35953,9453
+"_packages/ruby/README.md",100644,blob,5f98090008271495e2063d3cbe8aa96b7104f9ce,785
+"_packages/ruby/Rakefile",100644,blob,225e0e21571f0753be6a52ed799ebbdc901a9de2,1302
+"_packages/ruby/Steepfile",100644,blob,0a6cfc0990ce650e835402fb06aa6fa84762c8ca,118
+"_packages/ruby/apple-data.gemspec",100644,blob,82580062c7e6234da211b552853d3308109f6ede,1140
+"_packages/ruby/bin/console",100755,blob,75d5751c0b361594d4cab254a54ce159f2bcdba2,375
+"_packages/ruby/lib/apple_data.rb",100644,blob,3fbbf1d39deb3ff307fbd55e429e349bb9b4e0ef,935
+"_packages/ruby/lib/apple_data/asn1_definition.rb",100644,blob,253bf3b179a4df71edf054c7563b8077ec7fb327,321
+"_packages/ruby/lib/apple_data/data_file.rb",100644,blob,dec9e3f0070288872ed5264f74dbef566d4dfff6,4016
+"_packages/ruby/lib/apple_data/dsl/collection_definition.rb",100644,blob,39d67f8f25cfbc7be4823654dc133fef97449dee,1185
+"_packages/ruby/lib/apple_data/dsl/data_file_definition.rb",100644,blob,bff7ca2f0a19dc6ac9972519da00eec1da2722f3,1656
+"_packages/ruby/lib/apple_data/factory_data_reset.rb",100644,blob,9f12a39b7f1b4f35922ac7b5971a0693cd33c0d2,701
+"_packages/ruby/lib/apple_data/io_reg.rb",100644,blob,8b9ff07f591f80b9356afe457987e323e16adec4,1439
+"_packages/ruby/lib/apple_data/ipsw.rb",100644,blob,03f260fe1292c3879a7c91881688216751517caf,625
+"_packages/ruby/lib/apple_data/keybag.rb",100644,blob,1f852c84499261041ff58ae79409c45650bf816a,1226
+"_packages/ruby/lib/apple_data/lockdown.rb",100644,blob,24903e9d81e5c93c48c47a0c316639a64b12ad7e,1165
+"_packages/ruby/lib/apple_data/models/img4/object.rb",100644,blob,dc6c4bf0eb3ebe94209eefd76ee8d6aec8d53ecc,757
+"_packages/ruby/lib/apple_data/models/img4/property.rb",100644,blob,4e5210b52d419006d0f62fb63617adf11a229959,295
+"_packages/ruby/lib/apple_data/models/img4/tag.rb",100644,blob,d31f3caad1813697200ca59488fce99b6034b677,557
+"_packages/ruby/lib/apple_data/models/metadata.rb",100644,blob,14375769b294093f6fe50744141c60502dea3f83,303
+"_packages/ruby/lib/apple_data/schema_base.rb",100644,blob,c714c54b3ae6e1ab576c2a7583958dc941c61414,93
+"_packages/ruby/lib/apple_data/schemas/factory_data_restore.rb",100644,blob,9d472331e091958ec3157ed89f93be460b36aeec,333
+"_packages/ruby/lib/apple_data/schemas/img4.rb",100644,blob,6f0db354ae9552ccbee52161779b20f789d16c7a,811
+"_packages/ruby/lib/apple_data/schemas/local_policy.rb",100644,blob,543a439a35b112b85be95b5085d958c302ffc8fe,140
+"_packages/ruby/lib/apple_data/schemas/pki.rb",100644,blob,eeebc05542464866782e37ebad020286d1a822e5,884
+"_packages/ruby/lib/apple_data/version.rb",100644,blob,59fbc1c853ac516b785edd820d00d3cbae3d8dd3,74
+"_packages/ruby/ruby.iml",100644,blob,aa6703ce4be36d1aa96576ad64c88197e47f78e9,7997
+"_packages/ruby/sig/types.rbs",100644,blob,6307c65e538a1fb5dcf740b1bb4a12f97e182f8c,3713
+"_plugins/jekyll_data_formats.rb",100644,blob,15fea2289a080b14cf0b1f80598a20b30da7a5f2,2391
+"_plugins/jekyll_limd_recovery.rb",100644,blob,a580a139c141177872ed63c0a3f140648715c7d3,1711
+"_schemas/base.schema.json",100644,blob,0e0dcd235c4973becf25f38eb4e5bb26e154c86a,4
+"_schemas/ipsw.schema.json",100644,blob,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,0
+"bin/tapioca",100755,blob,8aaef2ba3c15a42020c7c920bd661b77616cb876,833
+"ext/std-curves",160000,commit,77fe6e3585ca2c2225b59d7df24b7c775437276f,
+"lib/ApplePackageIntegrity.json",100644,blob,cd5e200b0bb9eb74fcc8b5f1c1c2f8cd3e47cf71,76019
+"lib/baseband.rb",100644,blob,c596758e40fb3af0c4d89d29b5b1798464216ca3,340
+"lib/cid.rb",100644,blob,fb8311dc3d5c650145fcb50452bf18f2ab867c24,776
+"lib/common.rb",100644,blob,78cc67ac3e83dc7656642e40d99e0b7c4fc8c59f,2492
+"lib/device_tree.rb",100644,blob,4fcb7a7490fc4cb5fffbb4287f6d1740c35b96e4,371
+"lib/img4.rb",100644,blob,a2df8b0e5a3ab23eede9f0a9a09bdd5393e41e4e,1026
+"lib/kext.rb",100644,blob,332d586bfff4e03e085810fa01833a8e9d715a6e,2375
+"lib/launchd.rb",100644,blob,f0ff9dd71c913bbcc8af07c1e146c197c6f3d2ad,2178
+"lib/merkle.rb",100644,blob,66bc868f0ef65ddf910cb8bfd2ffcc124127ce75,3116
+"lib/merkledag.proto",100644,blob,0c87fb4153218f25bdf60baf8a5c5879bc9cc1e0,451
+"lib/shasum.rb",100644,blob,28f8591d7425b72f8c53076cd8a8495315e4ff3a,1002
+"lib/syms.rb",100644,blob,932f03fb5f56d9d9f2221ac6d490dff16e3d71fd,3299
+"lib/tipw.rb",100755,blob,d5f43c34684b9d1c68cacbcc35d7e105c4032d50,3748
+"lib/xnu_source.rb",100644,blob,058a0a237b2bfacbb12a96947dfa56e3a4e4371a,663
+"sig/cid.rbs",100644,blob,aa5d484daa838dc6cb9e92475da1872d8d759491,46
+"sig/common.rbs",100644,blob,ac8b55e18f46723b34fb6e737f198659c39b113e,154
+"sig/device_tree.rbs",100644,blob,ae405c118ff844f1e20eb8502c7e07457c8bcb60,257
+"sig/integrity.rbs",100644,blob,6af1333c3e9cd8617e9a08853d9f9f251f5aff5b,51
+"sig/node_url.rbs",100644,blob,c1d626ec25ec21470252572e8e17b5e356a5a026,41
+"sig/shasum.rbs",100644,blob,e1f9a2783e76a4a86e27e1d491960eecea89f507,159
+"sig/syms.rbs",100644,blob,6b7d6eb2fd8797cabbce51928eb5929915d05f1b,242
+"sig/tipw.rbs",100644,blob,17180aac370e68e74082cd16930305ebfdc89224,870
+"sig/types.rbs",100644,blob,efc5e23f7ce2981a596d26c6e50c717dd02c0f89,5304
+"spec/apple_data/asn1_definition_spec.rb",100644,blob,f1c6b844fc2fd6a76c0f819c549ea7b9cb65201d,257
+"spec/apple_data/data_file_spec.rb",100644,blob,2233f48383c60b1c961ee7e6c0fc8a24745926f2,4015
+"spec/apple_data/schemas/factory_data_restore_spec.rb",100644,blob,47188140f42db699c615d8c70a21e941071f5fc5,1002
+"spec/apple_data/schemas/img4_spec.rb",100644,blob,1b6b1ee7b3663c50dafc7b0bc73b9869ce05c61a,1537
+"spec/apple_data/schemas/pki_spec.rb",100644,blob,ad8d8e4d745f887b440c052cad29417711240952,2655
+"spec/spec_helper.rb",100644,blob,3a8a03835b724caae6c85848fd53f71a1858afde,5111
+"symbols/AACClient.txt",100644,blob,d4a46c96c8212956efd6e89d28a8c901eb0d57e3,335132
+"symbols/AACDependencies.txt",100644,blob,923990dd7c4f092c2f6e9209d997e0470cb03976,34984
+"symbols/ACDEClient.txt",100644,blob,46b89a10b876a04df7d3e2839b5b6bd4c55cd425,542058
+"symbols/AFKUser.txt",100644,blob,7c12aec5131f3684c855953565b91cb4eb7954c1,47865
+"symbols/AMPDevices.txt",100644,blob,510cbe9bab5a540ec04b5cbb93e7e8ad7a3ca754,146050
+"symbols/ANSTKit.txt",100644,blob,5c395430f13396987d69c08278333f2af0f03dfc,111051
+"symbols/AOSKit.txt",100644,blob,3092289dcb3b79ec15ec53de80f1a6ef66dcfaf7,258919
+"symbols/AOSUI.txt",100644,blob,3e1201344885e873cfc32fb4363da0e85ecb862d,2391366
+"symbols/APConfigurationSystem.txt",100644,blob,75e8f2d77392c67cd100833a9e524659d8a80f2e,25305
+"symbols/APFoundation.txt",100644,blob,9f25b00495d01198fdc728ba9367f0e11e08a0cd,126416
+"symbols/ASOctaneSypport.txt",100644,blob,cf37fa8fc055b6c2ad8f6fc198a44004539929ac,29928
+"symbols/AVFCore.txt",100644,blob,ca63fe148101b36e697e7e1c4f205da8d71a2bdf,3715924
+"symbols/AXAssetLoader.txt",100644,blob,186ffafbf5a43592d10a45b6a8fbdc669214aa74,173868
+"symbols/AXRuntime.txt",100644,blob,cf2fdf02faa214bb03c869344bced9306285287d,493299
+"symbols/AccessibilityFoundation.txt",100644,blob,b6a6368991600d657c0e8b4e75b5296a54636216,839839
+"symbols/AccountPolicy.txt",100644,blob,275e88ea9bdc45464cecc6477c829ca00e2be26a,150033
+"symbols/Admin.txt",100644,blob,6b7fec7abf8c556d12ae1cd2ef3bb2e76c271cfe,191514
+"symbols/AppAttestInternal.txt",100644,blob,79e1f91ecd408d7bfd2f820a219802bb5760fd52,69300
+"symbols/AppleConvergedTranssport.txt",100644,blob,0b31cafd764f0d5ba46cf5019671352dc11c19e2,121721
+"symbols/AppleISPEmulator.txt",100644,blob,8573801d7337eab25c52ed7d99221b3d2f530b8c,61294
+"symbols/AppleLOM.txt",100644,blob,ee28f95d8c0cea41c5060be5bb77e1bd571a771f,210291
+"symbols/AppleSRP.txt",100644,blob,fb60b6106ff035a047c90c865426c2bf5d22b800,92407
+"symbols/AppleVPA.txt",100644,blob,1a8353805a36313193747cce3f7385819cbb6498,81527
+"symbols/AuthenticationServices.txt",100644,blob,0127f74f0d8638ea8ed25b070f44196da718a61e,1053275
+"symbols/AutoBugCaptureCore.txt",100644,blob,10e00bd59c3b8763cbdbb596399e83fd031e33e9,793317
+"symbols/AutoLoop.txt",100644,blob,5cf6c775f8fc63747884a3e42174b52071976167,133007
+"symbols/AutomationModetxt",100644,blob,8c510c32155ac98b2384b746e9b8c6509fbf195b,52571
+"symbols/Backup.txt",100644,blob,c686267785e43f7e96ec7ef4bcaeaa410f3363be,1285058
+"symbols/BaseBoard.txt",100644,blob,50fff5801b6f5c9035c02f356c823d7340c736e3,1019987
+"symbols/BaseBoardUI.txt",100644,blob,5922fb53fb03be21c79e415010d2c1572d6f6541,260673
+"symbols/BezelServices.txt",100644,blob,ee389cd14711eab75d7e008dd45f16f419080899,37353
+"symbols/BiomeFoundation.txt",100644,blob,6c3ba266585393197bb6ff9b3fb2e16aa1bb9088,301812
+"symbols/BiomePubSub.txt",100644,blob,79200266be5b49231dc5c8b45628234c44231b6c,806672
+"symbols/BiomeStorage.txt",100644,blob,b6fd82447946e65141dde2095149847fa05f0e2e,319735
+"symbols/BiomeStreams.txt",100644,blob,3a33d80c7415d0f9866505bcdb8d60024c162b07,8554548
+"symbols/BootKitFoundation.txt",100644,blob,62c93b7b33ce45153985714328330827d450d596,81081
+"symbols/BootUtility.txt",100644,blob,421872c08588f1ae0155944e0c781515d146e0ff,152065
+"symbols/Bootability.txt",100644,blob,4ebbd4ac9e75d0e58c47fe7f5fa6cd94ab019c77,42129
+"symbols/BridgeOSInstall.txt",100644,blob,d71316b629afc6ba1b6f1d0888ee48723be20623,268791
+"symbols/BridgeOSSoftwareUpdate.txt",100644,blob,2b477953b194eaa55b1df16d0c8b4ec94888fc3b,41374
+"symbols/BridgeXPC.txt",100644,blob,b8c3bc12808a556f5e648d55350b973f128fe11a,88165
+"symbols/BulkSymbolication.txt",100644,blob,379bfeff09d10d380df3b501c74ccef4fac124f0,76690
+"symbols/C2.txt",100644,blob,a0dbe3448f7178f9b403188f1138fbfcd9d0fa35,505682
+"symbols/CDDataAccess.txt",100644,blob,64ce8148b9e7062bf0b03e4691dc08d88942abef,344312
+"symbols/CDDataAccessExpress.txt",100644,blob,c899250ef8e22e69d6b40724812a89be4ca99727,271554
+"symbols/CMCature.txt",100644,blob,a4066e6112ab78ad8582390dc507281fca8c9ead,4832013
+"symbols/Categories.txt",100644,blob,c99ee43e986bfa1b39a6fd8f51f3cd36c79c4b2a,90786
+"symbols/ChronoService.txt",100644,blob,b0555a55198610d35997db71cb9b3e3e771818c2,923189
+"symbols/CloudPhootoServicesConfiguration.txt",100644,blob,d3c33994ae5717ba7a5a42b1ee32de220e0e92f8,100480
+"symbols/ConfigurationEngineModel.txt",100644,blob,caba1e851ecbc101053bab1f2a1d049ce26812a7,2531913
+"symbols/CoreAUC.txt",100644,blob,56c96ad4447397cb75459f86e323ac46337134ae,39794
+"symbols/CoreCDP.txt",100644,blob,835793a0dc941aea467dc0485ba742907aae5ec6,491894
+"symbols/CoreCDPInternal.txt",100644,blob,e0e4b05de18e94e443960553b1abfc3fed1f772c,813228
+"symbols/CoreCDPUI.txt",100644,blob,4ba54d32380e1683776613449cc78305a084caa8,531779
+"symbols/CoreHAP.txt",100644,blob,ed0fe7688b0cbb46bddc8e80ee732c3bc6b1b1dc,2490978
+"symbols/CoreKDL.txt",100644,blob,219c00ce6f60fe0561a0c73da99eb92f2bac56bd,80074
+"symbols/CoreSDB.txt",100644,blob,c67610ca53da1474968af2939128bf6a90766a13,72412
+"symbols/CryptoKitCBridging.txt",100644,blob,ad41b561c1e9a708908b77696a654e34aaf957fa,34793
+"symbols/DAAPKit.txt",100644,blob,bbe9debeb30a975c3d44585636ef9b96dc9017b2,31530
+"symbols/DADaemonSupport.txt",100644,blob,a83e78fe337a75a83e1d856b4db8eb5524df01ca,178009
+"symbols/DCERPC.txt",100644,blob,0c4f30c6087c88996af5d963f16887a6e1f15cc3,240524
+"symbols/DFRBrightness",100644,blob,11809e69a5389a4197e54cc5fcda63d0030303d2,32513
+"symbols/DTXConnectionServices.txt",100644,blob,271593f42478a26a24e6bc338644cd3f80f81324,87489
+"symbols/DaemonUtils.txt",100644,blob,a312ef10975740f09b0f0c45f4eb0c047cad854e,337435
+"symbols/DebugSymbols.txt",100644,blob,ec5f7e2a01e150cd79dbcc00c9420878441b9684,247660
+"symbols/DeviceIdentity.txt",100644,blob,761bf6ce5c741aaf1abb31751887be5af4c59b13,95477
+"symbols/DeviceManagement.txt",100644,blob,0b3a2f474344923cdb1675d73427f662befd5dd5,819859
+"symbols/DeviceToDeviceManager.txt",100644,blob,be637a51510caa267c58a0d3831928daec6cd9bb,6203
+"symbols/DiagnosticExtensionsDaemon.txt",100644,blob,5536cbff2faac9c4e9a8d80285f084863559951a,926899
+"symbols/DiagnosticExtnsions.txt",100644,blob,1f59259e06a8a55498f3edf1249d3c01c41ef39a,190364
+"symbols/DiagnosticRequest.txt",100644,blob,1152dc0b7ff94702272c1baf8abece6a594ed900,124654
+"symbols/DialogEngine.txt",100644,blob,b03894005acd55d6f29c253aebce0c8bb5a4bb01,5601256
+"symbols/DistributionKit.txt",100644,blob,abf703cd4913b15dd672a793094fdbc9fc76356c,201794
+"symbols/EasyConfig.txt",100644,blob,9f420b8e80465b476a55277d01712b4609a0642c,50890
+"symbols/EmbeddedOSSupportHost.txt",100644,blob,8a9183dd9cef121aea6493c235feaed84969cd89,41701
+"symbols/Engram.txt",100644,blob,bddfaaec6f2f49a3a239f9bc2693181299a1e4e4,150338
+"symbols/ExecutionPolicy.txt",100644,blob,3f04fa36ef7f53ed1b36324f88486db4745c49c2,23558
+"symbols/ExternalAccessory.txt",100644,blob,32eeee7b47a2df368f2b9b439e4c8726a5493f0f,181543
+"symbols/FMCore.txt",100644,blob,7eefadae7893ecdc77d9856fbac13bd482e904e3,254485
+"symbols/FTAWD.txt",100644,blob,d49b823979268526f29aa4416a6c4da2e40377f4,17453
+"symbols/FTCClientServices.txt",100644,blob,074452df66e75c69fd8648d93c46cd0b6d4aebfc,10014
+"symbols/FTServices",100644,blob,1c118a87945ff8756734d8de86b1b5eda11da4ec,112124
+"symbols/FWAVC.txt",100644,blob,25900cc4a12f52280b2fe44cc04cfdd92932e348,94417
+"symbols/FeeatureFlagsSupport.txt",100644,blob,09d056e260ff1caaf25ae9fb950d90a91c32cd60,104653
+"symbols/FinderKit.txt",100644,blob,e979e90a7f6c1eb97f5d504df200454c110ab7f4,11594177
+"symbols/FinderSyncPriv.txt",100644,blob,106145110bc5553c9166a46914549406210d6895,5274
+"symbols/FuseBoardServices.txt",100644,blob,d3e11e1f3e368eef5b3ade906c8565696cdd8f9a,59328
+"symbols/GLUT.txt",100644,blob,5341ca4bfbee7a9b55e55077c041c586ce05f613,538251
+"symbols/HDRProcessing.txt",100644,blob,e6003fe1ee1e963eef22af87691ed7c32f6d64c5,397128
+"symbols/HMFoundation.txt",100644,blob,65203059cca3252899071a7636c01e80c6978e94,826344
+"symbols/Heimdal.txt",100644,blob,fff57ce6b4efe1789f4f7ecd73f2cfcea76cd88e,584557
+"symbols/Hypervisor.txt",100644,blob,8d1903223320afbec7cac9a3cd64cb3734970d92,16861
+"symbols/IAP.txt",100644,blob,48f1a812662a20c05457ef59b3ff203ee5dcae31,156695
+"symbols/IASUtilities.txt",100644,blob,9f0f4fa508c129794e3e5d61e8d7a1d35aaf0581,257015
+"symbols/ICADevices.txt",100644,blob,bfbaaf2a3346b0d75e5e7701c3c335617487c2ec,327488
+"symbols/ICE.txt",100644,blob,d7568d3c107eb88cd25dd00080a35a78a17c7625,91327
+"symbols/IMAVCore.txt",100644,blob,3cd58f9f710220e70179e8c7e26c4d92a4c1b816,105249
+"symbols/IMCore.txt",100644,blob,7216b1306a566b2613d0970703ee359055ccd298,804583
+"symbols/IMCorePipelint.txt",100644,blob,1ce4b0ad571509d434e76d1d9d5365e781706b0d,11535
+"symbols/IMDMessageService.txt",100644,blob,08f7eba021cf3d7829e897efaae026a3ed305fe2,9503
+"symbols/IMDaemonCore.txt",100644,blob,1820bb331f376b0bd9f2c9b5d66b3c0a0d31de1d,769835
+"symbols/IMSharedUtilities.txt",100644,blob,2b5aeea5c7e84a5bbf601c365eddfec40da34690,767673
+"symbols/IMTranscoderAgent.txt",100644,blob,760f56e2a76ba8889893f2519f5489158615fd61,48377
+"symbols/IOAccelMemoryInfo.txt",100644,blob,31e2187b38009d3bf8e497d5c2aded981a2a192f,60416
+"symbols/IOKitten.txt",100644,blob,87d7e1ade8d886d3eb281eda230212edd35948f5,76422
+"symbols/IOServiceAccelerator.txt",100644,blob,1cf37c4769b1b5894d406cfef925da0b327d4b33,26952
+"symbols/IdentityLookup.txt",100644,blob,f35d59c5a77866b6172e1df55d54146569895653,120957
+"symbols/InAppMessages.txt",100644,blob,03f45aab57ef98dfe81f1dfff64b4701ee01485d,207087
+"symbols/InAppMessagesCore.txt",100644,blob,0caee1569a4d7174c9bf5f6516352a906ed22768,69120
+"symbols/IncomingCallFilter.txt",100644,blob,41dcb180d5271f8b33f464fe9a07821300137e69,29361
+"symbols/InertiaCam.txt",100644,blob,5c6e0731969a75844741016e307140c018a11b22,168790
+"symbols/InstallerDiagnostics.txt",100644,blob,fc6e2e545ac77c27031e042735e0519d323b5441,64972
+"symbols/InstantMessage.txt",100644,blob,40d74715ab2d35b7d10d08fd313a12fd8b90c6f9,34674
+"symbols/KnowledgeMonitor.txt",100644,blob,f694ca5d6cb24f6ab74bd5a2669e1299a93639ff,291370
+"symbols/LegacyHandle.txt",100644,blob,ca096fdb686d3bb1f9602c8b6eb4e6fbc5087407,4285
+"symbols/LinkPresentation.txt",100644,blob,f967464fc277e736bf8bcb8625ffb47b8d6b077a,2025132
+"symbols/LockdownModeAccountNotificationPlugin.txt",100644,blob,2d227d4e09b3c9dab157d6486c3267ddead44a7f,6191
+"symbols/Lookup.txt",100644,blob,b29b0f3018660dff61d79e15c7a579f8c2d98dbe,147999
+"symbols/MDSChannel.txt",100644,blob,1a2b5e5833cf4bfbbcc5fc0c667964552b00b436,52140
+"symbols/MMCS.txt",100644,blob,6e3b21b8f32628843679b31008506f528b893a0d,540100
+"symbols/MMCSServices.txt",100644,blob,a295ef639bcd1e95b3c007ec4c5aa24facc625bd,26174
+"symbols/MSUDataAccessor.txt",100644,blob,14097bde34c1091b956cdb2f9fcab6cf77f655c2,32263
+"symbols/MachineSettingss.txt",100644,blob,7b39d6a940db7c38f092f268dd8196a0703b7413,12279
+"symbols/ManagedClient.txt",100644,blob,70e8cd10fb20415bbad5e8f1d2632868f1c71c85,136743
+"symbols/ManagedConfigurationt.txt",100644,blob,9c689afbe28d1dd70326aceb4f890cfe79b6f99f,66404
+"symbols/Marco.txt",100644,blob,340b9820742f71a5a5842589c4d748b02097553d,8704
+"symbols/MechanismBase.txt",100644,blob,b1aa5fa6a439b6acec5bb98c38e535cf18ea561f,133123
+"symbols/MessageProtection.txt",100644,blob,aa0e3463d4bafcd721ba0d5881ddacbd16166ebd,469461
+"symbols/MessagesKit.txt",100644,blob,5fb602d3a7fc0ff8d540774e01eb3a2c5722202d,31774
+"symbols/MiniSoftwareUpdate.txt",100644,blob,96b321bbb52b88918cbda0f50cba45fb5c62afe7,101849
+"symbols/MobileActivationMacOS.txt",100644,blob,8d55409e0ed75c282230251b1705fcf4c80ca15e,62733
+"symbols/MobileInstalation.txt",100644,blob,44e1d09656a6d993b061d0819c1908d7d58107b3,177352
+"symbols/MobileSoftwareUPdate.txt",100644,blob,43acbd0606588d389c12acb8cce2adc421b8f3c0,78528
+"symbols/MobileSystemServices.txt",100644,blob,9a06af99360354d081ebd0d079e30e6f8fce7f03,31270
+"symbols/MobileUpdateCoreConnect.txt",100644,blob,5bbaf0fba9ee3d70c5f112f68bc1f219d0be4047,93671
+"symbols/ModuleBase",100644,blob,e60f9ae32654d28e31be3d4ae70a480387f7663e,81114
+"symbols/MultiverseSupport.txt",100644,blob,60d49614f807c5bccf580658ef91a6d40fb487ba,72304
+"symbols/Navigation.txt",100644,blob,c553ff42dc7863512b1ca34b3d069539e6371be3,2001686
+"symbols/NetAppsUtilitites",100644,blob,c58cfd48f1ac196108ade848608ce356fc508134,290272
+"symbols/NetAppsUtilitites.txt",100644,blob,aed3e7daef3851e8c02531de2269d29f22f1e2b5,290272
+"symbols/Netrb.txt",100644,blob,5156d8a6d5dbacdd6a73d995389df5667c511299,37679
+"symbols/NetworkServiceProxy.txt",100644,blob,1785636edbcbed4aca63a28af3ac8caa059a9562,921437
+"symbols/NeutrinoCore.txt",100644,blob,916b917d841a54e88616cef1829a5c8de431e7de,1944776
+"symbols/NotificationCenter.txt",100644,blob,840223b7966bfb890be1a8b7cc83b542e85bf8d2,384106
+"symbols/OSASubmissionClient.txt",100644,blob,3751ae5ca2feb216967eb4155ba7622f77486235,33874
+"symbols/OSAnalyticsPrivate.txt",100644,blob,cfcc79745ee07a781fa03b370171efefd2f827c0,137063
+"symbols/OSLog.txt",100644,blob,35f44a6b58fd03059dfd7fdc548e32d57a3c8b0e,94950
+"symbols/OSPersonalization.txt",100644,blob,2c87e4d10bfd77553bff1b2db5e5db6eebbd0586,322149
+"symbols/OSUpdate.txt",100644,blob,0d4a8ec45f0a33a68ddfeb14d9815a188abdd28a,793822
+"symbols/OnBoardingKit,txt",100644,blob,ef9d8d4acec4dd0c368cd6f6e04b0ef2112efac2,496343
+"symbols/OnBoardingKit.txt",100644,blob,4674b71651f20d6b9926febd92951a110489ba53,308380
+"symbols/Osprey.txt",100644,blob,029d36085b70e05333355ddd6abce3d814e015fd,246865
+"symbols/PCSC.txt",100644,blob,71f87de435fe53944c2cac29aaab1b881b7a4726,41750
+"symbols/PDS.txt",100644,blob,e779dece9bd6baffbd9f5458e4417ef02775b2e0,74297
+"symbols/PDSAgent.txt",100644,blob,643f92aa015da895d8be3a29056c84571186a1c2,259542
+"symbols/PHASE.txt",100644,blob,be21498f15b81a14e21cadb1450abe11cff376fb,3420456
+"symbols/PasswordServer.txt",100644,blob,b0bc0b8b5c824703e322827a54d76fc0f695141b,90012
+"symbols/PersonaKit.txt",100644,blob,705705ee7ac399816035609fca45c3575e79a05d,81921
+"symbols/PersonaUI.txt",100644,blob,f284ded061288c92795be6dc27747bcc515c05dc,105045
+"symbols/PersonalizationPortraitInternals.txt",100644,blob,d4317790fd70099072a3a45685088f742988ea55,2692234
+"symbols/PreferencePanes",100644,blob,21510b9f4f89e2b40b3bd3549909fd5d5bdd781c,281786
+"symbols/ProofReader.txt",100644,blob,b5e89dcfd0b2a6b4e9bde7ad372e749c094a1303,553561
+"symbols/PrototypeTools.txt",100644,blob,ffed417973629c12a58fddae1d37fc6c1c8712c5,288703
+"symbols/RTCReporting.txt",100644,blob,27b5491c319acdeb6bb1b6a2b9892a91dccb75ef,194182
+"symbols/RTTUtilities.txt",100644,blob,6184d48ff63bb594e322bbacde14fc03112ce561,248222
+"symbols/RemoteConfiguration.txt",100644,blob,11da50d475e261fab5685d78d2b6a23a0e408e14,409438
+"symbols/RenderBox.txt",100644,blob,658331049e3bc5930ce5d511e20f2654147454d2,1630319
+"symbols/ReplayKit.txt",100644,blob,d329e76314d4abe05f266df5c1d109a810da44ae,448425
+"symbols/Restore.txt",100644,blob,ecde2ffbf7a18e678d2edc384da0ba4a86971561,13139
+"symbols/Reveal.txt",100644,blob,004650f0a4a0279d492598022a5937fec884c2c9,71426
+"symbols/RevealCore.txt",100644,blob,0811dc7ca8ebff7ff987d11f3bb091120e3f69ef,42692
+"symbols/SAObjects.txt",100644,blob,96c6fd2ae56a615b3cab795c2a3e7ef769b578aa,4931865
+"symbols/SDAPI.txt",100644,blob,ab88482878f58f0cb785f7a723ce89c02b86c256,2413747
+"symbols/SMBClient.txt",100644,blob,295cba18ac0165b72e4bbdf6c278444ed871814a,114982
+"symbols/SPFinder.txt",100644,blob,f65c87583e27b08efa869e32b3dcbb12e61fc030,128000
+"symbols/SPOwner.txt",100644,blob,6e7738dbdd7109b0cfbaf87c99b9918ec1170a74,1129682
+"symbols/SPShared.txt",100644,blob,6ec9db2ac2bf6d783d6a03c8f27e7a511bfaab4b,478606
+"symbols/ServerInformation.txt",100644,blob,54e80b2ba9d01b719b0cbb28569974ef763c5cfd,25983
+"symbols/SignpostSupport.txt",100644,blob,1f7b37a8d525b0bb19e0612536cd76b01a82717e,548733
+"symbols/Silex.txt",100644,blob,1e5830f35c7e08831ad53958600d1f8b52a93e19,3707110
+"symbols/SilexWeb.txt",100644,blob,01eb45c3dbf638810d1a31266f00cf6c374c5581,381722
+"symbols/SiriOntology.txt",100644,blob,351e73b45059627b49034f453d4ba5c2edb35f10,6907964
+"symbols/SoftwareUpdateCore.txt",100644,blob,5ed7cbdedf3af891224c220411fe9f7852db50fb,857512
+"symbols/SoftwareUpdateCoreSupport.txt",100644,blob,78c59cfe548dccf9c10225ce92b105d5fd81e03c,437958
+"symbols/SoftwareUpdateMacController.txt",100644,blob,95b46016d1c0a3cdaa18ad0fe2e6f824108eec2c,807226
+"symbols/StorageKit.txt",100644,blob,9e07174f9a665435fe89b165f0e53281ec4fe4c2,553015
+"symbols/Symbolication.txt",100644,blob,6393130ef11c0e4785c33c4b64d67ef0ae5cf118,998940
+"symbols/SymptomReporter.txt",100644,blob,0eb6979a4fd8034fafb93151d42f3c7cfa63cc97,33546
+"symbols/SystemMigrationUtils.txt",100644,blob,a82b3a35930b749d19b66b160cdc7a2bd15831a6,127382
+"symbols/SystemPolicy.txt",100644,blob,48ba8cb3cf2833a4a6d65ef623a2dde5085c17cf,208221
+"symbols/TemplateKit.txt",100644,blob,e078e359bb599c71692d8b860589a60ab751786b,580292
+"symbols/TimeSync.txt",100644,blob,091bf9ea69f2f3a4229421031f4c3bfbdf33d227,945842
+"symbols/Timeline.txt",100644,blob,96ec53ee35a91f9d8ccc7f7e05d537bde8b06388,105185
+"symbols/Transparancy.txt",100644,blob,342dd9c7653a7276b9732b00683539574bc6f985,503677
+"symbols/TrialServer.txt",100644,blob,014ebdcc89cd603ed3322e0303be441a5ab4f5ea,1843170
+"symbols/TrustedPeers.txt",100644,blob,cde8cd0e691604e0d726e9d0960553a753ca4d50,334090
+"symbols/UIKitServices.txt",100644,blob,ad3181f0e2614df992af0c5f09fd9cd2b54fd13d,334276
+"symbols/ViceroyTrace.txt",100644,blob,ef444f262e0be374e25e22c0a876cf8f3b86b92d,968043
+"symbols/VirtualGarage.txt",100644,blob,e4649798a356fbac6ab1e0762c1a42128422b54d,266008
+"symbols/Virtualization.txt",100644,blob,856dd5a635a7a653eeef73d1db396deed2100658,2103980
+"symbols/WPDaemon.txt",100644,blob,2993d7ddf4ebf6a1729e3742a585d9b045a1e841,741787
+"symbols/XQuery.txt",100644,blob,7235f0d75d9dd568f441b2bf6007343d619d9f8b,446994
+"symbols/kperf.txt",100644,blob,f3a832ebe529bdc216359e42084423e8479889bc,29602
+"symbols/kperfdata.txt",100644,blob,8c5923a60f1aef943c1251eefb6775d7cb4e752d,29491
+"symbols/ktrace.txt",100644,blob,b1f21b4332e4a0ebabb4e758044a621ffc4f47b0,887379
+"symbols/libATCommandStudioDynamic.txt",100644,blob,45fa0a9e815f46dff74a77cf4dac65012969135a,550506
+"symbols/libAccountPolicyTranslation.txt",100644,blob,94ee9004991c7aaf16e4d16aabf91657d29919de,8970
+"symbols/libAppleEXR.txt",100644,blob,50dac7ae5f0bdda4b6aba6ed79841f6c76fcdf08,256312
+"symbols/libAppleParavertCompilerPlugin.txt",100644,blob,6631a7e2f2f9233832f494029e3324a158cd82a3,9149
+"symbols/libAppleSSEExt.txt",100644,blob,58a8911145b8bdaca84d8d549590ed5f2472f9b4,23865
+"symbols/libAppletTranslationLibrary.txt",100644,blob,ce3ac81bafd5beafbea6e9db39f63af89c17a42a,505345
+"symbols/libAudioIssueDetector.txt",100644,blob,735aa5ba43f2bd15a0b0ce7c9713944e5af1ddda,261892
+"symbols/libCTGreenTeaLogger.txt",100644,blob,4b1faf9735420772e6c14b94ab1b55a78585b58f,16580
+"symbols/libCVMSPluginSupport.txt",100644,blob,90b0103aa8501768a46988baf9d15d17b02b998c,14480
+"symbols/libComposeFilters.txt",100644,blob,e6c283a560242304aa3d241dba90717c3e4dae1e,31389
+"symbols/libCoreFSCache.txt",100644,blob,f22a4ea70fe7ff73598f5f5eb13d1505651201f9,22930
+"symbols/libCoreVMClient.txt",100644,blob,d9f2a712beedcd17b263816f484948cf217bf4f9,24541
+"symbols/libFDR.txt",100644,blob,bca605e8398b794bf43e926ff3900cf7e4a4b161,200361
+"symbols/libFDRDecode.txt",100644,blob,3252060560fed7f91cb88a2d0a08eb5bc1e2ebda,29315
+"symbols/libFosl_dynamic.txt",100644,blob,1fbaf370ae9c32d598ab5fb4b8266b0ad5223030,1846746
+"symbols/libGLImage.txt",100644,blob,30393e054adc715a8877675caaeb90a6730ee84e,64409
+"symbols/libGLU.txt",100644,blob,dc5ba8aa6b22dbcb7016dd1e49a5f834fd3020fd,139162
+"symbols/libGPUSupportMercury.txt",100644,blob,112c825e9d57b3a3fcde9c7c8eeec271f4393313,44914
+"symbols/libIASAuthReboot.txt",100644,blob,9ef659bde585d890982c3742d41c0d32e2b9cc8b,33981
+"symbols/libIASUnifiedProgress.txt",100644,blob,5b912156da743ac68dbe0ea7143557b40b00c1a0,71427
+"symbols/libIOGTrace.txt",100644,blob,4046fc60c90f89886cfe1ad1ce5b01bff49f3178,11566
+"symbols/libKernelCollectionBuilder.txt",100644,blob,b00fb6e0d7089682bdb1aa8446faad7359b1b5e0,605946
+"symbols/libLLVMContiner.txt",100644,blob,2b316f4346a9e53d13b338aeb5cfc18942305b0d,5767226
+"symbols/libMTLHud.txt",100644,blob,1569cbda8fb7cdbc4e53aa150d07c58d7bc43f06,91990
+"symbols/libMemoryResourceException.txt",100644,blob,5dd45fcfc15c09ed5b249be7fb15d42198b87632,69886
+"symbols/libORTools.txt",100644,blob,c14dfdea5b2711ae1c59456a0960ca86c28e3b4e,3987385
+"symbols/libQMIParserDynamic.txt",100644,blob,18a6f70deea615dc7e3f4f11b050148684c895e8,53036
+"symbols/libRosetta.txt",100644,blob,b0a33edbd97e455f0246f35f7aee58f7c1a2708e,20641
+"symbols/libUAPreferences.txt",100644,blob,8b515e826f5836070a382b519fc74b595e2b6607,52040
+"symbols/libValidationCapsule.txt",100644,blob,0986a4963157bdcfd7292cfef870910152a987e7,128590
+"symbols/libairutility.txt",100644,blob,fefedf1b825d870e2bda3b997406d09d904b8134,182762
+"symbols/libamsupport.txt",100644,blob,d2db7b541d02aa48cb5a3286292bafac52e3cc94,136902
+"symbols/libauthinstall.txt",100644,blob,0e772bdd7d60efd3fd632a41a2226808bf698fa0,613269
+"symbols/libbootpolicy.txt",100644,blob,7c26008e61aaa98a0bac676060aeda468aedaeef,58166
+"symbols/libcryptex_core.txt",100644,blob,48190a9d7fdbeef3412056fd1d69826f3de3f041,135252
+"symbols/libcryptex_interface.txt",100644,blob,ea8612025188b12a741b1ec56571f272e0563c15,54996
+"symbols/libcsfde.txt",100644,blob,909f52efe9b25097f7b159cbacc6b0ec2610e63d,49868
+"symbols/libdtrace.txt",100644,blob,2373bb32ce65287bd0ad0dabf348ac243add2353,166658
+"symbols/libdz.txt",100644,blob,ca5008d3ab07a55b0d82eba65b8aaa47f5727248,17429
+"symbols/libexpat.txt",100644,blob,ab022a092c699ae82c8f2dadf5e6614f4a4ab816,59414
+"symbols/libfaceCore.txt",100644,blob,c022a7ff50b45c6ae16dcf75ab6ac3494f6c0bab,365710
+"symbols/libfrestore.txt",100644,blob,d9936b5342883ff5d12eb4d3adde4ff5ddbde678,57549
+"symbols/libhvf.txt",100644,blob,68b50fd7e8f75d502ffdda9f216fbcdad0e38415,38827
+"symbols/libkxld.txt",100644,blob,cb1c4df1b9874c1d53ab6ed579b42fab1806eb80,34371
+"symbols/liblog_location.txt",100644,blob,cf332a380c9c666b47d7b4ccce000be870f0d300,57592
+"symbols/libmetallinker.txt",100644,blob,a56bdb30d657e5732c2482faa83ba136e762be4f,39661
+"symbols/libmis.txt",100644,blob,194d7a6682cf074948fb9d45909d8921ce9c1f68,56310
+"symbols/libmorphun.txt",100644,blob,2bb995b51aba99dca4c502e28db4112f31d4882a,2055563
+"symbols/libnfsshared.txt",100644,blob,bc0c06622fddaf54f66c42a37a3a5267f99ef323,219034
+"symbols/libpartition2_dynamic.txt",100644,blob,cfcd784f63fec5bf38ed762694120931781a8a2a,58096
+"symbols/libpmsample.txt",100644,blob,78a14a62a4cd853b5b0a398ab048e287146d4b64,14500
+"symbols/libprequelite.txt",100644,blob,c1f3a9ee699189af736e1fb1bca632d1e026051d,128354
+"symbols/libquit.txt",100644,blob,de737857ef173cecd105fafd7371b853238bacab,14705
+"symbols/libsrc2module.txt",100644,blob,22272d02ae4d79ab62774bfeebd9ac36a2b9eb0c,5968402
+"symbols/libswiftDarwin.txt",100644,blob,8c49c4716ff71520a017c40981476f6f61504f1f,68855
+"symbols/libswiftOSLog.txt",100644,blob,84cb5daaa7874215701e20e616c44ca21db5e4ec,16570
+"symbols/libswiftsmid.txt",100644,blob,c8716d2c5714e5b9100a8333712be24f4266b5de,333902
+"symbols/libsysdiagnose.txt",100644,blob,f8ce1feff349eb4cb57e270d8b6fc64f5ed06756,28705
+"symbols/libtidy.txt",100644,blob,06c4d43232dd835e0924990ee4902637e84862d9,127663
+"symbols/map.txt",100644,blob,48ec6fe06e2acd77920e058663cf9699d840e5fe,804393
+"symbols/yara.txt",100644,blob,ca551edfb18bcd8b01965a1924a7eb1295a04959,172714
+"tasks/basebands.rake",100644,blob,d74c7de4d033440bd0f39507f0de5e1d5656e0d7,378
+"tasks/bbcfg.rake",100644,blob,2c43e5732afba4729d2a3ac898c9ad44d521b00e,1518
+"tasks/boot_args.rake",100644,blob,034ed4542916f7915f86cc541eab247647d8f6e6,712
+"tasks/credits.rake",100644,blob,df3b6f0dea2e399aa9446151fcffaa9e5e109c38,1384
+"tasks/curves.rake",100644,blob,085b321faddb518af884bdc78683a7ef745df87a,2022
+"tasks/data.rake",100644,blob,b15a2e6c04c401a29f7f631502a1cc1fc3cfce35,346
+"tasks/device_tree.rake",100644,blob,d1c2c3d2deb52c5ed91763ed797902df8a9cde4c,683
+"tasks/entitlements.rake",100644,blob,be6f278a10b920ee580b5f6e9a2dad6e5c1c702f,844
+"tasks/fdr.rake",100644,blob,24e47bf051c36b4dafc0d671b07e2b69835097d9,560
+"tasks/firmwares.rake",100644,blob,02c4f0ca1adf3f829343d3a70e41c6d5d2a3a2bd,904
+"tasks/img4.rake",100644,blob,95ad530597ecfab7f17c845bacdd6da52759a570,292
+"tasks/integrity.rake",100644,blob,ed4f9ffe119040f2ca5557875fb9c83b424cef53,2428
+"tasks/ioreg.rake",100644,blob,f5effb0157c38d9d66c5197159136694a3b5ee7b,1191
+"tasks/ipsw.rake",100644,blob,384158a40f60ad570107d2588e45e9458b3f4910,7742
+"tasks/jekyll.rake",100644,blob,352aa5caddab7fddb6ad8ba4baca2f84d1666246,212
+"tasks/kexts.rake",100644,blob,a9f1ce43e05d4fb004c1ff609858e91de5058c68,2521
+"tasks/keys.rake",100644,blob,bbc59a210db4d25be59c5690ed3bb22ca39b9905,344
+"tasks/lockdownd.rake",100644,blob,a55cecf56ea1f9a69043b102d6e017b38bcd7d64,1313
+"tasks/macho.rake",100755,blob,1fa4ffaca1526b7f4dc6560d49ec8e0ef294bd87,961
+"tasks/mobile_assets.rake",100644,blob,049a9f16eacaaabbafddb9ac4084e9bef92057ad,1760
+"tasks/mobile_gestalt.rake",100644,blob,ceb42c5c03b4b62eba713b24317fc6d9d45267b3,628
+"tasks/releases.rake",100644,blob,36ad8f6c92dd89ee0821eced65737bdc87e999c8,526
+"tasks/rename_certificates.rake",100644,blob,41deb513954b80799bf8c1e634515899248e0b94,2716
+"tasks/services.rake",100644,blob,9bcb093643724b8ec29b0c3f69325df7cfad531a,393
+"tasks/sort.rake",100644,blob,7e8680553ff6c1cfdaa9f8d2c6866bc2a1bbf4d6,892
+"tasks/stubs.rake",100644,blob,e8d9748fc6f7aeae761211c14d3765c38285a95a,401
+"tasks/tipw.rake",100644,blob,5aa9c5bbe86d489380d9b3b0411d217bce4451cf,4292
+"tasks/vinyl.rake",100644,blob,4d215cc6febdd3dfc75452b5ff71d4461385f3ac,617
+"tmp/.gitkeep",100644,blob,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,0
+"wip/Factory_Threat_Model.md",100644,blob,db08a2335985855ee7830039de952769f1876790,11970
+"wip/afk_symbols.txt",100644,blob,2b43ab0efd5d1534ff2a1996bf4fa5b54c07acf1,203381
+"wip/booty_restore.plist",100644,blob,9c417cb47072017572861b0d10555f0f575469d0,982
+"wip/iSim_Bootability.plist",100644,blob,44f9495b307f6cb7d1febc7d636221f3fd542f3f,4427
+"wip/macOS_Threat_Model.md",100644,blob,bb8c71fe266d0bc99043f9e54ac70298d703e584,89672
+"wip/symbols_msrf.txt",100644,blob,2b7d69122abbd726b3ae76a07950a79d8f610b1d,26183
+"wip/t8103-ap_keys-180622.json",100644,blob,9aa89865c177d2924fc65d6cab172cac7ec1d145,1291967
+"wip/t8110-ap_keys-281023.txt",100644,blob,2f5e31bf13577178554cda1c692ef6db0f9c9904,1879262
