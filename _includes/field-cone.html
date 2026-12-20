@@ -1,0 +1,299 @@
+<style>
+#field-cone{margin:1.6em 0;padding:clamp(10px,2.2vw,18px);scroll-margin-top:5rem;border-radius:12px;background:var(--surface-raised);border:1px solid var(--hairline);font:14px/1.5 var(--font-sans,system-ui,sans-serif);color:var(--ink)}
+#field-cone figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:10px}
+#field-cone figcaption strong{font-size:15px}
+#field-cone figcaption small{color:var(--ink-muted);font-size:13px}
+#field-cone .fc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--hairline)}
+#field-cone .fc-group{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+#field-cone .fc-lbl{font:500 12px/1 var(--font-mono,monospace);color:var(--ink-muted);margin-right:2px}
+#field-cone button{font:500 12.5px/1.3 var(--font-sans,system-ui,sans-serif);padding:5px 10px;border-radius:6px;border:1px solid var(--hairline);background:var(--surface);color:var(--ink-muted);cursor:pointer;transition:border-color .12s,background .12s,color .12s}
+#field-cone button.fc-mono{font-family:var(--font-mono,monospace);font-size:12px}
+#field-cone button:hover{color:var(--ink);border-color:var(--ink-muted)}
+#field-cone button[aria-pressed="true"]{background:var(--signal);border-color:var(--signal);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){#field-cone button[aria-pressed="true"]{color:#111214}}
+#field-cone .fc-scroll{width:100%;overflow-x:auto;margin:10px 0 8px}
+#field-cone svg{display:block;width:100%;min-width:680px;height:auto;max-width:none;margin:0;user-select:none}
+#field-cone .fc-node{cursor:pointer}
+#field-cone .fc-inspect{padding-top:10px;border-top:1px solid var(--hairline);font-size:13px;line-height:1.55}
+#field-cone .fc-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+#field-cone .fc-hex{margin-top:4px;font:500 12.5px/1.55 var(--font-mono,monospace);color:var(--ink-muted);overflow-wrap:anywhere}
+#field-cone .fc-b{padding:1px 5px;border-radius:4px;background:var(--signal);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){#field-cone .fc-b{color:#111214}}
+#field-cone .fc-ok{color:#1f7a4d;font-weight:600}
+#field-cone .fc-warn{color:var(--accent);font-weight:600}
+@media (prefers-color-scheme:dark){#field-cone .fc-ok{color:#5bd999}}
+</style>
+
+<figure id="field-cone" aria-label="Inverse-square field projection from half-point H through expanding SEC 2 Koblitz fields and cross-field r1 anchors">
+<figcaption><strong>Inverse-square field cone · Conserved half-point core vs. expanding prime fields</strong><small><a href="/research/interactives/field-cone/">Open standalone figure ↗</a></small></figcaption>
+<div class="fc-bar">
+<div class="fc-group" role="group" aria-label="Point projection mode">
+<button type="button" data-fc-mode="half" aria-pressed="true">H = G/2 · Core Beam</button>
+<button type="button" data-fc-mode="gen" aria-pressed="false">G = 2H · Doubled Diffusion</button>
+</div>
+<div class="fc-group" role="group" aria-label="Master polynomial lift" translate="no">
+<span class="fc-lbl">Lift:</span>
+<button type="button" class="fc-mono" data-fc-lift="sstar" aria-pressed="true">S★ (k=11316 · 6/6 r1)</button>
+<button type="button" class="fc-mono" data-fc-lift="b3" aria-pressed="false">1024k1-B₃ (b=3 · 858b drop)</button>
+<button type="button" class="fc-mono" data-fc-lift="s0" aria-pressed="false">S₀ (k=0)</button>
+</div>
+</div>
+<div class="fc-scroll" translate="no"><svg class="fc-svg" viewBox="0 0 850 288" role="img" aria-label="Perspective cone from half-point H through tilted field planes F_p160, F_p192, F_p224, F_p256 and F_p1024, fanning out to six NIST and SEC 2 r1 curves"></svg></div>
+<div class="fc-inspect"></div>
+</figure>
+
+<script>
+(() => {
+  const root = document.getElementById('field-cone');
+  if (!root) return;
+  const SHARED_B = '8ce563f89a0ed9414f5aa28ad0d96d6795f9c6';
+  const K1_PLANES = [
+    { id: '160k1', label: '𝔽_p160', curve: 'secp160k1', bits: 160, activeBitsH: 159, grid: 5, dx: 124, pExpr: '2¹⁶⁰ − 2³² − 21389', b: 7, D: '0', A: '004', C: '2', gx: '3b4c382ce37aa192a4019e763036f4f5dd4d7ebb', rule: '160b < 166b frame clips A: 3b7→004, C: 3→2 via α₁₆₀p₁₉₂(p₂₂₄p₂₅₆); all 152 bits of B preserved.' },
+    { id: '192k1', label: '𝔽_p192', curve: 'secp192k1', bits: 192, activeBitsH: 187, grid: 6, dx: 210, pExpr: '2¹⁹² − 2³² − 4553', b: 3, D: '55412', A: '3b7', C: '6', gx: 'db4ff10ec057e9ae26b07d0280b7f4341da5d1b1eae06c7d', rule: 'Orthogonal α₁₉₂p₁₆₀(p₂₂₄p₂₅₆) adds 19-bit halo D = 0x55412 (T₁₆₆ was already QR mod p₁₉₂).' },
+    { id: '224k1', label: '𝔽_p224', curve: 'secp224k1', bits: 224, activeBitsH: 166, grid: 7, dx: 310, pExpr: '2²²⁴ − 2³² − 6803', b: 5, D: '0 (58 zero bits)', A: '3b7', C: '3', gx: 'a1455b334df099df30fc28a169a467e9e47075a90f7e650eb6b7a45c', rule: '(p₂₂₄·p₂₅₆) ≡ 0 annihilates all 846 bits of D★ → exact T₁₆₆ beam in 2⁻⁵⁸ of expanding field.' },
+    { id: '256k1', label: '𝔽_p256', curve: 'secp256k1', bits: 256, activeBitsH: 166, grid: 8, dx: 424, pExpr: '2²⁵⁶ − 2³² − 977', b: 7, D: '0 (90 zero bits)', A: '3b7', C: '3', gx: '79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798', rule: '(p₂₂₄·p₂₅₆) ≡ 0 annihilates all 846 bits of D★ → exact T₁₆₆ beam in 2⁻⁹⁰ of Bitcoin’s field.' },
+    { id: '1024k1', label: '𝔽_p1024', curve: 'secp1024k1-B', bits: 1024, activeBitsH: 1014, grid: 11, dx: 560, pExpr: '2¹⁰²⁴ − 2³² − 729761', b: 7, D: '2c346f2abe8b…1de93df63b (846b)', A: '3b7', C: '3', gx: '975f2ed02f6a9d17718c63205b6974a70f6255326fc5bedffcce2a9b305e9f2d', gxB3: '863e2b7cb87f921a3bebfa296e56301972dcd8c4b7151a9dba94c09e342b26b6', rule: 'Unreduced 1,014b master S★ = q★(p₂₂₄p₂₅₆)z⁴² + T₁₆₆; subkey k = 11316 steers r1 with 0-bit k1 leak.' }
+  ];
+  const R1_CURVES = [
+    { id: '160r1', label: 'secp160r1', bits: 160, valid: { sstar: true, s0: true, b3: true }, xr: '0x8c1a0b720fe04ac3424871069f329d49a5bb9a60' },
+    { id: '192r1', label: 'P-192', bits: 192, valid: { sstar: true, s0: true, b3: false }, xr: '0x9a44315c77dc4266f5c3f8ad1f833fa7792bab5df411a9dd' },
+    { id: '224r1', label: 'P-224', bits: 224, valid: { sstar: true, s0: false, b3: false }, xr: '0xbbe2ccc0b2f80ad565690f8d9c0aa96d41f29b8fc5f1fc1c4cced234' },
+    { id: '256r1', label: 'P-256', bits: 256, valid: { sstar: true, s0: true, b3: true }, xr: '0x48802ae2d43d102791e7334b5b3e05f2448d30e16abacaddabcc183b85ccba1b' },
+    { id: '384r1', label: 'P-384', bits: 384, valid: { sstar: true, s0: false, b3: true }, xr: '0x9fc4858d4f4631c95adafbdb…5567421019bc8886' },
+    { id: '521r1', label: 'P-521', bits: 521, valid: { sstar: true, s0: true, b3: false }, xr: '0x00bfc7611927939e007a6886…2946f4632a6be6a0d9fa' }
+  ];
+  const state = { mode: 'half', lift: 'sstar', selected: '256k1' };
+  const OX = 38, OY = 134, SLOPE = 0.141, KX = 0.34, KY = 0.31;
+  const H_160 = 124 * SLOPE;
+  const H_T166 = H_160 * (166 / 160);
+  const H_B152 = H_160 * (152 / 160);
+  const H_192D = H_160 * (187 / 160);
+
+  function planeCorners(cx, cy, h) {
+    const dx = h * KX, dy = h * KY;
+    return { tb: [cx + dx, cy - h - dy], tf: [cx - dx, cy - h + dy], bf: [cx - dx, cy + h + dy], bb: [cx + dx, cy + h - dy] };
+  }
+  function polyPoints(c) {
+    return c.tb[0].toFixed(1) + ',' + c.tb[1].toFixed(1) + ' ' + c.tf[0].toFixed(1) + ',' + c.tf[1].toFixed(1) + ' ' + c.bf[0].toFixed(1) + ',' + c.bf[1].toFixed(1) + ' ' + c.bb[0].toFixed(1) + ',' + c.bb[1].toFixed(1);
+  }
+  function lerpPt(a, b, t) {
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  }
+  function tubeFaces(c1, c2) {
+    const top = c1.tb[0].toFixed(1) + ',' + c1.tb[1].toFixed(1) + ' ' + c2.tb[0].toFixed(1) + ',' + c2.tb[1].toFixed(1) + ' ' + c2.tf[0].toFixed(1) + ',' + c2.tf[1].toFixed(1) + ' ' + c1.tf[0].toFixed(1) + ',' + c1.tf[1].toFixed(1);
+    const front = c1.tf[0].toFixed(1) + ',' + c1.tf[1].toFixed(1) + ' ' + c2.tf[0].toFixed(1) + ',' + c2.tf[1].toFixed(1) + ' ' + c2.bf[0].toFixed(1) + ',' + c2.bf[1].toFixed(1) + ' ' + c1.bf[0].toFixed(1) + ',' + c1.bf[1].toFixed(1);
+    return { top, front };
+  }
+
+  function renderScene() {
+    const svg = root.querySelector('.fc-svg');
+    const parts = [];
+    const isHalf = state.mode === 'half';
+    const maxDx = K1_PLANES[K1_PLANES.length - 1].dx;
+    const maxCorners = planeCorners(OX + maxDx, OY, maxDx * SLOPE);
+
+    parts.push('<text x="14" y="18" font-size="14.5" font-weight="600" fill="var(--ink)">' + (isHalf ? 'Conserved Half-Point Core (H = G/2) vs. Expanding Field Area' : 'Doubled Generator (G = 2H): Full-Field Inverse-Square Dispersion') + '</text>');
+    parts.push('<text x="706" y="18" font-size="14.5" font-weight="600" fill="var(--ink)">r1 Cross-Field Fan</text>');
+
+    if (!isHalf) {
+      parts.push('<polygon points="' + OX + ',' + OY + ' ' + maxCorners.tb[0].toFixed(1) + ',' + maxCorners.tb[1].toFixed(1) + ' ' + maxCorners.bb[0].toFixed(1) + ',' + maxCorners.bb[1].toFixed(1) + '" fill="var(--accent)" fill-opacity="0.09" />');
+      parts.push('<polygon points="' + OX + ',' + OY + ' ' + maxCorners.tf[0].toFixed(1) + ',' + maxCorners.tf[1].toFixed(1) + ' ' + maxCorners.bf[0].toFixed(1) + ',' + maxCorners.bf[1].toFixed(1) + '" fill="var(--signal)" fill-opacity="0.10" />');
+    }
+
+    parts.push('<line x1="' + OX + '" y1="' + OY + '" x2="' + maxCorners.tb[0].toFixed(1) + '" y2="' + maxCorners.tb[1].toFixed(1) + '" stroke="var(--ink-muted)" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 3" />');
+    parts.push('<line x1="' + OX + '" y1="' + OY + '" x2="' + maxCorners.bb[0].toFixed(1) + '" y2="' + maxCorners.bb[1].toFixed(1) + '" stroke="var(--ink-muted)" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 3" />');
+    parts.push('<line x1="' + OX + '" y1="' + OY + '" x2="' + (OX + maxDx + 18) + '" y2="' + OY + '" stroke="var(--ink-muted)" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="2 3" />');
+    parts.push('<text x="524" y="' + (OY - 6) + '" text-anchor="middle" font-size="13.5" font-family="var(--font-mono,monospace)" fill="var(--ink-muted)">×4 bits</text>');
+
+    let prevBeamCorners = planeCorners(OX, OY, 2.2);
+
+    K1_PLANES.forEach((plane, idx) => {
+      const cx = OX + plane.dx;
+      const h = plane.dx * SLOPE;
+      const c = planeCorners(cx, OY, h);
+      const coreH = idx === 0 ? Math.min(h, H_T166) : H_T166;
+      const currBeamCorners = planeCorners(cx, OY, coreH);
+      const isSel = state.selected === plane.id;
+
+      if (isHalf) {
+        const faces = tubeFaces(prevBeamCorners, currBeamCorners);
+        parts.push('<polygon points="' + faces.top + '" fill="var(--signal)" fill-opacity="' + (idx === 0 ? '0.26' : '0.20') + '" />');
+        parts.push('<polygon points="' + faces.front + '" fill="var(--signal)" fill-opacity="' + (idx === 0 ? '0.36' : '0.28') + '" />');
+        parts.push('<line x1="' + prevBeamCorners.tf[0].toFixed(1) + '" y1="' + prevBeamCorners.tf[1].toFixed(1) + '" x2="' + currBeamCorners.tf[0].toFixed(1) + '" y2="' + currBeamCorners.tf[1].toFixed(1) + '" stroke="var(--signal)" stroke-opacity="0.7" stroke-width="1.1" />');
+        parts.push('<line x1="' + prevBeamCorners.bf[0].toFixed(1) + '" y1="' + prevBeamCorners.bf[1].toFixed(1) + '" x2="' + currBeamCorners.bf[0].toFixed(1) + '" y2="' + currBeamCorners.bf[1].toFixed(1) + '" stroke="var(--signal)" stroke-opacity="0.7" stroke-width="1.1" />');
+      }
+
+      parts.push('<g class="fc-node" data-fc-sel="' + plane.id + '">');
+      parts.push('<polygon points="' + polyPoints(c) + '" fill="var(--surface)" fill-opacity="0.86" stroke="' + (isSel ? 'var(--signal)' : 'var(--ink)') + '" stroke-opacity="' + (isSel ? '1' : '0.45') + '" stroke-width="' + (isSel ? '2.4' : '1.25') + '" />');
+
+      const N = plane.grid;
+      const hexSrc = (plane.id === '1024k1' && state.lift === 'b3') ? plane.gxB3 : plane.gx;
+
+      if (!isHalf) {
+        for (let r = 0; r < N; r++) {
+          for (let col = 0; col < N; col++) {
+            const nibIdx = (r * N + col) % hexSrc.length;
+            const val = parseInt(hexSrc[nibIdx], 16);
+            const alpha = 0.14 + (val / 15) * 0.44;
+            const top0 = lerpPt(c.tf, c.tb, col / N);
+            const top1 = lerpPt(c.tf, c.tb, (col + 1) / N);
+            const bot0 = lerpPt(c.bf, c.bb, col / N);
+            const bot1 = lerpPt(c.bf, c.bb, (col + 1) / N);
+            const p00 = lerpPt(top0, bot0, r / N);
+            const p10 = lerpPt(top1, bot1, r / N);
+            const p11 = lerpPt(top1, bot1, (r + 1) / N);
+            const p01 = lerpPt(top0, bot0, (r + 1) / N);
+            const pts = p00[0].toFixed(1) + ',' + p00[1].toFixed(1) + ' ' + p10[0].toFixed(1) + ',' + p10[1].toFixed(1) + ' ' + p11[0].toFixed(1) + ',' + p11[1].toFixed(1) + ' ' + p01[0].toFixed(1) + ',' + p01[1].toFixed(1);
+            parts.push('<polygon points="' + pts + '" fill="var(--accent)" fill-opacity="' + alpha.toFixed(2) + '" />');
+          }
+        }
+      } else {
+        if (plane.id === '1024k1' && state.lift !== 'b3') {
+          const sHalo = planeCorners(cx, OY, h * 0.985);
+          parts.push('<polygon points="' + polyPoints(sHalo) + '" fill="#8866c3" fill-opacity="0.22" stroke="#8866c3" stroke-opacity="0.7" stroke-width="1.1" />');
+        }
+        if (plane.id === '192k1') {
+          const dHalo = planeCorners(cx, OY, H_192D);
+          parts.push('<polygon points="' + polyPoints(dHalo) + '" fill="var(--accent)" fill-opacity="0.34" stroke="var(--accent)" stroke-opacity="0.88" stroke-width="1.1" />');
+        }
+      }
+
+      for (let g = 1; g < N; g++) {
+        const t = g / N;
+        const vTop = lerpPt(c.tf, c.tb, t);
+        const vBot = lerpPt(c.bf, c.bb, t);
+        const hFront = lerpPt(c.tf, c.bf, t);
+        const hBack = lerpPt(c.tb, c.bb, t);
+        parts.push('<line x1="' + vTop[0].toFixed(1) + '" y1="' + vTop[1].toFixed(1) + '" x2="' + vBot[0].toFixed(1) + '" y2="' + vBot[1].toFixed(1) + '" stroke="var(--ink)" stroke-opacity="0.14" stroke-width="0.8" />');
+        parts.push('<line x1="' + hFront[0].toFixed(1) + '" y1="' + hFront[1].toFixed(1) + '" x2="' + hBack[0].toFixed(1) + '" y2="' + hBack[1].toFixed(1) + '" stroke="var(--ink)" stroke-opacity="0.14" stroke-width="0.8" />');
+      }
+
+      if (isHalf) {
+        if (plane.id === '160k1') {
+          const ghost = planeCorners(cx, OY, H_T166 + 1.8);
+          parts.push('<polygon points="' + polyPoints(ghost) + '" fill="none" stroke="var(--accent)" stroke-opacity="0.85" stroke-width="1.1" stroke-dasharray="2.5 2" />');
+        }
+        const tPatch = planeCorners(cx, OY, coreH);
+        const bPatch = planeCorners(cx, OY, H_B152);
+        parts.push('<polygon points="' + polyPoints(tPatch) + '" fill="var(--signal)" fill-opacity="0.46" stroke="var(--signal)" stroke-width="1.4" />');
+        parts.push('<polygon points="' + polyPoints(bPatch) + '" fill="var(--signal)" fill-opacity="0.82" stroke="#ffffff" stroke-opacity="0.65" stroke-width="0.9" />');
+      }
+
+      let ratioText = '100% full';
+      if (isHalf) {
+        const act = plane.id === '1024k1' ? (state.lift === 'b3' ? 166 : (state.lift === 's0' ? 999 : 1014)) : plane.activeBitsH;
+        ratioText = act + '/' + plane.bits + 'b';
+      }
+
+      parts.push('<line x1="' + cx + '" y1="' + (c.bf[1] + 2).toFixed(1) + '" x2="' + cx + '" y2="246" stroke="' + (isSel ? 'var(--signal)' : 'var(--ink-muted)') + '" stroke-opacity="' + (isSel ? '0.85' : '0.32') + '" stroke-width="1" stroke-dasharray="2 2" />');
+      parts.push('<text x="' + cx + '" y="262" text-anchor="middle" font-size="14" font-weight="' + (isSel ? '700' : '600') + '" fill="' + (isSel ? 'var(--signal)' : 'var(--ink)') + '">' + plane.label + '</text>');
+      parts.push('<text x="' + cx + '" y="280" text-anchor="middle" font-size="13.5" font-family="var(--font-mono,monospace)" fill="var(--ink-muted)">' + ratioText + '</text>');
+      parts.push('</g>');
+      prevBeamCorners = currBeamCorners;
+    });
+
+    parts.push('<line x1="' + OX + '" y1="' + OY + '" x2="' + maxCorners.tf[0].toFixed(1) + '" y2="' + maxCorners.tf[1].toFixed(1) + '" stroke="var(--ink)" stroke-opacity="0.55" stroke-width="1.3" />');
+    parts.push('<line x1="' + OX + '" y1="' + OY + '" x2="' + maxCorners.bf[0].toFixed(1) + '" y2="' + maxCorners.bf[1].toFixed(1) + '" stroke="var(--ink)" stroke-opacity="0.55" stroke-width="1.3" />');
+
+    const apexSel = state.selected === 'apex';
+    parts.push('<g class="fc-node" data-fc-sel="apex">');
+    parts.push('<circle cx="' + OX + '" cy="' + OY + '" r="22" fill="var(--signal)" fill-opacity="0.14" stroke="' + (apexSel ? 'var(--signal)' : 'none') + '" stroke-width="2" />');
+    parts.push('<circle cx="' + OX + '" cy="' + OY + '" r="13" fill="var(--signal)" fill-opacity="0.28" />');
+    parts.push('<circle cx="' + OX + '" cy="' + OY + '" r="6.5" fill="var(--signal)" stroke="var(--surface-raised)" stroke-width="1.5" />');
+    parts.push('<text x="' + OX + '" y="' + (OY - 28) + '" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)">H</text>');
+    parts.push('<text x="' + OX + '" y="' + (OY + 38) + '" text-anchor="middle" font-size="13.5" font-family="var(--font-mono,monospace)" fill="var(--ink-muted)">B:152b</text>');
+    parts.push('<text x="' + OX + '" y="' + (OY + 54) + '" text-anchor="middle" font-size="13.5" font-family="var(--font-mono,monospace)" fill="var(--ink-muted)">Φ₉∣T₁₆₆</text>');
+    parts.push('</g>');
+
+    const fanStartX = OX + maxDx + (maxDx * SLOPE * KX);
+    R1_CURVES.forEach((r1, idx) => {
+      const ry = 42 + idx * 38;
+      const rx = 704;
+      const ok = r1.valid[state.lift];
+      const isSel = state.selected === r1.id;
+      const strokeCol = ok ? 'var(--signal)' : 'var(--accent)';
+      parts.push('<path d="M ' + fanStartX.toFixed(1) + ' ' + OY + ' C ' + (fanStartX + 38).toFixed(1) + ' ' + OY + ', ' + (rx - 36).toFixed(1) + ' ' + ry + ', ' + rx + ' ' + ry + '" fill="none" stroke="' + strokeCol + '" stroke-opacity="' + (isSel ? '0.95' : (ok ? '0.62' : '0.52')) + '" stroke-width="' + (isSel ? '2.2' : '1.4') + '"' + (ok ? '' : ' stroke-dasharray="4 3"') + ' />');
+      parts.push('<g class="fc-node" data-fc-sel="' + r1.id + '">');
+      parts.push('<rect x="' + rx + '" y="' + (ry - 14) + '" width="140" height="28" rx="6" fill="var(--surface)" stroke="' + (isSel ? 'var(--ink)' : strokeCol) + '" stroke-width="' + (isSel ? '2.2' : '1.25') + '" />');
+      parts.push('<circle cx="' + (rx + 13) + '" cy="' + ry + '" r="4.5" fill="' + strokeCol + '" />');
+      parts.push('<text x="' + (rx + 24) + '" y="' + (ry + 5) + '" font-size="14" font-weight="600" fill="var(--ink)">' + r1.label + '</text>');
+      parts.push('<text x="' + (rx + 132) + '" y="' + (ry + 5) + '" text-anchor="end" font-size="13.5" font-family="var(--font-mono,monospace)" fill="' + strokeCol + '">' + (ok ? 'H★' : 'twist') + '</text>');
+      parts.push('</g>');
+    });
+
+    const qrSummary = state.lift === 'sstar' ? 'k=11316: 6/6 QR' : (state.lift === 's0' ? 'k=0: 4/6 QR' : 'T₁₆₆: 3/6 QR');
+    parts.push('<text x="774" y="263" text-anchor="middle" font-size="13.5" font-family="var(--font-mono,monospace)" fill="var(--ink-muted)">gcd(p_r, M) = 1</text>');
+    parts.push('<text x="774" y="280" text-anchor="middle" font-size="13.5" font-family="var(--font-mono,monospace)" fill="var(--ink-muted)">' + qrSummary + '</text>');
+
+    svg.innerHTML = parts.join('');
+    svg.querySelectorAll('[data-fc-sel]').forEach(el => {
+      el.addEventListener('click', () => {
+        state.selected = el.getAttribute('data-fc-sel');
+        renderScene();
+        renderInspector();
+      });
+    });
+  }
+
+  function renderInspector() {
+    const box = root.querySelector('.fc-inspect');
+    const isHalf = state.mode === 'half';
+    if (state.selected === 'apex') {
+      box.innerHTML = '<div class="fc-row"><span><strong>Point Source H · Shared Core T₁₆₆</strong> (166 bits · B = 152 bits / 19 bytes · T₁₆₆(u) ≡ 0 mod Φ₉(u))</span><code translate="no">P(z) = D·z⁴² + A·z³⁹ + B·z + C</code></div><div class="fc-hex" translate="no">T₁₆₆ = 0x<strong>3b7</strong><span class="fc-b">' + SHARED_B + '</span><strong>3</strong></div>';
+      return;
+    }
+    const plane = K1_PLANES.find(p => p.id === state.selected);
+    if (plane) {
+      let dVal = plane.D, actBits = plane.activeBitsH, curveName = plane.curve, bCoeff = plane.b, ruleText = plane.rule;
+      if (plane.id === '1024k1') {
+        if (state.lift === 'b3') {
+          curveName = 'secp1024k1-B₃ (isomorphic twist)';
+          bCoeff = 3;
+          actBits = 166;
+          dVal = '0 (858 zero bits — 5-field annihilation)';
+          ruleText = '(p₂₂₄·p₂₅₆·p₁₀₂₄) ≡ 0 annihilates 858 bits → tiny 166b T₁₆₆ core inside 1,024b plane (2⁻⁸⁵⁸ field share).';
+        } else if (state.lift === 's0') {
+          actBits = 999;
+          dVal = '6f2abe8b6e28…730785fef (831b, k=0)';
+          ruleText = 'Minimal CRT lift S₀ (k = 0): identical on all 4 SEC 2 k1 planes, while P-224 & P-384 fall on composite twists.';
+        }
+      }
+      const pct = ((actBits / plane.bits) * 100).toFixed(1);
+      const zeroBits = Math.max(0, plane.bits - actBits);
+      const gxHex = (plane.id === '1024k1' && state.lift === 'b3') ? plane.gxB3 : plane.gx;
+      if (!isHalf) {
+        box.innerHTML = '<div class="fc-row"><span><strong translate="no">' + curveName + '</strong> (p = <span translate="no">' + plane.pExpr + ', y² = x³ + ' + bCoeff + '</span>) · Published G = [2]H</span><code translate="no">100% full-plane dispersion (' + plane.bits + '/' + plane.bits + 'b)</code></div><div class="fc-hex" translate="no">x(G) = 0x' + gxHex + (plane.id === '1024k1' ? '…' : '') + ' — doubling scatters T₁₆₆ uniformly across 𝔽_p</div>';
+      } else {
+        box.innerHTML = '<div class="fc-row"><span><strong translate="no">' + curveName + '</strong> (p = <span translate="no">' + plane.pExpr + ', y² = x³ + ' + bCoeff + '</span>) · ' + ruleText + '</span><code translate="no">' + actBits + '/' + plane.bits + 'b (' + pct + '% · 2<sup>−' + zeroBits + '</sup>)</code></div><div class="fc-hex" translate="no">D=<strong>' + dVal + '</strong> · A=<strong>0x' + plane.A + '</strong> · B=<span class="fc-b">0x' + SHARED_B + '</span> · C=<strong>0x' + plane.C + '</strong></div>';
+      }
+      return;
+    }
+    const r1 = R1_CURVES.find(r => r.id === state.selected);
+    if (r1) {
+      const ok = r1.valid[state.lift];
+      const srcName = state.lift === 'sstar' ? 'S★ (k=11316)' : (state.lift === 's0' ? 'S₀ (k=0)' : 'T₁₆₆');
+      box.innerHTML = '<div class="fc-row"><span><strong translate="no">' + r1.label + '</strong> (' + r1.bits + '-bit SEC 2 / NIST r1) · gcd(p_r, M·2¹⁶⁸) = 1 so subkey k steers x_r = S_k mod p_r with 0-bit k1 change</span><span class="' + (ok ? 'fc-ok' : 'fc-warn') + '" translate="no">' + (ok ? 'QR = +1 · Prime-order H★ (G_r = [t_r]H★)' : 'QR = −1 · Composite quadratic twist') + '</span></div><div class="fc-hex" translate="no">' + srcName + ' mod p_' + r1.id + ' = ' + (ok && state.lift === 'sstar' ? '<strong>' + r1.xr + '</strong>' : '(lift shifts modulo p_r — select S★ for 6/6 prime-order anchors)') + '</div>';
+    }
+  }
+
+  root.querySelectorAll('[data-fc-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.mode = btn.getAttribute('data-fc-mode');
+      root.querySelectorAll('[data-fc-mode]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      renderScene();
+      renderInspector();
+    });
+  });
+  root.querySelectorAll('[data-fc-lift]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.lift = btn.getAttribute('data-fc-lift');
+      root.querySelectorAll('[data-fc-lift]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      renderScene();
+      renderInspector();
+    });
+  });
+
+  renderScene();
+  renderInspector();
+})();
+</script>

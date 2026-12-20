@@ -1,0 +1,475 @@
+<style>
+#cross-field-torus{margin:1.6em 0;padding:clamp(10px,2.2vw,18px);scroll-margin-top:5rem;border-radius:12px;background:var(--surface-raised);border:1px solid var(--hairline);font:14px/1.5 var(--font-sans,system-ui,sans-serif);color:var(--ink)}
+#cross-field-torus figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:10px}
+#cross-field-torus figcaption strong{font-size:15px}
+#cross-field-torus figcaption small{color:var(--ink-muted);font-size:13px}
+#cross-field-torus .cft-tabs{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--hairline)}
+#cross-field-torus button{font:500 12.5px/1.3 var(--font-sans,system-ui,sans-serif);padding:6px 11px;border-radius:6px;border:1px solid var(--hairline);background:var(--surface);color:var(--ink-muted);cursor:pointer;transition:border-color .12s,background .12s,color .12s}
+#cross-field-torus button.cft-mono{font-family:var(--font-mono,monospace);font-size:12px;padding:4px 8px}
+#cross-field-torus button:hover{color:var(--ink);border-color:var(--ink-muted)}
+#cross-field-torus button[aria-pressed="true"],#cross-field-torus button[aria-selected="true"]{background:var(--signal);border-color:var(--signal);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){#cross-field-torus button[aria-pressed="true"],#cross-field-torus button[aria-selected="true"]{color:#111214}}
+#cross-field-torus .cft-pane{margin-top:12px}
+#cross-field-torus .cft-pane[hidden]{display:none}
+#cross-field-torus .cft-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:13px;color:var(--ink-muted)}
+#cross-field-torus .cft-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#cross-field-torus .cft-split{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;align-items:center}
+@media (max-width:740px){#cross-field-torus .cft-split{grid-template-columns:1fr}}
+#cross-field-torus .cft-scroll{width:100%;overflow-x:auto}
+#cross-field-torus svg{display:block;width:100%;height:auto;max-width:none;margin:0;user-select:none}
+#cross-field-torus .cft-svg-arc{min-width:440px}
+#cross-field-torus .cft-svg-clutch{min-width:410px}
+#cross-field-torus .cft-svg-bridge{min-width:700px}
+#cross-field-torus .cft-card{padding:12px;border-radius:8px;background:var(--surface);border:1px solid var(--hairline);font-size:13px}
+#cross-field-torus .cft-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid var(--hairline)}
+#cross-field-torus .cft-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;font-family:var(--font-mono,monospace);font-size:12px}
+#cross-field-torus .cft-stat{padding:6px 8px;border-radius:6px;background:var(--surface-raised);border:1px solid var(--hairline)}
+#cross-field-torus .cft-stat span{display:block;color:var(--ink-muted);font-size:11.5px}
+#cross-field-torus .cft-kbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+#cross-field-torus input[type="range"]{flex:1 1 180px;accent-color:var(--signal)}
+#cross-field-torus input[type="number"]{width:96px;padding:4px 7px;border-radius:6px;border:1px solid var(--hairline);background:var(--surface);color:var(--ink);font:500 12.5px var(--font-mono,monospace)}
+#cross-field-torus .cft-score-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 0;border-bottom:1px solid var(--hairline);font:500 12px/1.4 var(--font-mono,monospace)}
+#cross-field-torus .cft-score-row:last-child{border-bottom:0}
+#cross-field-torus .cft-ok{color:#1f7a4d;font-weight:600}
+#cross-field-torus .cft-warn{color:var(--accent);font-weight:600}
+@media (prefers-color-scheme:dark){#cross-field-torus .cft-ok{color:#5bd999}}
+#cross-field-torus .cft-click{cursor:pointer}
+</style>
+
+<figure id="cross-field-torus" aria-label="Interactive torus and cross-field linkage explorer across SEC 2 k1 and NIST r1 curves">
+<figcaption><strong>Cross-field torus &amp; subkey clutch · Linking SEC 2 k1 and NIST r1 anchors</strong><small><a href="/research/interactives/cross-field-torus/">Open standalone figure ↗</a></small></figcaption>
+<div class="cft-tabs" role="tablist" aria-label="Torus linkage view">
+<button type="button" role="tab" data-cft-tab="arc" aria-selected="true">1 · Constant-Arc Wavefront Torus</button>
+<button type="button" role="tab" data-cft-tab="clutch" aria-selected="false">2 · Subkey k Clutch &amp; Phase-Lock</button>
+<button type="button" role="tab" data-cft-tab="bridge" aria-selected="false">3 · Ring Waist &amp; Twist Gatekeeper</button>
+</div>
+<div class="cft-pane" data-cft-pane="arc">
+<div class="cft-toolbar">
+<span>Circumference scales with bit-width <code>w</code> (1 bit = constant arc length); 19 radial spokes track the conserved bytes of <code>B</code>.</span>
+<div class="cft-controls">
+<button type="button" data-arc-mode="half" aria-pressed="true">H = G/2 (Constant Arc)</button>
+<button type="button" data-arc-mode="gen" aria-pressed="false">G = 2H (360° Scatter)</button>
+<button type="button" class="cft-mono" data-arc-b3 aria-pressed="false" translate="no">1024k1: b=7 (S★)</button>
+<button type="button" data-arc-tilt aria-pressed="true">3D Tilt: On</button>
+</div>
+</div>
+<div class="cft-split">
+<div class="cft-scroll" translate="no"><svg class="cft-svg-arc" viewBox="0 0 600 424" role="img" aria-label="Concentric constant-arc-per-bit torus rings from 160 bits to 1,024 bits"></svg></div>
+<div class="cft-card cft-arc-readout"></div>
+</div>
+</div>
+<div class="cft-pane" data-cft-pane="clutch" hidden>
+<div class="cft-toolbar">
+<span>Varying <code>k</code> in <code>S_k = S₀ + k·M·2¹⁶⁸</code> shifts the 4 inner <code>k1</code> rings by <strong>0°</strong> while steering 6 outer <code>r1</code> rings + <code>GF(64)</code> + <code>1024k1-B</code> in live 1,024-bit BigInt arithmetic.</span>
+</div>
+<div class="cft-kbar" translate="no">
+<label style="font:600 12.5px var(--font-mono,monospace)">k =</label>
+<input type="range" class="cft-k-slider" min="0" max="24000" value="11316" aria-label="Subkey k index" />
+<input type="number" class="cft-k-input" min="0" max="16777215" value="11316" aria-label="Exact k value" />
+<button type="button" class="cft-k-scan" aria-pressed="true">Scan Next Φ₉ + 6/6 r1 ▶</button>
+</div>
+<div class="cft-controls" style="margin-bottom:10px" translate="no">
+<button type="button" class="cft-mono" data-k-preset="0" aria-pressed="false">k=0 (S₀ · 4/6 r1)</button>
+<button type="button" class="cft-mono" data-k-preset="39" aria-pressed="false">k=39 (1st Φ₉=0)</button>
+<button type="button" class="cft-mono" data-k-preset="56" aria-pressed="false">k=56 (1st 6/6 r1)</button>
+<button type="button" class="cft-mono" data-k-preset="11316" aria-pressed="true">k=11316 (S★ · 12/12 Lock)</button>
+<button type="button" class="cft-mono" data-k-preset="12875" aria-pressed="false">k=12875 (1024k1 twist)</button>
+<button type="button" class="cft-mono" data-k-preset="22711" aria-pressed="false">k=22711 (2nd 12/12 Lock)</button>
+</div>
+<div class="cft-split">
+<div class="cft-scroll" translate="no"><svg class="cft-svg-clutch" viewBox="0 0 540 434" role="img" aria-label="Differential clutch torus showing 4 stationary k1 half-points and 7 k-steered r1 and 1024k1 rings"></svg></div>
+<div class="cft-card cft-clutch-readout"></div>
+</div>
+</div>
+<div class="cft-pane" data-cft-pane="bridge" hidden>
+<div class="cft-toolbar">
+<span>Cross-field projections act at the integer coordinate waist (<code>S mod p_i</code>) and must clear each curve’s quadratic-twist gatekeeper (<code>QR = +1</code>) before ascending its isolated group fiber.</span>
+<div class="cft-controls" translate="no">
+<button type="button" class="cft-mono" data-bsrc="sstar" aria-pressed="true">S★ (k=11316 · 11/11 Pass)</button>
+<button type="button" class="cft-mono" data-bsrc="s0" aria-pressed="false">S₀ (k=0 · 2 Deflected)</button>
+<button type="button" class="cft-mono" data-bsrc="t166" aria-pressed="false">Raw T₁₆₆ (4 Deflected)</button>
+</div>
+</div>
+<div class="cft-scroll" translate="no"><svg class="cft-svg-bridge" viewBox="0 0 880 388" role="img" aria-label="Two-layer commutative bridge separating modular ring reduction and quadratic-twist gates from intra-curve group multiplication"></svg></div>
+<div class="cft-card cft-bridge-readout" style="margin-top:10px"></div>
+</div>
+</figure>
+
+<script>
+(() => {
+  const root = document.getElementById('cross-field-torus');
+  if (!root) return;
+  const B_HEX = '8ce563f89a0ed9414f5aa28ad0d96d6795f9c6';
+  const B_BYTES = B_HEX.match(/.{1,2}/g) || [];
+  const P160 = (1n << 160n) - (1n << 32n) - 21389n;
+  const P192 = (1n << 192n) - (1n << 32n) - 4553n;
+  const P224 = (1n << 224n) - (1n << 32n) - 6803n;
+  const P256 = (1n << 256n) - (1n << 32n) - 977n;
+  const P1024 = (1n << 1024n) - (1n << 32n) - 729761n;
+  const M_PROD = P160 * P192 * P224 * P256;
+  const STEP_168 = M_PROD << 168n;
+  const S0_BIG = BigInt('0x6f2abe8b6e28a8f56e0150eb0589775a3e79538dc9b7b53937339e7cf885d1561f8871aab60831ba220c7ea2a40716e8a5fd1714d11df9b5578466c6d5dd975caf7cfd13fa9e74ba8f5ce79461a6c80ab585bcf4b9cb248f7cd41e4fcffdcebe4534550730785fef3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63');
+
+  const R1_SPECS = [
+    { id: '160r1', name: 'secp160r1', bits: 160, p: BigInt('0xffffffffffffffffffffffffffffffff7fffffff'), b: BigInt('0x1c97befc54bd7a8b65acf89f81d4d4adc565fa45'), twistFactors: 'composite 2p+2−n' },
+    { id: '192r1', name: 'P-192', bits: 192, p: BigInt('0xfffffffffffffffffffffffffffffffeffffffffffffffff'), b: BigInt('0x64210519e59c80e70fa7e9ab72243049feb8deecc146b9b1'), twistFactors: '23 ∣ #E′' },
+    { id: '224r1', name: 'P-224', bits: 224, p: BigInt('0xffffffffffffffffffffffffffffffff000000000000000000000001'), b: BigInt('0xb4050a850c04b3abf54132565044b0b7d7bfd8ba270b39432355ffb4'), twistFactors: '3²·11·47 ∣ #E′' },
+    { id: '256r1', name: 'P-256', bits: 256, p: BigInt('0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff'), b: BigInt('0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b'), twistFactors: '3·5·13 ∣ #E′' },
+    { id: '384r1', name: 'P-384', bits: 384, p: BigInt('0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff'), b: BigInt('0xb3312fa7e23ee7e4988e056be3f82d19181d9c6efe8141120314088f5013875ac656398d8a2ed19d2a85c8edd3ec2aef'), twistFactors: 'composite #E′' },
+    { id: '521r1', name: 'P-521', bits: 521, p: BigInt('0x1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'), b: BigInt('0x51953eb9618e1c9a1f929a21a0b68540eea2da725b99b315f3b8b489918ef109e156193951ec7e937b1652c0bd3bb1bf073573df883d2c34f1ef451fd46b503f00'), twistFactors: '5·7 ∣ #E′' }
+  ];
+
+  function modPow(base, exp, mod) {
+    let res = 1n, b = ((base % mod) + mod) % mod, e = exp;
+    while (e > 0n) {
+      if (e & 1n) res = (res * b) % mod;
+      b = (b * b) % mod;
+      e >>= 1n;
+    }
+    return res;
+  }
+  function isQR(val, p) {
+    const v = ((val % p) + p) % p;
+    if (v === 0n) return true;
+    return modPow(v, (p - 1n) >> 1n, p) === 1n;
+  }
+  function r1OnCurve(S, spec) {
+    const x = S % spec.p;
+    return isQR((modPow(x, 3n, spec.p) - 3n * x + spec.b) % spec.p, spec.p);
+  }
+  function k1OnCurve(S, p, b) {
+    const x = S % p;
+    return isQR((modPow(x, 3n, p) + BigInt(b)) % p, p);
+  }
+  function phi9Remainder(n) {
+    let r = 0;
+    const bits = n.toString(2);
+    for (let i = 0; i < bits.length; i++) {
+      r = ((r << 1) & 63) ^ ((r & 32) ? 9 : 0) ^ (bits.charCodeAt(i) - 48);
+    }
+    return r;
+  }
+  function fracAngle(val, mod) {
+    const rem = ((val % mod) + mod) % mod;
+    return Number((rem << 20n) / mod) / 1048576;
+  }
+
+  root.querySelectorAll('[data-cft-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-cft-tab');
+      root.querySelectorAll('[data-cft-tab]').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+      root.querySelectorAll('[data-cft-pane]').forEach(p => { p.hidden = p.getAttribute('data-cft-pane') !== target; });
+    });
+  });
+
+  // View 1: Constant-Arc Wavefront Torus
+  const ARC_RINGS = [
+    { id: '160k1', name: 'secp160k1', bits: 160, r: 58, note: '160b ring < 166b T₁₆₆: seam clips top 6 framing bits (3b7→004, C: 3→2); all 19 bytes of B lock onto the radial byte-spokes.' },
+    { id: '192k1', name: 'secp192k1', bits: 192, r: 78, note: '192b ring: constant-length B+A arc spans 311°, plus 19-bit amber boundary arc D = 0x55412 isolated by α₁₉₂p₁₆₀.' },
+    { id: '224k1', name: 'secp224k1', bits: 224, r: 99, note: '224b ring: T₁₆₆ subtends 267° (74.1%); remaining 93° (58 bits) is a dark zero arc annihilated by (p₂₂₄·p₂₅₆) ≡ 0.' },
+    { id: '256k1', name: 'secp256k1', bits: 256, r: 121, note: '256b ring: T₁₆₆ subtends 233° (64.8%); remaining 127° (90 bits) is a dark zero arc annihilated by (p₂₂₄·p₂₅₆) ≡ 0.' },
+    { id: '512k1', name: 'secp512k1 (c=7433)', bits: 512, r: 154, note: 'First 512b p ≡ 1 (mod 21) continuation: b ∈ {3,5,7} share one prime-order coset and host exact T₁₆₆ (116.7° wedge, 346 zero bits).' },
+    { id: '1024k1', name: 'secp1024k1', bits: 1024, r: 190, note: '1,024b parent torus: T₁₆₆ shrinks to a 58.4° wedge (16.2%). Toggle b=7 (S★ fills 302° outer arc) vs b=3 (302° dark 858-bit drop).' }
+  ];
+  const arcState = { mode: 'half', b3: false, tilt: true, selected: '256k1' };
+
+  function polarEll(cx, cy, r, deg, tiltY) {
+    const rad = (deg - 90) * Math.PI / 180;
+    return [cx + r * Math.cos(rad), cy + r * tiltY * Math.sin(rad)];
+  }
+  function describeEllArc(cx, cy, r, startDeg, endDeg, tiltY) {
+    const span = Math.min(359.6, Math.max(0.5, endDeg - startDeg));
+    const eDeg = startDeg + span;
+    const p1 = polarEll(cx, cy, r, startDeg, tiltY);
+    const p2 = polarEll(cx, cy, r, eDeg, tiltY);
+    const ry = r * tiltY;
+    const large = span > 180 ? 1 : 0;
+    return 'M ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) + ' A ' + r + ' ' + ry.toFixed(2) + ' 0 ' + large + ' 1 ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2);
+  }
+
+  function renderArcTorus() {
+    const svg = root.querySelector('.cft-svg-arc');
+    const cx = 295, cy = 212;
+    const tiltY = arcState.tilt ? 0.68 : 1.0;
+    const out = [];
+    const topSeam = polarEll(cx, cy, 204, 0, tiltY);
+    out.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + topSeam[0].toFixed(1) + '" y2="' + topSeam[1].toFixed(1) + '" stroke="var(--ink)" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 3" />');
+    out.push('<text x="' + topSeam[0].toFixed(1) + '" y="' + (topSeam[1] - 7).toFixed(1) + '" text-anchor="middle" font-size="12.5" font-family="var(--font-mono,monospace)" fill="var(--ink-muted)">LSB bit 0 (θ = 0°)</text>');
+
+    if (arcState.mode === 'half') {
+      for (let bIdx = 0; bIdx <= 19; bIdx++) {
+        const bitPos = 4 + bIdx * 8;
+        const pts = ARC_RINGS.map(ring => polarEll(cx, cy, ring.r, (bitPos / ring.bits) * 360, tiltY).map(v => v.toFixed(1)).join(',')).join(' ');
+        out.push('<polyline points="' + pts + '" fill="none" stroke="var(--signal)" stroke-opacity="' + (bIdx === 0 || bIdx === 19 ? '0.72' : '0.24') + '" stroke-width="' + (bIdx === 0 || bIdx === 19 ? '1.6' : '0.9') + '" />');
+      }
+    }
+
+    ARC_RINGS.slice().reverse().forEach(ring => {
+      const isSel = arcState.selected === ring.id;
+      const ry = (ring.r * tiltY).toFixed(2);
+      out.push('<g class="cft-click" data-arc-ring="' + ring.id + '">');
+      out.push('<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + ring.r + '" ry="' + ry + '" fill="none" stroke="var(--ink)" stroke-opacity="0.11" stroke-width="' + (isSel ? '14' : '11') + '" />');
+      out.push('<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + ring.r + '" ry="' + ry + '" fill="none" stroke="' + (isSel ? 'var(--signal)' : 'var(--hairline)') + '" stroke-width="1" />');
+
+      if (arcState.mode === 'gen') {
+        for (let seg = 0; seg < 24; seg++) {
+          const a0 = seg * 15 + 1;
+          const alpha = 0.28 + ((seg * 7 + ring.bits) % 11) * 0.05;
+          out.push('<path d="' + describeEllArc(cx, cy, ring.r, a0, a0 + 12.5, tiltY) + '" fill="none" stroke="var(--accent)" stroke-opacity="' + alpha.toFixed(2) + '" stroke-width="' + (isSel ? '11' : '8.5') + '" />');
+        }
+      } else {
+        const bStartDeg = (4 / ring.bits) * 360;
+        const bEndDeg = (156 / ring.bits) * 360;
+        const aEndDeg = Math.min(359.5, (166 / ring.bits) * 360);
+        if (ring.id === '192k1') {
+          out.push('<path d="' + describeEllArc(cx, cy, ring.r, (168 / 192) * 360, (187 / 192) * 360, tiltY) + '" fill="none" stroke="var(--accent)" stroke-opacity="0.86" stroke-width="' + (isSel ? '11' : '8.5') + '" />');
+        } else if (ring.id === '1024k1' && !arcState.b3) {
+          const dEnd = (1014 / 1024) * 360;
+          out.push('<path d="' + describeEllArc(cx, cy, ring.r, (168 / 1024) * 360, dEnd, tiltY) + '" fill="none" stroke="#8866c3" stroke-opacity="0.52" stroke-width="' + (isSel ? '10' : '7.5') + '" stroke-dasharray="5 2.5" />');
+          out.push('<path d="' + describeEllArc(cx, cy, ring.r, (999 / 1024) * 360, dEnd, tiltY) + '" fill="none" stroke="var(--accent)" stroke-opacity="0.95" stroke-width="' + (isSel ? '12' : '9.5') + '" />');
+        }
+        out.push('<path d="' + describeEllArc(cx, cy, ring.r, 0, aEndDeg, tiltY) + '" fill="none" stroke="var(--signal)" stroke-opacity="0.45" stroke-width="' + (isSel ? '11' : '8.5') + '" />');
+        out.push('<path d="' + describeEllArc(cx, cy, ring.r, bStartDeg, bEndDeg, tiltY) + '" fill="none" stroke="var(--signal)" stroke-opacity="0.95" stroke-width="' + (isSel ? '11.5' : '9') + '" />');
+      }
+      const lblPt = polarEll(cx, cy, ring.r, 272, tiltY);
+      out.push('<text x="' + (lblPt[0] - 4).toFixed(1) + '" y="' + (lblPt[1] + 4).toFixed(1) + '" text-anchor="end" font-size="12.5" font-family="var(--font-mono,monospace)" font-weight="' + (isSel ? '700' : '500') + '" fill="' + (isSel ? 'var(--signal)' : 'var(--ink-muted)') + '">' + ring.bits + 'b</text>');
+      out.push('</g>');
+    });
+
+    out.push('<ellipse cx="' + cx + '" cy="' + cy + '" rx="26" ry="' + (26 * tiltY).toFixed(1) + '" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-width="1.8" />');
+    out.push('<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="12.5" font-family="var(--font-mono,monospace)" font-weight="700" fill="var(--ink)">Φ₉</text>');
+    out.push('<text x="14" y="414" font-size="12.5" fill="var(--ink-muted)">Click any ring · Spokes align the 19 bytes of B across expanding circumferences (Δθ = 166/w · 360°)</text>');
+    svg.innerHTML = out.join('');
+
+    svg.querySelectorAll('[data-arc-ring]').forEach(el => {
+      el.addEventListener('click', () => {
+        arcState.selected = el.getAttribute('data-arc-ring');
+        renderArcTorus();
+      });
+    });
+
+    const sel = ARC_RINGS.find(r => r.id === arcState.selected) || ARC_RINGS[3];
+    const wedgeDeg = ((Math.min(sel.bits, 166) / sel.bits) * 360).toFixed(1);
+    const activeB = sel.id === '1024k1' ? (arcState.b3 ? 166 : 1014) : (sel.id === '192k1' ? 187 : Math.min(sel.bits, 166));
+    const zeroBits = Math.max(0, sel.bits - activeB);
+    const titleName = sel.id === '1024k1' ? (arcState.b3 ? 'secp1024k1-B₃ (b=3)' : 'secp1024k1-B (b=7)') : sel.name;
+    root.querySelector('.cft-arc-readout').innerHTML =
+      '<div class="cft-card-head"><strong translate="no">' + titleName + '</strong><code translate="no">' + wedgeDeg + '° T₁₆₆ wedge</code></div>' +
+      '<p style="margin:0 0 8px;color:var(--ink-muted)">' + (arcState.mode === 'gen' ? 'Doubling G = [2]H wraps around the modulus and illuminates all 360° of the torus with full-entropy bits, erasing the concentrated T₁₆₆ wedge.' : sel.note) + '</p>' +
+      '<div class="cft-grid2" translate="no"><div class="cft-stat"><span>Active arc</span><strong>' + (arcState.mode === 'gen' ? sel.bits : activeB) + ' / ' + sel.bits + ' bits</strong></div><div class="cft-stat"><span>Dark zero arc</span><strong>' + (arcState.mode === 'gen' ? '0 bits' : zeroBits + ' bits') + '</strong></div></div>' +
+      '<div style="font:500 12px var(--font-mono,monospace);color:var(--ink-muted)" translate="no">19 radial spokes = <strong style="color:var(--signal)">' + B_BYTES.slice(0, 6).join(' ') + ' … ' + B_BYTES.slice(-3).join(' ') + '</strong></div>';
+  }
+
+  root.querySelectorAll('[data-arc-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      arcState.mode = btn.getAttribute('data-arc-mode');
+      root.querySelectorAll('[data-arc-mode]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      renderArcTorus();
+    });
+  });
+  root.querySelector('[data-arc-b3]').addEventListener('click', e => {
+    arcState.b3 = !arcState.b3;
+    arcState.selected = '1024k1';
+    e.currentTarget.setAttribute('aria-pressed', String(arcState.b3));
+    e.currentTarget.textContent = arcState.b3 ? '1024k1: b=3 (858b Drop)' : '1024k1: b=7 (S★)';
+    renderArcTorus();
+  });
+  root.querySelector('[data-arc-tilt]').addEventListener('click', e => {
+    arcState.tilt = !arcState.tilt;
+    e.currentTarget.setAttribute('aria-pressed', String(arcState.tilt));
+    e.currentTarget.textContent = arcState.tilt ? '3D Tilt: On' : '3D Tilt: Flat 2D';
+    renderArcTorus();
+  });
+
+  // View 2: Differential Clutch & Subkey k Phase-Lock
+  let currentK = 11316;
+  function evaluateK(kNum) {
+    const Sk = S0_BIG + BigInt(kNum) * STEP_168;
+    const phi9 = phi9Remainder(Sk);
+    const r1Results = R1_SPECS.map(spec => ({
+      ...spec,
+      ok: r1OnCurve(Sk, spec),
+      angle: fracAngle(Sk, spec.p) * 360,
+      xHex: '0x' + (Sk % spec.p).toString(16).slice(0, 14) + '…'
+    }));
+    const ok1024 = Sk < P1024 && k1OnCurve(Sk, P1024, 7);
+    const angle1024 = fracAngle(Sk, P1024) * 360;
+    const r1Count = r1Results.filter(r => r.ok).length;
+    const fullLock = phi9 === 0 && r1Count === 6 && ok1024;
+    return { kNum, phi9, r1Results, r1Count, ok1024, angle1024, fullLock };
+  }
+
+  function renderClutch() {
+    const ev = evaluateK(currentK);
+    const svg = root.querySelector('.cft-svg-clutch');
+    const cx = 270, cy = 220;
+    const out = [];
+    if (ev.fullLock) {
+      out.push('<circle cx="' + cx + '" cy="' + cy + '" r="202" fill="var(--signal)" fill-opacity="0.06" stroke="var(--signal)" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3" />');
+    }
+    [44, 56, 68, 80].forEach(r => {
+      out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="var(--signal)" stroke-opacity="0.34" stroke-width="2" />');
+      out.push('<circle cx="' + cx + '" cy="' + (cy - r) + '" r="4" fill="var(--signal)" />');
+    });
+    out.push('<line x1="' + cx + '" y1="' + (cy - 84) + '" x2="' + cx + '" y2="' + (cy - 40) + '" stroke="var(--signal)" stroke-width="2" />');
+    out.push('<text x="' + cx + '" y="' + (cy - 89) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--signal)">4× k1 LOCKED (0° shift)</text>');
+
+    const phiRad = (((ev.phi9 / 64) * 360) - 90) * Math.PI / 180;
+    const phiOk = ev.phi9 === 0;
+    const phiCol = phiOk ? 'var(--signal)' : 'var(--accent)';
+    out.push('<circle cx="' + cx + '" cy="' + cy + '" r="24" fill="' + phiCol + '" fill-opacity="0.16" stroke="' + phiCol + '" stroke-width="2" />');
+    out.push('<circle cx="' + (cx + 24 * Math.cos(phiRad)).toFixed(1) + '" cy="' + (cy + 24 * Math.sin(phiRad)).toFixed(1) + '" r="4.5" fill="' + phiCol + '" />');
+    out.push('<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="12" font-family="var(--font-mono,monospace)" font-weight="700" fill="var(--ink)">' + ev.phi9 + '</text>');
+    out.push('<circle cx="' + cx + '" cy="' + cy + '" r="98" fill="none" stroke="var(--ink-muted)" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 3" />');
+
+    const driven = [
+      ...ev.r1Results.map((r, i) => ({ label: r.name, r: 114 + i * 14, ok: r.ok, angle: r.angle })),
+      { label: '1024k1-B', r: 198, ok: ev.ok1024, angle: ev.angle1024 }
+    ];
+    driven.forEach(ring => {
+      const col = ring.ok ? 'var(--signal)' : 'var(--accent)';
+      const rad = (ring.angle - 90) * Math.PI / 180;
+      const mx = cx + ring.r * Math.cos(rad);
+      const my = cy + ring.r * Math.sin(rad);
+      out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + ring.r + '" fill="none" stroke="' + col + '" stroke-opacity="' + (ring.ok ? '0.42' : '0.26') + '" stroke-width="1.6"' + (ring.ok ? '' : ' stroke-dasharray="4 3"') + ' />');
+      out.push('<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="5" fill="' + col + '" stroke="var(--surface-raised)" stroke-width="1.3" />');
+    });
+
+    out.push('<text x="14" y="20" font-size="13" font-weight="600" fill="var(--ink)">k = ' + ev.kNum + ' (0x' + ev.kNum.toString(16) + ')' + (ev.fullLock ? ' · ★ FULL 12/12 RESONANCE' : '') + '</text>');
+    out.push('<text x="14" y="424" font-size="12" fill="var(--ink-muted)">Center: Φ₉ rem (' + ev.phi9 + ') · Inner 4 rings: k1 fixed · Outer 7 rings: 6× r1 + 1024k1-B driven by k·M</text>');
+    svg.innerHTML = out.join('');
+
+    const totalScore = 4 + (ev.phi9 === 0 ? 1 : 0) + ev.r1Count + (ev.ok1024 ? 1 : 0);
+    const rows = ev.r1Results.map(r => '<div class="cft-score-row"><strong>' + r.name + '</strong><span style="color:var(--ink-muted)">' + r.xHex + '</span><span class="' + (r.ok ? 'cft-ok' : 'cft-warn') + '">' + (r.ok ? '● QR=+1 (H★)' : '× twist (E′)') + '</span></div>').join('');
+    root.querySelector('.cft-clutch-readout').innerHTML =
+      '<div class="cft-card-head"><strong>Live 1,024-Bit Filter Scorecard</strong><code translate="no">' + totalScore + ' / 12' + (ev.fullLock ? ' LOCKED' : '') + '</code></div>' +
+      '<div translate="no">' +
+      '<div class="cft-score-row"><strong>4× SEC 2 k1</strong><span style="color:var(--ink-muted)">k·M ≡ 0</span><span class="cft-ok">● 4/4 exact 2H=G</span></div>' +
+      '<div class="cft-score-row"><strong>GF(64) Φ₉(u)</strong><span style="color:var(--ink-muted)">mod (u⁶+u³+1)</span><span class="' + (ev.phi9 === 0 ? 'cft-ok' : 'cft-warn') + '">' + (ev.phi9 === 0 ? '● rem = 0' : '× rem = ' + ev.phi9) + '</span></div>' +
+      '<div class="cft-score-row"><strong>secp1024k1-B</strong><span style="color:var(--ink-muted)">S_k³+7 mod p₁₀₂₄</span><span class="' + (ev.ok1024 ? 'cft-ok' : 'cft-warn') + '">' + (ev.ok1024 ? '● QR=+1' : '× twist') + '</span></div>' +
+      rows + '</div>';
+
+    root.querySelectorAll('[data-k-preset]').forEach(b => {
+      b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-k-preset')) === currentK));
+    });
+  }
+
+  function setK(val) {
+    currentK = Math.max(0, Math.min(16777215, Number(val) || 0));
+    root.querySelector('.cft-k-slider').value = String(Math.min(24000, currentK));
+    root.querySelector('.cft-k-input').value = String(currentK);
+    renderClutch();
+  }
+  root.querySelector('.cft-k-slider').addEventListener('input', e => setK(e.target.value));
+  root.querySelector('.cft-k-input').addEventListener('change', e => setK(e.target.value));
+  root.querySelectorAll('[data-k-preset]').forEach(b => b.addEventListener('click', () => setK(b.getAttribute('data-k-preset'))));
+  root.querySelector('.cft-k-scan').addEventListener('click', () => {
+    let k = currentK + 1;
+    const limit = k + 25000;
+    while (k <= limit && k < 16777216) {
+      const Sk = S0_BIG + BigInt(k) * STEP_168;
+      if (phi9Remainder(Sk) === 0 && R1_SPECS.every(sp => r1OnCurve(Sk, sp))) {
+        setK(k);
+        return;
+      }
+      k++;
+    }
+    setK(11316);
+  });
+
+  // View 3: Two-Layer Commutative Bridge
+  let bridgeSrc = 'sstar', bridgeSel = '256r1';
+  const BRIDGE_COLS = [
+    { id: '160k1', fam: 'k1', label: '160k1', gate: { sstar: true, s0: true, t166: true }, filter: 'α₁₆₀p₁₉₂', groupOp: '×2 (public)' },
+    { id: '192k1', fam: 'k1', label: '192k1', gate: { sstar: true, s0: true, t166: true }, filter: 'α₁₉₂p₁₆₀', groupOp: '×2 (public)' },
+    { id: '224k1', fam: 'k1', label: '224k1', gate: { sstar: true, s0: true, t166: true }, filter: 'D≡0', groupOp: '×2 (public)' },
+    { id: '256k1', fam: 'k1', label: '256k1', gate: { sstar: true, s0: true, t166: true }, filter: 'D≡0', groupOp: '×2 (public)' },
+    { id: '1024k1', fam: 'k1', label: '1024k1-B', gate: { sstar: true, s0: true, t166: false }, filter: 'unreduced', groupOp: '×2 (public)' },
+    { id: '160r1', fam: 'r1', label: '160r1', gate: { sstar: true, s0: true, t166: true }, filter: 'mod p_r', groupOp: '×t_r (ECDLP)' },
+    { id: '192r1', fam: 'r1', label: 'P-192', gate: { sstar: true, s0: true, t166: false }, filter: 'mod p_r', groupOp: '×t_r (ECDLP)' },
+    { id: '224r1', fam: 'r1', label: 'P-224', gate: { sstar: true, s0: false, t166: false }, filter: 'mod p_r', groupOp: '×t_r (ECDLP)' },
+    { id: '256r1', fam: 'r1', label: 'P-256', gate: { sstar: true, s0: true, t166: true }, filter: 'mod p_r', groupOp: '×t_r (ECDLP)' },
+    { id: '384r1', fam: 'r1', label: 'P-384', gate: { sstar: true, s0: false, t166: true }, filter: 'mod p_r', groupOp: '×t_r (ECDLP)' },
+    { id: '521r1', fam: 'r1', label: 'P-521', gate: { sstar: true, s0: true, t166: false }, filter: 'mod p_r', groupOp: '×t_r (ECDLP)' }
+  ];
+
+  function renderBridge() {
+    const svg = root.querySelector('.cft-svg-bridge');
+    const out = [];
+    const srcTitle = bridgeSrc === 'sstar'
+      ? 'Master Integer S★ = P★(16) = q★(p₂₂₄·p₂₅₆)z⁴² + T₁₆₆  (k = 11316 · 1,014 bits)'
+      : (bridgeSrc === 's0' ? 'Minimal CRT Lift S₀ = P₀(16)  (k = 0 · 999 bits)' : 'Unlifted Shared Core T₁₆₆ = A·z³⁹ + B·z + 3  (166 bits)');
+
+    out.push('<rect x="24" y="12" width="832" height="44" rx="8" fill="var(--signal)" fill-opacity="0.12" stroke="var(--signal)" stroke-width="1.5" />');
+    out.push('<text x="440" y="31" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">LAYER 1 (INTEGER RING ℤ): ' + srcTitle + '</text>');
+    out.push('<text x="440" y="48" text-anchor="middle" font-size="12" font-family="var(--font-mono,monospace)" fill="var(--ink-muted)">k1 Shield: k·M ≡ 0 (mod p_w)   │   r1 Steering: gcd(p_r, M·2¹⁶⁸) = 1</text>');
+    out.push('<line x1="414" y1="64" x2="414" y2="376" stroke="var(--hairline)" stroke-width="1.5" stroke-dasharray="4 4" />');
+    out.push('<text x="215" y="380" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--signal)">SEC 2 Koblitz Family (y² = x³ + b · Public G = 2H)</text>');
+    out.push('<text x="645" y="380" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--accent)">SEC 2 / NIST r1 Family (y² = x³ − 3x + b_r · G_r = [t_r]H_r)</text>');
+
+    BRIDGE_COLS.forEach((col, idx) => {
+      const x = 58 + idx * 75 + (idx >= 5 ? 14 : 0);
+      const ok = col.gate[bridgeSrc];
+      const isSel = bridgeSel === col.id;
+      const famColor = col.fam === 'k1' ? 'var(--signal)' : 'var(--accent)';
+      const statusCol = ok ? 'var(--signal)' : 'var(--accent)';
+      out.push('<g class="cft-click" data-bcol="' + col.id + '">');
+      out.push('<line x1="' + x + '" y1="56" x2="' + x + '" y2="120" stroke="' + statusCol + '" stroke-opacity="0.75" stroke-width="' + (isSel ? '2.4' : '1.5') + '"' + (ok ? '' : ' stroke-dasharray="4 3"') + ' />');
+      out.push('<rect x="' + (x - 31) + '" y="74" width="62" height="22" rx="4" fill="var(--surface)" stroke="var(--hairline)" />');
+      out.push('<text x="' + x + '" y="89" text-anchor="middle" font-size="11.5" font-family="var(--font-mono,monospace)" fill="var(--ink-muted)">' + col.filter + '</text>');
+      out.push('<rect x="' + (x - 31) + '" y="120" width="62" height="30" rx="6" fill="' + statusCol + '" fill-opacity="0.15" stroke="' + (isSel ? 'var(--ink)' : statusCol) + '" stroke-width="' + (isSel ? '2.2' : '1.4') + '" />');
+      out.push('<text x="' + x + '" y="139" text-anchor="middle" font-size="12" font-family="var(--font-mono,monospace)" font-weight="700" fill="' + statusCol + '">' + (ok ? 'QR = +1' : 'QR = −1') + '</text>');
+      out.push('<ellipse cx="' + x + '" cy="262" rx="25" ry="66" fill="' + famColor + '" fill-opacity="' + (ok ? '0.10' : '0.03') + '" stroke="' + (isSel ? 'var(--ink)' : famColor) + '" stroke-opacity="' + (ok ? '0.85' : '0.28') + '" stroke-width="' + (isSel ? '2.2' : '1.5') + '" />');
+      if (ok) {
+        out.push('<line x1="' + x + '" y1="150" x2="' + x + '" y2="204" stroke="var(--signal)" stroke-width="1.6" />');
+        out.push('<circle cx="' + x + '" cy="208" r="5" fill="var(--signal)" stroke="var(--surface-raised)" stroke-width="1.3" />');
+        out.push('<text x="' + x + '" y="225" text-anchor="middle" font-size="12" font-family="var(--font-mono,monospace)" font-weight="700" fill="var(--ink)">H</text>');
+        out.push('<path d="M ' + (x + 6) + ' 212 Q ' + (x + 22) + ' 260 ' + (x + 6) + ' 306" fill="none" stroke="' + famColor + '" stroke-width="1.8"' + (col.fam === 'r1' ? ' stroke-dasharray="3 2.5"' : '') + ' />');
+        out.push('<text x="' + x + '" y="265" text-anchor="middle" font-size="11.5" font-family="var(--font-mono,monospace)" fill="var(--ink-muted)">' + (col.fam === 'k1' ? '×2' : '×t_r') + '</text>');
+        out.push('<circle cx="' + x + '" cy="310" r="5" fill="' + famColor + '" stroke="var(--surface-raised)" stroke-width="1.3" />');
+        out.push('<text x="' + x + '" y="300" text-anchor="middle" font-size="12" font-family="var(--font-mono,monospace)" font-weight="700" fill="var(--ink)">G</text>');
+      } else {
+        out.push('<path d="M ' + x + ' 150 Q ' + (x - 20) + ' 172 ' + (x - 18) + ' 190" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="3 2" />');
+        out.push('<circle cx="' + (x - 18) + '" cy="194" r="10" fill="var(--accent)" fill-opacity="0.15" stroke="var(--accent)" stroke-dasharray="2 2" />');
+        out.push('<text x="' + x + '" y="254" text-anchor="middle" font-size="11.5" font-family="var(--font-mono,monospace)" fill="var(--accent)">E′ twist</text>');
+        out.push('<text x="' + x + '" y="271" text-anchor="middle" font-size="11.5" font-family="var(--font-mono,monospace)" fill="var(--ink-muted)">no [t_r]</text>');
+        out.push('<circle cx="' + x + '" cy="310" r="4.5" fill="var(--ink-muted)" fill-opacity="0.4" />');
+        out.push('<text x="' + x + '" y="300" text-anchor="middle" font-size="12" font-family="var(--font-mono,monospace)" fill="var(--ink-muted)">G</text>');
+      }
+      out.push('<text x="' + x + '" y="352" text-anchor="middle" font-size="12.5" font-weight="' + (isSel ? '700' : '600') + '" fill="' + (isSel ? 'var(--signal)' : 'var(--ink)') + '">' + col.label + '</text>');
+      out.push('</g>');
+    });
+
+    svg.innerHTML = out.join('');
+    svg.querySelectorAll('[data-bcol]').forEach(el => {
+      el.addEventListener('click', () => {
+        bridgeSel = el.getAttribute('data-bcol');
+        renderBridge();
+      });
+    });
+
+    const sel = BRIDGE_COLS.find(c => c.id === bridgeSel) || BRIDGE_COLS[8];
+    const ok = sel.gate[bridgeSrc];
+    const r1Spec = R1_SPECS.find(r => r.id === sel.id);
+    const twistNote = sel.id === '1024k1' ? 'isomorphic twist secp1024k1-B₃ (b = 3) passes with 858-bit drop' : (r1Spec ? r1Spec.twistFactors : 'composite order');
+    root.querySelector('.cft-bridge-readout').innerHTML =
+      '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px"><span translate="no"><strong>' + sel.label + '</strong> · ' +
+      (ok
+        ? '<span class="cft-ok">Passes Quadratic-Twist Gatekeeper (QR = +1)</span> → lifts to prime-order anchor <code>H</code> on <code>E(𝔽_p)</code>, linked to <code>G</code> via intra-curve <code>' + sel.groupOp + '</code>.'
+        : '<span class="cft-warn">Blocked by Quadratic-Twist Gatekeeper (QR = −1)</span> → deflected onto disconnected twist (<code>' + twistNote + '</code>); no scalar multiplier <code>[t]</code> on <code>E(𝔽_p)</code> reaches <code>G</code>.') +
+      '</span><code translate="no">Hom(E(𝔽_p₁), E(𝔽_p₂)) = {0}</code></div>';
+  }
+
+  root.querySelectorAll('[data-bsrc]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      bridgeSrc = btn.getAttribute('data-bsrc');
+      root.querySelectorAll('[data-bsrc]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      renderBridge();
+    });
+  });
+
+  renderArcTorus();
+  renderClutch();
+  renderBridge();
+})();
+</script>

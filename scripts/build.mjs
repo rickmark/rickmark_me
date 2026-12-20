@@ -380,8 +380,8 @@ for (const item of site.data.interactives.items) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(item.title)} · Rick Mark</title><meta name="description" content="${escape(item.summary)}">
 <link rel="canonical" href="${escape(absolute(url))}"><link rel="stylesheet" href="/assets/style.css">
-<style>main.figure-page{max-width:880px;margin:auto;padding:clamp(8px,3vw,30px)}.figure-page nav{display:flex;gap:6px 20px;flex-wrap:wrap;font:500 14px/1.6 system-ui}.figure-page h1{font-size:clamp(26px,5vw,42px);line-height:1.15;margin:24px 0 12px}.figure-page a{color:var(--accent)}</style>
-</head><body><main class="figure-page"><nav><a href="/research/#interactives">← All interactives</a><a href="/blog/wip-p256-half-point-polynomial/">k1 findings</a><a href="/blog/contrived-r2/">r2 experiment</a></nav>
+<style>main.figure-page{max-width:880px;margin:auto;padding:clamp(8px,3vw,30px)}.figure-page nav{display:flex;gap:6px 20px;flex-wrap:wrap;font:500 14px/1.6 system-ui}.figure-page h1{font-size:clamp(26px,5vw,42px);line-height:1.15;margin:24px 0 12px}.figure-page a{color:var(--accent)}.figure-page figcaption small a[href="${url}"]{display:none}</style>
+</head><body><main class="figure-page"><nav><a href="/research/#interactives">← All interactives</a><a href="/research/unified-1024-bit-koblitz-construction/">1,024-bit model</a><a href="/blog/wip-p256-half-point-polynomial/">k1 findings</a><a href="/blog/contrived-r2/">r2 experiment</a></nav>
 <h1>${escape(item.title)}</h1><p>${escape(item.summary)}</p>${figure}</main></body></html>`);
     continue;
   }

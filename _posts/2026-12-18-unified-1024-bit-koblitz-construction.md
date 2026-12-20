@@ -2,7 +2,7 @@
 title: "A Unified 1,024-Bit Generative Model for the SEC 2 Prime-Field Koblitz Curves"
 seo_title: "Unified 1,024-Bit SEC 2 Koblitz Model | Rick Mark-Penwell"
 date: "2026-12-18 17:30:00 -0700"
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-20
 permalink: /research/unified-1024-bit-koblitz-construction/
 description: "A paper presenting the field-eliminating master polynomial for the SEC 2 prime Koblitz curves, 1,024-bit parent domain parameters, cross-family r1 anchor compatibility, and ECC security analysis."
 research: true
@@ -42,6 +42,8 @@ references:
   <div class="paper-bar-links">
     <a class="paper-pill paper-pill-primary" href="/assets/papers/unified-1024-bit-koblitz-construction.pdf">↓ Download PDF</a>
     <a class="paper-pill" href="/assets/papers/unified-1024-bit-koblitz-construction.tex">LaTeX (.tex)</a>
+    <a class="paper-pill" href="/research/interactives/field-cone/">Field Cone ↗</a>
+    <a class="paper-pill" href="/research/interactives/cross-field-torus/">Cross-Field Clutch ↗</a>
     <a class="paper-pill" href="/research/interactives/k1-projections/">Interactive Torus ↗</a>
     <a class="paper-pill" href="https://github.com/rickmark/curve-walk" rel="noopener">GitHub Repo ↗</a>
   </div>
@@ -162,6 +164,8 @@ where $q_0$ is **351 bits** (`0x6f2abe8b6e28a8f56e0150eb0589775a3e79538dc9b7b539
 
 1. **480-bit modulus elimination:** Modulo $p_{224}$ or $p_{256}$, the entire degree-42 term $q_k (p_{224} p_{256}) z^{42}$ vanishes identically for *every* integer $q_k$, leaving $P_k(16) \bmod p_{224} = P_k(16) \bmod p_{256} = T_{166}$ and reducing the non-public degree of freedom from 846 bits ($D^\star$) to **366 bits ($q^\star < 2^{384}$)**.
 2. **Exact cancellation of $B$ from $D_0$:** Because $q_0$ depends only on the residue differences $\Delta x_w = x(H_w) - T_{166}$ ($\Delta x_{256} = \Delta x_{224} = 0$, $\Delta x_{192} = \texttt{0x55412}\,z^{42} + 3$, $\Delta x_{160} = -947\,z^{39} - 1$), **the 152-bit block $B$ cancels identically in every field**: $D_0$ and $q_0$ have zero functional dependence on $B$.
+
+{% include field-cone.html %}
 
 ### 3.3 Orthogonal CRT, Horner, and Symbolic Solinas Field Elimination
 
@@ -305,6 +309,8 @@ Neither $T_{166}$ (lands on the composite twist on `P-192`, `P-224`, and `P-521`
 Equation (8) creates an exact cryptographic separation between the two curve families:
 - **`k1` invariance:** Because $M = p_{160} p_{192} p_{224} p_{256}$ divides $S_k - S_0$, varying $k$ alters **zero bits** of any `k1` half-point $H_w$ or generator $G_w$.
 - **`r1` and `1024k1` sensitivity:** Because $\gcd(p_r, M \cdot 2^{168}) = 1$ for all six `r1` primes, incrementing $k$ shifts $x_r(k) \equiv x_r(0) + k (M \cdot 2^{168}) \pmod{p_r}$ by an invertible field step in $\mathbb{F}_{p_r}^*$, actively selecting $H_r(k)$ across all six `r1` curves and $H_{1024}(k)$ on `secp1024k1-B`.
+
+{% include cross-field-torus.html %}
 
 ### 5.3 Out-of-Sample Cross-Curve Audit and Higher-Width Continuations
 

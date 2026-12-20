@@ -194,7 +194,44 @@ function sharedBlock() {
   }).join('');
 }
 
+function fieldCone(w, h) {
+  const ox = 24, oy = h / 2, dxs = [54, 96, 144, 198, 258], slope = 0.27;
+  const plane = (cx, hh) => {
+    const dx = hh * 0.34, dy = hh * 0.3;
+    return [[cx + dx, oy - hh - dy], [cx - dx, oy - hh + dy], [cx - dx, oy + hh + dy], [cx + dx, oy + hh - dy], [cx + dx, oy - hh - dy]];
+  };
+  const maxC = plane(ox + 258, 258 * slope);
+  const rays = [0, 1, 2, 3].map(i => `<path class="c-wire" d="M${ox} ${oy}L${f(maxC[i][0])} ${f(maxC[i][1])}"/>`).join('');
+  const planes = dxs.map(d => `<path class="c-wire-strong" d="${poly(plane(ox + d, d * slope))}"/>`).join('');
+  const coreH = 54 * slope;
+  const cores = dxs.map(d => `<path class="c-signal-line" d="${poly(plane(ox + d, coreH))}"/>`).join('');
+  return `${rays}<path class="c-chord" d="M${ox} ${oy}H${ox + 266}"/>${planes}${cores}<circle class="c-curve-dot" cx="${ox}" cy="${oy}" r="5.5"/><text class="c-tick-strong" x="${ox}" y="${oy - 12}" text-anchor="middle">H</text>`;
+}
+
+function crossFieldTorus(w, h) {
+  const cx = w / 2, cy = h / 2, tilt = 0.66;
+  const specs = [[26, 355], [40, 285], [56, 250], [74, 215], [96, 62]];
+  const arc = (r, deg) => {
+    const pts = Array.from({length: 37}, (_, k) => {
+      const a = (-90 + (deg * k) / 36) * Math.PI / 180;
+      return [cx + r * Math.cos(a), cy + r * tilt * Math.sin(a)];
+    });
+    return poly(pts);
+  };
+  const ringsSvg = specs.map(([r, deg], i) =>
+    `<ellipse class="c-wire" cx="${cx}" cy="${cy}" rx="${r}" ry="${f(r * tilt)}"/>` +
+    `<path class="${i === 4 ? 'c-curve-line' : 'c-signal-line'}" d="${arc(r, deg)}"/>`
+  ).join('');
+  const outerDots = [25, 85, 145, 205, 265, 325].map(deg => {
+    const a = (deg - 90) * Math.PI / 180;
+    return `<circle class="c-curve-dot" cx="${f(cx + 114 * Math.cos(a))}" cy="${f(cy + 114 * tilt * Math.sin(a))}" r="3.2"/>`;
+  }).join('');
+  return `${ringsSvg}<ellipse class="c-muted-line" cx="${cx}" cy="${cy}" rx="114" ry="${f(114 * tilt)}"/>${outerDots}`;
+}
+
 const thumbs = {
+  'field-cone': fieldCone,
+  'cross-field-torus': crossFieldTorus,
   'curve-evidence': sharedBlock,
   'k1-projections': (w, h) => torus(w, h) + [0,1,2,3].map(i =>
     `<circle class="c-signal-dot" cx="${w/2}" cy="${h/2 + 28 + 10*i}" r="3.5"/>`).join(''),

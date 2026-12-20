@@ -6,6 +6,24 @@
 source: https://github.com/rickmark/ecc-curve-research/tree/main/artifacts
 items:
   # Local figures share the exact same HTML as their article embeds.
+  - slug: field-cone
+    title: Inverse-square field cone
+    kicker: Field dilution
+    summary: "Project the conserved 152-bit B and 166-bit T₁₆₆ half-point core through expanding k1 prime fields (160 to 1,024 bits), toggle G = 2H dispersion, and steer the six r1 anchors."
+    local_include: field-cone.html
+    posts:
+      - /research/unified-1024-bit-koblitz-construction/
+      - /research/ecc-curve-research/
+      - /blog/itar-escrow-postulate-curve25519-and-cross-curve-s-audit/
+  - slug: cross-field-torus
+    title: Cross-field torus and subkey clutch
+    kicker: Cross-family linkage
+    summary: "Compare constant-arc-per-bit wavefront tori, scrub subkey k in live 1,024-bit arithmetic to lock all six r1 curves at k = 11316, and inspect the quadratic-twist gatekeeper."
+    local_include: cross-field-torus.html
+    posts:
+      - /research/unified-1024-bit-koblitz-construction/
+      - /research/ecc-curve-research/
+      - /blog/itar-escrow-postulate-curve25519-and-cross-curve-s-audit/
   - slug: curve-evidence
     title: Follow the 19 bytes
     kicker: Point comparison
