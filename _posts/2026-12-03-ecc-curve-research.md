@@ -5,7 +5,7 @@ date: 2026-12-03 12:00:00 -0700
 permalink: /research/ecc-curve-research/
 description: "Bitcoin and cryptocurrency cryptography research: secp256k1, SEC 2 Koblitz curve parameters, working papers, computational notes and the Claude archive."
 tags: [Bitcoin, cryptocurrency, elliptic-curve cryptography, ECC, ECDSA, secp256k1, SEC 2, research archive, AI safety]
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-19
 render_with_liquid: false
 curve_figure: true
 interactives: all
@@ -81,9 +81,9 @@ The same month I removed unsafe FFI and OpenSSL monkey patches from money-tree, 
 
 ### A Unified 1,024-Bit Generative Model for the SEC 2 Prime-Field Koblitz Curves
 
-Dated December 18, 2026. Presents the 1,014-bit source S★ = S₀ + 11316·M·2¹⁶⁸, verified 1,024-bit parent domain parameters (`secp1024k1-B` and its isomorphic `G/2`-dropping twist `secp1024k1-B₃`), prime-order rational anchor compatibility across all six SEC 2 and NIST `r1` prime curves (`secp160r1` and `P-192` through `P-521`), and a TRNG-conditioned private-key analysis for `D`.
+Updated December 19, 2026 (v0.4). Presents the 1,014-bit field-eliminating polynomial S★ = P★(16), verified 1,024-bit parent domain parameters (`secp1024k1-B` and its isomorphic `G/2`-dropping twist `secp1024k1-B₃`), prime-order rational anchor compatibility across all six SEC 2 and NIST `r1` prime curves (`secp160r1` and `P-192` through `P-521`), RSA semiprime falsification, a 50+ curve out-of-sample audit, and both the benign TRNG model and its adversarial ITAR-era rigid-curve NOBUS escrow dual.
 
-[Read the working paper](/research/unified-1024-bit-koblitz-construction/) · [Download the PDF](/assets/papers/unified-1024-bit-koblitz-construction.pdf) · [LaTeX source (.tex)](/assets/papers/unified-1024-bit-koblitz-construction.tex) · [GitHub Repository (`curve-walk`)](https://github.com/rickmark/curve-walk)
+[Read the working paper](/research/unified-1024-bit-koblitz-construction/) · [Companion post: ITAR Escrow Postulate & Cross-Curve Audit](/blog/itar-escrow-postulate-curve25519-and-cross-curve-s-audit/) · [Download the PDF](/assets/papers/unified-1024-bit-koblitz-construction.pdf) · [LaTeX source (.tex)](/assets/papers/unified-1024-bit-koblitz-construction.tex) · [GitHub Repository (`curve-walk`)](https://github.com/rickmark/curve-walk)
 
 ### Three Residues of One Undisclosed Procedure in the SEC 2 Koblitz Curves
 

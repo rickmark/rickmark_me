@@ -6,7 +6,7 @@ const GREEK = {
   alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ϵ', varepsilon: 'ε',
   zeta: 'ζ', eta: 'η', theta: 'θ', iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ',
   nu: 'ν', xi: 'ξ', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', upsilon: 'υ',
-  phi: 'ϕ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω',
+  phi: 'ϕ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω', ell: 'ℓ',
   Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ', Pi: 'Π',
   Sigma: 'Σ', Upsilon: 'Υ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω',
 };
@@ -42,7 +42,7 @@ const BIG_OPS = {
 
 const FUNCTIONS = new Set([
   'gcd', 'lcm', 'min', 'max', 'sup', 'inf', 'log', 'ln', 'exp',
-  'sin', 'cos', 'tan', 'ord', 'deg', 'dim', 'ker', 'im', 'QR', 'CRT', 'GF', 'TRNG',
+  'sin', 'cos', 'tan', 'ord', 'deg', 'dim', 'ker', 'im', 'Hom', 'Tr', 'QR', 'CRT', 'GF', 'TRNG',
 ]);
 
 const DELIM_SIZES = {

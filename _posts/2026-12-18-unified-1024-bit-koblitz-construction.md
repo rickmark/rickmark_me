@@ -2,7 +2,7 @@
 title: "A Unified 1,024-Bit Generative Model for the SEC 2 Prime-Field Koblitz Curves"
 seo_title: "Unified 1,024-Bit SEC 2 Koblitz Model | Rick Mark-Penwell"
 date: "2026-12-18 17:30:00 -0700"
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-19
 permalink: /research/unified-1024-bit-koblitz-construction/
 description: "A working paper presenting the field-eliminating master polynomial for the SEC 2 prime Koblitz curves, 1,024-bit parent domain parameters, cross-family r1 anchor compatibility, and ECC security analysis."
 tags:
@@ -23,15 +23,22 @@ references:
   - fips-186-5
   - sp-800-186
   - rfc5639
+  - curve25519-2006
+  - montgomery-1987
+  - young-yung-1996
+  - shumow-ferguson-2007
+  - elligator-2013
+  - bxa-crypto-rule-2000
   - curve-walk
   - ecc-curve-research
   - {"title": "An Undisclosed Generation Procedure in the SEC 2 Prime Koblitz Curves", "url": "/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/", "type": "post"}
   - {"title": "Concealment, Not Security: the Free Generator and the Verifiably-Random Coefficient", "url": "/blog/concealment-not-security-free-generator/", "type": "post"}
   - {"title": "The 19 bytes shared by four k1 half-points", "url": "/blog/wip-p256-half-point-polynomial/", "type": "post"}
   - {"title": "Contrived r2: hiding shared half-points behind scalar tweaks", "url": "/blog/contrived-r2/", "type": "post"}
+  - {"title": "The ITAR Escrow Postulate: Curve25519, Asymmetric NOBUS Anchors, and a Cross-Curve Audit of S★", "url": "/blog/itar-escrow-postulate-curve25519-and-cross-curve-s-audit/", "type": "post"}
 ---
 <div class="paper-bar">
-  <div class="paper-bar-meta"><strong>Working draft (v0.3)</strong> · Dec 18, 2026 · See <a href="/blog/about-wip/">About 'WIP'</a> &amp; <a href="/research/ecc-curve-research/">ECC Research Archive</a><br>• <strong>GitHub Repository:</strong> <a href="https://github.com/rickmark/curve-walk" rel="noopener">https://github.com/rickmark/curve-walk</a></div>
+  <div class="paper-bar-meta"><strong>Working draft (v0.4)</strong> · Dec 19, 2026 · See <a href="/blog/about-wip/">About 'WIP'</a> &amp; <a href="/research/ecc-curve-research/">ECC Research Archive</a><br>• <strong>GitHub Repository:</strong> <a href="https://github.com/rickmark/curve-walk" rel="noopener">https://github.com/rickmark/curve-walk</a></div>
   <div class="paper-bar-links">
     <a class="paper-pill paper-pill-primary" href="/assets/papers/unified-1024-bit-koblitz-construction.pdf">↓ Download PDF</a>
     <a class="paper-pill" href="/assets/papers/unified-1024-bit-koblitz-construction.tex">LaTeX (.tex)</a>
@@ -178,8 +185,6 @@ $$S^\star(u) = P_{224}(u) \, P_{256}(u) \Bigl[ A_{160}(u) \, P_{192}(u) + A_{192
 
 satisfying $S^\star(2) = S^\star$ identically over $\mathbb{Z}$ while keeping every SEC 2 field polynomial $P_w(u)$ explicit.
 
-Wait—at $u = 2$, $\Phi_9(2) = 73$, so $155 \cdot \Phi_9(2) = 155 \cdot 73 = 11315$ with $+ 0$, i.e. $155 \, \Phi_9(u) \, P_{160}(u) \, P_{192}(u)$ gives $S^\star(2) = S^\star$ identically! Let's write simply $K(u) \, P_{160}(u) \, P_{192}(u)$ where $K(2) = 11315$ (e.g., the binary polynomial of $11315$, or $11315 \, P_{160}(u) P_{192}(u)$!) so we don't even introduce $\Phi_9(2) = 73$ numerology! Writing $11315 \, P_{160}(u) P_{192}(u)$ satisfies $S^\star(2) = S^\star$ identically with zero numerology! Let's pause and notice how clean `(k - 1) P_{160}(u) P_{192}(u)` is—100% pure algebra, zero `155 · 73` distraction!
-
 ### 3.4 Solinas Power Elimination, 1,024-Bit Cross-Factor Reduction, and Lattice Security Checks
 
 Finally, we eliminate the high Solinas powers $2^w$ ($w \in \{160, 192, 256, 1024\}$) to test whether $D_k$ or $q^\star$ satisfies any anomalous low-norm lattice relation that could indicate a backdoor or non-random algebraic shortcut:
@@ -199,6 +204,8 @@ $$\begin{aligned} q^\star &= 11316 \, (p_{160} p_{192}) + 1865072267 \, p_{160}^
 **Minkowski security assessment:** By Minkowski's convex-body theorem, expanding an arbitrary 351-bit target $q_0$ over 12 staggered basis integers of heights $32 \dots 352$ bits generically produces residual scalars of $\approx 351 / 12 \approx 30$ bits ($12 \times 31 + 14 = 386 > 366$ bits total). Thus (13) provides a compact `int32` representation built purely from public field polynomials while **confirming the absence of any anomalously short sub-Minkowski lattice vector in $q_0$ or $q^\star$**.
 
 3. **GLV endomorphism scalar-lattice check:** Projecting $D^\star$, $q^\star$, and $S^\star$ modulo $n_w$ onto the 2D GLV endomorphism lattice $\mathcal{L}_w = \{(k_1, k_2) \in \mathbb{Z}^2 : k_1 + k_2 \lambda_w \equiv 0 \pmod{n_w}\}$ ($\lambda_w^2 + \lambda_w + 1 \equiv 0 \pmod{n_w}$) yields full-length $\approx w/2$-bit balanced vectors across all four SEC 2 `k1` curves and `secp1024k1-B`—specifically $(\lvert k_1 \rvert, \lvert k_2 \rvert) = (510\text{b}, 510\text{b})$ for $D^\star$ and $(510\text{b}, 509\text{b})$ for $S^\star$ on `secp1024k1-B`—ruling out any hidden low-weight Eisenstein scalar relation.
+4. **Falsification of RSA $N = p \cdot q$ semiprime structure and unreduced `P-384` tests of $(q_0, q^\star)$:** Although 1,014-bit $S^\star$ sits near RSA-1024 width, direct factorization confirms **none** of the reconstructed integers is a two-prime RSA modulus: $S^\star = 5 \cdot 353 \cdot 2207 \cdot 962963 \cdot 1234617817 \cdot C_{942}$ ($\ge 7$ prime factors; setting the 1,024-bit MSB gives $(2^{1023} \mid S^\star) = 109 \cdot C_{1017}$), $S_0 = 7 \cdot 43 \cdot C_{991}$ ($\ge 4$), $S_{39} = 46403669407 \cdot C_{971}$ ($\ge 3$), $D^\star = 13 \cdot 47 \cdot p_{224} \cdot p_{256} \cdot C_{357}$ ($\ge 6$), $D_0 = 11^2 \cdot 894095359 \cdot 1201964087 \cdot p_{224} \cdot p_{256} \cdot C_{284}$ ($\ge 8$), and $T_{166} = 3 \cdot 3513247399 \cdot 17979416809 \cdot C_{99}$ ($\ge 5$). Testing 351-bit $q_0$ and 366-bit $q^\star$ **unreduced** on `P-384` ($q_0 < q^\star < n_{384} < p_{384}$) shows that $q^\star$ defines a valid full-order rational point on `P-384` (and on `brainpoolP384t1` and `BLS12-381` $G_1$, while $q_0$ falls on `P-384`'s twist), whereas `[q₀]G`, `[q★]G`, and `[q⁻¹]G` exhibit generic full-width coordinates, do not equal any `r1` tweak $t_r = \log_{H_r^\star}(G_r)$, and have full Minkowski 2D lattice norms (`189b–192b`) modulo $n_{384}$ and $p_{384}$.
+5. **Falsification of global Mordell–Weil ($E_b(\mathbb{Q})$) rational-point reduction and $b = 2$ rank filtering:** Treating $E_b / \mathbb{Q} : y^2 = x^3 + b$ as global Mordell curves over $\mathbb{Q}$ rules out both a global rational-point origin for $(T_{166}, S_0, S^\star)$ and any global-rank explanation for skipping $b = 2$: $E_7 / \mathbb{Q}$ (`secp160k1`, `secp256k1`, `secp1024k1-B`) has proven algebraic and analytic rank $0$ with trivial torsion ($E_7(\mathbb{Q}) = \{\mathcal{O}\}$, zero finite rational points over $\mathbb{Q}$); skipped $E_2 / \mathbb{Q}$ (generator $(-1, 1)$) shares the exact same global rank $1$ and trivial torsion as kept $E_3 / \mathbb{Q}$ (`secp192k1`, generator $(1, 2)$) and $E_5 / \mathbb{Q}$ (`secp224k1`, generator $(-1, 2)$); none of $X \in \{T_{166}, S_0, S^\star, q_0, q^\star\}$ makes $X^3 + b$ a square in $\mathbb{Z}$ for any $b \in \{2, 3, 5, 7\}$; and reducing multiples $[m] P_0 \in E_3(\mathbb{Q}), E_5(\mathbb{Q})$ ($1 \le \lvert m \rvert \le 24$) modulo $p_{192}, p_{224}$ yields zero matches while quadratic canonical-height growth pushes $x([10] P_0)$ numerators past $766$–$859$ bits.
 
 ### 3.5 Coaxial Torus Geometry of the Security Decomposition
 
@@ -295,6 +302,10 @@ Equation (8) creates an exact cryptographic separation between the two curve fam
 - **`k1` invariance:** Because $M = p_{160} p_{192} p_{224} p_{256}$ divides $S_k - S_0$, varying $k$ alters **zero bits** of any `k1` half-point $H_w$ or generator $G_w$.
 - **`r1` and `1024k1` sensitivity:** Because $\gcd(p_r, M \cdot 2^{168}) = 1$ for all six `r1` primes, incrementing $k$ shifts $x_r(k) \equiv x_r(0) + k (M \cdot 2^{168}) \pmod{p_r}$ by an invertible field step in $\mathbb{F}_{p_r}^*$, actively selecting $H_r(k)$ across all six `r1` curves and $H_{1024}(k)$ on `secp1024k1-B`.
 
+### 5.3 Out-of-Sample Cross-Curve Audit and Higher-Width Continuations
+
+Auditing $S^\star$ across **47 additional standardized curves** outside the fitted `k1`/`r1` sets (detailed in the [companion cross-curve audit](/blog/itar-escrow-postulate-curve25519-and-cross-curve-s-audit/)) confirms clean reversion to the $50\%$ binomial baseline (**23 / 47 = 48.9%** on-curve, zero `2H = G` matches): `1/5` on SEC 2's remaining prime curves (`secp112r1` only; `112r2, 128r1, 128r2, 160r2` twist), `2/5` on ANSI X9.62's remaining prime curves (`prime192v2, prime239v2`), `1/7` on Brainpool `r1` (`brainpoolP192r1` only) and `4/7` on Brainpool `t1`, `8/12` on NIST/SEC 2 binary curves `sect163k1`–`sect571r1` (where prime degrees $m$ satisfy $6 \nmid m$, so $\mathrm{GF}(64) \not\subset \mathrm{GF}(2^m)$), `4/5` on SafeCurves (`Curve25519, M-383, M-511, E-521`), and `3/6` on pairing/national curves (`BN254, BLS12-381, SM2`). Along higher-width SEC 2 Koblitz continuations $p_w = 2^w - 2^{32} - c_w \equiv 1 \pmod{21}$, the very first 512-bit prime-order candidate (`c = 7433`) places **`b = 3, 5, 7` in a single prime-order sextic coset** (with $b = 7$ hosting unreduced $T_{166}$, $S_0 \bmod p_{512}$, and $S^\star \bmod p_{512}$ simultaneously), whereas the next Mersenne prime above 1,000 bits ($M_{1279} = 2^{1279} - 1 \equiv 1 \pmod{21}$) hosts unreduced $T_{166}$ and $S^\star$ together on $y^2 = x^3 + 3$ but has composite group order across all six $j = 0$ twists.
+
 ---
 
 ## 6. TRNG Private-Key Model for $D$ and Non-Necessity of Local $T_{166}$ Tweaks
@@ -345,6 +356,14 @@ Under a physical TRNG source, high Kolmogorov complexity ($K(D) \approx \lvert D
 | Orthogonal base quotient $q_0 = (\alpha_{160} p_{192} + \alpha_{192} p_{160}) \bmod p_{160} p_{192}$ | `351` | **Yes** (unique $\bmod\,p_{160} p_{192}$) | Isolates `160`/`192` shifts (not forced by QR); exhibits generic Minkowski &amp; GLV norms (no lattice trapdoor). |
 | Upper TRNG subkey $k = \lfloor D_k / M \rfloor$ in $q_k = q_0 + k (p_{160} p_{192})$ | `24` *(in 1,024b)* or $\lambda$ | **No — 0 bits leak to `k1`** | Eliminated $\bmod\,p_w$ on all four `k1` curves ($\approx 2{,}048$ valid keys in $\mathbb{F}_{p_{1024}}$), while steering `r1` and `1024k1-B`. *(Non-falsifiable from `k1` bits alone.)* |
 
+### 6.4 Adversarial Dual: The ITAR-Era Rigid-Curve NOBUS Escrow Postulate
+
+Whereas Algorithm 1 models $D_k$ as benign hardware-TRNG entropy, its adversarial dual—developed in [The ITAR Escrow Postulate](/blog/itar-escrow-postulate-curve25519-and-cross-curve-s-audit/)—postulates that a **genuinely secure, zero-freedom, twist-secure Montgomery curve** (concretely **Curve25519**: $p = 2^{255} - 19$, minimal twist-secure $(A - 2)/4 = 121665 \implies A = 486662$ with prime-cofactor orders $(8\ell, 4\ell')$, and minimal prime-order basepoint $u = 9$ on Montgomery's 1987 form, or an analogous rigid curve) was known internally during the pre-2000 U.S. export-control regime (ITAR / pre-January 2000 Commerce BXA encryption rules) and withheld from public literature until after FIPS 186-2 (January 2000) and SEC 2 (September 2000) locked in global `r1`/`k1` parameters. Under Young–Yung kleptography (SETUP), anchoring a master secret $k_{25519} \in \mathbb{Z}/\ell\mathbb{Z}$ on a separate rigid curve resolves the circularity defect of `Dual_EC_DRBG` (which placed $P = [e] Q$ on `P-256` itself) and yields twist-secure 255-bit coordinates indistinguishable from uniform random strings (Elligator).
+
+Group theory imposes a strict boundary on what such an anchor can and cannot do:
+- **No direct curve-to-curve homomorphism:** Because $p_r \neq 2^{255} - 19$ (distinct prime characteristics) and $\gcd(n_r, \ell_{25519}) = \gcd(n_r, \ell'_{25519}) = 1$ (distinct prime group orders), Lagrange's theorem ($\mathrm{Hom}(\mathbb{Z}/n_r\mathbb{Z}, \mathbb{Z}/\ell_{25519}\mathbb{Z}) = \{0\}$) and Tate's isogeny theorem rule out any algebraic map transferring static NIST public keys $Q = [d] G_r$ onto Curve25519.
+- **Bit-encoding escrow channels only:** Any bridge between a Curve25519 master key and NIST/SEC 2 curves must cross at the integer encoding layer—either as **one-way provenance escrow** (deriving FIPS 186 `SEED`s, `r1` generator tweaks $t_r$, or $D_k$ from $\mathrm{X25519}(k_{25519}, P_i)$, which conceals parameter provenance without weakening static ECDLP) or as **implementation-level nonce/DRBG SETUP** (steganographically escrowing ephemeral ECDSA nonces or RNG state against $U_{\text{master}} = \mathrm{X25519}(k_{25519}, 9)$). Empirically, halving $u = 9$ modulo $\ell_{25519}$ on Curve25519 yields a full-width 255-bit coordinate (`0x594cc3d8...393c`), and the five FIPS 186 `r1` seeds plus $(B, T_{166}, q_0, q^\star, S_0, S^\star)$ split $7/4$ between $E_{25519}$ and $E'_{25519}$ with zero reverse scalar-multiplication hits, consistent with uniform or forward-hashed bitstrings.
+
 ---
 
 ## 7. ECC Security Analysis and Conclusion
@@ -354,6 +373,6 @@ None of the polynomial decompositions or cross-family projections in this paper 
 1. **Prime group order ($h = 1$), non-anomalous trace ($t \neq 1$), and high embedding degree:** Every curve examined has verified prime order $n \neq p$ (preventing Pohlig–Hellman, small-subgroup, and Smart–Satoh–Araki $p$-adic attacks, with Proposition 1 keeping all six `r1` projections off composite-order quadratic twists) and large MOV/Frey–Rück embedding degree.
 2. **Absence of GLV or cross-factor lattice trapdoors:** As verified in Section 3.4, neither the 1,024-bit cross-factor lattice (13) nor the CM endomorphism GLV lattices $\mathcal{L}_w$ contain sub-Minkowski short vectors for $q_0, q^\star, D^\star,$ or $S^\star$.
 3. **Generator Discrete-Log Independence:** On `k1`, knowing $G_w = 2 H_w$ fixes only $\log_{H_w}(G_w) = 2$ and reveals nothing about user keys $Q = d G_w$. On `r1`, even if a base point $G_r = [t_r] H_r^\star$ were generated via a secret scalar tweak $t_r$, recovering $t_r = \log_{H_r^\star}(G_r)$ from $(H_r^\star, G_r)$ is itself a full-strength ECDLP instance, and knowing a generator's discrete logarithm relative to a second point does not break single-generator ECDSA or ECDH.
-4. **Ring-homomorphism boundary:** Divisibility by $\Phi_9(u)$ in $\mathrm{GF}(2)[u]$ and CRT lifting in $\mathbb{Z}/M\mathbb{Z}$ act on integer representations; because carryless binary arithmetic does not commute with $\mathbb{F}_p$ field operations, no group homomorphism maps $E_b(\mathbb{F}_{p_w})$ into a characteristic-2 group.
+4. **Ring-homomorphism and global-lifting ($\mathbb{Q} \leftrightarrow \mathbb{F}_p$) boundaries:** Divisibility by $\Phi_9(u)$ in $\mathrm{GF}(2)[u]$ and CRT lifting in $\mathbb{Z}/M\mathbb{Z}$ act on integer representations; because carryless binary arithmetic does not commute with $\mathbb{F}_p$ field operations, no group homomorphism maps $E_b(\mathbb{F}_{p_w})$ into a characteristic-2 group. Likewise, theorems governing the global Mordell–Weil rank $\operatorname{rank} E(\mathbb{Q})$ or $L(E, s)$ at $s = 1$ over $\mathbb{Q}$ supply no computable discrete-log lift from $E_b(\mathbb{F}_{p_w})$ into $E_b(\mathbb{Q})$ (on `secp256k1`'s global curve $E_7 / \mathbb{Q}$, $E_7(\mathbb{Q}) = \{\mathcal{O}\}$ contains no non-trivial rational points at all, and lifting arbitrary $\mathbb{F}_p$ points to low-rank global curves faces exponential canonical-height blowup).
 
 In summary, factoring the field-modulus product $(p_{224} \cdot p_{256})$ directly into $P^\star(z) = q^\star (p_{224} \cdot p_{256}) z^{42} + A z^{39} + B z + 3$ reduces the entire four-curve SEC 2 `k1` generator anomaly, its 1,024-bit parent `secp1024k1-B` (and 858-bit-dropping twist `secp1024k1-B₃`), and rational prime-order compatibility across all six SEC 2 / NIST `r1` curves to a single 366-bit orthogonal quotient $q^\star = q_0 + 11316 \, p_{160} p_{192}$ with zero per-curve exceptions and zero demonstrated ECDLP weakness. The remaining open questions are historical and provenance-oriented: testing whether any ANSI X9.62 / FIPS 186 seed record links $H_r^\star(k)$ to the published `r1` base points $G_r$, determining how the 166-bit $\Phi_9$-divisible block $T_{166}$ was drawn given that it already lay on `secp192k1` and `secp160k1`, and locating contemporaneous 1998–2000 Certicom generation notes.

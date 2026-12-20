@@ -124,6 +124,50 @@ curve-walk:
   authors: [Rick Mark-Penwell]
   url: https://github.com/rickmark/curve-walk
   type: software
+curve25519-2006:
+  title: "Curve25519: new Diffie-Hellman speed records"
+  authors: [Daniel J. Bernstein]
+  venue: "PKC 2006, Lecture Notes in Computer Science 3958"
+  year: 2006
+  doi: 10.1007/11745853_14
+  url: https://cr.yp.to/ecdh/curve25519-20060209.pdf
+  type: paper
+montgomery-1987:
+  title: Speeding the Pollard and Elliptic Curve Methods of Factorization
+  authors: [Peter L. Montgomery]
+  venue: Mathematics of Computation 48(177)
+  year: 1987
+  doi: 10.1090/S0025-5718-1987-0866113-7
+  type: paper
+young-yung-1996:
+  title: "The Dark Side of 'Black-Box' Cryptography, or: Should We Trust Capstone?"
+  authors: [Adam Young, Moti Yung]
+  venue: "CRYPTO '96, Lecture Notes in Computer Science 1109"
+  year: 1996
+  doi: 10.1007/3-540-68697-5_8
+  type: paper
+shumow-ferguson-2007:
+  title: On the Possibility of a Back Door in the NIST SP800-90 Dual Ec Prng
+  authors: [Dan Shumow, Niels Ferguson]
+  venue: CRYPTO 2007 Rump Session
+  year: 2007
+  url: https://rump2007.cr.yp.to/15-shumow.pdf
+  type: talk
+elligator-2013:
+  title: "Elligator: Elliptic-curve points indistinguishable from uniform random strings"
+  authors: [Daniel J. Bernstein, Mike Hamburg, Anna Krasnova, Tanja Lange]
+  venue: ACM CCS 2013
+  year: 2013
+  doi: 10.1145/2508859.2516734
+  url: https://elligator.org/elligator-20130828.pdf
+  type: paper
+bxa-crypto-rule-2000:
+  title: "Revisions to Encryption Items (15 CFR Parts 734, 740, 742, 770, 772, and 774)"
+  authors: ["Bureau of Export Administration, U.S. Department of Commerce"]
+  venue: "Federal Register, Vol. 65, No. 10 (January 14, 2000)"
+  year: 2000
+  url: https://www.govinfo.gov/content/pkg/FR-2000-01-14/pdf/00-983.pdf
+  type: standard
 
 # --- LLM security and interpretability -------------------------------------------
 greshake-2023:
