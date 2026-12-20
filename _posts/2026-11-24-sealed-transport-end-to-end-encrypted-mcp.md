@@ -1,18 +1,20 @@
 ---
-title: "Sealed Transport for MCP: End-to-End Encrypted MCP Through Untrusted Relays"
-seo_title: "Sealed Transport: Noise-Encrypted MCP | Rick Mark-Penwell"
+title: "Sealed Transport for MCP: Hybrid Post-Quantum Encryption Through Untrusted Relays"
+seo_title: "Sealed Transport for MCP: Hybrid Post-Quantum Noise | Rick Mark-Penwell"
 date: "2026-11-24 12:00:00 -0800"
 last_modified_at: 2026-12-19
-description: "An unsubmitted MCP transport proposal for relaying encrypted JSON-RPC over WebSockets, with a reproducible framing example and an interoperability checklist."
+description: "Garage Door’s sealed stream v2 combines X25519 and ML-KEM-768. This MCP proposal covers enrollment, reconnects, downgrade protection and the limits of hybrid session secrecy."
 export_bibtex: true
 tags:
   - working draft
   - cryptography
+  - post-quantum cryptography
   - AI security
 render_with_liquid: false
 references:
   - mcp-spec
   - noise-spec
+  - {"title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard", "url": "https://csrc.nist.gov/pubs/fips/203/final", "authors": ["NIST"], "year": 2024, "type": "standard"}
   - noise-explorer-2018
   - wireguard-2017
   - rfc6455
@@ -21,26 +23,29 @@ references:
   - rfc8174
   - rfc4648
 ---
-*Working draft (Specification Enhancement Proposal, not yet submitted).* See [About 'WIP'](/blog/about-wip/). This is the sealed stream that [Garage](/products/#garage) Door has used since November 12, 2026 to connect Garage Remote on iOS, Android and the desktop to a person's own nodes, restated as an extension to the [Model Context Protocol](https://modelcontextprotocol.io/) so that any client, server or relay could implement it. The extension identifier below is a proposal; the MCP project has not adopted it.
+*Working draft (Specification Enhancement Proposal, not yet submitted).* See [About 'WIP'](/blog/about-wip/). The original proposal described the sealed stream [Garage Door](/products/#garage) introduced in November 2026. This revision incorporates the first phase of Garage's post-quantum work, merged December 13. The MCP extension and its identifier remain proposals.
 
 | Field | Value |
 | --- | --- |
-| Title | Sealed transport: end-to-end encrypted MCP through untrusted relays |
+| Title | Sealed transport for MCP with hybrid post-quantum encryption |
 | Author | Rick Mark-Penwell |
 | Status | Draft |
 | Type | Extensions Track (a transport extension; MCP's messages do not change) |
 | Created | 2026-11-24 |
+| Revised | 2026-12-19 · Hybrid handshakes and migration |
 | Extension identifier | `io.modelcontextprotocol/sealed` (proposed) |
 
 ## Abstract
 
 The sealed transport carries MCP's JSON-RPC messages between a client and a server that cannot reach each other directly. They connect through a **relay** that forwards opaque bytes and holds no key able to read or alter them.
 
-Each session is a [Noise Protocol Framework](https://noiseprotocol.org/noise.html) handshake (`Noise_IK_25519_ChaChaPoly_SHA256` for a known device, `Noise_XX_25519_ChaChaPoly_SHA256` to enroll one), run over WebSocket binary messages. After the handshake, every MCP message travels as encrypted chunks.
+Suppose a relay records a search I make today and keeps the encrypted answer for twenty years. The answer might still be private long after I've retired the phone, replaced the server and changed every password. Upgrading those devices later won't change the recording.
+
+Sealed v2 adds a one-time [ML-KEM-768](https://csrc.nist.gov/pubs/fips/203/final) exchange to the X25519 handshake. The goal is to protect recorded MCP traffic even if a future quantum computer makes the classical exchange insufficient. The hybrid secret is established before either side sends an MCP request. Device certificates, the trust anchor and the first message of a returning device still depend on classical cryptography.
 
 Trust is anchored in a **trust anchor**, an Ed25519 key held only by the servers. The anchor certifies each server's and each client device's static keys. Enrolling a new device needs a person's approval, either by comparing a short code on both screens or by scanning a QR code that carries a one-time secret.
 
-The relay can route sessions, deny service and observe sizes and timing. It cannot read requests, results or tool names, and it cannot forge or reorder them.
+The relay can route, delay or drop messages and observe sizes and timing. With trusted endpoints and verified enrollment, it cannot read MCP content or make the receiver accept altered or reordered chunks.
 
 ## Motivation
 
@@ -126,7 +131,7 @@ The proposal fixes no address format. A node id is an opaque string of 1 to 128 
 
 ### 3. The WebSocket
 
-- The device opens the node's `endpoint` with the WebSocket subprotocol `mcp.sealed.v1`. A relay that accepts MUST echo it.
+- The device opens the node's `endpoint` with the WebSocket subprotocol `mcp.sealed.v1`. A relay that accepts MUST echo it. This label versions the WebSocket framing. Both handshake suites use it, so a relay need not negotiate the cryptography.
 - The device MAY send `Authorization: Bearer <token>` (for example an OAuth 2.1 access token issued under MCP's authorization specification). That token only decides whether the relay routes the session. It MUST NOT be used as, or to derive, key material.
 - Only binary messages carry the protocol. Text messages MUST be ignored. Pings keep the socket alive.
 - One WebSocket carries exactly one sealed session, and one sealed session is one MCP session. When the socket closes, the session ends. A device that reconnects MUST run a new handshake and send `initialize` again.
@@ -134,17 +139,44 @@ The proposal fixes no address format. A node id is an opaque string of 1 to 128 
 
 ### 4. Handshake
 
-- Protocol names: `Noise_IK_25519_ChaChaPoly_SHA256` and `Noise_XX_25519_ChaChaPoly_SHA256` (Noise revision 34). The device is the initiator.
-- The prologue is the UTF-8 bytes of `P + " sealed v1\n" + node_id`. A session therefore cannot be moved from one node id to another.
-- The device's first binary message is one **mode byte** followed by the first Noise handshake message: `0x01` **IK** when the device is enrolled and knows the server's agreement key, or `0x02` **XX** when the device is enrolling (section 6). A server MUST close the session on any other mode.
-- Handshake payloads are UTF-8 JSON objects. Unknown members MUST be ignored.
+The device initiates. Its first binary message begins with one mode byte, followed by the first Noise message. A server MUST close on an unknown or disallowed mode. The byte selects the pattern and the version in the prologue together.
+
+| Mode | Use | Suite | Noise protocol name |
+| --- | --- | --- | --- |
+| `0x01` | Reconnect | v1 | `Noise_IK_25519_ChaChaPoly_SHA256` |
+| `0x02` | Enroll | v1 | `Noise_XX_25519_ChaChaPoly_SHA256` |
+| `0x03` | Reconnect | v2 | `Noise_IKhfs_25519+MLKEM768_ChaChaPoly_SHA256` |
+| `0x04` | Enroll | v2 | `Noise_XXhfs_25519+MLKEM768_ChaChaPoly_SHA256` |
+
+The prologue is the UTF-8 encoding of `P + " sealed " + suite + "\n" + node_id`, with a single line feed before the ID. For example, Garage binds `garage sealed v2\n` and the door ID. This proposal binds `mcp sealed v2\n` and the opaque node ID. The two profiles produce different transcripts.
+
+#### 4.1 Hybrid forward secrecy
+
+Garage uses the [Noise framework](https://noiseprotocol.org/noise.html) with the [hybrid forward secrecy extension](https://github.com/noiseprotocol/noise_wiki/wiki/Hybrid-Forward-Secrecy). These are the token sequences in its Ruby and Swift implementations. Arrows point from device to server for outgoing messages.
+
+```text
+IKhfs                             XXhfs
+  <- s       (pre-message)
+  ...                               ...
+  -> e, es, s, ss, e1               -> e, e1
+  <- e, ee, se, ekem1               <- e, ee, ekem1, s, es
+                                    -> s, se
+```
+
+At `e1` the device generates a fresh ML-KEM-768 key pair and sends the 1,184-byte public key through Noise's `EncryptAndHash`. At `ekem1` the server encapsulates to that key, passes the 1,088-byte ciphertext through `EncryptAndHash` and calls `MixKey` with the shared secret. The device processes the field with `DecryptAndHash`, decapsulates and calls `MixKey` at the same point. These lengths exclude any Noise tags. The ephemeral KEM key belongs to one handshake.
+
+The ordering matters. In IKhfs the server contributes the KEM ciphertext in its reply. The device certificate in message 1 precedes that contribution. Clients MUST wait for handshake completion and authorization before sending MCP data. The v2 change leaves the certificate formats, pairing labels, renewal and chunk framing intact.
+
+#### 4.2 Handshake payloads
+
+Except for the empty first enrollment payload, handshake payloads are UTF-8 JSON objects. Unknown members MUST be ignored. In the rest of this proposal, IK includes IKhfs and XX includes XXhfs unless a particular mode is specified.
 
 **IK (an enrolled device).**
 
 | Message | Direction | Payload |
 | --- | --- | --- |
 | 1 | device → server | `{"certificate": <device certificate>}` |
-| 2 | server → device | `{"node_id": <node id>}`, plus `"renewed": <device certificate>` when section 6.5 applies |
+| 2 | server → device | `{"node_id": <node id>, "suites": ["v1", "v2"]}`, plus `"renewed": <device certificate>` when section 6.5 applies |
 
 The server MUST check that the certificate verifies under the anchor key, that it has not expired, that its `agreement_key` equals the static key the handshake revealed, and that the device has not been revoked. If any check fails, the server MUST close the session without replying.
 
@@ -153,12 +185,24 @@ The server MUST check that the certificate verifies under the anchor key, that i
 | Message | Direction | Payload |
 | --- | --- | --- |
 | 1 | device → server | empty |
-| 2 | server → device | `{"node_id", "identity_key", "certificate"}`: the server's node certificate |
+| 2 | server → device | `{"node_id", "identity_key", "certificate", "suites"}` including the node certificate and suite list |
 | 3 | device → server | `{"identity_key", "name"}`, plus `"pairing": <proof>` for QR pairing (6.4) |
 
 After message 2, the device MUST verify the node certificate under the anchor key it holds, against the agreement key the handshake revealed, and MUST stop if verification fails. A server that takes no new devices MUST close the session when it receives an XX message 1.
 
 When `Split()` completes, the server's first transport message (section 5) in an XX session is the enrollment result: `{"enrolled": <device certificate>}` or `{"refused": "<reason>"}`. After a refusal, the server closes the session. After `enrolled`, the session carries MCP like any IK session.
+
+#### 4.3 Learning which suite to use
+
+The server advertises supported suites inside its IK reply or XX message 2. The examples show a dual-suite server. A v1-only peer may omit `suites`. A client MUST finish verifying the peer and, for a new device, complete enrollment before persisting the advertisement.
+
+Consider a phone paired last month. Its next session may still open in mode 1. If the verified reply advertises v2, a capable phone remembers that fact for this node and uses mode 3 next time. The session already in progress stays v1. A client requiring hybrid protection immediately must reconnect before sending private data.
+
+- **First enrollment.** A capable client SHOULD start with mode 4. For an unknown node, if compatibility policy permits and the connection closes before a reply, the client MAY start a fresh session in mode 2. A failed verification MUST end the attempt.
+- **Remembered support.** After a successful hybrid session or a verified v2 advertisement on a capable client, persist a minimum suite of v2 for that node under its trust anchor. A pinned client MUST NOT retry v1 after a timeout, missing advertisement or local loss of ML-KEM support.
+- **Required protection.** A server configured to require v2 MUST refuse modes 1 and 2. A client with the same policy MUST refuse a classical session even on first contact.
+
+A close before the first reply is ambiguous. An older node and an interrupted connection look alike. Pinning protects later connections. Only an explicit minimum protects the very first one.
 
 ### 5. Transport framing
 
@@ -311,7 +355,8 @@ A server that refuses a handshake closes the WebSocket. The relay MAY tell the d
 - **What the relay sees:** the opaque node id it routes by, its own sign-in token (and so which account and device class), when each session opens and closes, how many messages cross and how large they are, and close reasons. Because node ids are opaque (2.1), the relay and anyone reading its logs learn which sessions go to the same node, not what or whose that node is. This version defines no padding format. Implementations must account for the resulting size leakage.
 - **What the relay cannot do:** read or forge content, impersonate a device or a server, enroll a device, add a server, or move a session to another node id. It can drop or delay sessions.
 - **The first contact.** The device first learns the anchor key either from the directory, which may be hostile, or from a QR code. The code comparison (6.3) or the QR secret (6.4) MUST be completed before a device trusts a directory-supplied anchor key.
-- **Forward secrecy.** Every session uses fresh ephemeral keys. A static key compromised later does not reveal past sessions.
+- **Recorded traffic.** V2 targets the confidentiality of post-handshake traffic under the hybrid exchange, assuming fresh ephemeral keys and erasure of session secrets. A v1 recording stays v1. A relay can still observe traffic patterns.
+- **Authentication.** The account anchor still signs with Ed25519 and static agreement keys remain X25519. Phase 1 makes no claim of post-quantum authentication or post-quantum confidentiality for the first IK payload. A compromised endpoint can read plaintext regardless of the suite.
 - **Clients served by the relay.** A browser client whose JavaScript the relay serves gets no end-to-end guarantee against that relay, because the relay could serve a page that leaks the keys. Such clients SHOULD NOT describe themselves as end to end. Native apps and locally installed bridges are the intended clients.
 - **Hosted MCP clients.** An assistant whose MCP client runs on its provider's servers cannot use this transport, and its provider reads whatever it retrieves. This proposal does not change that.
 - **Device keys** SHOULD be non-exportable and excluded from backups (for example, `ThisDeviceOnly` in the Apple Keychain, or Keystore-wrapped keys on Android).
@@ -323,7 +368,9 @@ This proposal adds a transport. MCP's messages, its lifecycle and its other tran
 
 ## Reference implementation
 
-Garage Door runs this protocol with `P = garage`: a Ruby relay, reference server end and desktop bridge, a Swift server end on macOS with iOS and macOS clients, and a Kotlin client for Android. Each is tested against the published Noise test vectors, and an end-to-end test checks that no plaintext crosses the relay. Garage Door's code is closed source; the protocol described here is open for anyone to implement.
+Garage Door added both hybrid handshakes in December 2026. The Ruby implementation uses `pq_crypto`. Garage Remote uses CryptoKit's ML-KEM-768 on iOS and macOS 26 or later. Earlier Apple systems can use v1 where policy allows. This revision makes no claim about hybrid support in the Android client.
+
+**Stored copies have a different protocol.** Garage also introduced SealedBox v2 for model keys stored at Door. Those copies use HPKE with X-Wing, HKDF-SHA256 and AES-256-GCM. A node registers a signed recipient key and another node can seal a replacement copy for it. The live MCP stream uses the Noise handshakes above. A successful hybrid reconnect tells you nothing about whether a stored copy has been migrated.
 
 Garage is an implementation of the earlier deployment profile. Interoperability with this proposal still needs an independent test. The known differences include the following.
 
@@ -335,10 +382,19 @@ Garage is an implementation of the earlier deployment profile. Interoperability 
 
 ## Interoperability review
 
+Garage's shared `post_quantum_vectors.json` fixture includes both hybrid handshakes and subsequent transport messages. The first few records give a useful check on serialization. Each handshake payload in this fixture is 17 bytes. These counts exclude the mode byte and WebSocket framing.
+
+| Pattern | Message 1 | Message 2 | Message 3 |
+| --- | --- | --- | --- |
+| IKhfs | 1,313 bytes | 1,169 bytes | Already in transport |
+| XXhfs | 1,233 bytes | 1,217 bytes | 81 bytes |
+
+Matching lengths is only a first check. Compare the transcript hashes and decrypted transport payloads against the fixture. Run a separate test with an empty initial XX payload as specified in section 4.2. With a client that has learned v2, disconnect, restart the client and offer only v1. The client must fail closed. Repeat with an unpaired client and strict policy enabled.
+
 For each client and server pair, record the profile label, build versions and direction of the test. Start with the byte fixture in section 5.1. Then run enrollment, reconnect with the enrolled device, initialize MCP, exchange a request in each direction and confirm that a refused enrollment never reaches the MCP dispatcher. Repeat after revocation has reached the server. A passing framing test says nothing about enrollment or authorization.
 
 ## Open items
 
-- **Test vectors.** Fixed keys, a fixed node id, and the resulting IK and XX transcripts, codes, pairing proofs, certificates and the encrypted 70,000-byte example above. Submission still needs published transcripts generated by the Ruby implementation and independently checked in Swift.
+- **Test vectors.** The Garage fixtures cover the Noise layer. Publish separate vectors for the `mcp` profile with a fixed node ID, all four modes, certificates, enrollment codes, pairing proofs and the encrypted 70,000-byte example. Cross-check them independently in Ruby and Swift.
 - **The extension identifier.** `io.modelcontextprotocol/sealed` assumes the MCP project adopts it; otherwise a vendor prefix applies.
 - **Hardware-bound device keys**, by adding a P-256 suite for the Secure Enclave and StrongBox.
