@@ -168,6 +168,25 @@ bxa-crypto-rule-2000:
   year: 2000
   url: https://www.govinfo.gov/content/pkg/FR-2000-01-14/pdf/00-983.pdf
   type: standard
+lean-rh-2026:
+  title: "Verification of Levent Alpöge's Riemann Hypothesis proof in Lean"
+  authors: [Lean FRO, Mathlib Initiative]
+  year: 2026
+  url: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
+  type: article
+openai-math-386-2026:
+  title: "Family 386: The Birch and Swinnerton-Dyer rank conjecture and Tate–Shafarevich groups"
+  authors: [OpenAI]
+  venue: "openai/math repository (history.md)"
+  year: 2026
+  url: https://github.com/openai/math/blob/main/history.md
+  type: paper
+explainx-bsd-2026:
+  title: "OpenAI Birch and Swinnerton-Dyer Claim: Claimed vs Verified"
+  authors: [ExplainX]
+  year: 2026
+  url: https://explainx.ai/blog/openai-birch-swinnerton-dyer-rank-conjecture-preprints-claimed-vs-verified-december-2026
+  type: article
 
 # --- LLM security and interpretability -------------------------------------------
 greshake-2023:
