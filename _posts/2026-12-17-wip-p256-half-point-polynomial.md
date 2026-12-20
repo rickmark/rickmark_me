@@ -161,6 +161,8 @@ The **CRT construction** recovers the intermediate layer. The **five-shell fit**
 
 The smaller winding magnitude is **87.63%** of the larger one. The proposed five-component modulus has **839 bits**, or **83.98%** of the 999-bit lift’s width. Comparing widths measures the size of the representations. It leaves the ratio of the integer values undetermined.
 
+**How often do endpoint labels repeat?** Sixty-four possible starts and 64 possible ends give 4,096 ordered pairs. In the [synthetic heatmap](#pair-map), 4,096 draws occupied 2,551 cells. The other 1,545 draws repeated an earlier pair. This counts label repetitions, not collisions between curve points.
+
 {% include k1-projections.html %}
 
 <span id="verified-crt-points-on-the-purple-torus"></span>

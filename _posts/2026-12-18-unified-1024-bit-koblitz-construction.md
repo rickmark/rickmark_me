@@ -210,6 +210,8 @@ The concentric torus visualization below encodes the entire field-eliminating se
 - **Inner gold core ($r = 12$, $\mathrm{GF}(64) \cong \mathrm{GF}(2)[u]/(\Phi_9)$):** Tracks the carryless cyclotomic kernel $S^\star(u) \equiv T_{166}(u) \equiv 0 \pmod{\Phi_9(u)}$, visually separating integer-encoding divisibility in $\mathrm{GF}(2)[u]$ from the prime-order $\mathbb{F}_{p_w}$ groups (no ring homomorphism crosses between the gold core and the teal/purple prime-field tori).
 
 <style>#k1-projections #synthetic-d{display:none}</style>
+**Synthetic occupancy experiment.** The [heatmap](#pair-map) samples ordered pairs of labels from 0 to 63 with replacement. A collision is a visit after the first in a given cell. With seed 72, 4,096 draws occupied 2,551 cells (62.3%), yielding 1,545 collisions. Of the occupied cells, 1,103 received multiple visits. The 61 diagonal visits count self-loops independently of collision status. This experiment measures occupancy of a finite grid and supplies no estimate of key security.
+
 {% capture projections %}{% include k1-projections.html %}{% endcapture %}
 {{ projections | replace: 'href="#r2-evidence"', 'href="/research/interactives/curve-evidence/"' }}
 

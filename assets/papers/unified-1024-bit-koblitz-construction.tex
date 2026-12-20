@@ -12,6 +12,7 @@
 \usepackage{xcolor}
 \usepackage{fancyhdr}
 \usepackage{microtype}
+\usepackage{graphicx}
 \usepackage{tikz}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 
@@ -438,4 +439,20 @@ In summary, factoring $(p_{224} \cdot p_{256})$ directly into $P^\star(z) = q^\s
 \bibitem{mark-r2} R.~Mark-Penwell, ``Contrived r2: hiding shared half-points behind scalar tweaks,'' Working Draft, \url{https://rickmark.me/blog/contrived-r2/} (2026).
 \end{thebibliography}
 
+\clearpage
+\section*{Supplement: Repeated pairs on a $64\times64$ grid}
+Each draw selects a start and end from 0 through 63 with replacement. The start determines the column and the end determines the row. Each visit after the first in a cell counts as one collision.
+\begin{center}
+\includegraphics[width=.60\linewidth]{pair-occupancy.png}\par
+\small Start increases to the right and end increases down the rows.\par\medskip
+\begin{tabular}{lrrrrrr}
+\toprule
+Hits & 0 & 1 & 2 & 3 & 4 & 5+\\
+Cells & 1,545 & 1,448 & 767 & 259 & 54 & 23\\
+\bottomrule
+\end{tabular}
+\end{center}
+With seed 72, 4,096 draws occupied 2,551 cells (62.3\%). The other 1,545 visits were collisions. In total, 1,103 cells received multiple visits. The 61 self-loops count all visits to diagonal cells, including first visits.
+
+These synthetic labels illustrate occupancy and do not estimate cryptographic security. To reproduce the figure, open the \href{https://rickmark.me/research/interactives/k1-projections/\#pair-map}{heatmap} and select \textbf{Show reference run}.
 \end{document}

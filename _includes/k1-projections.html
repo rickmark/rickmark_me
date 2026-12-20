@@ -1535,3 +1535,252 @@
   sync()
 })()
 </script>
+<!-- Synthetic pair distribution -->
+<style>
+#pair-map{background:#101726;color:#ecf2ff;border:1px solid #303c53;border-radius:16px;padding:clamp(12px,3vw,26px);max-width:940px;margin:24px auto;text-align:left;font:14px/1.5 system-ui;scroll-margin-top:5rem;color-scheme:dark;container-type:inline-size;font-variant-numeric:tabular-nums}
+#pair-map *{box-sizing:border-box}
+#pair-map .pm-kicker,#pair-map .pm-sub{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;color:#91eed9;display:flex;justify-content:space-between}
+#pair-map h3{font:700 clamp(23px,4vw,32px)/1.25 system-ui;letter-spacing:-.025em;margin:8px 0;color:white}
+#pair-map p{color:#becae0;font-size:14px;margin:6px 0 18px}
+#pair-map .pm-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#pair-map .pm-metrics div{background:#1b263b;padding:10px 12px;border-radius:9px;font-size:13px;color:#bbcae4}
+#pair-map .pm-metrics strong{display:block;font-size:clamp(18px,3vw,26px);color:white}
+#pair-map .pm-metrics div:nth-child(2) strong{color:#74dfca}
+#pair-map .pm-metrics div:nth-child(3) strong{color:#ffb573}
+#pair-map .pm-metrics div:last-child strong{color:#c4adff}
+#pair-map .pm-controls{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px}
+#pair-map button,#pair-map select{cursor:pointer;border-radius:7px;color:#edf3ff;background:#1c2840;font:600 13px system-ui;padding:8px 11px;border:1px solid #485771;min-height:37px}
+#pair-map button:hover{border-color:#a1dae6}
+#pair-map [data-pm=play],#pair-map [aria-pressed=true]{background:#95ead7;color:#092320;border-color:#95ead7}
+#pair-map [data-pm=play]{min-width:70px}
+#pair-map .pm-body{display:grid;grid-template-columns:minmax(0,1fr) 180px;align-items:center;gap:20px}
+#pair-map .pm-grid{display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-rows:26px auto;position:relative;font:11px ui-monospace,monospace;color:#abbddd}
+#pair-map canvas{grid-column:2;grid-row:2;width:100%;height:auto;aspect-ratio:1;cursor:crosshair;display:block;outline:1px solid #364360;margin:0;max-width:none}
+#pair-map :focus-visible{outline:2px solid #fff;outline-offset:3px}
+#pair-map .pm-top,#pair-map .pm-side{position:relative}
+#pair-map .pm-top{grid-column:2;text-align:center;line-height:23px}
+#pair-map .pm-side{grid-row:2;writing-mode:vertical-rl;text-align:center;line-height:22px}
+#pair-map .pm-top::before,#pair-map .pm-side::before{content:'0';position:absolute;top:0;left:0;writing-mode:horizontal-tb}
+#pair-map .pm-top::after,#pair-map .pm-side::after{content:'63';position:absolute;bottom:0;right:0;writing-mode:horizontal-tb}
+#pair-map .pm-side::after{left:0;right:auto}
+#pair-map .pm-info{display:grid;gap:16px}
+#pair-map .pm-sub{font-size:11px;color:#b9cbe4}
+#pair-map .pm-read{background:#1a2539;padding:12px;border-radius:9px}
+#pair-map output{display:block;font:600 15px/1.6 ui-monospace,monospace;color:#fff;margin:6px 0}
+#pair-map small{font-size:12px;color:#b5c3dc}
+#pair-map .pm-bars>div{display:grid;grid-template-columns:38px 1fr 42px;align-items:center;gap:4px;margin:6px 0;font:13px ui-monospace,monospace;text-align:right}
+#pair-map .pm-bars i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:middle;background:var(--ink);border:1px solid #8797b677;border-radius:2px}
+#pair-map .pm-bars em{display:block;height:6px;background:#29364b;border-radius:4px}
+#pair-map .pm-bars u{display:block;height:100%;background:var(--ink);border-radius:4px}
+#pair-map .pm-bars div:first-child u{background:#64748f}
+#pair-map .pm-bars span:first-child{text-align:left}
+#pair-map .pm-totals div{display:flex;justify-content:space-between;font-size:13px;color:#becae0}
+#pair-map .pm-totals b{color:#fff}
+#pair-map .pm-reference{border-left:3px solid #91eed9;padding:8px 12px;margin-bottom:14px;color:#d7e4fb;background:#162238}
+#pair-map .pm-reference button{margin-top:8px}
+#pair-map .pm-note{font-size:13px;margin:20px 0 0;border-top:1px solid #344157;padding-top:12px}
+@container (max-width:625px){#pair-map .pm-body{grid-template-columns:1fr}#pair-map .pm-info{grid-template-columns:1fr 1fr;align-items:center;gap:10px}#pair-map .pm-dist{grid-row:span 3}#pair-map .pm-metrics{grid-template-columns:1fr 1fr}#pair-map .pm-controls{margin-bottom:8px}#pair-map .pm-read{padding:8px}}
+@container (max-width:365px){#pair-map .pm-info{grid-template-columns:1fr}#pair-map .pm-dist{grid-row:auto}#pair-map .pm-read{text-align:center}#pair-map button,#pair-map select{padding:7px 9px}#pair-map .pm-metrics div{padding:7px 9px}}
+</style>
+<section id="pair-map" aria-labelledby="pair-title">
+<div class="pm-kicker">SYNTHETIC PAIRS <span>64 × 64</span></div>
+<h3 id="pair-title">Where pairs collide</h3>
+<p>Each drop has two independent labels from 0 to 63. Its start picks a column and its end picks a row. A repeat in the same cell counts as one more collision.</p>
+<div class="pm-reference"><strong>Reference run · Seed 72</strong><br>4,096 pairs filled 2,551 cells (62.3%). The remaining 1,545 visits hit previously occupied cells. In total, 1,103 cells received multiple visits and 61 pairs were self-loops.<br><button type="button" data-pm="reference">Show reference run</button></div>
+<div class="pm-metrics">
+<div>Pairs landed<strong>0</strong></div><div>Occupied<strong>0</strong></div><div>Collisions<strong>0</strong></div><div>Self-loops<strong>0</strong></div>
+</div>
+<div class="pm-controls">
+<button type="button" data-pm="play">Play</button><button type="button" data-pm="step">+1 pair</button><button type="button" data-pm="batch">+4,096</button>
+<select aria-label="Pairs per second"><option value="8">8 / sec</option><option value="128" selected>128 / sec</option><option value="512">512 / sec</option></select>
+<button type="button" data-pm="reset">Reset</button>
+</div>
+<div class="pm-body">
+<div class="pm-grid">
+<div class="pm-top">Start →</div><div class="pm-side">End ↓</div>
+<canvas width="768" height="768" tabindex="0" role="img" aria-label="Pair counts. Start increases to the right, end downwards. Use arrow keys to inspect a cell." aria-describedby="pm-cell"></canvas>
+</div>
+<div class="pm-info">
+<div class="pm-read"><div class="pm-sub">INSPECT CELL</div><output id="pm-cell" aria-live="off"></output><small>Point, tap or use arrow keys.</small></div>
+<div class="pm-dist"><div class="pm-sub">HITS PER CELL <span>CELLS</span></div><div class="pm-bars"></div></div>
+<div class="pm-totals"><div>Repeated cells <b>0</b></div><div>Coverage <b>0%</b></div></div>
+<button type="button" data-pm="loops" aria-pressed="false">Outline self-loops</button>
+</div>
+</div>
+<p class="pm-note">The 4,096 cells distinguish 3 → 7 from 7 → 3. The diagonal holds all 64 self-loops. Three visits to one cell give two collisions and one repeated cell. Reset clears the board. Play repeats the same sequence. The colors count visits to synthetic labels, with no signatures or keys as inputs.</p>
+</section>
+<script>
+(() => {
+  const panel=document.getElementById('pair-map')
+  const canvas=panel.querySelector('canvas'), ctx=canvas.getContext('2d')
+  const el=s=>panel.querySelector(s), button=name=>el('[data-pm="'+name+'"]')
+  const motion=matchMedia('(prefers-reduced-motion: reduce)')
+  const colors=['#1a263a','#338e9e','#67e2c0','#f5dd78','#ffa268','#fc648a']
+  const rows=colors.map((ink,i)=>{
+    const row=document.createElement('div')
+    row.style.setProperty('--ink',ink)
+    row.innerHTML='<span><i></i>'+i+(i===5?'+':'')+'</span><em><u></u></em><span></span>'
+    el('.pm-bars').append(row)
+    return [row.querySelector('u'),row.lastChild]
+  })
+  const fmt=n=>n.toLocaleString('en-US')
+  const counts=new Float64Array(4096), bins=[4096,0,0,0,0,0]
+  const grid=document.createElement('canvas')
+  grid.width=grid.height=768
+  const g=grid.getContext('2d')
+  const x=id=>id%64*12, y=id=>Math.floor(id/64)*12
+  let seed,total,loops,selected,outline=false,visible=false,playing=!motion.matches
+  let frame=0,last=null,credit=0,drops=[]
+  function nextPair(){
+    // A repeatable uniform sample over the 64 by 64 board.
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0
+    return seed>>>20
+  }
+  function cell(id){
+    g.fillStyle=colors[Math.min(5,counts[id])]
+    g.fillRect(x(id),y(id),11,11)
+  }
+  function land(id){
+    bins[Math.min(counts[id],5)]--
+    counts[id]++
+    bins[Math.min(counts[id],5)]++
+    if(id%65===0)loops++
+    total++
+    cell(id)
+  }
+  function batch(n){
+    for(let i=0;i<n;i++)land(nextPair())
+  }
+  function clearBoard(){
+    counts.fill(0)
+    bins.fill(0)
+    bins[0]=4096
+    seed=72
+    total=loops=credit=0
+    selected=0
+    drops=[]
+    g.fillStyle='#0c1322'
+    g.fillRect(0,0,768,768)
+    for(let i=0;i<4096;i++)cell(i)
+  }
+  function inspect(){
+    const a=selected%64,b=Math.floor(selected/64),n=counts[selected]
+    el('output').textContent=a+' → '+b+' · '+fmt(n)+(n===1?' hit':' hits')
+  }
+  function stats(){
+    const occupied=4096-bins[0]
+    const metrics=[total,occupied,total-occupied,loops]
+    panel.querySelectorAll('.pm-metrics strong').forEach((n,i)=>n.textContent=fmt(metrics[i]))
+    rows.forEach(([bar,num],i)=>{
+      bar.style.width=(100*bins[i]/4096)+'%'
+      num.textContent=fmt(bins[i])
+    })
+    const totals=panel.querySelectorAll('.pm-totals b')
+    totals[0].textContent=fmt(occupied-bins[1])
+    totals[1].textContent=(occupied*100/4096).toFixed(1)+'%'
+    inspect()
+  }
+  function draw(){
+    ctx.drawImage(grid,0,0)
+    ctx.lineWidth=1
+    ctx.strokeStyle='#a7c2f433'
+    for(let i=96;i<768;i+=96){
+      ctx.strokeRect(i-.5,0,0,768)
+      ctx.strokeRect(0,i-.5,768,0)
+    }
+    if(outline){
+      ctx.strokeStyle='#cfafff'
+      ctx.lineWidth=2
+      for(let i=0;i<4096;i+=65)ctx.strokeRect(x(i)+1,y(i)+1,10,10)
+    }
+    for(const drop of drops){
+      const cx=x(drop.id)+5.5,cy=(y(drop.id)+12)*drop.t*drop.t-6
+      ctx.strokeStyle='#e6ffff55'
+      ctx.lineWidth=3
+      ctx.beginPath()
+      ctx.moveTo(cx,cy-16*drop.t)
+      ctx.lineTo(cx,cy)
+      ctx.stroke()
+      ctx.fillStyle=counts[drop.id]?'#ffbd86':'#f4ffff'
+      ctx.beginPath()
+      ctx.arc(cx,cy,4,0,Math.PI*2)
+      ctx.fill()
+    }
+    ctx.strokeStyle='white'
+    ctx.lineWidth=2
+    ctx.strokeRect(x(selected)+1,y(selected)+1,10,10)
+  }
+  function tick(now){
+    const dt=last===null?0:Math.min(80,now-last)
+    last=now
+    const rate=Number(el('select').value)
+    credit+=dt*rate/1000
+    const n=Math.floor(credit)
+    credit-=n
+    let dirty=false
+    if(motion.matches){batch(n);dirty=n>0}
+    else for(let i=0;i<n;i++)drops.push({id:nextPair(),t:-(i+.5)*dt/(n*520)})
+    drops=drops.filter(d=>{
+      d.t+=dt/520
+      if(d.t<1)return true
+      land(d.id)
+      dirty=true
+      return false
+    })
+    if(dirty)stats()
+    draw()
+    frame=requestAnimationFrame(tick)
+  }
+  function sync(){
+    cancelAnimationFrame(frame)
+    last=null
+    button('play').textContent=playing?'Pause':'Play'
+    if(playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
+    draw()
+    stats()
+  }
+  function step(n){
+    playing=false
+    for(let i=0;i<n;i++){
+      const id=drops.length?drops.shift().id:nextPair()
+      land(id)
+      if(n===1)selected=id
+    }
+    sync()
+  }
+  button('play').onclick=()=>{playing=!playing;sync()}
+  button('reset').onclick=()=>{playing=false;clearBoard();sync()}
+  button('step').onclick=()=>step(1)
+  button('batch').onclick=()=>step(4096)
+  button('reference').onclick=()=>{clearBoard();step(4096)}
+  button('loops').onclick=()=>{
+    outline=!outline
+    button('loops').setAttribute('aria-pressed',String(outline))
+    draw()
+  }
+  function point(e){
+    const r=canvas.getBoundingClientRect()
+    const index=t=>Math.max(0,Math.min(63,Math.floor(t*64)))
+    selected=index((e.clientX-r.left)/r.width)+64*index((e.clientY-r.top)/r.height)
+    inspect()
+    draw()
+  }
+  canvas.onpointerdown=point
+  canvas.onpointermove=e=>{if(e.pointerType==='mouse')point(e)}
+  canvas.onkeydown=e=>{
+    const pos={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+    if(!pos)return
+    e.preventDefault()
+    const clamp=n=>Math.max(0,Math.min(63,n))
+    selected=clamp(selected%64+pos[0])+64*clamp(Math.floor(selected/64)+pos[1])
+    inspect()
+    draw()
+  }
+  clearBoard()
+  batch(1024)
+  sync()
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(panel)
+  document.addEventListener('visibilitychange',sync)
+  motion.addEventListener('change',()=>{playing=false;sync()})
+})()
+</script>

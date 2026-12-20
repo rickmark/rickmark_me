@@ -428,6 +428,8 @@ In the r2 example I chose T before constructing the points. The **CRT projection
 
 In **5-shell linear**, anchoring r = 12 on `k1-256` gives [−1.5278 turns](/blog/wip-p256-half-point-polynomial/#what-does-the-outer-shell-represent) (0.4722 modulo one turn), while anchoring on `k1-160` gives −1.3388 turns. Both run live in the interactive below. The winding magnitudes have a ratio of **87.63%**, and the 839- and 999-bit widths have a ratio of **83.98%**. Neither comparison establishes a common scale for the underlying values.
 
+**Counting repeats in a separate simulation.** The [64 × 64 heatmap](#pair-map) uses synthetic labels independent of the r2 points. Of 4,096 draws, 1,545 landed in previously occupied cells. Those visits were spread across 1,103 repeated cells. The constructed r2 examples play no role in this count.
+
 {% include k1-projections.html %}
 
 [Open the projections full screen](/research/interactives/k1-projections/)
