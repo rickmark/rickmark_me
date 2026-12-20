@@ -7,6 +7,7 @@ tags: [data paper, hardware, open data]
 export_bibtex: true
 render_with_liquid: false
 references:
+  - ak-census-zenodo
   - ak-snapshot
   - ak-formats
   - ak-devices
@@ -18,6 +19,8 @@ references:
 Two people citing Apple Knowledge can be working with very different evidence. One might have used a list of device models. Another might have compared symbol listings, read a contributor’s field notes or installed a language package. A link to the latest version of the project leaves the reader guessing which material supported a result.
 
 I set up much of the repository design and contribution workflow for [Hack Different’s Apple Knowledge](https://github.com/hack-different/apple-knowledge). This paper inventories the entire Git tree at [revision d4ae0dd9cc16](https://github.com/hack-different/apple-knowledge/tree/d4ae0dd9cc167c485ba8c7a6a255763dd00f6e7c), dated December 11, 2026. It pairs a repository-wide count with a narrower test of the device records. The distinction matters. The inventory establishes which files were present. The device test checks one property of their contents.
+
+**Archived dataset** · [10.5281/zenodo.25439898](https://doi.org/10.5281/zenodo.25439898) · [Zenodo record](https://zenodo.org/records/25439898)
 
 [Download the dataset (ZIP, 5.2 MB)](/assets/data/apple-knowledge/Apple-Knowledge-census-d4ae0dd9cc16.zip) · [Repository manifest](/assets/data/apple-knowledge/repository.csv) · [View the counts](/assets/data/apple-knowledge/summary.json) · [Cite the dataset](/assets/data/apple-knowledge/CITATION.cff)
 
@@ -113,6 +116,6 @@ For a repeat study, join successive manifests by path. A changed object identifi
 
 The [companion dataset](/assets/data/apple-knowledge/Apple-Knowledge-census-d4ae0dd9cc16.zip) contains a complete path inventory and a device-record subset. It excludes the rest of the source payloads, including private-key material. The manifest covers the submodule pointer only. The original Git revision is necessary to recover other source files.
 
-Credit **Hack Different contributors, Apple Knowledge, revision d4ae0dd9cc16, December 11, 2026** for the original collection. Cite this paper and its [inventory metadata](/assets/data/apple-knowledge/CITATION.cff) for the measurements. The [project license statement](https://github.com/hack-different/apple-knowledge/tree/d4ae0dd9cc167c485ba8c7a6a255763dd00f6e7c#license) identifies the MIT license for code and data and also offers the documentation under CC BY-SA 4.0.
+Credit **Hack Different contributors, Apple Knowledge, revision d4ae0dd9cc16, December 11, 2026** for the original collection. For the measurements, cite Rick Mark-Penwell (2026), *Apple Knowledge: Repository census and device records at d4ae0dd9cc16*, version 2026-12-19, Zenodo, [10.5281/zenodo.25439898](https://doi.org/10.5281/zenodo.25439898). The DOI identifies the dataset. Cite the article separately for its analysis. The [project license statement](https://github.com/hack-different/apple-knowledge/tree/d4ae0dd9cc167c485ba8c7a6a255763dd00f6e7c#license) identifies the MIT license for code and data and also offers the documentation under CC BY-SA 4.0.
 
 *Preparation note. AI assistance was used to draft the article and prepare the inventory scripts. [Send corrections](/about/#research-contact) with the source path and revision you compared.*

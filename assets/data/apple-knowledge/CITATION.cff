@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0004-0843-5452"
 version: "2026-12-19"
 license: MIT
+doi: 10.5281/zenodo.25439898
 url: "https://rickmark.me/blog/apple-knowledge-device-inventory/"
 references:
   - type: data

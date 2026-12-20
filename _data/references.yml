@@ -871,3 +871,12 @@ tamarin-credit: {title: "Tamarin-C project acknowledgments", authors: [Thomas Ro
 ak-formats: {title: "Apple Knowledge data format guidance", authors: [Hack Different contributors], type: software, year: 2026, url: "https://github.com/hack-different/apple-knowledge/blob/d4ae0dd9cc167c485ba8c7a6a255763dd00f6e7c/_docs/Data_Formats.md"}
 
 ak-tests: {title: "Apple Knowledge data file tests", authors: [Hack Different contributors], type: software, year: 2026, url: "https://github.com/hack-different/apple-knowledge/blob/d4ae0dd9cc167c485ba8c7a6a255763dd00f6e7c/spec/apple_data/data_file_spec.rb"}
+
+ak-census-zenodo:
+  title: "Apple Knowledge: Repository census and device records at d4ae0dd9cc16"
+  authors: [Rick Mark-Penwell]
+  type: dataset
+  publisher: Zenodo
+  year: 2026
+  doi: 10.5281/zenodo.25439898
+  url: https://zenodo.org/records/25439898

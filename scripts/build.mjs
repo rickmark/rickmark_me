@@ -112,13 +112,13 @@ for (const [i, post] of site.posts.entries()) {
 // External works a post cites: keys into _data/references.yml, or inline entries.
 const referenceTypes = {
   paper: 'ScholarlyArticle', standard: 'TechArticle', spec: 'TechArticle', docs: 'TechArticle',
-  software: 'SoftwareSourceCode', talk: 'PresentationDigitalDocument', article: 'Article',
+  dataset: 'Dataset', software: 'SoftwareSourceCode', talk: 'PresentationDigitalDocument', article: 'Article',
   advisory: 'Report', patent: 'CreativeWork', model: 'SoftwareApplication', post: 'BlogPosting',
 };
 const referenceGroups = [
   ['paper', 'Papers'], ['standard', 'Standards'], ['spec', 'Specifications'], ['docs', 'Documentation'],
   ['talk', 'Talks'], ['article', 'Articles'], ['advisory', 'Advisories'], ['software', 'Software and repositories'],
-  ['model', 'Models'], ['patent', 'Patents'], ['post', 'Articles on this site'],
+  ['dataset', 'Datasets'], ['model', 'Models'], ['patent', 'Patents'], ['post', 'Articles on this site'],
 ];
 const organization = /\b(research|group|forum|institute|technologies|security|apple|microsoft|meta|intel|jedec|arm|texas instruments|qualcomm|google|contributors|team|documentation|database|project|linux|libimobiledevice|asahi|tcpdump|uefi|w3c|developer)\b/i;
 function resolveReference(entry, file) {
