@@ -940,3 +940,35 @@ math .math-hex, math .math-tt {
   font-size: 12.5px;
   line-height: 1.55;
 }
+
+.research-cv h2, .paper-record {
+  border-top: 1px solid var(--hairline);
+  margin-top: 2rem;
+  padding-top: 1rem;
+}
+.research-cv h3 { margin-bottom: .25rem; }
+.research-cv h3 + p { margin-top: 0; }
+.cv-links, .research-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.paper-record summary { cursor: pointer; font-weight: 600; color: var(--signal); }
+@media print {
+  body:has(.research-cv) { background: white; color: #1b1c1e; }
+  body:has(.research-cv) :is(header, footer, .button, .skip-link) { display: none; }
+  body:has(.research-cv) main { max-width: none; width: auto; margin: 0; padding: 0; }
+  .research-cv { font: 11pt/1.4 Arial, sans-serif; }
+  .research-cv h1 { font: bold 29pt Arial, sans-serif; margin: 6pt 0; }
+  .research-cv h2 { font: bold 15pt Arial, sans-serif; margin: 16pt 0 6pt; padding-top: 8pt; border-color: #ba6723; }
+  .research-cv h3 { font: bold 11pt Arial, sans-serif; margin: 10pt 0 2pt; }
+  .research-cv p { margin: 5pt 0; }
+  .research-cv a { color: #0b6874; }
+  .research-cv :is(.label, .cv-links) { font-size: 9pt; color: #615547; }
+}
+@media print {
+  body:has(.paper-record) :is(.site-header, .site-footer, .post-nav, .more-from, .skip-link, .paper-record summary, .paper-record .research-links, .rule-blocks) { display: none; }
+  body:has(.paper-record), body:has(.paper-record) .post-band { background: white; color: black; }
+  body:has(.paper-record) .container { width: auto; max-width: none; }
+  body:has(.paper-record) .post-band { padding: 0; }
+  body:has(.paper-record) .page-title { font-size: 22pt; }
+  body:has(.paper-record) .prose { font-size: 11pt; overflow-wrap: anywhere; }
+  body:has(.paper-record) pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  body:has(.paper-record) :is(h2, h3, h4) { break-after: avoid; }
+}

@@ -11,6 +11,13 @@ image: /assets/images/rick-mark.jpg
 redirect_from:
   - /blog/about/
 ---
+<section class="about-section" id="research-contact">
+  <h2 class="section-title">Research and correspondence</h2>
+  <p>I study how hardware and software share responsibility for security. My work with Team t8012 focused on Mac integrity, firmware and device restoration. I also build tools for private search and study how language models behave during moderation.</p>
+  <p>For research questions, corrections or collaboration, email <a href="mailto:richardkmark@gmail.com">richardkmark@gmail.com</a>. For a correction, please include the article link and the evidence behind the change.</p>
+  <p class="research-links"><a href="https://orcid.org/0009-0004-0843-5452" rel="me">ORCID iD 0009-0004-0843-5452</a><a href="/research/#selected">Selected research</a><a href="/about/cv/">Read my CV</a><a download href="/assets/cv/rick-mark-penwell.pdf">Download CV (PDF)</a></p>
+</section>
+
 <section class="about-section" id="career">
   <div class="about-head">
     <h2 class="section-title">Career</h2>

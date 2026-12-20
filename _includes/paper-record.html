@@ -1,0 +1,12 @@
+<details class="paper-record">
+  <summary>Abstract and citation</summary>
+  <p>{{ page.description | escape }}</p>
+  <p>{{ site.author.name }}. “{{ page.title | escape }}.” {{ page.paper_kind }} dated {{ page.date | date: '%B %-d, %Y' }}.{% if page.last_modified_at %} Updated {{ page.last_modified_at | date: '%B %-d, %Y' }}.{% endif %}</p>
+  <p>Source revision <code>{{ page.revision }}</code> · <a href="/about/#research-contact">Submit a correction</a></p>
+  <p class="research-links">
+    <button type="button" class="button" onclick="window.print()">Print or save PDF</button>
+    <a download href="{{ page.bib_url }}">Download BibTeX</a>
+    <a href="{{ page.url | absolute_url }}">Permanent link</a>
+    <a href="https://github.com/rickmark/rickmark_me/commits/master/{{ page.file }}">Revision history</a>
+  </p>
+</details>

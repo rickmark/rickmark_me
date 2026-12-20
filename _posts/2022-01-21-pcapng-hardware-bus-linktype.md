@@ -4,6 +4,7 @@ date: "2022-01-21 12:00:00 +0000"
 last_modified_at: 2026-12-19
 description: "An SPI capture format for pcapng, with a worked full-duplex transfer, reset events and rules for decoding a trace when metadata is missing."
 research: true
+export_bibtex: true
 tags:
   - hardware
   - standards proposal

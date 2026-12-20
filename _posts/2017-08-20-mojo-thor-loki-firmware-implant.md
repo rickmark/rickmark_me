@@ -4,6 +4,7 @@ date: "2017-08-20 12:00:00 +0000"
 last_modified_at: 2026-12-19
 description: "A single-machine case study of MojoKDP, SMC image differences and EFI artifacts. The proposed Thunderbolt delivery path remains unconfirmed."
 research: true
+export_bibtex: true
 tags:
   - case study
   - Apple security

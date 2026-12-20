@@ -2,6 +2,7 @@
 title: "The Lightning and USB Attack Surface: TOCTOU Storage, WebUSB and Accessory Signaling"
 date: "2019-04-29 12:00:00 +0000"
 description: "A working survey of the iOS physical-connector attack surface: a FUSE harness that gives malicious USB mass storage a time-of-check/time-of-use split, a WebUSB page that reaches a hidden Apple device configuration from a browser, and accessory-ID signaling that can force DFU. Draws together badusb, lightning_strike and lightning_dfu."
+export_bibtex: true
 tags:
   - working draft
   - hardware security

@@ -8,7 +8,23 @@ last_modified_at: 2026-12-19
 band_label: Research
 band_lead: "Case studies, design proposals and working papers on platform security, hardware, AI and cryptography."
 ---
-<p>The working draft tag marks unfinished articles. A completed proposal may still await testing or peer review. See <a href="{{ '/blog/about-wip/' | relative_url }}">About 'WIP'</a>. Shorter notes and older research are in the <a href="{{ '/blog/' | relative_url }}">blog</a>. The papers, standards and specifications these articles cite are collected in <a href="/research/references/">References and further reading</a>.</p>
+<nav class="research-links" aria-label="Research directory">
+  <a href="#selected">Selected work</a>
+  <a href="/research/timeline/">Timeline and press</a>
+  <a href="#papers">Articles and drafts</a>
+  <a href="/research/references/">References</a>
+  <a href="/about/cv/">Research CV</a>
+  <a href="/about/#research-contact">Contact</a>
+</nav>
+<section aria-labelledby="selected">
+  <h2 id="selected">Selected contributions</h2>
+  <h3>Apple T2 and USB-C research</h3>
+  <p>With <a href="https://t8012.dev/">Team t8012</a>, I worked on Mac integrity, EFI and device restoration. Read my <a href="/blog/checkra1n-and-the-t2/">2020 T2 explainer</a> and our <a href="/blog/ace-controller-secrets/">joint report on the ACE controller</a>. The <a href="https://github.com/stacksmashing/tamarin-c">Tamarin-C project</a> credits the team’s discoveries alongside Asahi Linux’s documentation.</p>
+  <h3>Open hardware data</h3>
+  <p>I set up the workflow for <a href="https://github.com/hack-different/apple-knowledge">Apple Knowledge</a>, where researchers can record and reuse machine-readable facts about Apple devices.</p>
+  <h3>AI moderation</h3>
+  <p>What information disappears when a classifier has to answer in a fixed format? <a href="/blog/constraint-pressure-grammar-constrained-decoding-prompt-injection/">Constraint Pressure</a> describes a proposed experiment to test whether that information helps identify prompt injection.</p>
+</section>
 <section aria-labelledby="ecc-research">
   <h2 id="ecc-research">ECC curve research and publications</h2>
   <p><a href="/research/unified-1024-bit-koblitz-construction/">A Unified 1,024-Bit Generative Model for the SEC 2 Prime-Field Koblitz Curves</a> presents the closed 1,014-bit CRT source, 1,024-bit parent domain parameters, cross-family compatibility across all six SEC 2 and NIST <code>r1</code> prime curves, and a TRNG private-key model for <code>D</code> (<a href="/assets/papers/unified-1024-bit-koblitz-construction.pdf">PDF</a> · <a href="/assets/papers/unified-1024-bit-koblitz-construction.tex">LaTeX</a> · <a href="https://github.com/rickmark/curve-walk" rel="noopener">GitHub: curve-walk</a>).</p>
@@ -25,7 +41,8 @@ band_lead: "Case studies, design proposals and working papers on platform securi
 </section>
 <h2>Cryptography in the news</h2>
 <p><a href="/blog/nsa-riemann-hypothesis-bitcoin-ecc/">NSA cryptography warnings, the Riemann Hypothesis proof and Bitcoin ECC research</a>: a sourced December 2026 comparison of AI-assisted mathematics, post-quantum migration and the open research archive.</p>
-<h2>Research articles and working papers</h2>
+<h2 id="papers">Research articles and working papers</h2>
+<p>The working draft tag marks unfinished articles. A completed proposal may still await testing or peer review. See <a href="{{ '/blog/about-wip/' | relative_url }}">About 'WIP'</a>. Shorter notes and older research are in the <a href="{{ '/blog/' | relative_url }}">blog</a>. The papers, standards and specifications these articles cite are collected in <a href="/research/references/">References and further reading</a>.</p>
 <ul class="post-list paper-list">
   {% for post in site.posts %}{% if post.research %}
   <li>

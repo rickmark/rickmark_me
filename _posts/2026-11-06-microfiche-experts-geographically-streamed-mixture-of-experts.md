@@ -4,6 +4,7 @@ date: "2026-11-06 12:00:00 +0000"
 last_modified_at: 2026-12-19
 description: "A simulation proposal for streaming regional driving models. A worked tile crossing and memory estimate show what to measure before testing local adaptation."
 research: true
+export_bibtex: true
 tags:
   - design paper
   - autonomous driving

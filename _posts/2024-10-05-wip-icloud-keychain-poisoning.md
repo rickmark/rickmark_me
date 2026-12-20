@@ -3,6 +3,7 @@ title: "WIP: iCloud Keychain Poisoning"
 date: "2024-10-05 01:01:31 +0000"
 description: "How a malicious device in your iCloud Keychain can pre-seed insecure items that enable lateral movement through reset tokens and unlock features."
 render_with_liquid: false
+export_bibtex: true
 tags:
   - working draft
   - Apple security

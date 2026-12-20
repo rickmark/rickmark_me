@@ -12,3 +12,4 @@ node_modules/
 .dev.vars*
 # Gists fetched locally to publish as posts
 tmp/gists/
+tmp/cv-print.html

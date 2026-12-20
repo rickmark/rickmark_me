@@ -1,4 +1,5 @@
 import { readFile, readdir, mkdir, writeFile, rm, cp } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
@@ -323,6 +324,23 @@ async function render(page) {
 }
 await rm(output, {recursive:true, force:true});
 await mkdir(output);
+for (const post of site.posts.filter(p => p.export_bibtex)) {
+  const slug = path.basename(post.file, '.md').slice(11);
+  const year = post.date.slice(0, 4);
+  const title = post.title.replace(/[&%$#_{}]/g, '\\$&');
+  if (!post.research) throw new Error('Citation exports require research metadata: ' + post.file);
+  post.paper_kind = post.tags.includes(draftTag) ? 'Working draft' : 'Research article';
+  post.revision = createHash('sha256').update(await readFile(post.file)).digest('hex').slice(0, 12);
+  post.bib_url = `/citations/${slug}.bib`;
+  await emit(post.bib_url, `@misc{markpenwell-${year}-${slug},
+  author = {${site.author.name}},
+  title = {{${title}}},
+  year = {${year}},
+  note = {${post.paper_kind}, source revision ${post.revision}},
+  url = {${absolute(post.url)}}
+}
+`);
+}
 await cp('assets', `${output}/assets`, {recursive:true});
 const lightSyntax = await readFile('node_modules/highlight.js/styles/github.css', 'utf8');
 const darkSyntax = await readFile('node_modules/highlight.js/styles/github-dark.css', 'utf8');
@@ -331,7 +349,7 @@ for (const file of ['favicon.ico', 'facicon.ico']) await cp(file, `${output}/${f
 await cp('CNAME', `${output}/CNAME`);
 await writeFile(`${output}/.nojekyll`, '');
 const pages = [...allPosts];
-for (const [file, url] of Object.entries({'index.html':'/', 'about.md':'/about/', 'products.html':'/products/', 'blog/index.html':'/blog/', 'research/index.html':'/research/', 'research/references.html':'/research/references/', '404.md':'/404.html', 'robots.txt':'/robots.txt', 'llms.txt':'/llms.txt', 'blog/rss.html':'/blog/rss/', 'rss.html':'/rss/', 'blog/robots.txt':'/blog/robots.txt'})) {
+for (const [file, url] of Object.entries({'index.html':'/', 'about.md':'/about/', 'research/cv.html':'/about/cv/', 'research/timeline.html':'/research/timeline/', 'products.html':'/products/', 'blog/index.html':'/blog/', 'research/index.html':'/research/', 'research/references.html':'/research/references/', '404.md':'/404.html', 'robots.txt':'/robots.txt', 'llms.txt':'/llms.txt', 'blog/rss.html':'/blog/rss/', 'rss.html':'/rss/', 'blog/robots.txt':'/blog/robots.txt'})) {
   const page = await source(file);
   pages.push({...page, url:page.permalink || url});
 }

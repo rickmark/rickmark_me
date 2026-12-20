@@ -164,3 +164,16 @@ The GitHub Pages workflow also builds with Node and publishes `_site` on pushes 
 The old Ghost articles were recovered from the Wayback Machine. `tools/fetch.py` and
 `tools/convert.py` are optional historical Python import utilities, not part of the
 build or deployment. The previous Rails resume site remains at the `v1` tag.
+
+## Research CV and research citations
+
+Edit `research/cv.html` for the web CV. Run `node scripts/prepare-cv.mjs`,
+open `tmp/cv-print.html` and print to Letter PDF without headers or footers.
+Replace `assets/cv/rick-mark-penwell.pdf` and check the page count and links.
+Keep historical author names in `site.yml` and add verified profile URLs to
+`social.links` only after confirming ownership.
+
+For a single-author research article or working draft, set `export_bibtex: true` in front matter
+to include its description, canonical URL, Git history and BibTeX download.
+Source revisions show the first 12 hexadecimal digits of the SHA-256 of the Markdown file.
+Use the article date for `date` and supply `last_modified_at` for a known revision.

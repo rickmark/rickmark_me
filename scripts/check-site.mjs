@@ -29,6 +29,19 @@ const llmsFull = await read('/llms-full.txt');
 assert(!guide.includes('{{') && !guide.includes('{%'), 'Unrendered AI guide');
 const research = load(await read('/research/'));
 const paperUrls = new Set(research('.paper-list a').map((_, el) => absolute(research(el).attr('href'))).get());
+const cv = load(await read('/about/cv/'));
+const orcid = site.social.links.find(link => link.startsWith('https://orcid.org/'));
+assert(orcid, 'Missing ORCID profile');
+for (const page of [cv, load(await read('/about/'))]) {
+  assert(page(`main a[href="${orcid}"]`).text().includes(orcid.split('/').pop()), 'Missing ORCID iD');
+}
+assert.equal(cv('h1').text(), site.author.name);
+const cvPath = cv('main a[download]').attr('href');
+assert.equal(cvPath, '/assets/cv/rick-mark-penwell.pdf');
+assert((await read(cvPath)).startsWith('%PDF-'), 'Missing CV PDF');
+for (const link of research('nav.research-links a[href^="#"]').toArray()) {
+  assert.equal(research(link.attribs.href).length, 1, 'Missing research section ' + link.attribs.href);
+}
 const articleUrls = [];
 for (const url of urls) {
   const parsed = new URL(url);
@@ -48,6 +61,7 @@ for (const url of urls) {
   const schemas = $('script[type="application/ld+json"]').map((_,el) => JSON.parse($(el).text())).get().flatMap(s => s['@graph'] || [s]);
   assert(schemas.length > 0);
   assert(schemas.some(s => s['@type'] === 'Person' && s['@id'] === `${site.url}/about/#person`), `Missing Person: ${url}`);
+  assert(schemas.some(s => s['@id'] === `${site.url}/about/#person` && s.sameAs?.includes(orcid)), `Missing author ORCID: ${url}`);
   assert(schemas.some(s => s['@type'] === 'WebSite'), `Missing WebSite: ${url}`);
   assert($('meta[name="description"]').attr('content').length <= 160, `Long meta description: ${url}`);
   assert.equal($('h1').length, 1, `Expected one h1: ${url}`);
@@ -70,6 +84,17 @@ for (const url of urls) {
   const article = schemas.find(s => ['BlogPosting', 'ScholarlyArticle'].includes(s['@type']));
   if (article) {
     articleUrls.push(url);
+    if ($('.paper-record').length) {
+      assert.equal(article['@type'], 'ScholarlyArticle');
+      const bib = await read($('.paper-record a[download]').attr('href'));
+      const kind = article.creativeWorkStatus === 'Draft' ? 'Working draft' : 'Research article';
+      const revision = $('.paper-record code').text();
+      assert.match(revision, /^[a-f0-9]{12}$/);
+      assert(bib.includes(`${kind}, source revision ${revision}`), 'Citation status or revision mismatch ' + url);
+      assert(bib.includes('url = {' + url + '}'), 'Citation URL mismatch ' + url);
+      assert(bib.includes('author = {' + site.author.name + '}'), 'Citation author mismatch ' + url);
+      assert(bib.includes('year = {' + article.datePublished.slice(0, 4) + '}'), 'Citation year mismatch ' + url);
+    }
     assert(llmsFull.includes(`URL: ${url}`), `Missing article from llms-full.txt: ${url}`);
     assert(article, url);
     assert(article.datePublished && article.author?.['@id'], `Incomplete article schema: ${url}`);

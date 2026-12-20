@@ -4,6 +4,7 @@ seo_title: "Sealed Transport: Noise-Encrypted MCP | Rick Mark-Penwell"
 date: "2026-11-24 12:00:00 -0800"
 last_modified_at: 2026-12-19
 description: "An unsubmitted MCP transport proposal for relaying encrypted JSON-RPC over WebSockets, with a reproducible framing example and an interoperability checklist."
+export_bibtex: true
 tags:
   - working draft
   - cryptography

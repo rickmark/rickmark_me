@@ -2,6 +2,7 @@
 title: "Trust Assumptions in Apple M-Series Secure Boot: Nonces, UID Fusing and the Factory Path"
 date: "2026-07-23 12:00:00 +0000"
 description: "A working-draft threat model for Apple silicon Macs. It asks what happens to the SEP's random number generator, UID, anti-replay state and long-term key protection if non-consumer factory or datacenter images can run, and documents a validly signed DataCenter-domain ticket whose boot nonce is DEADBEEF."
+export_bibtex: true
 tags:
   - working draft
   - Apple security

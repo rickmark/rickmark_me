@@ -4,6 +4,7 @@ date: "2026-07-22 12:00:00 +0000"
 last_modified_at: 2026-12-19
 description: "Can a small monitor reading hidden activations identify responses that need review? A proposed experiment with a worked example of how the monitor remembers and forgets."
 research: true
+export_bibtex: true
 tags:
   - study design
   - AI security

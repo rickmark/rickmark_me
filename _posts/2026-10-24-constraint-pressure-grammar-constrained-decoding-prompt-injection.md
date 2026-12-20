@@ -4,6 +4,7 @@ date: "2026-10-24 12:00:00 +0000"
 last_modified_at: 2026-12-19
 description: "Two classifiers can give the same answer with the same confidence while the grammar discards very different amounts of probability. A proposed test for prompt injection."
 research: true
+export_bibtex: true
 tags:
   - study design
   - AI security

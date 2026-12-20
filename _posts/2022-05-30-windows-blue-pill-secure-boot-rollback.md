@@ -2,6 +2,7 @@
 title: "Windows Blue Pill: Compromise Without Breaking Secure Boot"
 date: "2022-05-30 12:00:00 +0000"
 description: "A working draft on how a Windows machine could be turned into a hypervisor-level rootkit without breaking Secure Boot or the kernel driver model: roll the Secure Boot chain back to an older signed bootmgfw, run Windows as a Hyper-V guest, and use local kernel debugging from the host. Plus the undocumented BCD settings this surfaced."
+export_bibtex: true
 tags:
   - working draft
   - platform security

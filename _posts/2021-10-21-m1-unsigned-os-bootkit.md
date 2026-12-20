@@ -2,6 +2,7 @@
 title: "A Bootkit from the Sanctioned Path: Abusing M1 Unsigned-OS Mode and auto-boot"
 date: "2021-10-21 12:00:00 +0000"
 description: "Apple silicon lets an authorized admin boot a fully unsigned OS so the Mac isn't locked to macOS. A working draft on how that sanctioned path, plus auto-boot and no insecure-boot indicator, can be turned into a persistent, low-visibility bootkit, and what would detect or prevent it."
+export_bibtex: true
 tags:
   - working draft
   - Apple security
