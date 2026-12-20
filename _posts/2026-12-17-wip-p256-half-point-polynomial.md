@@ -1,7 +1,7 @@
 ---
 title: "The 19 bytes shared by four k1 half-points"
 date: "2026-12-17 12:00:00 -0700"
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-19
 description: "Four k1 half-points share 19 bytes. A 999-bit integer reproduces their x-coordinates, but fitting it cannot establish the original design process."
 tags:
   - cryptography
@@ -621,7 +621,33 @@ Both rows use bits 155 through 4 of x(G/2). The entire x(H) also matches on secp
 
 </details>
 
-Using the same public generator in many signatures is different from reusing a secret signing nonce. Neither the half-point identity nor the r2 experiment demonstrates nonce reuse.
+### Where the Sony analogy breaks down
+
+Seeing `2H = G` beside `dG = Q` in the [comparison table](#signing-comparison) invites a proportional-multiply hypothesis: when two point multiplications share a base and one uses a fixed, known proportion—like a fixed or proportional signing nonce in ECDSA—does the fixed `2` leak the unknown private key `d`?
+
+Tracing where the leak actually occurs separates the two cases:
+
+1. **Why fixed or proportional nonces leak `d` (rank 2 modulo `n`).** From the curve points alone—`(G, 2G, dG)` or `(G, k₁G, αk₁G)`—no unknown scalar leaks. An [ECDSA signature](https://www.rfc-editor.org/rfc/rfc6979.html#section-2.4) `(r, s)` on message hash `z` leaks a secret only because it also publishes a linear scalar equation in `ℤ/nℤ`, `k·s − r·d ≡ z (mod n)`. If a single signature used a known fixed nonce (say `k = 2`), substituting `k = 2` would solve directly for `d ≡ r⁻¹(2s − z) (mod n)`. When two signatures reuse an unknown nonce (`α = 1`, as in Sony’s PlayStation 3 failure) or use any known nonce ratio `k₂ ≡ α·k₁ (mod n)`, they publish two independent linear equations in `(k₁, d)`:
+
+```text
+k₁·s₁    − r₁·d ≡ z₁  (mod n)
+(αk₁)·s₂ − r₂·d ≡ z₂  (mod n)
+```
+
+Whenever `α·r₁·s₂ − r₂·s₁ ≢ 0 (mod n)`, that `2 × 2` system has **rank 2**, eliminating `k₁` and exposing `d`.
+
+2. **Why `2H = G` vs. `dG = Q` cancels out (rank 1 modulo `n`).** In an odd-prime-order group, doubling is a publicly invertible automorphism with `2⁻¹ ≡ (n + 1)/2 (mod n)`. Given *any* public key `(G, Q = dG)`, anyone can compute `H = [(n + 1)/2]G` without knowing `d`, so `(H, 2H, 2dH)` carries the exact same information about `d` as `(G, dG)`. On coordinates, `x([m]H)` is a rational division-polynomial map of degree `m²`: degree `4` at `m = 2` (inverting `G → H` while already scrambling the 90-bit leading-zero drop and `Φ₉` remainder of `T`), versus degree `(2d)² ≈ 2⁵¹²` at `Q`. And substituting `G = 2H` into an ECDSA signature scales *both* `R = (2k)H` and `Q = (2d)H` by the same basis factor `2`:
+
+```text
+k·s    − r·d    ≡ z   (mod n)
+(2k)·s − r·(2d) ≡ 2z  (mod n)
+```
+
+Pairing the `G`-basis and `H`-basis equations gives a `2 × 2` matrix with **determinant zero (rank 1)**. Because `2` multiplies the base generator rather than fixing the ephemeral nonce `k`, it cancels out of `s ≡ (2k)⁻¹(2z + r·2d) (mod n)`.
+
+3. **Simultaneous two-point verification (`u₁G + u₂Q`).** During signature verification (`u₁ = z·s⁻¹`, `u₂ = r·s⁻¹`), both scalars and `Q` are already public; rewriting `u₁G + u₂Q = 2(u₁ + u₂d)H` factors `2` out of a public combination without touching `d` in memory or supplying an offset back to `x(H)`.
+
+Using the same public generator `G = 2H` across signatures therefore differs structurally from reusing or scaling a secret signing nonce: neither the half-point identity nor the [r2 offset walk](/blog/contrived-r2/#r2-walk) supplies the second independent scalar equation needed to recover `d`.
 
 <script>
 (() => {

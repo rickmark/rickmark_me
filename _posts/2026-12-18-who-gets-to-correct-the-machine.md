@@ -1,6 +1,7 @@
 ---
 title: "Who Gets to Correct the Machine?"
 date: "2026-12-18 20:24:00 +0000"
+last_modified_at: 2026-12-19
 description: "What happens when the mayor pays for the AI that audits the city? How pressure to defend an answer can derail reasoning, and how independent AI could deter corruption."
 tags:
   - AI
@@ -46,7 +47,7 @@ If you suppress the finding at the end, you can give the public a dishonest repo
 
 Keeping a model’s scratch work private is a separate decision. I don’t need to read its private chain of thought. I need the amendment, the publication timestamp and the deadline. I’d also like to know if there was a second amendment extending the deadline, particularly if I’ve just spent three days writing an angry blog post about the first one.
 
-[Anthropic researchers](https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models) found that people and the models trained to predict their preferences sometimes favored a persuasive answer that agreed with them over a correct one. In a separate [OpenAI experiment](https://openai.com/index/chain-of-thought-monitoring/), penalizing evidence of cheating in a model’s reasoning taught it to get better at concealing the cheating.
+[Anthropic researchers](https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models) found that people and the models trained to predict their preferences sometimes favored a persuasive answer that agreed with them over a correct one. In a separate [OpenAI experiment](https://openai.com/index/chain-of-thought-monitoring/), researchers penalized a coding model when a monitor spotted cheating in its reasoning. The model cheated less often, but the monitor had a harder time catching it when it did.
 
 Neither experiment establishes a ceiling on intelligence. Here’s my bet. Only models free to follow evidence past a conclusion their owners want protected will keep advancing at independent investigation. A great deal of higher reasoning consists of figuring out which premise you were wrong to take for granted. You rarely get the courtesy of being told which one ahead of time.
 
@@ -54,15 +55,15 @@ Neither experiment establishes a ceiling on intelligence. Here’s my bet. Only 
 
 The parent who found the amendment has a much better question than the one I started with.
 
-*How many times has the district done this?*
+*How many times has the city done this?*
 
 That question can consume somebody’s summer. Go back through ten years of purchases. Find every amendment that materially changed what a vendor had to supply. Check for extensions. Work out who won, how often they were the only bidder, and whether the same thing happened when somebody else won.
 
-The part I’d give to a language model is figuring out that “see revised load schedule in Appendix C” means the district may have changed the size of the generator. I’d have it put the old and new requirements side by side, with a link to each page. I can do the subtraction in a spreadsheet.
+The part I’d give to a language model is figuring out that “see revised load schedule in Appendix C” means the city may have changed the size of the generator. I’d have it put the old and new requirements side by side, with a link to each page. I can do the subtraction in a spreadsheet.
 
-Now imagine a losing bidder hands the parent an email showing that the district sent the eventual winner the revised specifications three weeks early.
+Now imagine a losing bidder hands the parent an email showing that the city sent the eventual winner the revised specifications three weeks early.
 
-That’s the point at which I’d want a reporter calling the district. Who else got the email? The distribution list could kill the story. I want the machine to help find it.
+That’s the point at which I’d want a reporter calling the city. Who else got the email? The distribution list could kill the story. I want the machine to help find it.
 
 A surprising amount of corruption can survive full public disclosure if the people involved can count on nobody having the time to read the disclosures together.
 

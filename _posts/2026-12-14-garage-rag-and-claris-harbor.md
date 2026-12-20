@@ -2,7 +2,8 @@
 title: "Garage RAG was shipping 50 days before the Harbor story"
 seo_title: "Garage RAG and Claris Harbor | Rick Mark-Penwell"
 date: "2026-12-14 13:10:00 -0700"
-description: "I shipped Garage RAG 50 days before reports of Claris Harbor. Here’s what the apps share and what I want to know about MIT notices and GPU access."
+last_modified_at: 2026-12-19
+description: "I shipped Garage RAG 50 days before MacRumors covered Claris Harbor. Here’s what the apps share and what I want to know about MIT notices and GPU access."
 tags:
   - RAG
   - macOS
@@ -14,7 +15,7 @@ On September 21, 2026, I shipped [Garage 1.0](https://github.com/lwm-luminx/gara
 
 That installer is a timestamp anyone can check. Apple’s `pkgutil --check-signature` reports a trusted signature dated September 21 at 15:51 UTC under Developer ID Installer Richard Penwell. It also reports that Apple’s notary service trusts the package. GitHub published the release at 16:12 UTC that day.
 
-The source tells you what was already there. Garage 1.0 featured embedding models in the Mac interface, had a [model download service](https://github.com/lwm-luminx/garage-rag/blob/v1.0/macapp/Sources/GarageApp/Services/ModelDownloadService.swift) and exposed search over MCP. The [Python package’s MIT license](https://github.com/lwm-luminx/garage-rag/blob/v1.0/garage_python/LICENSE) read “Copyright (c) 2026 Rick Mark.” By the 1.5 release, the repository’s license used my full name, Rick Mark-Penwell.
+The source tells you what was already there. Garage 1.0 featured embedding models in the Mac interface, had a [model download service](https://github.com/lwm-luminx/garage-rag/blob/v1.0/macapp/Sources/GarageApp/Services/ModelDownloadService.swift) and let other apps search your index through the Model Context Protocol (MCP). The [Python package’s MIT license](https://github.com/lwm-luminx/garage-rag/blob/v1.0/garage_python/LICENSE) read “Copyright (c) 2026 Rick Mark.” By the 1.5 release, the repository’s license used my full name, Rick Mark-Penwell.
 
 On September 28, I added a [Developer ID–signed, notarized Garage 1.5 beta](https://github.com/lwm-luminx/garage-rag/blob/4c69ff389ec493d3f295cc7d35008b7e192aa09e/docs/appcast.xml#L31) to my update feed. That was the first entry in the feed. Garage 1.0 had already shipped a week earlier.
 
@@ -26,7 +27,7 @@ What I want to know is whether any of my code shipped in Harbor and why the list
 
 ## The first place I’d look
 
-Open Garage 1.5 and click **Acknowledgements** on the splash screen. That button opens a text file. It’s one of the least interesting things I’ve built, and it’s the first thing I’d look for in a copy of Claris Harbor.
+Open Garage 1.5 and click **Acknowledgements** on the splash screen. That button opens a text file. It’s one of the least interesting things I’ve built. A file like it is the first thing I’d look for in a copy of Claris Harbor.
 
 The file is called `THIRD_PARTY_NOTICES.txt`. It travels with Garage because I build on other people’s work. You can [see the button and the code behind it](https://github.com/lwm-luminx/garage-rag/blob/4c69ff389ec493d3f295cc7d35008b7e192aa09e/macapp/Sources/GarageApp/Views/SplashView.swift#L236) in the version I released in October.
 
@@ -83,7 +84,7 @@ I’d also like Claris to explain why the listing came down. [Harbor still has a
 I wrote Garage so people could build on it. If you shipped my work, keep the license with it. I put my name there for a reason.
 
 
-### How to check the 1.0 installer
+## How to check the 1.0 installer
 
 Download `GarageInstaller_arm64.pkg` from the [1.0 release](https://github.com/lwm-luminx/garage-rag/releases/tag/v1.0). You can check it without installing anything.
 

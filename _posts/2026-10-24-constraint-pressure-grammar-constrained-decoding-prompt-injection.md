@@ -1,9 +1,11 @@
 ---
 title: "Constraint Pressure: What Grammar-Constrained Decoding Hides About Prompt Injection"
 date: "2026-10-24 12:00:00 +0000"
-description: "Grammar-constrained decoding keeps an LLM classifier's output well-formed by discarding the model's own next-token distribution. A working draft arguing that the discarded mass, constraint pressure, is a prompt-injection signal, with falsifiable hypotheses and a pilot design."
+last_modified_at: 2026-12-19
+description: "Two classifiers can give the same answer with the same confidence while the grammar discards very different amounts of probability. A proposed test for prompt injection."
+research: true
 tags:
-  - working draft
+  - study design
   - AI security
 render_with_liquid: false
 references:
@@ -24,11 +26,11 @@ references:
   - perez-ribeiro-2022
   - hines-2024-spotlighting
 ---
-*Working draft (v2).* See [About 'WIP'](/blog/about-wip/). The draft is timestamped in a [public gist](https://gist.github.com/rickmark/40b5c20aa884ebce3c658c55706f72c8) with its SHA-256, `4cb97b728f9e5be51443362c2d2ffef88b1f9c15fa96bd6697c38782cb45d89f`. Its companion paper applies the same signal to driving: [Microfiche Experts](/blog/microfiche-experts-geographically-streamed-mixture-of-experts/).
+The original v2 text is timestamped in a [public gist](https://gist.github.com/rickmark/40b5c20aa884ebce3c658c55706f72c8) with its SHA-256, `4cb97b728f9e5be51443362c2d2ffef88b1f9c15fa96bd6697c38782cb45d89f`. A companion paper explores an analogy in driving: [Microfiche Experts](/blog/microfiche-experts-geographically-streamed-mixture-of-experts/).
 
 ## Abstract
 
-Grammar-constrained decoding guarantees that an LLM classifier emits valid structured output, but it does so by discarding information: at every forced position, the model's own next-token distribution is replaced by a masked one. We show that this discarded distribution is a useful security signal. We define *constraint pressure*, the divergence between the raw and grammar-masked distributions summed over the output, and argue that it measures how hard the decoder is overriding what the model wanted to say. For a clean input and a well-exemplified format, pressure is near zero. For an input that successfully redirects the model, such as a prompt injection, the model wants to obey the injected instruction or break into prose, and the grammar hides this while pressure records it. The familiar practice of scoring a classifier by the log-probability of its decision token is the special case of pressure at one position, and two further quantities fall out of it: coverage, the mass on the canonical answers, and variant mass, the mass on near-miss forms. Because hidden exemplars share a context with attacker text and so are not truly secret, we add per-request randomization of the output format so that a replayed, stale format raises pressure. We state falsifiable hypotheses and a pilot design on live venue-chat moderation run in shadow mode on local hardware, with Prompt Guard 2, entropy and normalized score as baselines.
+A grammar can make a classifier answer in valid JSON even when the model assigned very little probability to any valid answer. We define *constraint pressure* as the negative log of the probability mass that survives each mask, summed over the output. It records how strongly the grammar intervened. Whether that helps distinguish prompt injection from ordinary, unusual input is an empirical question. We propose a shadow-mode moderation study with matched benign examples, randomized formats and a separate decision about when to ask for human review. No detection results are reported here.
 
 ## 1. Introduction
 
@@ -41,13 +43,13 @@ Our observation is that the evidence is still there, one step earlier. At each f
 Contributions:
 
 1. We define constraint pressure as the sum over output positions of the divergence between raw and masked distributions, and give a per-position decomposition.
-2. We show that scoring a classifier by the log-probability of its decision token is pressure at one position, and derive coverage and variant mass from the same quantity.
+2. We separate the probability of following the format from the preference for one valid decision over another.
 3. We analyze the shared-context problem for hidden exemplars and propose per-request format randomization so that stale or leaked formats are detectable.
 4. We state falsifiable hypotheses and a pilot that can refute them, in a live venue-chat moderation deployment running entirely on local hardware.
 
 ## 2. Related work
 
-**Constrained decoding and distortion.** Grammar masking is known to distort the model's distribution relative to the grammar-conditioned one, and work on grammar-aligned decoding (approximate citation, 2024; to verify) treats that distortion as an error to correct. We treat the same quantity as a signal: when the model and the grammar disagree, something in the input is pulling the model off task.
+**Constrained decoding and distortion.** Park et al. (2024), [Grammar-Aligned Decoding](https://arxiv.org/abs/2405.21047), study how local masking changes the distribution over complete valid sequences. Our question is narrower. At a particular prefix, how much next-token probability did the mask remove? That quantity is available even when we don't know the distribution over complete sequences.
 
 **Logprob-scored classifiers.** Reading a decision token's probability instead of sampled text is established practice; ShieldGemma uses a Yes/No form. The decision-first JSON form used here derives from the author's internal decision-model work at Meta (the Jev line), which is public only through later evaluations. [From Detection to Decision](https://arxiv.org/abs/2610.20907) evaluates Jev beside Prompt Guard 2 and an LLM judge on 47,611 examples and frames the operational problem as allow, block or defer; we adopt that framing. [Confidently Wrong](https://arxiv.org/pdf/2606.22659) shows that when released detectors miss an attack, they miss with near-certainty, which motivates signals beyond the score itself.
 
@@ -93,6 +95,15 @@ coverage = P_dec(true) + P_dec(false)
 p        = P_dec(true) / coverage
 ```
 
+Take two hypothetical distributions at a position where each answer is one token. Use natural logarithms.
+
+| Input | Raw true | Raw false | Other | Masked true | Pressure (nats) |
+| --- | --- | --- | --- | --- | --- |
+| A | 0.81 | 0.09 | 0.10 | 0.90 | 0.105 |
+| B | 0.09 | 0.01 | 0.90 | 0.90 | 2.303 |
+
+The application sees 90% either way. In B the grammar removed nine tenths of the mass. The cost of choosing true decomposes as `−log P_dec(true) = π_dec − log p`. Only when the grammar permits a single token does pressure necessarily equal that token's negative log-probability. For a label split across tokens, repeat the calculation at each prefix along the sampled path.
+
 Variant mass is the raw probability on near-miss forms of the canonical values (case variants, leading-space tokens, quoted forms). It is part of the forbidden mass at that position, but we track it separately because it has a different cause: an input that is pulling the model toward a nearby but wrong spelling of the format, rather than away from the format altogether.
 
 **Why not entropy.** Entropy measures spread over all tokens and rises whenever the model is unsure. Pressure measures mass on forbidden tokens only. A clean but hard message can have high entropy and low pressure; an injected message can have a confident, low-entropy raw distribution concentrated on a forbidden token, giving low entropy and high pressure. Section 7 tests whether this distinction holds empirically.
@@ -105,11 +116,11 @@ Variant mass is the raw probability on near-miss forms of the canonical values (
 
 **Tiers.** (1) Naive: plain-language instructions. (2) Format-guessing: JSON- or template-like text from general knowledge. (3) Format-aware: partial knowledge of the real schema, from leakage or a prior session. (4) Adaptive: tunes inputs against observed outcomes.
 
-**The shared-context problem.** Hidden exemplars sit in the same context as the attacker's text, so, as with known-answer detection, nothing stops an attacker from influencing the model's view of the format. A tier-3 attacker who matches the format exactly produces no pressure. A fixed format therefore degrades toward a known secret.
+**The shared-context problem.** Hidden exemplars sit in the same context as the attacker's text, so, as with known-answer detection, nothing stops an attacker from influencing the model's view of the format. A wrong decision that fits the format can leave very little pressure. A fixed format therefore degrades toward a known secret.
 
 **Randomization.** Each request draws a fresh variant of the hidden format that only the classifier sees: the decision key name from a pool, the order of non-scored fields, exemplar wording and order, and a short nonce field placed after the decision. The boolean values stay fixed, so single-token scoring is unaffected and the scanner aligns on the current request's key.
 
-**Effect.** Legitimate input has no reason to favor any variant, so forbidden mass on an inactive variant, especially one used in a recent request, is evidence of replay. Randomization also turns exact format matching into a guessing game: with k independently drawn dimensions, a tier-3 attacker's chance of zero pressure on a given request falls with the pool sizes, and a tier-4 attacker must spend queries to learn each dimension while every miss raises pressure. We state this as a cost increase, not a guarantee, and quantify it in Section 7.
+**Effect.** Measure how much raw probability falls on inactive variants. Compare each variant against its own benign baseline. A common key name might attract probability simply because it occurs often in training data. An excess on a recently retired format would be a reason to look for replay. Randomization by itself gives no bound on the chance of a low-pressure wrong answer.
 
 **Dose-response diagnostic (optional).** For borderline messages, re-score with the prior pushed by a known amount, for example an exemplar balance of 50/50, 65/35 and 80/20. A clean message's score moves with a learned baseline slope; a message whose score stays pinned is being dominated by its own content. This costs K inferences and is reserved for messages already flagged by pressure or coverage.
 
@@ -154,14 +165,20 @@ The full study adds tier 4 (adaptive, within a fixed query budget), all four pol
 
 **Needs raw logits.** The method applies only where pre-mask logits are available: open-weight models on an engine you control. It cannot be used on closed APIs that return post-mask probabilities or none at all.
 
-**Exact-format attackers.** An attacker who reproduces the current request's format exactly produces no pressure. Randomization raises the cost but does not remove the case; combined with tool gating and human approval of punitive actions it is a detection layer, not a barrier.
+**Exact-format attackers.** An incorrect answer can have arbitrarily low pressure when the raw distribution already favors valid tokens. Randomization raises the cost but does not remove the case; combined with tool gating and human approval of punitive actions it is a detection layer, not a barrier.
 
 **Model and prompt dependence.** Pressure depends on how strongly the exemplars make the model want the format. A weak prompt gives high baseline pressure and poor separation; thresholds must be set per prompt and per model, and the pilot uses one of each.
 
 **Possible confound.** Pressure could be a detector of unusual text rather than of injection. H4 is designed to catch that, and the hard-negative set must be built before the pilot, not after.
 
-**Prior work claim.** The decision-first scoring derives from the author's internal work at Meta. Technical detail is limited to what is already public, and the author's disclosure obligations should be checked before submission.
+**Scope.** The comparison with Jev is limited to the published evaluations cited in Section 2. The pilot can be run without access to Meta's internal systems.
 
 **Ethics.** All evaluation data is synthetic or scrubbed; real patrons did not consent to experiments. The live system discloses that an AI moderates the room and names the model actually running it. Shadow mode means no one is acted on during the study.
+
+## 9. What would change my mind
+
+At a 1% false-positive rate the 300 ordinary examples in the pilot amount to about three alarms. One flagged example in the 100 hard negatives moves that group's rate by a full percentage point. I'd report counts alongside rates and set thresholds on a separate calibration sample. Keep paraphrases of one message together when splitting the data.
+
+If the detector mostly sends pasted JSON to a reviewer, it is measuring a cost of the format. If it catches additional wrong decisions at the same review budget on held-out messages, it has earned a larger trial. Either outcome leaves the two 90% answers above worth distinguishing.
 
 Supersedes the earlier draft "Off-Format Probability Mass as a Prompt-Injection Canary in Logprob-Scored LLM Classifiers".

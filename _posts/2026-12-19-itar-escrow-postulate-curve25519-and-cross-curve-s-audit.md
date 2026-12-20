@@ -4,8 +4,8 @@ seo_title: "ITAR Escrow Postulate, Curve25519 & Cross-Curve S★ Audit | Rick Ma
 date: "2026-12-19 20:10:00 -0700"
 last_modified_at: 2026-12-19
 description: "Testing an ITAR-era rigid-curve escrow postulate for NIST/SEC 2 curves, falsifying RSA p·q structure in S★, and auditing S★ and q★ across 50+ curves."
+research: true
 tags:
-  - working draft
   - cryptography
 math: true
 curve_figure: true
@@ -31,7 +31,7 @@ references:
   - {"title": "An Undisclosed Generation Procedure in the SEC 2 Prime Koblitz Curves", "url": "/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/", "type": "post"}
   - {"title": "Contrived r2: hiding shared half-points behind scalar tweaks", "url": "/blog/contrived-r2/", "type": "post"}
 ---
-*Working draft.* See [About 'WIP'](/blog/about-wip/) and the companion working paper, [A Unified 1,024-Bit Generative Model for the SEC 2 Prime-Field Koblitz Curves](/research/unified-1024-bit-koblitz-construction/). Verification scripts accompany this work at [https://github.com/rickmark/curve-walk](https://github.com/rickmark/curve-walk).
+See the companion paper, [A Unified 1,024-Bit Generative Model for the SEC 2 Prime-Field Koblitz Curves](/research/unified-1024-bit-koblitz-construction/). Verification scripts accompany this work at [https://github.com/rickmark/curve-walk](https://github.com/rickmark/curve-walk).
 
 In the [unified 1,024-bit Koblitz paper](/research/unified-1024-bit-koblitz-construction/), factoring $(p_{224} \cdot p_{256})$ out of the 1,014-bit master source $S^\star = P^\star(16) = q^\star (p_{224} \cdot p_{256}) \cdot 2^{168} + T_{166}$ reduced the four-curve SEC 2 `k1` half-point anomaly and rational prime-order compatibility across all six SEC 2 / NIST `r1` curves to a 366-bit quotient $q^\star = q_0 + 11316 \, (p_{160} p_{192})$. That paper modeled the non-public prefix $D_k = (D_0 + k M)$ under a benign baseline: raw bits drawn from a hardware true random number generator (TRNG) and conditioned onto the multi-curve lattice.
 

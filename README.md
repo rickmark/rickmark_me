@@ -39,12 +39,19 @@ redirecting to these paths). The Atom feed remains at `/blog/feed.xml`.
 Both `/robots.txt` and `/blog/robots.txt` permit crawling. The favicon is
 available at `/favicon.ico` and the legacy alias `/facicon.ico`.
 
+## Research status
+
+When finishing a working paper, set `research: true` in its front matter and remove
+the `working draft` tag and introductory notice. This retains the research listing
+and citation metadata. Describe any untested claims or pending standards approval
+in the article itself.
+
 ## SEO, AI discovery and legacy URLs
 
 Every build generates canonical links, social metadata (with an `og:image` for every
 page: the post's `image`, else its first inline image, else the portrait), a JSON-LD
-graph (WebSite, Person, the page, and BlogPosting, or ScholarlyArticle for posts tagged
-`working draft`), a sitemap at `/sitemap.xml`, an Atom feed at `/blog/feed.xml`,
+graph (WebSite, Person, the page, and BlogPosting, or ScholarlyArticle for posts with
+`research: true` or the `working draft` tag), a sitemap at `/sitemap.xml`, an Atom feed at `/blog/feed.xml`,
 `/llms.txt` (a guide with every article's summary) and `/llms-full.txt` (the full
 Markdown of every article). Keep each post's `description` a real summary: search
 results show the first ~160 characters, and the build trims longer ones at a sentence
@@ -86,7 +93,7 @@ references:
 
 The build renders a numbered References section at the end of the post, adds a
 schema.org `citation` list to the article's JSON-LD, Google Scholar `citation_reference`
-tags on working drafts, a References block in `/llms-full.txt`, and lists every keyed
+tags on research articles, a References block in `/llms-full.txt`, and lists every keyed
 work on `/research/references/` with links back to the articles citing it. An unknown
 key, a malformed arXiv id or DOI, or a missing URL fails the build. Verify each new entry
 against its source before adding it.

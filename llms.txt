@@ -14,7 +14,7 @@ Research is dated and may describe historical platform behavior. Articles tagged
 ## Start here
 
 - [About Rick Mark-Penwell]({{ '/about/' | absolute_url }}): Biography, career and Apple security research.
-- [Research papers]({{ '/research/' | absolute_url }}): Working papers on Apple and platform security, hardware, AI security and cryptography.
+- [Research papers]({{ '/research/' | absolute_url }}): Research articles and working papers on Apple and platform security, hardware, AI security and cryptography.
 - [Blog]({{ '/blog/' | absolute_url }}): Complete chronological article archive.
 - [Products]({{ '/products/' | absolute_url }}): Products and services with links to their own sites.
 - [Open-source projects]({{ '/#projects' | absolute_url }}): Project and organization directory.
@@ -30,11 +30,11 @@ Research is dated and may describe historical platform behavior. Articles tagged
 - [Source repository](https://github.com/rickmark/ecc-curve-research): Redacted archive with authorship evidence, coverage limitations and file hashes.
 
 ## Research papers
-{% for post in site.posts %}{% if post.tags contains 'working draft' %}
-- [{{ post.title | strip_html | replace: '[', '\[' | replace: ']', '\]' }}]({{ post.url | absolute_url }}): {{ post.date | date: '%Y-%m-%d' }}. {{ post.description | strip_newlines }}{% endif %}{% endfor %}
+{% for post in site.posts %}{% if post.research %}
+- {% if post.tags contains 'working draft' %}Working draft · {% endif %}[{{ post.title | strip_html | replace: '[', '\[' | replace: ']', '\]' }}]({{ post.url | absolute_url }}): {{ post.date | date: '%Y-%m-%d' }}. {{ post.description | strip_newlines }}{% endif %}{% endfor %}
 
 ## Articles
-{% for post in site.posts %}{% unless post.tags contains 'working draft' %}
+{% for post in site.posts %}{% unless post.research %}
 - [{{ post.title | strip_html | replace: '[', '\[' | replace: ']', '\]' }}]({{ post.url | absolute_url }}): {{ post.date | date: '%Y-%m-%d' }}. {{ post.description | strip_newlines }}{% endunless %}{% endfor %}
 
 ## Optional

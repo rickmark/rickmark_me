@@ -2,53 +2,53 @@
 title: "Sixty Days, Nine Rejections, and Why I Keep a Dated Record"
 seo_title: "Velvet, App Review and a Dated Record | Rick Mark-Penwell"
 date: "2026-12-12 13:00:00 -0700"
-description: "Updated Dec 14: Hot Mess 3.0 approved but not distributed until I said so publicly.  Velvet, the staff side of Hot Mess's \"I feel unsafe\" button, has spent 60 days in Apple's App Review with nine rejections. The dated timeline, and why I keep a public record of my work."
+last_modified_at: 2026-12-19
+description: "Velvet drew nine rejections in 60 days. The December 14 update tracks the 47 minutes between Hot Mess 3.0’s approval email and its appearance on the App Store."
+
 tags:
   - app review
   - hot mess
 render_with_liquid: false
 ---
-I've been building Hot Mess since 2014.  It's a free app for queer nightlife (bars, drag shows, the club you didn't know was two blocks away) and it has never run ads or sold anyone's data.  Velvet is the other half of it: the app the staff at those bars use when a guest taps "I feel unsafe" in Hot Mess, so someone on shift can claim the alert and actually go help.  Staff also use it to moderate their venue's chat and run the door.
+I built Hot Mess as a free app for queer nightlife (bars, drag shows, the club you didn't know was two blocks away). It has never run ads or sold anyone's data.  Velvet is the other half of it: the app the staff at those bars use when a guest taps "I feel unsafe" in Hot Mess, so someone on shift can claim the alert and actually go help.  Staff also use it to moderate their venue's chat and run the door.
 
 Velvet first went to Apple's App Review on October 13.  Today is December 12.  That's 60 days, and in that time Apple has rejected it nine times across iPhone, iPad and Apple TV.  I want to lay out what happened, with dates, because I think it matters for every small developer.  I also want to explain why we've started keeping a public, dated record of our work in the first place.
 
-## Update, December 14: approved, then not distributed
+## Update, December 14: 47 minutes from approval email to listing
 
 This morning at 3:30 AM Mountain I submitted Hot Mess 3.0 for iPhone.  This afternoon Apple told me "Version 3.0 has been approved."
 
 ![iPhone lock screen at 13:39 on Monday, December 14: "Hot Mess - LGBT Nightlife Submission: Version 3.0 has been approved"](/assets/images/sixty-days-nine-rejections-dated-record/hot-mess-3-0-iphone-notifications.png)
 
-It didn't go to distribution.  The version is set to release automatically on approval, with no release date and no phased rollout, so the next step should have been Ready for Distribution.  It didn't get there.
+I’d set the version to release automatically on approval, with no release date or phased rollout. [Apple lists a processing step](https://developer.apple.com/help/app-store-connect/reference/app-information/app-and-submission-statuses) that can take up to 24 hours. What caught my eye was that the version still said *In Review*.
 
-App Store Connect's own App Review page shows both halves of that.  The iOS 3.0 submission says Review Completed, and on the same page the sidebar still says iOS 3.0 In Review.  The same page also shows who submitted Hot Mess: every version listed, 2.10 through 3.0, says "Submitted by Rick Mark."  Apple's own record credits Hot Mess to me.
+App Store Connect's own App Review page shows both halves of that.  The iOS 3.0 submission says Review Completed, and on the same page the sidebar still says iOS 3.0 In Review.  The same page also shows who submitted Hot Mess: every version listed, 2.10 through 3.0, says "Submitted by Rick Mark."
 
 ![App Store Connect, Hot Mess App Review page: every submission from iOS 2.10 to 3.0 shows Submitted by Rick Mark; the iOS 3.0 submission shows Review Completed while the sidebar shows iOS 3.0 In Review](/assets/images/sixty-days-nine-rejections-dated-record/hot-mess-3-0-app-review-page.png)
 
-The App Store Connect API says the same thing.  At 1:52 PM the submission read COMPLETE and the item read APPROVED, with the last change credited to Apple, while the version still read IN_REVIEW.  Nobody on our side has touched it since I submitted it.
+The App Store Connect API says the same thing.  Around 1:52 PM the submission read COMPLETE and the item read APPROVED, with the last change credited to Apple, while the version still read IN_REVIEW.  Nobody on our side has touched it since I submitted it.
 
-That isn't what approval looks like.  This morning Focus and Soapbox 1.14 for Mac, on the same account, went from approved to Ready for Distribution within the same minute.
+For comparison, that morning Focus and Soapbox 1.14 for Mac, on the same account, went from approved to Ready for Distribution within the same minute.
 
 ![Mac notifications: Hot Mess iOS 3.0 approved, with no Ready for Distribution notice; Focus and Soapbox for Mac 1.14 approved and changed to Ready for Distribution at 9:38 and 9:39](/assets/images/sixty-days-nine-rejections-dated-record/mac-notifications-hot-mess-vs-focus-soapbox.png)
 
 So, direct questions for Apple:
 
-1. Hot Mess iOS 3.0 was approved.  What happened between that approval and distribution, and who or what held it?
+1. Hot Mess iOS 3.0 was approved.  What happened between that approval and distribution, and was there a hold?
 2. Has anything about the approved submission, its build or its review record changed since the approval notice?  If so, what, when and by whom?
 3. Was there a hold or flag on Hot Mess or on my account?  If so, who placed it, and why wasn't I told?
 4. Why did Apple's own page say Review Completed and In Review for the same version at the same time?
-5. Was the preview screenshot that credits me as the author the reason 3.0 was held after approval?  If so, who raised it, and on what basis?
+5. Did anyone flag the preview screenshot showing my name?  If so, who raised it, and on what basis?
 
 **2:22 PM:** Hot Mess 3.0 is now on the App Store, about 47 minutes after the approval email, and after I'd said publicly on Threads that it wasn't being distributed.  The listing credits the developer as Rick Penwell.
 
 ![App Store page for Hot Mess 3.0 at 14:22, "Yours, your way." preview, iPhone and iPad, developer Rick Penwell](/assets/images/sixty-days-nine-rejections-dated-record/hot-mess-3-0-live-app-store-1422.jpg)
 
-Look at that preview.  It's my own profile screen, with my name, Rick Mark, on it, in an app whose developer line also credits me.  That's credit for the author, the same thing I wrote about with [Garage and Claris Harbor](/blog/garage-rag-and-claris-harbor/).  I believe that credit is what became the issue between approval and distribution.
-
-I'm glad it's out.  An approved app that sat undistributed until I complained in public is still something Apple can explain in one sentence, and I'd still like that sentence.
+The preview shows my profile under the name Rick Mark. I care about credit for my work, as I wrote in [Garage and Claris Harbor](/blog/garage-rag-and-claris-harbor/). I wondered whether that screenshot came up in review. The timestamps alone can’t tell me that, or whether my Threads post had anything to do with the release.
 
 ## What App Store Connect actually records
 
-All times are Mountain Time, from Velvet's App Store Connect history.
+All times are Mountain Time, from Velvet's App Store Connect history. I’ve put the [supporting records and open questions](/blog/velvet-app-review-record/) in a companion post.
 
 - **Oct 21** - rejected, 2.1.  App Review couldn't sign in with our review code.  Fair, we fixed it.
 - **Oct 23** - rejected, 2.1(b), questions about our business model.  Velvet sells nothing.  We answered the same day.
@@ -62,7 +62,9 @@ All times are Mountain Time, from Velvet's App Store Connect history.
 - **Dec 8, 11:55 AM** - Velvet for Mac 1.0 approved, 18 days 17 hours after we submitted it.  The first Velvet version Apple has approved for the App Store on any platform.
 - **Dec 12, 4:12 AM** - Velvet for Apple TV rejected again, this time 2.3 (accurate metadata): the notice says its required device capabilities stop it installing on the review Apple TV (tvOS 27.2).
 
-That last one is the one that got me.  The build Apple reviewed today, 430394, is the exact same binary Apple installed and tested on November 28, when it rejected the app for a different reason.  Nothing in it has changed.  App Store Connect's own record of the build lists one device requirement: arm64.  Xcode adds that to every Apple TV app, and every Apple TV that can run App Store apps has an arm64 chip.  It needs tvOS 17 or later.  So the binary Apple installed two weeks ago now apparently can't be installed.  I replied with those facts this morning, asked which Apple TV model they used and what error they saw, and resubmitted the same build.
+That last one is the one that got me.  The build Apple reviewed today, 430394, is the same build Apple reviewed on November 28, when it rejected the app for a different reason.  We didn’t upload a replacement.  App Store Connect's own record of the build lists one device requirement: arm64.  The minimum OS is tvOS 17. Apple’s notice lists tvOS 27.2. I can’t tell from those requirements why the install failed.
+
+I replied this morning, asked which Apple TV model they used and what error they saw, and resubmitted the same build.
 
 Six rejections on iPhone and iPad, three on Apple TV, every one answered within about a day.  Most of those 60 days Velvet wasn't being reviewed at all - it was sitting in the queue.
 
@@ -72,7 +74,7 @@ Google approved Velvet for Android phones, tablets and Android TV, and it's been
 
 And our other apps keep getting approved.  Over the same weeks Apple approved Hot Mess 2.2 through 2.10, Focus, Backstage, Soapbox and Arbiter.  Same developer, same account, same codebase underneath (AudienceKit) - one app stuck for two months.
 
-So the delay doesn't actually keep Velvet away from venues.  It keeps it out of the App Store, which means staff on Apple devices get a worse, slower path than staff on Android, and nobody is safer for it.  The holidays are the busiest weeks of the year in queer bars, and for a lot of LGBTQ+ people they're also some of the hardest.  Every week Velvet waits is a week some bartender answers an "I feel unsafe" alert on a beta, or without the app at all.
+So the delay doesn't actually keep Velvet away from venues.  It keeps it out of the App Store on iPhone, iPad and Apple TV, which means staff on those devices get a worse, slower path than staff on Android, and nobody is safer for it.  The holidays are the busiest weeks of the year in queer bars, and for a lot of LGBTQ+ people they're also some of the hardest.  Every week Velvet waits is a week some bartender answers an "I feel unsafe" alert on a beta, or without the app at all.
 
 ## Why I keep a dated record
 
@@ -85,7 +87,7 @@ There have also been attempts to claim Hot Mess itself, or to misrepresent who o
 - **Love Wins Media, Inc. owns Hot Mess and AudienceKit** - the name, the apps, the code, the art and the writing.
 - **Nobody holds a license to any of it** except the published ones: our Terms for using the apps, the AudienceKit SDK License (unmodified, with a real subscription), and the open-source repos we've released under MIT, which cover only that code.
 - **Hot Mess™ has been our name in public since September 2014**, and that continuous use is where our rights in it come from.  We're preparing a new application with the USPTO.
-- **Any contract where someone claims to grant rights in Hot Mess grants nothing**, because nobody can sell what they don't own.  If you signed one of those, it isn't your fault, and you can come straight to me.
+- **We haven’t authorized anyone else to sell rights in Hot Mess.**  If you signed one of those, it isn't your fault, and you can come straight to me.
 
 The full statement is at [hotmess.social/ip](https://hotmess.social/ip/) and [audiencekit.com/ip](https://audiencekit.com/ip/).
 
@@ -106,9 +108,11 @@ What I actually want to go after is the gatekeeping model itself.  When a single
 
 If you run a venue, or you've had a review go sideways like this, I'd really like to hear from you.  And if you've ever been told someone else owns or speaks for Hot Mess, I'd like to hear about that too.
 
-## Update, December 14: a callback to someone else's number
+## Update, December 14: a callback to a number I don’t recognize
 
-This started earlier in the day.  Around 12:30 PM Mountain, a Mac approval came through, and then it turned into a pair of TestFlight approvals instead.  TestFlight builds go through Apple's separate beta review, with different reviewers, so an App Store approval isn't supposed to turn into TestFlight approvals.  At 1:35 PM App Store Connect emailed me that Hot Mess 3.0's review was complete.  When it didn't go to distribution, I said so publicly on Threads.  Apple saw it and opened a support case for me, and at 1:47 PM Apple set up a phone appointment for me, a callback at about 4:30 PM Mountain.  Then the phone number on it changed to one that isn't mine, a 202 (Washington, DC) number.  So the call Apple arranged for me was set up to go to someone else.  At 2:19 PM, Apple's own Support app, which lists calls, chats and reservations with Apple Support for the past 90 days, showed no case and no scheduled call at all.  That's the man in the middle I expected to find somewhere in this, and now it has a date on it like everything else.  I'm asking Apple where that number came from, in [an open letter](/blog/open-letter-to-apple-callback/), and I'll publish the answer.
+At 1:47 PM Mountain, twelve minutes after the approval email, Apple Support scheduled a callback for about 4:30 PM. The appointment later showed a number with a 202 area code. It isn’t mine. At 2:19 PM I couldn’t find the case or the call in the Apple Support app.
+
+I’m concerned about who might have received that call. I’ve asked Apple [where the number came from](/blog/open-letter-to-apple-callback/) and will publish its answer.
 
 ![Mail inbox: App Store Connect "Review of your Hot Mess - LGBT Nightlife..." "Congratulations! Review of your submission..." at 13:35, then Apple Support "Your upcoming phone call with Apple" at 13:47 (case ID hidden)](/assets/images/sixty-days-nine-rejections-dated-record/hot-mess-3-0-approval-then-callback-emails.png)
 

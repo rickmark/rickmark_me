@@ -94,10 +94,12 @@ async function source(file) {
   if (!match) throw new Error(`Missing front matter: ${file}`);
   return { ...parse(match[1]), body: text.slice(match[0].length), file };
 }
+const draftTag = 'working draft';
 const allPosts = await Promise.all((await readdir('_posts')).filter(f => f.endsWith('.md')).map(async file => {
   const post = await source(`_posts/${file}`);
   const slug = file.slice(11, -3);
-  return { ...post, layout: 'post', url: post.permalink || `/blog/${slug}/`, date: iso(post.date), tags: post.tags || [] };
+  const research = post.research === true || (post.tags || []).includes(draftTag);
+  return { ...post, research, layout: 'post', url: post.permalink || `/blog/${slug}/`, date: iso(post.date), tags: post.tags || [] };
 }));
 allPosts.sort((a,b) => b.date.localeCompare(a.date) || b.file.localeCompare(a.file));
 // Unlisted review copies render at their own URL without changing feeds or navigation.
@@ -199,7 +201,6 @@ function snippet(text, limit = 160) {
   if (out.trim().length >= 70) return out.trim();
   return clean.slice(0, limit - 1).replace(/\s+\S*$/, '').replace(/[,;:\s]+$/, '') + '…';
 }
-const draftTag = 'working draft';
 const person = {
   '@type': 'Person', '@id': absolute('/about/#person'), name: site.author.name,
   alternateName: site.author.alternate_names, url: site.author.url,
@@ -241,7 +242,7 @@ function seo(page) {
   if (article) {
     const words = String(page.content ?? '').replace(/<pre[\s\S]*?<\/pre>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
     graph.push({
-      '@type': draft ? 'ScholarlyArticle' : 'BlogPosting', '@id': `${url}#article`,
+      '@type': page.research ? 'ScholarlyArticle' : 'BlogPosting', '@id': `${url}#article`,
       headline: name.length > 110 ? snippet(name, 110) : name, name, description, url,
       datePublished: page.date, dateModified: iso(modified),
       ...(draft ? { dateCreated: page.date, creativeWorkStatus: 'Draft' } : {}),
@@ -256,7 +257,7 @@ function seo(page) {
     node.mainEntity = {'@id': person['@id']};
   } else if (page.url === '/blog/' || page.url === '/research/') {
     node['@type'] = 'CollectionPage';
-    node.mainEntity = itemList(page.url === '/research/' ? site.posts.filter(p => p.tags.includes(draftTag) || p.tags.includes('research archive')) : site.posts);
+    node.mainEntity = itemList(page.url === '/research/' ? site.posts.filter(p => p.research || p.tags.includes('research archive')) : site.posts);
   } else if (page.url === '/') {
     node.about = {'@id': person['@id']};
   }
@@ -282,7 +283,7 @@ function seo(page) {
     meta('twitter:image', absolute(image), 'name'), meta('twitter:image:alt', imageAlt, 'name'),
     article ? meta('article:published_time', page.date) + meta('article:modified_time', iso(modified)) + meta('article:author', site.author.url) + page.tags.map(tag => meta('article:tag', tag)).join('') : '',
     // Google Scholar reads Highwire Press tags; give working papers and their reference lists.
-    draft ? [meta('citation_title', name, 'name'), meta('citation_author', site.author.name, 'name'),
+    page.research ? [meta('citation_title', name, 'name'), meta('citation_author', site.author.name, 'name'),
       meta('citation_publication_date', page.date.slice(0, 10).replace(/-/g, '/'), 'name'),
       page.pdf ? meta('citation_pdf_url', absolute(page.pdf), 'name') : '',
       ...page.citations.map(ref => meta('citation_reference', [`citation_title=${ref.title}`, ...ref.authors.filter(a => a !== 'et al.').map(a => `citation_author=${a}`),
@@ -378,7 +379,7 @@ await emit('/redirects.json', JSON.stringify(redirects, null, 2));
 const indexable = pages.filter(p => p.sitemap !== false && !p.redirect_to);
 // Listing pages change whenever a post they list does.
 const newest = posts => posts.map(p => iso(p.last_modified_at || p.date)).sort().at(-1);
-const listingDates = {'/': newest(site.posts), '/blog/': newest(site.posts), '/research/': newest(site.posts.filter(p => p.tags.includes(draftTag)))};
+const listingDates = {'/': newest(site.posts), '/blog/': newest(site.posts), '/research/': newest(site.posts.filter(p => p.research))};
 for (const page of indexable) if (!page.date && !page.last_modified_at && listingDates[page.url]) page.last_modified_at = listingDates[page.url];
 const lastmod = p => p.last_modified_at || p.date ? `<lastmod>${iso(p.last_modified_at || p.date)}</lastmod>` : '';
 // Each page's language versions, in the sitemap hreflang format search engines read.

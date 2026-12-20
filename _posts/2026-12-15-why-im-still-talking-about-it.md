@@ -1,12 +1,13 @@
 ---
 title: "Why I’m Still Talking About It"
 date: "2026-12-15 00:28:00 -0700"
+last_modified_at: 2026-12-19
 description: "What does reversing an App Store decision give me back? A personal account of Hot Mess, AudienceKit, and the questions I still have for Apple."
 render_with_liquid: false
 ---
 If Apple reverses an App Store rejection on Friday that it had no business issuing on Monday, which button in App Store Connect do I push to get my week back?
 
-I started [Hot Mess](https://hotmess.social) in 2015. I wanted to be able to answer a fairly simple question on a Friday night. Where are my friends going, who’s spinning, and what’s going on when I get there? In the process of indexing a queer nightlife scene by its people, places and events, I ended up building something other communities could use to do the same thing. That’s [AudienceKit](https://audiencekit.com).
+I started [Hot Mess](https://hotmess.social) to answer a fairly simple question on a Friday night. Where are my friends going, who’s spinning, and what’s going on when I get there? In the process of indexing a queer nightlife scene by its people, places and events, I ended up building something other communities could use to do the same thing. That’s [AudienceKit](https://audiencekit.com).
 
 Now consider what a week means to Hot Mess. If the point of a release is to get people to a particular show on Friday night, Apple can approve it Saturday morning and the show will still be over.
 
@@ -58,7 +59,7 @@ That’s the part of keeping quiet that scares me. My silence could be taken as 
 
 Take [Garage RAG](https://garagerag.app). I made the source code public. Where in that decision did I give anybody permission to pass my work off as their own?
 
-What I saw was outright theft of my intellectual property. The app in question quietly disappeared from the App Store. I’ve yet to see a public apology from Apple.
+I suspected someone had passed off my work as their own. As I wrote in [my comparison of Garage and Claris Harbor](/blog/garage-rag-and-claris-harbor/), I haven’t verified whether Harbor used my code or what notices it carried. Its App Store listing disappeared, and I still don’t know why. I’ve yet to see a public apology from Apple.
 
 Anybody who saw the app while it was on the store could have come away thinking somebody else had done my work. How exactly does quietly pulling the app correct that impression? For that matter, how would any of those people even know to go back and look?
 

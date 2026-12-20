@@ -1,7 +1,8 @@
 ---
-title: "WIP: How did PKI become a joke?"
+title: "How did PKI become a joke?"
 date: "2024-11-30 09:48:06 +0000"
-description: "If a system asks for your private key or hands you one with your CSR, it is doing PKI wrong. Notes on how PKI practice went astray."
+last_modified_at: 2026-12-19
+description: "A certificate renewal on a NAS should take one public file in each direction. What a CSR proves, what key attestation adds, and how to handle a failed appliance."
 render_with_liquid: false
 redirect_from:
   - /wip-how-did-pki-become-a-joke/
@@ -10,59 +11,66 @@ references:
   - rfc2986
   - cabf-baseline
 ---
-### tl;dr
+## tl;dr
 
-If your system asks you to both upload a certificate and a private key, or it generates a CSR (certificate signing request) and also gives you the private key, you're doing PKI wrong...
+Ask a NAS for a certificate signing request and you might get the private key along with it.
 
-Also don't laugh - but this commentary is directly opposed to goals of US national security, but I've lived through that being used inappropriately. - signed, Mark
+I have a perfectly good place to keep the private key for my NAS. It's the NAS.
 
-# Terms
+## Terms
 
-- PKI - Public Key Cryptography
-- CSR - Certificate Signing Request
-- Private Key - The key material that matches the public key in a given CSR or Certificate
-- CA - Certification Authority - a trusted issuer of certificates
-- Public Key Algorithm - the particular mathematical basis for PKI, in practice either RSA (very common) or ECC (elliptical curve, less supported but better). Finally ECDSA or DSA - signature only - not common in TLS.
-- PEM - Privacy Enhanced Mail - A form of encoding a private key or certificate in base64 to prevent non-printing or non-copy paste characters for reasons of portability
-- BER / DER - Basic Encoding Rules  / Distinguished Encoding Rules - The binary version in ASN.1 for a certificate or private key. Follows rules such as PKCS but often encoded via PEM for ease.
-- "Self Signed" - A certificate that is in its own right a CA (Overly simplistic as CA's also require the extended attribute to become issuers). These are very common in appliances such as the Synology which issues it's own certificate until a replacement is made.
+PKI stands for *public key infrastructure*. Here's the bit of infrastructure I want when I put a certificate on the web interface of a box in my closet.
 
-# The Beef...
+The box generates a key pair. It puts the public key and the name I'd like certified in a certificate signing request (CSR) and signs the request with the private key. A certificate authority (CA) checks the signature, checks my authority to use the name and issues a certificate binding the name to the public key.
 
-Any system that requires you to both upload the private key material, as well as the certificate is doing PKI wrong. This is because in a PKI system, the private key material is truly private to the system that will use it. If you generate this material on your laptop then upload it, well, your laptop and any virus or MDM also saw that key. Moreover, most truly secure systems such as the TPM or an HSM do not export this material. This means that if you upload this key, it's not likely to be hardware backed.
+I can carry both the request and the resulting certificate between the box and the CA on my laptop. Neither file needs to be secret. Neither file needs to give my laptop the ability to impersonate the box.
 
-## The Culprits
+## The beef
 
-- Synology - Synology allows you to upload a key as well as the certificate, but when you go to use the advanced option of "Generate CSR", you're placed into the funny scenario of having it be "almost right". The resulting CSR includes the private key, making the CSR process as pointless as could be. 2/10 stars. Got CSR, failed by providing key.
-- Ubiquity - uhgh - BUT LET ME TELL YOU WHY! - (don't get it twisted, I still run their equipment because at the price point it's the best - but if I had Cisco money...)
-  - EVERY device they sell ought have a full TPM or similar concept. Majority of their network stack depends on shared authentication keys. If I had a magic wand
-  - They blew uBoot - and still won't disclose their GPL required source.
-    - They permit a RSA exponent of `0` in some devices, and anything raised to zero is... This led to a huge amount of boot time persistent malware that ends up being RMAs that don't get diagnosed.
-    - You cannot generate a CSR even from the top of the line Enterprise Fortress Gateway
-    - If I were them, I'd permit RADIUS and Unifi <-> Unifi devices to use 802.2x with PKI (TLS/TTLS etc) or IPv6 / IPSec based transits. Instead yo get a cheep in-the-clear bearer approach.
-      - They own the hardware, they can surely embed a Ubiquity ICA (Intermediate CA) cert into PROM (program once ROM) in every device that proves authentic Ubiquity devices.
-- IoT / Anything with Poor Algorithm Support - These are usually devices that support "TLS" but haven't been updated in a dog's age. (anyone know how long that phrase means?). These devices do not support upload of a Root CA to permit DPI (deep packet inspection) nor do they support modern key lengths or algorithms. Almost any system gives you a dropdown of RSA lengths from `1024`/`2048`/`4096` - but the truth is it could be a dropdown with an input permitting longer key lengths to provide longevity. Frequently worse yet, these systems are using `nginx` and `openssl` to do the work, so they are artificially restricting the choices that could produce better security.
+I used to tell people that if the setup page had a field for uploading a private key, the vendor had done PKI wrong. That's a lousy test. I might be moving an existing service onto a load balancer that terminates TLS. An import button comes in handy.
 
-## The Heros
+Here's a better test. **Can I renew the certificate without ever being in possession of the private key?**
 
-- Yubikeys and YubiHSMs provide the ability to provide key attestation. This means there's a cryptographic way for
-- LetsEncrypt - Let's Encrypt will never accept nor generate a private key. This is the definition of doing PKI right. It receives a CSR, and then upon domain validation issues a (relatively short lived for good reason) certificate.
+On a box with a non-exportable key, I can give the person who manages DNS the job of renewing the certificate. I don't have to give them a copy of the server's credentials to do it. That's a useful division of labor even if both people are me.
 
-## The Anti-Heros
+## The culprits
 
-- Apple - For a company whose brand is security and privacy to get this SO CLOSE and yet fail is heartbreaking. The SEP permits hardware backed keys, but ONLY if they are `scep256k1` (which I'll admit is a great curve and choice!). There's no good reason that RSA nor other curves are supported, nor better support for key attestation. (in fact they do such key attestation for a number of other functions such as SIM move as well as iCloud login - find this under
+In the Synology workflow I wrote about in 2024, the key came back *alongside* the CSR. That's an important correction to my original notes. The [PKCS #10 request format](https://www.rfc-editor.org/rfc/rfc2986.html#section-4) has no field for a private key. Downloading the bundle puts a copy of the secret on the administrator's laptop. If I back up my Downloads folder, I get another copy.
 
-# Recommendations
+On my UniFi gear I wanted to go a step further. Say I own twenty access points. When I retire number seven, I'd like to revoke number seven's credential and leave the other nineteen alone. A factory credential could help identify a device at enrollment. Only I can tell you which nineteen still belong on my network.
 
-## Internal Use Only Certificates
+<span id="the-heros"></span>
 
-The scheme to extend a certificate is pretty common. All that needs be done is an issuance of a new OID (Object Identifier) and my proposal is for two new OIDs
+## Two things worth copying
 
-- Internal Use Only - A boolean in certificates meaning that they are to be issued and trusted only by origination. This allows for certificates that are clearly distinguished to be trusted by one org vs the world. This bisects the problem of certificates being ambiguous between public internet trust and internal trust. Each IUOU cert should also include a provable "realm" such as the DNS name of the org for which it is applicable.
-- Realm - A way to indicate a sphere of control of IUOU. This permits one orgs IUOU to be segmented from another organizations IUOU.
-- rDNS Purpose - Instead of requiring a company to register an OUI, we can use reverse DNS names to indicate intended usage. This may be `com.splunk.indexer.forward` to indicate the HTTPS endpoint is for forwarding data. This is backward compatible and can be restricted by a SNI (TLS server name indication) like restriction from a certificate to its use in context.
+[Let's Encrypt](https://letsencrypt.org/how-it-works/) gets the division of labor right. The ACME client handles the site's key and sends a signed request to the CA. Where I run that client matters. A central renewal server that generates every key and pushes them out to my appliances now has access to every one of those keys.
 
-## Key Generation Indicators
+[YubiKey PIV attestation](https://docs.yubico.com/hardware/oid/oid-piv-arc.html) answers a different question. Was this particular key generated on the token? I can check the attestation against a root I trust and compare the attested public key with the one in the request. A perfectly good CSR signed with a key I imported yesterday would pass the ordinary signature check.
 
-- Inclusion of OUIs for hardware backed, key-never, etc.
-- Unwrapping - A new EKU. Unwrapping certificates are used to indicate that the TLS connection is to a dutiful Deep Packet Inspection (DPI) device. These certificates are valid certificates issued to a DPI root CA, but include additional details such as the true certificate. This assists with schemes such as CT (Certificate Transparency) as well as user consent ("The connection is monitored by 'Some Company Inc'"). This also allows for certificate pinning and DPI to coexist by permitting CT and pinning to occur against the original certificate and chain.
+<span id="the-anti-heros"></span>
+
+## Where the pieces don't quite fit
+
+Apple's [Secure Enclave API](https://developer.apple.com/documentation/security/protecting-keys-with-the-secure-enclave) lets an application generate a P-256 key and sign with it without reading out the private key. I got the curve name wrong in the original draft. It's P-256 (secp256r1).
+
+Now try to use that key with an application whose only configuration option is a path to a PEM file containing the private key. What filename do I give it? The application needs a way to ask the key to sign. Adding another file format to the import dialog won't help.
+
+## Recommendations
+
+Give the box a list of pending requests. Show the names, the creation date and a fingerprint of each public key. When I upload the signed certificate, match it to the pending key and check the names and chain before switching over. Keep the old certificate available until the new configuration works.
+
+### Internal use only certificates
+
+My first pass at this proposed an “internal use only” flag, a realm and a purpose like `com.splunk.indexer.forward`. Consider what happens when a client ignores all three. If it trusts the issuer and accepts the server name, my carefully labeled internal certificate may still work there.
+
+I'd start with the forwarding agent. Give it a dedicated trust store for the organization, an expected server name and a policy for which certificates it accepts. If I need a private extension, I have to decide what an older client should do. Under [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2), an unrecognized critical extension causes rejection. That's a deployment decision I have to make before issuing the first certificate.
+
+### Key generation indicators
+
+I'd like a CA that advertises hardware-backed keys to say what evidence it verified at issuance. Copying a checkbox from the request into the certificate tells me what the applicant wanted me to believe.
+
+The same problem sank another idea in my notes. I wanted an inspection proxy to show the browser the original site's certificate. That would be useful disclosure. The proxy can copy a public certificate just as easily as I can. Seeing it doesn't establish who is at the other end of the proxy's connection.
+
+The last test I'd put in the appliance manual is the one that usually gets me an argument about backups. **What happens when the NAS dies?**
+
+For the web interface, generate a fresh key on the replacement, authorize the name again, install the new certificate and revoke the old one. If the box also held the only key that can decrypt my disks, I have an entirely different recovery problem. I'd like to know how to recover my data before the box dies. I can live without a backup of the key that served the login page.

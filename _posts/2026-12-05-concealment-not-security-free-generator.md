@@ -3,10 +3,10 @@ title: "Concealment, Not Security: the Free Generator and the Verifiably-Random 
 seo_title: "Verifiably Random b, Free Generator G | Rick Mark-Penwell"
 date: "2026-12-05 12:00:00 -0700"
 description: "The published seed lets readers verify the NIST curve coefficient. The base point has a separate selection process. A continuation of the SEC 2 Koblitz work."
+research: true
 tags:
-  - working draft
   - cryptography
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-19
 render_with_liquid: false
 curve_figure: true
 references:
@@ -23,8 +23,6 @@ references:
   - rfc5639
   - ecc-curve-research
 ---
-*Working draft.* See [About 'WIP'](/blog/about-wip/).
-
 This continues [An Undisclosed Generation Procedure in the SEC 2 Prime Koblitz Curves](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/), which reconstructed how the four SEC 2 prime-field Koblitz curves were made and found one shared value behind all four of their generators. The December 2026 cryptography disclosures, and [a sourced report naming P-256](/blog/nsa-riemann-hypothesis-bitcoin-ecc/), invited a comparison that paper did not make: set the Koblitz "k1" family beside the NIST verifiably-random "r1" family and ask what the phrase *verifiably random* can and cannot guarantee.
 
 The conclusion is a claim about assurance, not about any curve's hardness: **the published seed lets readers verify the coefficient derivation and leaves base-point provenance outside that check.** Where the argument goes past what the published parameters force, it is my own conjecture and labeled as such. In a prime-order group a chosen generator is not by itself a discrete-log trapdoor, so nothing here is a demonstrated break.

@@ -57,11 +57,11 @@ The first four primes are 2, 3, 5 and 7. The proposed rule for choosing the curv
 
 Read the bottom row as positions on a five-point ring. Counting twice as far wraps 3 around to 1, since 6 lands one step past 5. Every position appears exactly once. That is what halving means here. Find the point above a given output. The ring stays whole.
 
-Did the designers make those choices together? The [SEC 2 working draft](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-missing-2) explains why the coordinates of H make that question interesting and why doubling alone cannot answer it.
+Did the designers make those choices together? The [SEC 2 paper](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-missing-2) explains why the coordinates of H make that question interesting and why doubling alone cannot answer it.
 
-## NSA warnings and the Riemann Hypothesis proof
+## NSA warnings, the Riemann Hypothesis proof and OpenAI's BSD preprints
 
-For the December 2026 developments, read [NSA cryptography warnings, the Riemann Hypothesis proof and Bitcoin ECC research](/blog/nsa-riemann-hypothesis-bitcoin-ecc/). This sourced companion article connects the NSA, CISA and ONCD statements, the Alpöge RH verification report and the questions raised by this archive. It separates reported discoveries and verified proof claims from the evidence still needed for a specific ECC attack.
+For the December 2026 developments, read [NSA cryptography warnings, the Riemann Hypothesis proof and Bitcoin ECC research](/blog/nsa-riemann-hypothesis-bitcoin-ecc/) (updated December 19). This sourced companion article connects the NSA, CISA and ONCD statements, the Lean FRO verification report for Alpöge's RH proof, OpenAI's December 19 Birch and Swinnerton-Dyer preprints (`openai/math` Family 386), and the questions raised by this archive. It separates reported discoveries, global `L`-function claims over `ℚ`, and verified machine-checked proofs from the finite-field evidence still needed for a specific ECC attack.
 
 ## Why the conversation is part of the publication
 
@@ -83,7 +83,7 @@ The same month I removed unsafe FFI and OpenSSL monkey patches from money-tree, 
 
 Updated December 19, 2026 (v0.4). Presents the 1,014-bit field-eliminating polynomial S★ = P★(16), verified 1,024-bit parent domain parameters (`secp1024k1-B` and its isomorphic `G/2`-dropping twist `secp1024k1-B₃`), prime-order rational anchor compatibility across all six SEC 2 and NIST `r1` prime curves (`secp160r1` and `P-192` through `P-521`), RSA semiprime falsification, a 50+ curve out-of-sample audit, and both the benign TRNG model and its adversarial ITAR-era rigid-curve NOBUS escrow dual.
 
-[Read the working paper](/research/unified-1024-bit-koblitz-construction/) · [Companion post: ITAR Escrow Postulate & Cross-Curve Audit](/blog/itar-escrow-postulate-curve25519-and-cross-curve-s-audit/) · [Download the PDF](/assets/papers/unified-1024-bit-koblitz-construction.pdf) · [LaTeX source (.tex)](/assets/papers/unified-1024-bit-koblitz-construction.tex) · [GitHub Repository (`curve-walk`)](https://github.com/rickmark/curve-walk)
+[Read the paper](/research/unified-1024-bit-koblitz-construction/) · [Companion post: ITAR Escrow Postulate & Cross-Curve Audit](/blog/itar-escrow-postulate-curve25519-and-cross-curve-s-audit/) · [Download the PDF](/assets/papers/unified-1024-bit-koblitz-construction.pdf) · [LaTeX source (.tex)](/assets/papers/unified-1024-bit-koblitz-construction.tex) · [GitHub Repository (`curve-walk`)](https://github.com/rickmark/curve-walk)
 
 ### Three Residues of One Undisclosed Procedure in the SEC 2 Koblitz Curves
 

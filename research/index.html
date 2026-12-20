@@ -2,13 +2,13 @@
 layout: default
 title: Research papers and archives
 permalink: /research/
-description: Working papers by Rick Mark-Penwell on Apple and platform security, hardware, AI security and cryptography, each dated and marked with its draft status.
+description: Research papers by Rick Mark-Penwell on Apple and platform security, hardware, AI security and cryptography, each dated and marked with its draft status.
 band: true
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-19
 band_label: Research
-band_lead: "Papers in progress across Apple and platform security, hardware, AI security and cryptography. Each is a working draft, dated to when the work was done, and changes as it does."
+band_lead: "Case studies, design proposals and working papers on platform security, hardware, AI and cryptography."
 ---
-<p>These are working drafts, not peer-reviewed results. Each states what it claims and what it doesn't; see <a href="{{ '/blog/about-wip/' | relative_url }}">About 'WIP'</a>. Shorter notes and older research are in the <a href="{{ '/blog/' | relative_url }}">blog</a>. The papers, standards and specifications these drafts cite are collected in <a href="/research/references/">References and further reading</a>.</p>
+<p>The working draft tag marks unfinished articles. A completed proposal may still await testing or peer review. See <a href="{{ '/blog/about-wip/' | relative_url }}">About 'WIP'</a>. Shorter notes and older research are in the <a href="{{ '/blog/' | relative_url }}">blog</a>. The papers, standards and specifications these articles cite are collected in <a href="/research/references/">References and further reading</a>.</p>
 <section aria-labelledby="ecc-research">
   <h2 id="ecc-research">ECC curve research and publications</h2>
   <p><a href="/research/unified-1024-bit-koblitz-construction/">A Unified 1,024-Bit Generative Model for the SEC 2 Prime-Field Koblitz Curves</a> presents the closed 1,014-bit CRT source, 1,024-bit parent domain parameters, cross-family compatibility across all six SEC 2 and NIST <code>r1</code> prime curves, and a TRNG private-key model for <code>D</code> (<a href="/assets/papers/unified-1024-bit-koblitz-construction.pdf">PDF</a> · <a href="/assets/papers/unified-1024-bit-koblitz-construction.tex">LaTeX</a> · <a href="https://github.com/rickmark/curve-walk" rel="noopener">GitHub: curve-walk</a>).</p>
@@ -25,9 +25,9 @@ band_lead: "Papers in progress across Apple and platform security, hardware, AI 
 </section>
 <h2>Cryptography in the news</h2>
 <p><a href="/blog/nsa-riemann-hypothesis-bitcoin-ecc/">NSA cryptography warnings, the Riemann Hypothesis proof and Bitcoin ECC research</a>: a sourced December 2026 comparison of AI-assisted mathematics, post-quantum migration and the open research archive.</p>
-<h2>Working papers</h2>
+<h2>Research articles and working papers</h2>
 <ul class="post-list paper-list">
-  {% for post in site.posts %}{% if post.tags contains 'working draft' %}
+  {% for post in site.posts %}{% if post.research %}
   <li>
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
     <a href="{{ post.url | relative_url }}">{{ post.title }}</a>

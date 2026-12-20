@@ -27,6 +27,8 @@ assert((await read('/robots.txt')).includes(`Sitemap: ${site.url}/sitemap-transl
 const guide = await read('/llms.txt');
 const llmsFull = await read('/llms-full.txt');
 assert(!guide.includes('{{') && !guide.includes('{%'), 'Unrendered AI guide');
+const research = load(await read('/research/'));
+const paperUrls = new Set(research('.paper-list a').map((_, el) => absolute(research(el).attr('href'))).get());
 const articleUrls = [];
 for (const url of urls) {
   const parsed = new URL(url);
@@ -71,7 +73,10 @@ for (const url of urls) {
     assert(llmsFull.includes(`URL: ${url}`), `Missing article from llms-full.txt: ${url}`);
     assert(article, url);
     assert(article.datePublished && article.author?.['@id'], `Incomplete article schema: ${url}`);
-    if ($('.post-meta .tag').map((_,el) => $(el).text()).get().includes('working draft')) assert.equal(article['@type'], 'ScholarlyArticle', url);
+    const draft = $('.post-meta .tag').map((_, el) => $(el).text()).get().includes('working draft');
+    assert.equal(article.creativeWorkStatus === 'Draft', draft, `Draft status: ${url}`);
+    if (draft) assert.equal(article['@type'], 'ScholarlyArticle', url);
+    assert.equal(paperUrls.has(url), article['@type'] === 'ScholarlyArticle', `Research listing: ${url}`);
     assert(guide.includes(`](${url})`), url);
     assert($('.post-meta time').text().trim(), `Missing article date: ${url}`);
     const cited = $('section.references > ol > li');

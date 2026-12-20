@@ -1,11 +1,11 @@
 ---
 title: "An Undisclosed Generation Procedure in the SEC 2 Prime Koblitz Curves"
 date: "2026-11-11 12:00:00 +0000"
-description: "The four SEC 2 prime-field Koblitz curves, secp256k1 among them, share regularities in their primes, coefficients and generators that the standard never states. A working draft reconstructing the generation procedure, testing attack paths, and marking what remains unexplained."
+description: "The four SEC 2 prime-field Koblitz curves, secp256k1 among them, share regularities in their primes, coefficients and generators that the standard never states. A paper reconstructing the generation procedure, testing attack paths, and marking what remains unexplained."
+research: true
 tags:
-  - working draft
   - cryptography
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-19
 render_with_liquid: false
 curve_figure: true
 references:
@@ -22,9 +22,7 @@ references:
   - rfc5639
   - ecc-curve-research
 ---
-*Working draft.* See [About 'WIP'](/blog/about-wip/).
-
-The four prime-field Koblitz curves in SEC 2 (secp160k1, secp192k1, secp224k1, secp256k1) carry regularities in their primes, their coefficients b, and their generators that the standard never states. This draft reconstructs as much of the generation procedure as the published parameters allow, checks several attack paths against the result, and marks what remains unexplained. The reconstructed rule is a candidate explanation that can be checked against the published parameters. It is not, on its own, a statement about their security: the properties behind the mod 7 regularity and the shared generator seed are not yet understood, and that is exactly why no security claim is made in either direction.
+The four prime-field Koblitz curves in SEC 2 (secp160k1, secp192k1, secp224k1, secp256k1) carry regularities in their primes, their coefficients b, and their generators that the standard never states. This paper reconstructs as much of the generation procedure as the published parameters allow, checks several attack paths against the result, and marks what remains unexplained. The reconstructed rule is a candidate explanation that can be checked against the published parameters. It is not, on its own, a statement about their security: the properties behind the mod 7 regularity and the shared generator seed are not yet understood, and that is exactly why no security claim is made in either direction.
 
 ## Background
 
@@ -38,7 +36,7 @@ Three regularities hold across all four prime Koblitz curves and are not stated 
 - every b lies in {3, 5, 7}
 - every generator is twice a point whose x-coordinate is built from one shared value
 
-This draft treats the three as residues of a single undisclosed generation procedure, reconstructs the parts of that procedure the published parameters determine, and tests the result against known attack models. The prime skip in secp160k1 and the shared generator value have been noted before; the two prime-congruence rules, the b constraint, and the offset analysis below appear to be new.
+This paper treats the three as residues of a single undisclosed generation procedure, reconstructs the parts of that procedure the published parameters determine, and tests the result against known attack models. The prime skip in secp160k1 and the shared generator value have been noted before; the two prime-congruence rules, the b constraint, and the offset analysis below appear to be new.
 
 ## The shared generator seed
 
@@ -62,7 +60,7 @@ secp160k1           48ce563f89a0ed9414f5aa28ad0d96d6795f9c6 2
 
 The middle 152 bits, `B = 0x8ce563f89a0ed9414f5aa28ad0d96d6795f9c6`, are common to all four. Write each coordinate as `A · 2¹⁵⁶ + B · 2⁴ + C`. In curve-size order, the high parts `A` are `0x4`, `0x554123b7`, `0x3b7`, and `0x3b7`. The low nibbles `C` are 2, 6, 3, and 3. In the alignment above, `0x55412` is the 19-bit prefix of secp192k1 before its longer overlap with the two larger curves.
 
-The shared block suggests a common construction. Its origin remains open. The draft's ASCII checks and approximately 140,000 candidate hash inputs produced no match.
+The shared block suggests a common construction. Its origin remains open. The paper's ASCII checks and approximately 140,000 candidate hash inputs produced no match.
 
 Since the field primes are pairwise coprime, the Chinese Remainder Theorem guarantees a larger integer with exactly these four residues. The same construction works for any four residue values. The patterns therefore motivate investigating how the points were selected, while residue matching alone supplies no evidence of historical modular reduction.
 
@@ -113,7 +111,7 @@ Every prime being ≡ 1 (mod 7) is the regularity with the least explanation. Pa
 
 So secp160k1 and secp256k1, both b = 7, each had about a 1 in 3 chance of landing on 1 (mod 7) rather than 1 in 6. secp192k1 (b = 3) and secp224k1 (b = 5) carry no such constraint and sit near 1 in 6. All four landing on 1 (mod 7) by chance has odds near 1 in 320. After removing the part forced by b = 7, the residual is the two unconstrained curves also landing there, about a 1 in 36 coincidence.
 
-That residual is real but thin. It is too weak to assert as a deliberate rule and too structured to dismiss, so it is recorded here as an open regularity, not a finding. Notably the mod 7 rule never had to reject a prime: on all four curves the first workable prime already satisfied it. A rule that never filters anything, yet holds every time, is the kind of residue this draft is meant to surface rather than resolve.
+That residual is real but thin. It is too weak to assert as a deliberate rule and too structured to dismiss, so it is recorded here as an open regularity, not a finding. Notably the mod 7 rule never had to reject a prime: on all four curves the first workable prime already satisfied it. A rule that never filters anything, yet holds every time, is the kind of residue this paper is meant to surface rather than resolve.
 
 ## Attack paths checked
 
@@ -149,6 +147,6 @@ The mod 7 regularity and the 1806 divisibility are patterns whose mechanism, if 
 
 Nothing here should be read as a security claim in either direction. The curves are not shown weak, and they are not shown secure; several named attack paths are shown not to apply, which is a narrower statement. The value of the reconstruction is that it makes the undisclosed procedure explicit and testable, so that each residual property can be examined on its own terms rather than assumed benign.
 
-This is a working draft. Verification code for every computation above is available on request, and the figures can be regenerated from the published SEC 2 and NIST parameters.
+Verification code for every computation above is available on request, and the figures can be regenerated from the published SEC 2 and NIST parameters.
 
 Related: my earlier work on secp256k1 from the software side, [Hardening the libsecp256k1 API: my 2021 proposals for opaque secret keys](/blog/libsecp256k1-api-hardening-2021/).

@@ -3,8 +3,8 @@ title: "NSA cryptography warnings, the Riemann Hypothesis proof and Bitcoin ECC 
 seo_title: "NSA Warning, RH Proof & Bitcoin ECC | Rick Mark-Penwell"
 date: 2026-12-03 18:00:00 -0700
 description: "Connect the December 2026 NSA cryptography warning and Riemann Hypothesis proof to Bitcoin, secp256k1 and open ECC research—with sources and evidence limits."
-tags: [Bitcoin, cryptocurrency, ECC, secp256k1, P-256, NSA, CISA, Riemann Hypothesis, post-quantum cryptography, AI-assisted mathematics, research commentary]
-last_modified_at: 2026-12-17
+tags: [Bitcoin, cryptocurrency, ECC, secp256k1, P-256, NSA, CISA, Riemann Hypothesis, Birch and Swinnerton-Dyer, post-quantum cryptography, AI-assisted mathematics, research commentary]
+last_modified_at: 2026-12-19
 render_with_liquid: false
 curve_figure: true
 references:
@@ -14,11 +14,17 @@ references:
   - safecurves
   - bada55-2014
   - rfc5639
+  - lean-rh-2026
+  - openai-math-386-2026
+  - explainx-bsd-2026
+  - curve-walk
+  - {"title": "A Unified 1,024-Bit Generative Model for the SEC 2 Prime-Field Koblitz Curves", "url": "/research/unified-1024-bit-koblitz-construction/", "type": "post"}
+  - {"title": "The ITAR Escrow Postulate: Curve25519, Asymmetric NOBUS Anchors, and a Cross-Curve Audit of S★", "url": "/blog/itar-escrow-postulate-curve25519-and-cross-curve-s-audit/", "type": "post"}
 ---
 
 The December 2026 cryptography warnings and the recent Riemann Hypothesis (RH) proof put AI-assisted mathematics, cryptographic assurance and independent verification in the same conversation. For readers following those developments, my [Bitcoin, secp256k1 and ECC research archive](/research/ecc-curve-research/) makes a related investigation available: SEC 2 Koblitz parameter papers, computational notes and the exchanges in which I challenged Claude's conclusions.
 
-This is commentary dated December 3, 2026, updated December 4 with a sourced claim naming P-256. The external developments provide context for that investigation; they do not establish that its unfinished construction recovers a private key.
+This is commentary dated December 3, 2026, updated December 4 with a sourced claim naming P-256 and December 19 with OpenAI's Birch and Swinnerton-Dyer preprints. The external developments provide context for that investigation; they do not establish that its unfinished construction recovers a private key.
 
 ## What the NSA cryptography warning says
 
@@ -58,6 +64,17 @@ For the Alpöge–Claude work and its relationship to this research, the archive
 
 The useful standard here is explicit verification. A claim that an assistant checked something should lead to a precise statement and reproducible evidence. A proof about the Riemann Hypothesis is not, by itself, an algorithm for extracting the secret scalar from an elliptic-curve public key. Establishing such a connection requires its own mathematical argument and computational cost analysis.
 
+## OpenAI's Birch and Swinnerton-Dyer preprints: claimed vs. verified (updated December 19)
+
+On December 19, OpenAI added **Family 386** (*"The Birch and Swinnerton-Dyer rank conjecture and Tate–Shafarevich groups"*) to its public [`openai/math` repository](https://github.com/openai/math/blob/main/history.md): four model-generated preprints led by an 896-page manuscript claiming that for every elliptic curve `E` over the rational numbers `ℚ`, the algebraic rank of `E(ℚ)` equals the order of vanishing of its `L`-function `L(E, s)` at `s = 1`, alongside companion manuscripts on the Riemann hypothesis for elliptic curves over `ℚ` and their symmetric powers, the finiteness of Tate–Shafarevich groups, and the Tate conjecture for divisors in positive characteristic.
+
+Because elliptic curves sit directly in the headline, two separations are essential—starting with the verification gap documented in [ExplainX's claimed-vs.-verified audit](https://explainx.ai/blog/openai-birch-swinnerton-dyer-rank-conjecture-preprints-claimed-vs-verified-december-2026):
+
+1. **Claimed vs. verified.** Unlike the November 21 Lean FRO and Mathlib verification report for Alpöge's RH proof above, OpenAI's Family 386 preprints have zero independent peer review by number theorists, and OpenAI characterizes the repository entries as raw model-generated research outputs rather than finalized papers. Even within OpenAI's own `history.md` notes, the general rank claim leaves the **leading Taylor coefficient** of the full Birch and Swinnerton-Dyer formula undetermined in general beyond earlier low-Selmer-corank (`0` or `1`) cases, and no passing end-to-end independent Lean / Comparator proof-checker verification run has yet been confirmed for the full release.
+2. **Global rank over `ℚ` vs. finite-field ECDLP (`secp256k1`, `P-256`, `P-384`).** Even if the BSD rank equality over `ℚ` were completely verified tomorrow, it would not weaken the elliptic-curve discrete-logarithm problem over finite prime fields `𝔽_p`. BSD relates asymptotic point counts `#E(𝔽_p) = p + 1 − a_p` across *all* primes `p` on one global curve `E/ℚ` to the dimension of rational points `E(ℚ)`. On `secp256k1`'s global curve equation `y² = x³ + 7` over `ℚ`, the BSD rank equality was **already proven decades ago** by classical complex-multiplication descent: `E₇(ℚ)` has rank `0` and trivial torsion, meaning `y² = x³ + 7` has **no finite rational points over `ℚ` at all**. There is no global Mordell–Weil lattice on `E₇(ℚ)` into which `secp256k1` public keys can be lifted, and on rank-`1` Mordell curves (`y² = x³ + 3` on `secp192k1`, `y² = x³ + 5` on `secp224k1`), quadratic canonical-height growth remains the classical obstruction to global-lifting discrete-log attacks.
+
+Our December 18–19 publications—the [unified 1,024-bit Koblitz paper](/research/unified-1024-bit-koblitz-construction/) and its [companion cross-curve audit](/blog/itar-escrow-postulate-curve25519-and-cross-curve-s-audit/#21-falsifying-global-mordellweil-eb-rational-point-origins-and-bsd-rank-connections)—test that global `ℚ` boundary directly against our reconstructed constants `(T₁₆₆, S₀, S★, q₀, q★)`: none defines an integer or low-height rational point on `y² = x³ + b` over `ℚ` for `b ∈ {2, 3, 5, 7}`, and global rank over `ℚ` does not separate SEC 2's skipped `b = 2` (rank `1`) from kept `b ∈ {3, 5, 7}` (ranks `1, 1, 0`). Our polynomial `S★` is a finite-field Chinese Remainder Theorem coordinate lift across four curves, not a global Mordell–Weil point over `ℚ`.
+
 ## Where Bitcoin, ECDSA and secp256k1 enter the discussion
 
 Bitcoin's ECDSA signatures use the secp256k1 elliptic curve, as described in the [Bitcoin developer guide](https://developer.bitcoin.org/devguide/transactions.html). This is why the provenance and structure of that curve's parameters matter to cryptocurrency researchers.
@@ -72,7 +89,7 @@ The point of publishing that history is to make the reasoning inspectable: who p
 
 ## Read the papers and check the claims
 
-Start with the [ECC publications and reading guide](/research/ecc-curve-research/) for the *Three Residues* paper, PDF, computational addendum and transcripts. The [source repository](https://github.com/rickmark/ecc-curve-research) preserves the artifacts, corrections, redaction notes and file hashes.
+Start with the [unified 1,024-bit Koblitz paper](/research/unified-1024-bit-koblitz-construction/), the [cross-curve S★ audit and ITAR escrow postulate](/blog/itar-escrow-postulate-curve25519-and-cross-curve-s-audit/), and the [ECC publications and reading guide](/research/ecc-curve-research/) for the *Three Residues* paper, PDF, computational addendum and transcripts. Reproducible verification scripts are published in [`curve-walk`](https://github.com/rickmark/curve-walk), and the [historical archive repository](https://github.com/rickmark/ecc-curve-research) preserves the earlier artifacts, corrections, redaction notes and file hashes.
 
 For any proposed ECC result, the next useful evidence is a specified map, its inputs and assumptions, a reproducible extraction step and an accounting of runtime, memory and precomputation. Neither a general assurance nor a headline supplies that evidence.
 

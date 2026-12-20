@@ -2,7 +2,8 @@
 title: "Sealed Transport for MCP: End-to-End Encrypted MCP Through Untrusted Relays"
 seo_title: "Sealed Transport: Noise-Encrypted MCP | Rick Mark-Penwell"
 date: "2026-11-24 12:00:00 -0800"
-description: "A proposed MCP transport extension that runs JSON-RPC inside a Noise session over a WebSocket, so a relay can route a client to a server behind NAT without reading or forging anything."
+last_modified_at: 2026-12-19
+description: "An unsubmitted MCP transport proposal for relaying encrypted JSON-RPC over WebSockets, with a reproducible framing example and an interoperability checklist."
 tags:
   - working draft
   - cryptography
@@ -42,7 +43,7 @@ The relay can route sessions, deny service and observe sizes and timing. It cann
 
 ## Motivation
 
-MCP defines two transports: stdio, for a server the client launches, and Streamable HTTP, for a server the client reaches by URL. Neither fits a common deployment: a personal or company server behind NAT or a firewall that opens no listener, reached from a phone or a laptop elsewhere.
+The [MCP transport specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) defines two standard transports, stdio, for a server the client launches, and Streamable HTTP, for a server the client reaches by URL. Neither fits a common deployment: a personal or company server behind NAT or a firewall that opens no listener, reached from a phone or a laptop elsewhere.
 
 Today the usual answer is a hosted gateway. The server dials out to the gateway, the client speaks Streamable HTTP to the gateway, and the gateway terminates TLS. The gateway therefore sees every query and every excerpt in the clear. For MCP servers that front private corpora (mail, documents, code), that is the very data the deployment exists to protect. Keys derived from an OAuth token do not help, because the authorization server that issues the token is usually the gateway itself, and the token reaches it on every request.
 
@@ -169,9 +170,47 @@ binary message  = Noise transport encryption of the plaintext chunk (adds a 16-b
 ```
 
 - The limit of 65,518 bytes is Noise's 65,535-byte maximum, less the 16-byte tag and the flag byte.
-- An empty message is sent as one chunk holding only the flag `0x01`.
+- The framing layer can represent an empty byte string with a single `0x01` flag. An empty byte string is invalid JSON and MUST NOT be dispatched as an MCP message.
 - A receiver MUST close the session when a chunk fails to decrypt, when a decrypted chunk is empty (it has no flag), or when a reassembled message would exceed its limit. That limit MUST be at least 16 MiB.
-- Noise's nonces reject replayed, reordered and dropped messages. There is no rekeying, because a session lasts only as long as its socket.
+- A receiver MUST reject unknown flags and close the session. It MUST discard any partial message on disconnect. Fragments in one direction MUST NOT interleave. Maintain independent buffers for the two directions.
+- Decode UTF-8 only after reassembly, or use a streaming decoder that preserves incomplete characters. Dispatch only after the final chunk has authenticated and the complete payload has passed message validation.
+
+### 5.1 A framing example
+
+Here is a fixture for the boundary between JSON and the [Noise transport](https://noiseprotocol.org/noise.html). Sizes count bytes of a WebSocket binary message, excluding WebSocket headers. The initial handshake mode byte never appears here.
+
+| JSON bytes | Data bytes per chunk | Flags in order | Encrypted sizes |
+| --- | --- | --- | --- |
+| 65,517 | 65,517 | 01 | 65,534 |
+| 65,518 | 65,518 | 01 | 65,535 |
+| 65,519 | 65,518 + 1 | 00, 01 | 65,535 + 18 |
+| 70,000 | 65,518 + 4,482 | 00, 01 | 65,535 + 4,499 |
+
+The following Python 3 example puts the first byte of a three-byte euro sign at the end of the first chunk. It tests the byte split and reassembly before encryption. The message is a JSON-RPC fixture for the framer and needn't be sent to a tool.
+
+```python
+import json
+
+limit = 65518
+prefix = b'{"jsonrpc":"2.0","id":1,"method":"example","params":{"text":"'
+suffix = b'"}}'
+head = prefix.ljust(limit - 1, b'a') + '€'.encode('utf-8')
+message = head.ljust(70000 - len(suffix), b'b') + suffix
+chunks = [
+    bytes([int(i + limit >= len(message))]) + message[i:i + limit]
+    for i in range(0, len(message), limit)
+]
+assert [chunk[0] for chunk in chunks] == [0, 1]
+assert [len(chunk) + 16 for chunk in chunks] == [65535, 4499]
+assert chunks[0][-1] == 0xe2
+received = b''.join(chunk[1:] for chunk in chunks)
+assert received == message
+assert '€' in json.loads(received)['params']['text']
+```
+
+For the receiver test, stop after the first chunk and close the socket. The dispatcher must have seen zero calls. Start a fresh session and send the complete message. It should arrive once, with the euro sign intact. Repeat with a message exactly at the size limit to catch implementations that wait for an extra empty chunk.
+
+### 5.2 Returning to MCP
 
 Within a session, MCP runs unchanged. Either side MAY send requests and notifications, so server-to-client requests (sampling, elicitation) work as they do over stdio. `Mcp-Session-Id`, SSE and resumability belong to Streamable HTTP and do not apply.
 
@@ -268,7 +307,7 @@ A server that refuses a handshake closes the WebSocket. The relay MAY tell the d
 
 ## Security considerations
 
-- **What the relay sees:** the opaque node id it routes by, its own sign-in token (and so which account and device class), when each session opens and closes, how many messages cross and how large they are, and close reasons. Because node ids are opaque (2.1), the relay and anyone reading its logs learn which sessions go to the same node, not what or whose that node is. Implementations MAY pad messages to fixed buckets to blunt size analysis. This proposal does not require padding.
+- **What the relay sees:** the opaque node id it routes by, its own sign-in token (and so which account and device class), when each session opens and closes, how many messages cross and how large they are, and close reasons. Because node ids are opaque (2.1), the relay and anyone reading its logs learn which sessions go to the same node, not what or whose that node is. This version defines no padding format. Implementations must account for the resulting size leakage.
 - **What the relay cannot do:** read or forge content, impersonate a device or a server, enroll a device, add a server, or move a session to another node id. It can drop or delay sessions.
 - **The first contact.** The device first learns the anchor key either from the directory, which may be hostile, or from a QR code. The code comparison (6.3) or the QR secret (6.4) MUST be completed before a device trusts a directory-supplied anchor key.
 - **Forward secrecy.** Every session uses fresh ephemeral keys. A static key compromised later does not reveal past sessions.
@@ -285,7 +324,7 @@ This proposal adds a transport. MCP's messages, its lifecycle and its other tran
 
 Garage Door runs this protocol with `P = garage`: a Ruby relay, reference server end and desktop bridge, a Swift server end on macOS with iOS and macOS clients, and a Kotlin client for Android. Each is tested against the published Noise test vectors, and an end-to-end test checks that no plaintext crosses the relay. Garage Door's code is closed source; the protocol described here is open for anyone to implement.
 
-Garage's deployment differs from this text in a few names and shapes, none of which touches the cryptography, so it can align without re-enrolling any device:
+Garage is an implementation of the earlier deployment profile. Interoperability with this proposal still needs an independent test. The known differences include the following.
 
 1. It sends no WebSocket subprotocol yet; `mcp.sealed.v1` is a one-line change on each end.
 2. Its node id is the door id, a short slug, and the device builds the endpoint itself. The proposal's node id is opaque and its endpoint comes from the directory.
@@ -293,8 +332,12 @@ Garage's deployment differs from this text in a few names and shapes, none of wh
 4. Its directory carries the same facts in its own shape behind Door's sign-in, rather than as the public document in section 2.
 5. Its server end only answers requests; nothing Garage serves needs server-to-client requests today.
 
+## Interoperability review
+
+For each client and server pair, record the profile label, build versions and direction of the test. Start with the byte fixture in section 5.1. Then run enrollment, reconnect with the enrolled device, initialize MCP, exchange a request in each direction and confirm that a refused enrollment never reaches the MCP dispatcher. Repeat after revocation has reached the server. A passing framing test says nothing about enrollment or authorization.
+
 ## Open items
 
-- **Test vectors.** Fixed keys, a fixed node id, and the resulting IK and XX transcripts, codes, pairing proofs, certificates and a chunked 70 KB message, generated from the Ruby implementation and checked against the Swift one. To come before submission.
+- **Test vectors.** Fixed keys, a fixed node id, and the resulting IK and XX transcripts, codes, pairing proofs, certificates and the encrypted 70,000-byte example above. Submission still needs published transcripts generated by the Ruby implementation and independently checked in Swift.
 - **The extension identifier.** `io.modelcontextprotocol/sealed` assumes the MCP project adopts it; otherwise a vendor prefix applies.
 - **Hardware-bound device keys**, by adding a P-256 suite for the Secure Enclave and StrongBox.

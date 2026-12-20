@@ -1,9 +1,11 @@
 ---
 title: "Mojo, Thor and Loki: Anatomy of a Mac Firmware and Kernel Implant"
 date: "2017-08-20 12:00:00 +0000"
-description: "A single-machine analysis of a Mac implant stack: modified SMC and EFI firmware reflashed over the Thunderbolt controller, and MojoKDP, a kernel debug-port module recovered from memory that exposes two serial ports and talks over a hardcoded MAC and IP. Artifacts, detection, and what stays unproven."
+last_modified_at: 2026-12-19
+description: "A single-machine case study of MojoKDP, SMC image differences and EFI artifacts. The proposed Thunderbolt delivery path remains unconfirmed."
+research: true
 tags:
-  - working draft
+  - case study
   - Apple security
 render_with_liquid: false
 references:
@@ -19,11 +21,11 @@ references:
   - thunderstrike2-2015
   - apple-intel-uefi
 ---
-*Working draft.* See [About 'WIP'](/blog/about-wip/). From [mojo_thor](https://github.com/rickmark/mojo_thor) (analysis begun 2017). This is a single-machine case built on artifacts recovered from compromised hardware, so some of the analysis was necessarily done on an untrusted system and is marked where it is inference rather than observation. This writeup stays with the technical artifacts: the firmware, the kernel module, and the detection steps. The tooling named here (`efivalidate`, `peiutil`, `smcutil`, `huffdiff`, `loki_remove`) is early and in progress.
+From [mojo_thor](https://github.com/rickmark/mojo_thor) (analysis begun 2017). This is a single-machine case built on artifacts recovered from compromised hardware, so some of the analysis was necessarily done on an untrusted system and is marked where it is inference rather than observation. This writeup stays with the technical artifacts: the firmware, the kernel module, and the detection steps. The tooling named here (`efivalidate`, `peiutil`, `smcutil`, `huffdiff`, `loki_remove`) is early and in progress.
 
 ## Abstract
 
-"Mojo", "Thor" and "Loki" are the names used here for a layered Mac implant: modified SMC and EFI firmware, and a macOS kernel component called MojoKDP. On the machine studied, the firmware appears to have been reflashed through the Thunderbolt controller (via an Apple internal updater, `ThorUtil`), which is an Evil Maid vector with physical access rather than a remote one; the remote Thunderstrike paths it resembles were already closed by Apple. This draft documents what was recovered: four differing SMC payloads against a known-good image, the EFI module index, and MojoKDP itself, pulled from kernel memory and annotated. MojoKDP is a kernel debug-port module injected by DMA that projects two serial ports into the running OS and communicates over a hardcoded MAC and IP. The aim is to record the artifacts and the detection steps precisely, and to separate what was observed from what is inferred.
+"Mojo", "Thor" and "Loki" are the names used here for a layered Mac implant: modified SMC and EFI firmware, and a macOS kernel component called MojoKDP. On the machine studied, the firmware appears to have been reflashed through the Thunderbolt controller (via an Apple internal updater, `ThorUtil`), which is an Evil Maid vector with physical access rather than a remote one; the remote Thunderstrike paths it resembles were already closed by Apple. This case study documents what was recovered: four differing SMC payloads against a known-good image, the EFI module index, and MojoKDP itself, pulled from kernel memory and annotated. MojoKDP is a kernel debug-port module injected by DMA that projects two serial ports into the running OS and communicates over a hardcoded MAC and IP. The aim is to record the artifacts and the detection steps precisely, and to separate what was observed from what is inferred.
 
 ## 1. Delivery: firmware over Thunderbolt
 
