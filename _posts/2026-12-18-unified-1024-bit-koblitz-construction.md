@@ -2,7 +2,7 @@
 title: "A Unified 1,024-Bit Generative Model for the SEC 2 Prime-Field Koblitz Curves"
 seo_title: "Unified 1,024-Bit SEC 2 Koblitz Model | Rick Mark-Penwell"
 date: "2026-12-18 17:30:00 -0700"
-last_modified_at: 2026-12-20
+last_modified_at: 2026-12-21
 permalink: /research/unified-1024-bit-koblitz-construction/
 description: "A paper presenting the field-eliminating master polynomial for the SEC 2 prime Koblitz curves, 1,024-bit parent domain parameters, cross-family r1 anchor compatibility, and ECC security analysis."
 research: true

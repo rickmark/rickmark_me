@@ -18,7 +18,7 @@ items:
   - slug: cross-field-torus
     title: Cross-field torus and subkey clutch
     kicker: Cross-family linkage
-    summary: "Compare constant-arc-per-bit wavefront tori, scrub subkey k in live 1,024-bit arithmetic to lock all six r1 curves at k = 11316, and inspect the quadratic-twist gatekeeper."
+    summary: "Project collinear coordinate rays and mod-reset gates across nested tori, scrub subkey k in live 1,024-bit arithmetic to lock all six r1 curves at k = 11316, and inspect the twist gatekeeper."
     local_include: cross-field-torus.html
     posts:
       - /research/unified-1024-bit-koblitz-construction/
