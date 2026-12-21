@@ -199,7 +199,7 @@ Finally, we eliminate the high Solinas powers $2^w$ ($w \in \{160, 192, 256, 102
 
 1. **Solinas power elimination on `secp192k1` and `secp160k1`:** Multiplying $2^{168} D_k \equiv \Delta x_w \pmod{p_w}$ by $2^{w-168}$ and eliminating $2^w \equiv 2^{32} + c_w \pmod{p_w}$ collapses the modular constraints on $D_k$ to 33-bit and 45-bit linear relations:
 
-$$\begin{aligned} (2^{32} + 4553) \, D_k &\equiv \texttt{0x55412}\,(2^{32} + 4553) + 3 \cdot 2^{24} = \texttt{0x5541261c43422} \pmod{p_{192}}, \\ 2^{12} (2^{32} + 21389) \, D_k &\equiv -947\,(2^{32} + 21389) - 16 = -\texttt{0x3b3013df8c7} \pmod{p_{160}}. \end{aligned} \tag{11}$$
+$$\begin{aligned} (2^{32} + 4553) \, D_k &\equiv \texttt{0x55412}\,(2^{32} + 4553) + 3 \cdot 2^{24} = \texttt{0x5541261c43422} \pmod{p_{192}}, \\ 2^{12} (2^{32} + 21389) \, D_k &\equiv -947\,(2^{32} + 21389) - 16 = -\texttt{0x3b3013512a7} \pmod{p_{160}}. \end{aligned} \tag{11}$$
 
 2. **Cross-factor elimination against $p_{1024} = z^{256} - z^8 - 729761$ and `int32` Babai–LLL reduction:** Because $832 + 192 = 1{,}024$ and $4 \times 256 = 1{,}024$, polynomial division of $p_{1024}$ by $M$ and by $p_{256} = z^{64} - z^8 - 977$ eliminates the top 1,024-bit power $z^{256}$ in closed form:
 
