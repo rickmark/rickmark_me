@@ -1,5 +1,5 @@
 %% A Unified 1,024-Bit Generative Model for the SEC 2 Prime-Field Koblitz Curves
-%% Working Draft v0.4 — December 19, 2026
+%% Working Draft v0.5 — December 21, 2026
 %% Compiles with pdflatex or xelatex (TeX Live / MacTeX / Overleaf).
 \documentclass[10pt,letterpaper]{article}
 
@@ -20,7 +20,7 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\textsc{Working Draft v0.4 --- Unified 1,024-Bit SEC 2 Koblitz Model}}
+\fancyhead[L]{\small\textsc{Working Draft v0.5 --- Unified 1,024-Bit SEC 2 Koblitz Model}}
 \fancyhead[R]{\small\textsc{R.~Mark-Penwell}}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -30,9 +30,9 @@
 
 \title{\vspace{-1.2em}\textbf{A Unified 1,024-Bit Generative Model for the\\SEC 2 Prime-Field Koblitz Curves}}
 \author{\textbf{Rick Mark-Penwell}\\
-\small Working Draft v0.4 \quad$\cdot$\quad \href{https://rickmark.me/research/unified-1024-bit-koblitz-construction/}{\texttt{rickmark.me/research/unified-1024-bit-koblitz-construction/}}\\
+\small Working Draft v0.5 \quad$\cdot$\quad \href{https://rickmark.me/research/unified-1024-bit-koblitz-construction/}{\texttt{rickmark.me/research/unified-1024-bit-koblitz-construction/}}\\
 \small GitHub Repository: \href{https://github.com/rickmark/curve-walk}{\texttt{https://github.com/rickmark/curve-walk}}}
-\date{\small December 19, 2026}
+\date{\small December 21, 2026}
 
 \begin{document}
 \maketitle
@@ -173,6 +173,9 @@ where $q_0$ is \textbf{351 bits} (\texttt{0x6f2abe8b6e28a8f56e0150eb0589775a3e79
 \item \textbf{Exact cancellation of $B$ from $D_0$:} Because $q_0$ depends only on $\Delta x_w = x(H_w) - T_{166}$ ($\Delta x_{256} = \Delta x_{224} = 0$, $\Delta x_{192} = \texttt{0x55412}\,z^{42} + 3$, $\Delta x_{160} = -947\,z^{39} - 1$), \textbf{all 152 bits of $B$ cancel identically}: $D_0$ and $q_0$ have zero functional dependence on $B$.
 \end{enumerate}
 
+\paragraph{Field-cone dilution and Solinas mod-reset seam mechanics.}
+Across expanding field planes $\mathbb{F}_{p_w}$ (interactive cone at \url{https://rickmark.me/research/interactives/field-cone/}), the invariant core $T_{166}$ occupies an exponentially shrinking field fraction $2^{-(w-166)}$ ($2^{-58}$ on \texttt{secp224k1}, $2^{-90}$ on \texttt{secp256k1}, $2^{-858}$ on \texttt{secp1024k1-B$_3$}), whereas doubling $G_w = [2] H_w$ disperses coordinates uniformly across $\mathbb{F}_{p_w}$. Writing $p_w = 2^w - \delta_w$ ($\delta_w = 2^{32} + c_w$), crossing $X = p_w$ resets $X \bmod p_w \to 0$ while crossing $2^w$ folds inward to $\delta_w$: on \texttt{secp160k1}, raw $T_{166}$ triggers $\lfloor T_{166}/p_{160} \rfloor = 59 = \texttt{0x3b}$ resets, injecting $59\delta_{160} = \texttt{0x3b0013417f}$ at bit $32$ and perturbing the low five bytes of $B$ ($T_{166} \bmod p_{160} = \texttt{0x78ce563f89a0ed9414f5aa28ad0d97117972dde2}$), which $D^\star z^{42}$ ($\approx 2^{853}$ resets) cancels modulo $p_{160}$ to restore $B$ verbatim. On \texttt{secp224k1} and \texttt{secp256k1}, $(p_{224} p_{256}) \mid D^\star$ drives exact full revolutions ($\approx 2^{789}, 2^{757}$ resets) onto $0 \bmod p_w$ before advancing unreset to $T_{166}$, while \texttt{secp1024k1-B} ($S^\star < p_{1024}$) triggers zero resets.
+
 \subsection{Orthogonal CRT, Horner, and Symbolic Solinas Field Elimination}
 
 Decomposing $q_k$ across $(p_{160}, p_{192})$ eliminates every non-target \texttt{k1} prime under modular reduction. Let $M_w = M / p_w$ and $\alpha_w = (D_0 M_w^{-1}) \bmod p_w$, giving $\alpha_{160} =$ \texttt{0xbc7cf723c7c4667b4d71c127b46b2f162127d586} $\in \mathbb{F}_{p_{160}}$ and $\alpha_{192} =$ \texttt{0xb2adc767a664427a208f8fc3511e4843cfff2c32edf65930} $\in \mathbb{F}_{p_{192}}$:
@@ -235,7 +238,7 @@ q^\star &= 11316 \, (p_{160} p_{192}) + 1865072267 \, p_{160}^2 + 1848158453 \, 
 
 \subsection{Coaxial Torus Geometry of the Security Decomposition}
 
-Figure~\ref{fig:torus} maps the field-eliminating polynomial~(8) onto the coaxial nested torus hierarchy (interactive edition at \url{https://rickmark.me/research/interactives/k1-projections/}). Each concentric shell corresponds to one algebraic quotient ring and security boundary: the outer purple shell ($r = 79$, $\mathbb{F}_{p_{1024}}$) holds $S^\star < p_{1024}$ unreduced on \texttt{secp1024k1-B} ($b = 7$) and realizes the 5-field $(p_{224} p_{256} p_{1024})$ annihilation ($x(H_3) = T_{166}$) on its isomorphic twist \texttt{secp1024k1-B$_3$} ($b = 3$); the intermediate blue shell ($r = 68$, $\mathbb{Z}/M\mathbb{Z}$) marks the key-equivocation boundary where $k M z^{42} \equiv 0 \pmod{M}$ hides all 24 bits of $k$ from \texttt{k1} while steering \texttt{r1}; the four inner teal shells ($r = 24, 35, 46, 57$) separate the $(p_{224} p_{256}) \equiv 0$ annihilator ($r = 46, 57$) from the orthogonal $\alpha_{160} p_{192}$ and $\alpha_{192} p_{160}$ terms ($r = 24, 35$); and the gold core ($r = 12$, $\mathrm{GF}(64) \cong \mathrm{GF}(2)[u]/(\Phi_9)$) marks the ring-homomorphism boundary separating carryless binary divisibility from prime-field ECDLP.
+Figure~\ref{fig:torus} maps the field-eliminating polynomial~(8) onto the coaxial nested torus hierarchy (interactive editions at \url{https://rickmark.me/research/interactives/k1-projections/} and \url{https://rickmark.me/research/interactives/cross-field-torus/}). Each concentric shell corresponds to one algebraic quotient ring and security boundary: the outer purple shell ($r = 79$, $\mathbb{F}_{p_{1024}}$) holds $S^\star < p_{1024}$ unreduced on \texttt{secp1024k1-B} ($b = 7$) and realizes the 5-field $(p_{224} p_{256} p_{1024})$ annihilation ($x(H_3) = T_{166}$) on its isomorphic twist \texttt{secp1024k1-B$_3$} ($b = 3$); the intermediate blue shell ($r = 68$, $\mathbb{Z}/M\mathbb{Z}$) marks the key-equivocation boundary where $k M z^{42} \equiv 0 \pmod{M}$ hides all 24 bits of $k$ from \texttt{k1} while steering \texttt{r1}; the four inner teal shells ($r = 24, 35, 46, 57$) separate the $(p_{224} p_{256}) \equiv 0$ annihilator ($r = 46, 57$) from the orthogonal $\alpha_{160} p_{192}$ and $\alpha_{192} p_{160}$ terms ($r = 24, 35$); and the gold core ($r = 12$, $\mathrm{GF}(64) \cong \mathrm{GF}(2)[u]/(\Phi_9)$) marks the ring-homomorphism boundary separating carryless binary divisibility from prime-field ECDLP. Plotting the constant-coefficient $E_7 : y^2 = x^3 + 7$ sub-tower (\texttt{secp160k1}, \texttt{secp256k1}, \texttt{secp512k1} at $c = 7433$, \texttt{secp1024k1-B}) on a shared bit-angle compass aligns all 19 bytes of $B$ radially and keeps the 498-bit integer $T_{166}^3 + 7 = \texttt{0x335aa8e714402a86\dots}$ unreduced and collinear on \texttt{secp512k1} and \texttt{secp1024k1}; because $\operatorname{rank} E_7(\mathbb{Q}) = 0$, extracting $y_w = \sqrt{T_{166}^3 + 7 \bmod p_w}$ requires $y_w^2 = (T_{166}^3 + 7) + k_w p_w$ ($k_w \in \mathbb{Z}_{>0}$), refracting $y_w / p_w$ and $x(G_w) / p_w$ across shells while preserving even-$y$ parity and product-ring commutation $\pi_w([2] H_{\mathrm{CRT}}) = [2] \pi_w(H_{\mathrm{CRT}}) = G_w$.
 
 \begin{figure}[htbp]
 \centering
@@ -342,7 +345,7 @@ Let $E_r / \mathbb{F}_{p_r} : y^2 = x^3 - 3x + b_r$ have prime order $n_r = \#E_
 \end{enumerate}
 \end{proposition}
 
-Neither $T_{166}$ (twist on \texttt{P-192}, \texttt{P-224}, \texttt{P-521}) nor $S_0$ (twist on \texttt{P-224}, \texttt{P-384}) satisfies Proposition~1 across the \texttt{r1} suite, whereas $S^\star$ satisfies Proposition~1(2) on \textbf{all six} \texttt{r1} curves simultaneously (Table~\ref{tab:r1}). \emph{(Epistemic boundary: because $[0, 2^{24})$ contains $2^{24}$ lifts and the joint $\Phi_9 + 6\text{-}r1 + \texttt{1024k1-B}$ filter has density $2^{-13} = 1/8{,}192$, $\approx 2{,}048$ indices in $[0, 2^{24})$ satisfy all twelve conditions for any starting $S_0$. Thus Table~\ref{tab:r1} establishes the \textbf{constructive feasibility} of a unified cross-family anchor, not statistical proof that NIST's \texttt{r1} base points were historically derived from $S^\star$.)} By~(8), varying $k$ alters \textbf{zero bits} on any \texttt{k1} curve while shifting $x_r(k) \equiv x_r(0) + k (M \cdot 2^{168}) \pmod{p_r}$ by an invertible step in $\mathbb{F}_{p_r}^*$ across all six \texttt{r1} curves and on \texttt{secp1024k1-B}.
+Neither $T_{166}$ (twist on \texttt{P-192}, \texttt{P-224}, \texttt{P-521}) nor $S_0$ (twist on \texttt{P-224}, \texttt{P-384}) satisfies Proposition~1 across the \texttt{r1} suite, whereas $S^\star$ satisfies Proposition~1(2) on \textbf{all six} \texttt{r1} curves simultaneously (Table~\ref{tab:r1}). \emph{(Epistemic boundary: because $[0, 2^{24})$ contains $2^{24}$ lifts and the joint $\Phi_9 + 6\text{-}r1 + \texttt{1024k1-B}$ filter has density $2^{-13} = 1/8{,}192$, $\approx 2{,}048$ indices in $[0, 2^{24})$ satisfy all twelve conditions for any starting $S_0$. Thus Table~\ref{tab:r1} establishes the \textbf{constructive feasibility} of a unified cross-family anchor, not statistical proof that NIST's \texttt{r1} base points were historically derived from $S^\star$.)} By~(8), varying $k$ alters \textbf{zero bits} on any \texttt{k1} curve while shifting $x_r(k) \equiv x_r(0) + k (M \cdot 2^{168}) \pmod{p_r}$ by an invertible step in $\mathbb{F}_{p_r}^*$ across all six \texttt{r1} curves and on \texttt{secp1024k1-B}; because $T_{166} < 2^{168}$ prevents binary carry into $D_k \cdot 2^{168}$ and $\gcd(u^{168}, \Phi_9(u)) = 1$, $\Phi_9(u) \mid S_k(u) \iff \Phi_9(u) \mid D_k(u)$, yielding sequential subkey milestones at $k = 0$ ($4/6$ \texttt{r1}, $\Phi_9 \equiv 20$), $k = 39$ (first $\Phi_9 \equiv 0$), $k = 56$ (first $6/6$ \texttt{r1}), \textbf{$k = 11316$ (\texttt{0x2c34}, first $12/12$ phase-lock)}, $k \in \{12875, 21517\}$ ($\Phi_9 + 6/6$ \texttt{r1}, \texttt{1024k1-B} twist), and $k = 22711$ (\texttt{0x58b7}, second $12/12$ phase-lock).
 
 \begin{table}[htbp]
 \centering

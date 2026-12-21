@@ -5,7 +5,7 @@ date: 2026-12-03 12:00:00 -0700
 permalink: /research/ecc-curve-research/
 description: "Bitcoin and cryptocurrency cryptography research: secp256k1, SEC 2 Koblitz curve parameters, working papers, computational notes and the Claude archive."
 tags: [Bitcoin, cryptocurrency, elliptic-curve cryptography, ECC, ECDSA, secp256k1, SEC 2, research archive, AI safety]
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-21
 render_with_liquid: false
 curve_figure: true
 interactives: all
@@ -34,7 +34,7 @@ Parameter patterns and hypotheses do not by themselves establish a way to recove
 
 ## Interactive figures
 
-The archive's visualizations run here in the browser; the band at the top of this page links all six. The first is the curve itself: secp256k1's equation y² = x³ + 7 as a torus over the complex numbers and as the point clouds it becomes over small prime fields. Drag a plot to rotate it.
+The archive's visualizations run here in the browser; the band at the top of this page links all ten. For the unified 1,024-bit model, the [inverse-square field cone](/research/interactives/field-cone/) projects the conserved 152-bit block `B` and 166-bit `T₁₆₆` half-point core across expanding prime fields (`160` to `1,024` bits) alongside the six `r1` cross-field anchors, while the [cross-field torus and subkey clutch](/research/interactives/cross-field-torus/) aligns the radial coordinate ray across nested tori, traces Solinas mod-reset gates (`59×` on `secp160k1` vs. exact-cycle annihilation on `secp224k1`/`secp256k1`) and 498-bit `y² = x³ + 7` rank-0 prime refraction, and scrubs subkey `k` in live 1,024-bit arithmetic into the `k = 11316` 12/12 phase-lock. Below is the curve itself: secp256k1's equation y² = x³ + 7 as a torus over the complex numbers and as the point clouds it becomes over small prime fields. Drag a plot to rotate it.
 
 <figure class="interactive-embed">
 <iframe src="/research/interactives/shapes-of-secp256k1/" title="Interactive: Shapes of y² = x³ + 7" loading="lazy"></iframe>
@@ -81,9 +81,9 @@ The same month I removed unsafe FFI and OpenSSL monkey patches from money-tree, 
 
 ### A Unified 1,024-Bit Generative Model for the SEC 2 Prime-Field Koblitz Curves
 
-Updated December 19, 2026 (v0.4). Presents the 1,014-bit field-eliminating polynomial S★ = P★(16), verified 1,024-bit parent domain parameters (`secp1024k1-B` and its isomorphic `G/2`-dropping twist `secp1024k1-B₃`), prime-order rational anchor compatibility across all six SEC 2 and NIST `r1` prime curves (`secp160r1` and `P-192` through `P-521`), RSA semiprime falsification, a 50+ curve out-of-sample audit, and both the benign TRNG model and its adversarial ITAR-era rigid-curve NOBUS escrow dual.
+Updated December 21, 2026 (v0.5). Presents the 1,014-bit field-eliminating polynomial S★ = P★(16), verified 1,024-bit parent domain parameters (`secp1024k1-B` and its isomorphic `G/2`-dropping twist `secp1024k1-B₃`), prime-order rational anchor compatibility across all six SEC 2 and NIST `r1` prime curves (`secp160r1` and `P-192` through `P-521`), Solinas mod-reset gate cancellation (`59 · δ₁₆₀ = 0x3b0013417f`), 498-bit `y² = x³ + 7` collinear torus projection and rank-0 prime refraction, sequential `[0, 2²⁴)` subkey `k` phase-lock milestones (`k = 0, 39, 56, 11316, 22711`), RSA semiprime falsification, a 50+ curve out-of-sample audit, and both the benign TRNG model and its adversarial ITAR-era rigid-curve NOBUS escrow dual.
 
-[Read the paper](/research/unified-1024-bit-koblitz-construction/) · [Companion post: ITAR Escrow Postulate & Cross-Curve Audit](/blog/itar-escrow-postulate-curve25519-and-cross-curve-s-audit/) · [Download the PDF](/assets/papers/unified-1024-bit-koblitz-construction.pdf) · [LaTeX source (.tex)](/assets/papers/unified-1024-bit-koblitz-construction.tex) · [GitHub Repository (`curve-walk`)](https://github.com/rickmark/curve-walk)
+[Read the paper](/research/unified-1024-bit-koblitz-construction/) · [Interactive Field Cone](/research/interactives/field-cone/) · [Interactive Cross-Field Torus & Clutch](/research/interactives/cross-field-torus/) · [Companion post: ITAR Escrow Postulate & Cross-Curve Audit](/blog/itar-escrow-postulate-curve25519-and-cross-curve-s-audit/) · [Download the PDF](/assets/papers/unified-1024-bit-koblitz-construction.pdf) · [LaTeX source (.tex)](/assets/papers/unified-1024-bit-koblitz-construction.tex) · [GitHub Repository (`curve-walk`)](https://github.com/rickmark/curve-walk)
 
 ### Three Residues of One Undisclosed Procedure in the SEC 2 Koblitz Curves
 
