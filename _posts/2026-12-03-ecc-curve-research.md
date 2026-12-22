@@ -51,6 +51,12 @@ Follow the arrows in [Shapes of secp256k1](/research/interactives/shapes-of-secp
 
 ## Where did the 2 go?
 
+On [December 4, 2026, I wrote on Threads](https://www.threads.com/@rickmark/post/DgjF8Elneet):
+
+> Don't laugh, but 2 isn't prime...
+
+Two is prime. Its only positive divisors are 1 and 2. It’s also the only even prime, which gives me a more precise question. Why does the list below start with 3?
+
 The first four primes are 2, 3, 5 and 7. The proposed rule for choosing the curve coefficient b uses only the last three. The 2 appears again when we write the published generator as twice a point H.
 
 ![The reconstructed coefficient list omits 2 and includes 3, 5 and 7. Doubling the point H gives G.](/assets/images/koblitz-doubling.png)
