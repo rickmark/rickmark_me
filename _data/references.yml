@@ -187,6 +187,19 @@ explainx-bsd-2026:
   year: 2026
   url: https://explainx.ai/blog/openai-birch-swinnerton-dyer-rank-conjecture-preprints-claimed-vs-verified-december-2026
   type: article
+anthropic-endring-2026:
+  title: "A subexponential quantum algorithm for the supersingular endomorphism ring problem"
+  authors: [Anthropic]
+  venue: "Hexagon, hexagon:2612.05516v1"
+  year: 2026
+  url: https://hexagonmath.org/2612.05516v1
+  type: paper
+sutherland-erh-2026:
+  title: "The Riemann hypothesis for the Dedekind zeta functions of all number fields, formal proof in Lean (verification record)"
+  authors: [Levent Alpöge, Anonymous, Claude, Andrew V. Sutherland]
+  year: 2026
+  url: https://math.mit.edu/~drew/alpoge-anon-claude/
+  type: software
 
 # --- LLM security and interpretability -------------------------------------------
 greshake-2023:

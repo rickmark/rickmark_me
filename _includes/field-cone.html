@@ -25,7 +25,7 @@
 </style>
 
 <figure id="field-cone" aria-label="Inverse-square field projection from half-point H through expanding SEC 2 Koblitz fields and cross-field r1 anchors">
-<figcaption><strong>Inverse-square field cone · Conserved half-point core vs. expanding prime fields</strong><small><a href="/research/interactives/field-cone/">Open standalone figure ↗</a></small></figcaption>
+<figcaption><strong>Inverse-square field cone · Upstream half-point evidence vs. S★ bookkeeping across expanding fields</strong><small><a href="/research/interactives/field-cone/">Open standalone figure ↗</a></small></figcaption>
 <div class="fc-bar">
 <div class="fc-group" role="group" aria-label="Point projection mode">
 <button type="button" data-fc-mode="half" aria-pressed="true">H = G/2 · Core Beam</button>
@@ -239,7 +239,7 @@
     const box = root.querySelector('.fc-inspect');
     const isHalf = state.mode === 'half';
     if (state.selected === 'apex') {
-      box.innerHTML = '<div class="fc-row"><span><strong>Point Source H · Shared Core T₁₆₆</strong> (166 bits · B = 152 bits / 19 bytes · T₁₆₆(u) ≡ 0 mod Φ₉(u))</span><code translate="no">P(z) = D·z⁴² + A·z³⁹ + B·z + C</code></div><div class="fc-hex" translate="no">T₁₆₆ = 0x<strong>3b7</strong><span class="fc-b">' + SHARED_B + '</span><strong>3</strong></div>';
+      box.innerHTML = '<div class="fc-row"><span><strong>Upstream Evidence Core T₁₆₆</strong> (166 bits · B = 152 bits / 19 bytes · T₁₆₆(u) ≡ 0 mod Φ₉(u); S★ is closed-form CRT bookkeeping)</span><code translate="no">P(z) = D·z⁴² + A·z³⁹ + B·z + C</code></div><div class="fc-hex" translate="no">T₁₆₆ = 0x<strong>3b7</strong><span class="fc-b">' + SHARED_B + '</span><strong>3</strong></div>';
       return;
     }
     const plane = K1_PLANES.find(p => p.id === state.selected);
@@ -272,7 +272,7 @@
     if (r1) {
       const ok = r1.valid[state.lift];
       const srcName = state.lift === 'sstar' ? 'S★ (k=11316)' : (state.lift === 's0' ? 'S₀ (k=0)' : 'T₁₆₆');
-      box.innerHTML = '<div class="fc-row"><span><strong translate="no">' + r1.label + '</strong> (' + r1.bits + '-bit SEC 2 / NIST r1) · gcd(p_r, M·2¹⁶⁸) = 1 so subkey k steers x_r = S_k mod p_r with 0-bit k1 change</span><span class="' + (ok ? 'fc-ok' : 'fc-warn') + '" translate="no">' + (ok ? 'QR = +1 · Prime-order H★ (G_r = [t_r]H★)' : 'QR = −1 · Composite quadratic twist') + '</span></div><div class="fc-hex" translate="no">' + srcName + ' mod p_' + r1.id + ' = ' + (ok && state.lift === 'sstar' ? '<strong>' + r1.xr + '</strong>' : '(lift shifts modulo p_r — select S★ for 6/6 prime-order anchors)') + '</div>';
+      box.innerHTML = '<div class="fc-row"><span><strong translate="no">' + r1.label + '</strong> (' + r1.bits + '-bit SEC 2 / NIST r1) · constructive anchor feasibility (~2,048 valid k in [0, 2²⁴); Hom = {0}, so tweaks change 1-curve basis without connecting points)</span><span class="' + (ok ? 'fc-ok' : 'fc-warn') + '" translate="no">' + (ok ? 'QR = +1 · Anchor H★ (G_r = [t_r]H★)' : 'QR = −1 · Composite quadratic twist') + '</span></div><div class="fc-hex" translate="no">' + srcName + ' mod p_' + r1.id + ' = ' + (ok && state.lift === 'sstar' ? '<strong>' + r1.xr + '</strong>' : '(lift shifts modulo p_r — select S★ for 6/6 prime-order anchors)') + '</div>';
     }
   }
 

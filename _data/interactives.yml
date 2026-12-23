@@ -9,7 +9,7 @@ items:
   - slug: field-cone
     title: Inverse-square field cone
     kicker: Field dilution
-    summary: "Project the conserved 152-bit B and 166-bit T₁₆₆ half-point core through expanding k1 prime fields (160 to 1,024 bits), toggle G = 2H dispersion, and steer the six r1 anchors."
+    summary: "Project the upstream 152-bit B and 166-bit T₁₆₆ half-point evidence through expanding k1 prime fields (160 to 1,024 bits), toggle G = 2H dispersion, and inspect S★ anchor feasibility across the six r1 curves."
     local_include: field-cone.html
     posts:
       - /research/unified-1024-bit-koblitz-construction/
@@ -18,7 +18,7 @@ items:
   - slug: cross-field-torus
     title: Cross-field torus and subkey clutch
     kicker: Cross-family linkage
-    summary: "Project collinear coordinate rays and mod-reset gates across nested tori, scrub subkey k in live 1,024-bit arithmetic to lock all six r1 curves at k = 11316, and inspect the twist gatekeeper."
+    summary: "Project collinear coordinate rays and mod-reset gates across nested tori, scrub subkey k in live 1,024-bit arithmetic into the k = 11316 anchor lock, and inspect why Hom = {0} isolates curve groups."
     local_include: cross-field-torus.html
     posts:
       - /research/unified-1024-bit-koblitz-construction/

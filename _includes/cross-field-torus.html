@@ -37,7 +37,7 @@
 </style>
 
 <figure id="cross-field-torus" aria-label="Interactive torus and cross-field linkage explorer across SEC 2 k1 and NIST r1 curves">
-<figcaption><strong>Cross-field torus &amp; subkey clutch · Linking SEC 2 k1 and NIST r1 anchors</strong><small><a href="/research/interactives/cross-field-torus/">Open standalone figure ↗</a></small></figcaption>
+<figcaption><strong>Cross-field torus &amp; subkey clutch · Upstream k1 half-point evidence &amp; S★ closed-form bookkeeping</strong><small><a href="/research/interactives/cross-field-torus/">Open standalone figure ↗</a></small></figcaption>
 <div class="cft-tabs" role="tablist" aria-label="Torus linkage view">
 <button type="button" role="tab" data-cft-tab="ray" aria-selected="true">1 · Collinear Arc-Ray &amp; Curve Lift</button>
 <button type="button" role="tab" data-cft-tab="reset" aria-selected="false">2 · Mod-Reset Gates &amp; 3D Seams</button>
@@ -834,7 +834,7 @@
     root.querySelector('.cft-bridge-readout').innerHTML =
       '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px"><span translate="no"><strong>' + sel.label + '</strong> · ' +
       (ok
-        ? '<span class="cft-ok">Passes Quadratic-Twist Gatekeeper (QR = +1)</span> → lifts to prime-order anchor <code>H</code> on <code>E(𝔽_p)</code>, linked to <code>G</code> via intra-curve <code>' + sel.groupOp + '</code>.'
+        ? '<span class="cft-ok">Passes Quadratic-Twist Gatekeeper (QR = +1)</span> → lifts to prime-order anchor <code>H</code> on <code>E(𝔽_p)</code>; intra-curve <code>' + sel.groupOp + '</code> changes single-curve generator basis only (<code>Q = [d·t]H</code> leaves <code>d</code> equally unknown; points across curves never connect).'
         : '<span class="cft-warn">Blocked by Quadratic-Twist Gatekeeper (QR = −1)</span> → deflected onto disconnected twist (<code>' + twistNote + '</code>); no scalar multiplier <code>[t]</code> on <code>E(𝔽_p)</code> reaches <code>G</code>.') +
       '</span><code translate="no">Hom(E(𝔽_p₁), E(𝔽_p₂)) = {0}</code></div>';
   }

@@ -5,7 +5,7 @@ date: 2026-12-03 12:00:00 -0700
 permalink: /research/ecc-curve-research/
 description: "Bitcoin and cryptocurrency cryptography research: secp256k1, SEC 2 Koblitz curve parameters, working papers, computational notes and the Claude archive."
 tags: [Bitcoin, cryptocurrency, elliptic-curve cryptography, ECC, ECDSA, secp256k1, SEC 2, research archive, AI safety]
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-23
 render_with_liquid: false
 curve_figure: true
 interactives: all
@@ -63,11 +63,11 @@ The first four primes are 2, 3, 5 and 7. The proposed rule for choosing the curv
 
 Read the bottom row as positions on a five-point ring. Counting twice as far wraps 3 around to 1, since 6 lands one step past 5. Every position appears exactly once. That is what halving means here. Find the point above a given output. The ring stays whole.
 
-Did the designers make those choices together? The [SEC 2 paper](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-missing-2) explains why the coordinates of H make that question interesting and why doubling alone cannot answer it.
+Did the designers make those choices together? Two algebraic clarifications keep the rings distinct: first, a curve coefficient's twist class lives in `𝔽_p* / (𝔽_p*)⁶` whereas the halving scalar `2` lives in `(ℤ/nℤ)*` with `n ≠ p`; second, on `secp224k1`, `5/2` is a sixth power modulo `p₂₂₄`, so `y² = x³ + 2` and `y² = x³ + 5` are `𝔽_p`-isomorphic curves of identical prime order `n₂₂₄` (while `b = 2` has composite order on `160k1`, `192k1`, and `256k1`), meaning `b = 2` was never a distinct prime-order curve passed over—`secp224k1` simply labels its prime-order coset by `b = 5 ∈ {3, 5, 7}`. The [SEC 2 paper](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/#the-missing-2) and [v0.5 unified model](/research/unified-1024-bit-koblitz-construction/) explain why the upstream half-point overlap (`T₁₆₆` and `B`) is the empirical evidence—nothing in CM, Solinas form, or `p ≡ 1 (mod 21)` forces distinct prime fields to share `x(G/2)`—while `S★` is the closed-form CRT bookkeeping that accounts for it.
 
-## NSA warnings, the Riemann Hypothesis proof and OpenAI's BSD preprints
+## NSA warnings, the Riemann Hypothesis proof, OpenAI BSD and Anthropic's `EndRing` preprint
 
-For the December 2026 developments, read [NSA cryptography warnings, the Riemann Hypothesis proof and Bitcoin ECC research](/blog/nsa-riemann-hypothesis-bitcoin-ecc/) (updated December 19). This sourced companion article connects the NSA, CISA and ONCD statements, the Lean FRO verification report for Alpöge's RH proof, OpenAI's December 19 Birch and Swinnerton-Dyer preprints (`openai/math` Family 386), and the questions raised by this archive. It separates reported discoveries, global `L`-function claims over `ℚ`, and verified machine-checked proofs from the finite-field evidence still needed for a specific ECC attack.
+For the December 2026 developments, read [NSA cryptography warnings, the Riemann Hypothesis proof and Bitcoin ECC research](/blog/nsa-riemann-hypothesis-bitcoin-ecc/) (updated December 21). This sourced companion article connects the NSA, CISA and ONCD statements, the Lean FRO verification reports for Alpöge's RH and Dedekind-zeta ERH proofs, OpenAI's December 19 Birch and Swinnerton-Dyer preprints (`openai/math` Family 386), Anthropic's December 21 supersingular endomorphism-ring preprint (`hexagon:2612.05516v1`, targeting post-quantum isogeny schemes `SQIsign` and `SCALLOP`), and the questions raised by this archive. It separates unverified AI-generated preprints, global `L`-function claims over `ℚ`, and supersingular quaternion `EndRing` attacks from ordinary finite-field ECDLP (`secp256k1`, `P-256`).
 
 ## Why the conversation is part of the publication
 
@@ -87,7 +87,7 @@ The same month I removed unsafe FFI and OpenSSL monkey patches from money-tree, 
 
 ### A Unified 1,024-Bit Generative Model for the SEC 2 Prime-Field Koblitz Curves
 
-Updated December 21, 2026 (v0.5). Presents the 1,014-bit field-eliminating polynomial S★ = P★(16), verified 1,024-bit parent domain parameters (`secp1024k1-B` and its isomorphic `G/2`-dropping twist `secp1024k1-B₃`), prime-order rational anchor compatibility across all six SEC 2 and NIST `r1` prime curves (`secp160r1` and `P-192` through `P-521`), Solinas mod-reset gate cancellation (`59 · δ₁₆₀ = 0x3b0013417f`), 498-bit `y² = x³ + 7` collinear torus projection and rank-0 prime refraction, sequential `[0, 2²⁴)` subkey `k` phase-lock milestones (`k = 0, 39, 56, 11316, 22711`), RSA semiprime falsification, a 50+ curve out-of-sample audit, and both the benign TRNG model and its adversarial ITAR-era rigid-curve NOBUS escrow dual.
+Updated December 23, 2026 (v0.5). Presents the 1,014-bit field-eliminating polynomial S★ = P★(16), verified 1,024-bit parent domain parameters (`secp1024k1-B` and its isomorphic `G/2`-dropping twist `secp1024k1-B₃`), prime-order rational anchor compatibility across all six SEC 2 and NIST `r1` prime curves (`secp160r1` and `P-192` through `P-521`), Solinas mod-reset gate cancellation (`59 · δ₁₆₀ = 0x3b0013417f`), 498-bit `y² = x³ + 7` collinear torus projection and rank-0 prime refraction, sequential `[0, 2²⁴)` subkey `k` phase-lock milestones (`k = 0, 39, 56, 11316, 22711`), RSA semiprime falsification, a 50+ curve out-of-sample audit, and both the benign TRNG model and its adversarial ITAR-era rigid-curve NOBUS escrow dual.
 
 [Read the paper](/research/unified-1024-bit-koblitz-construction/) · [Interactive Field Cone](/research/interactives/field-cone/) · [Interactive Cross-Field Torus & Clutch](/research/interactives/cross-field-torus/) · [Companion post: ITAR Escrow Postulate & Cross-Curve Audit](/blog/itar-escrow-postulate-curve25519-and-cross-curve-s-audit/) · [Download the PDF](/assets/papers/unified-1024-bit-koblitz-construction.pdf) · [LaTeX source (.tex)](/assets/papers/unified-1024-bit-koblitz-construction.tex) · [GitHub Repository (`curve-walk`)](https://github.com/rickmark/curve-walk)
 
