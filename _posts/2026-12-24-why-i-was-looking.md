@@ -16,7 +16,11 @@ references:
   - {"title": "An Undisclosed Generation Procedure in the SEC 2 Prime Koblitz Curves", "url": "/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/", "type": "post"}
   - {"title": "A Unified 1,024-Bit Generative Model for the SEC 2 Prime-Field Koblitz Curves", "url": "/research/unified-1024-bit-koblitz-construction/", "type": "post"}
   - {"title": "Independent Verification of the Unified 1,024-Bit Koblitz Construction", "url": "/blog/independent-verification-unified-koblitz-construction/", "type": "post"}
+  - {"title": "Plagiarism Without a Plagiarist", "url": "/blog/plagiarism-without-a-plagiarist/", "type": "post"}
+  - {"title": "Who Do You Fund When Nobody Is the Author?", "url": "/blog/who-do-you-fund/", "type": "post"}
 ---
+
+*First of three. This one is the narrow case: one piece of work, how it came about, and how I can show it. [Plagiarism Without a Plagiarist](/blog/plagiarism-without-a-plagiarist/) is the structural question it raises, and [Who Do You Fund When Nobody Is the Author?](/blog/who-do-you-fund/) is what that question costs.*
 
 A preprint that arrives cold in an academic's inbox answers every question except the first one: why was this person looking here at all?
 
@@ -61,3 +65,5 @@ The corrections ran both ways, which is the part I would rather publish than hid
 ## The short version
 
 There was a reason I was looking, and it was mundane: an interview sent me back to parameters I already knew. The inference that made the shared block interesting was a mathematical one and it was mine. The hypothesis has a timestamp that predates my knowledge of the prior art I now cite. The arithmetic is reproducible by anyone who runs the code. Those four things are checkable, and I would rather be judged on them than on an assurance about how I write.
+
+There is a second reason I wrote this down rather than answering privately and moving on. The accusation available against me is that I plagiarised a model. The record says the traffic ran the other way: the model argued and lost. I do not think that is a coincidence of my case, and I do not think the question of who contributed what to whom has an agreed answer in either direction right now. [That is the next post.](/blog/plagiarism-without-a-plagiarist/)
