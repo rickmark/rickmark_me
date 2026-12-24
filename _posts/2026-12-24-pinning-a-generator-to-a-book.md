@@ -2,7 +2,7 @@
 title: "WIP: Pinning a Generator to a Book"
 seo_title: "Deriving an H Point From a Large Text | Rick Mark-Penwell"
 date: "2026-12-24 13:30:00 -0700"
-description: "A working draft on deriving a nothing-up-my-sleeve H point from a book by modular projection, and what the BADA55 black-hat paper does to that idea."
+description: "A working draft on deriving a nothing-up-my-sleeve H point from a book, what the BADA55 black-hat paper does to it, and how FIPS 186 handled the same problem."
 tags:
   - working draft
   - cryptography
@@ -29,15 +29,15 @@ references:
 
 [Concealment, Not Security](/blog/concealment-not-security-free-generator/) makes a negative claim: a verifiably-random coefficient paired with a freely chosen generator conceals structure rather than securing against it. The constructive question follows immediately. If you need a second generator `H` — the blinding base of a Pedersen commitment, where nobody may know `log_G H` — what would an auditable derivation actually have to look like?
 
-One answer people reach for is a book. Take a large natural text, something far too big and too well known to have been manufactured for the purpose, reduce it to a field element with the same modular projection the [1,024-bit Koblitz model](/research/unified-1024-bit-koblitz-construction/) uses, and lift the result to a point. Roughly 372,000 bits of input, about 46 KB, collapsed onto one curve coordinate. It is a one-time setup computation, so nothing about it needs to be fast.
+One answer people reach for is a book. Take a large natural text, something far too big and too well known to have been manufactured for the purpose, reduce it to a field element with the same modular projection the [1,024-bit Koblitz model](/research/unified-1024-bit-koblitz-construction/) uses, and lift the result to a point. The sketch I started from called for roughly 372,000 bits of input; the worked example below settles on a particular file of 405,096, which is about 50 KB, collapsed onto one curve coordinate. It is a one-time setup computation, so nothing about it needs to be fast.
 
-This note works the construction out and then asks what Bernstein, Chou, Chuengsatiansup, Hülsing, Lambooij, Lange, Niederhagen and van Vredendaal's black-hat paper does to it. The short answer is that the size of the input does no work at all, and that a reduction pipeline is *more* exposed to a manipulated input than a hash-based one, not less.
+This note works the construction out — all the way to a complete parameter set at five widths — and then asks what Bernstein, Chou, Chuengsatiansup, Hülsing, Lambooij, Lange, Niederhagen and van Vredendaal's black-hat paper does to it. The short answer is that the size of the input does no work at all, and that a reduction pipeline is *more* exposed to a manipulated input than a hash-based one, not less. The last third runs the same text through FIPS 186-4's DSA parameter generation, which is the one place in the standards where a seeded derivation was specified properly, and asks what that does and does not buy.
 
 ## Terms used here
 
 Written for a reader who knows modular arithmetic, hashing and complexity notation but has never had a reason to care about the inside of an elliptic curve. Nothing below is needed to follow the argument about rigidity; it is here so that the derivation can be read rather than taken on faith.
 
-- **Finite field `F_p`.** Arithmetic on the integers `0 … p−1`, every operation taken mod a prime `p`. It behaves like fixed-width unsigned arithmetic with wraparound, with one addition that matters: because `p` is prime every non-zero element has a multiplicative inverse, so division is defined. All arithmetic below happens here. For these curves `p` is 160 to 1,024 bits, so a "number" is a 5- to 16-word bignum, and an inversion costs roughly as much as a hundred multiplications — which is why implementations avoid it, and why the derived parameters in this note were computed in projective coordinates.
+- **Finite field `F_p`.** Arithmetic on the integers `0 … p−1`, every operation taken mod a prime `p`. It behaves like fixed-width unsigned arithmetic with wraparound, with one addition that matters: because `p` is prime every non-zero element has a multiplicative inverse, so division is defined. All arithmetic below happens here. For these curves `p` is 160 to 1,024 bits, so a "number" is a 5- to 16-word bignum, and an inversion costs roughly as much as a hundred multiplications — which is why implementations avoid it, and why the derived parameters in this note were computed in Jacobian coordinates.
 - **Elliptic curve group.** The set of pairs `(x, y)` over `F_p` satisfying `y² = x³ + ax + b`, plus one extra element `O` that acts as zero. There is a rule for adding two points — draw the line through them, take the third place it meets the curve, reflect it over the x-axis — and that rule makes the set an abelian group. A library doing ECC is doing this group operation and nothing else.
 - **Scalar multiplication, and the discrete logarithm.** `[k]P` is `P` added to itself `k` times, computed in `O(log k)` group operations by double-and-add, the exact analogue of square-and-multiply. Recovering `k` from `P` and `[k]P` is the *discrete logarithm problem*; on a well-chosen curve the best known attack costs about `√n` group operations, which is why a 256-bit curve is sold as 128-bit security. Every key exchange and signature on a curve is a bet that this map cannot be inverted.
 - **Domain parameters.** The public constants that define the group a library is handed: the field prime `p`, the coefficients `a` and `b` of `y² = x³ + ax + b`, the base point `G`, the order `n` of the subgroup `G` generates, and the cofactor `h = #E(F_p)/n`. Six values, and this note is about where each of them comes from.
@@ -86,7 +86,7 @@ Most of the container is a cover image. Extracting the text is itself a step wit
 
 The whole file goes in, Gutenberg's licence boilerplate and all. That is deliberate: trimming the front and back matter would mean choosing where to trim, which is the single largest lever in the next section.
 
-Read big-endian, the extracted octets are a 405,095-bit integer `N`, and `N mod 2³² = 0x6b732e0a`. The extracted file is [republished in the archive](https://github.com/rickmark/curve-walk/blob/main/samples/yellow-wallpaper-1952.txt), because a derivation that reduces exact octets should not point at a URL that regenerates.
+Read big-endian, the extracted octets are a 405,095-bit integer `N` — one bit short of the file's 405,096, because the top bit of the first octet is clear, and `N mod 2³² = 0x6b732e0a`. The extracted file is [republished in the archive](https://github.com/rickmark/curve-walk/blob/main/samples/yellow-wallpaper-1952.txt), because a derivation that reduces exact octets should not point at a URL that regenerates.
 
 ### H on curves that already exist
 
@@ -126,7 +126,7 @@ Nothing here needs a point-counting algorithm. Because `a = 0` the curve has `j 
 
 **And SEC 2 all but says so.** Section 2.1 describes how the two families were produced. The Koblitz parameters were chosen by repeatedly selecting parameters with an efficiently computable endomorphism *"until a prime order curve was found"*; the verifiably random ones by repeatedly selecting a seed and counting points *"until appropriate parameters were found"*. That is the loop above, named in the standard. What it is not is a procedure. It gives a stopping condition and nothing else: no starting value, no ordering, no increment rule, no count of candidates tried, and — the part that matters most here — **no mention of the base point at all.** The sentence governs `p`, `a` and `b`. SEC 2 says nothing whatsoever about how `G` was chosen, which is why reconstructing the loop, as above, reproduces the published coefficients and explains nothing about the shared block.
 
-The contrast with FIPS 186-4 A.1.1.2 is exact, because the two loops have the same shape. That one also repeats until a prime is found — and it publishes the seed, publishes the counter at which the loop stopped, and supplies a validation routine so a reader can replay it. SEC 2 kept the loop and none of the record.
+FIPS 186-4 has a loop of exactly this shape and keeps a record of it; that comparison is worked out in full further down.
 
 That is worth stating plainly, because it sharpens the thesis rather than softening it. In this family the prime is nearly forced by its shape, the coefficient is forced by the smallest-prime-order rule, and the group order and cofactor follow. **The base point is the only parameter with real freedom in it, and it is the only one with no published derivation.** The earlier papers inferred that from the constants; the forward rule shows it directly.
 
@@ -202,7 +202,7 @@ Every check passes as at the smaller widths: `p` prime and `≡ 1 (mod 21)`, `n`
 
 Two things are worth drawing out of this row. The first is that the rule and the paper's own `secp1024k1-B` land on different primes — `c = 1,802,731,403` here against `c = 729,761` there — and that is the point rather than a discrepancy. The paper's `c` is the one a *structural* search returns when the criterion is the shared 152-bit block's CRT lattice; this one is where a *text* happens to put you. Two defensible procedures, two different 1,024-bit Koblitz curves, and nothing in either parameter set that tells a reader which procedure produced it. That is the whole rigidity problem in one comparison.
 
-The second is a matter of scale. Even at 1,024 bits the field holds 0.25% of the text: `N` is 405,095 bits and `p` is 1,024, so the projection discards 99.7% of the input here exactly as it does at 160 bits. Widening the curve does not make the book matter more. The input is 395 times wider than the widest field anybody is proposing to use, and that ratio is the reason the next two sections are about what the reduction fails to give you.
+The second is a matter of scale. Even at 1,024 bits the field holds 0.25% of the text: `N` is 405,095 bits and `p` is 1,024, so the projection discards 99.75% of the input here exactly as it does at 160 bits. Widening the curve does not make the book matter more. The input is 395 times wider than the widest field anybody is proposing to use, and that ratio is the reason the next two sections are about what the reduction fails to give you.
 
 ## What a derived family does not have
 
@@ -214,7 +214,7 @@ That is the cleanest statement of what the `k1` observation actually is. The sha
 
 Reduction is not a hash, and the difference is the whole security argument.
 
-`x₀ = N mod p` is linear and, in bulk, trivially invertible. Given any target `x`, every `N ≡ x (mod p)` produces it, and for a 46 KB input there are about 2^533,328 of them. A designer who may choose the bytes does not merely get to *bias* the output; they get to hit any output exactly, including one whose discrete logarithm they know. With a hash, grinding costs work proportional to the rarity of the property you want. With a reduction, hitting an exact target costs nothing.
+`x₀ = N mod p` is linear and, in bulk, trivially invertible. Given any target `x`, every `N ≡ x (mod p)` produces it, and for an input the size of the one above — 405,096 bits, against a 256-bit prime — about 2^404,840 of them sit below the same bound. A designer who may choose the bytes does not merely get to *bias* the output; they get to hit any output exactly, including one whose discrete logarithm they know. With a hash, grinding costs work proportional to the rarity of the property you want. With a reduction, hitting an exact target costs nothing.
 
 So the two defences a hash-based nothing-up-my-sleeve derivation has — an input nobody chose, and a one-way function — collapse to one. The book carries the entire weight.
 
@@ -228,9 +228,11 @@ Note what the attack is not. It is not an attack on the input's size, and nothin
 
 **Which work.** This is their §5.9 with four more orders of magnitude. Project Gutenberg alone is on the order of 75,000 texts, and "a famous book" is not a narrower category than "a famous constant".
 
+### The scripture convention, and what it closes
+
 The usual choice in this genre is scripture, and the reasoning behind it is sound as far as it goes: the text is famous enough that nobody can pretend it was written for the occasion, and it predates elliptic-curve cryptography by millennia, so no verse was composed to make a curve come out a particular way. That is a real property and the strongest thing a natural text has going for it. But look at what it actually closes: **authorship of the content, and nothing else.** A designer who cannot write the text can still choose among texts, and in this case the choosing gets worse rather than better. Which translation — Vulgate, Masoretic, Septuagint, King James, one of hundreds since? Which edition of that translation, with or without the deuterocanonical books? Whose versification, which chapter headings, which marginal notes, and what becomes of the italics the King James translators used to mark supplied words?
 
-The convention that answers part of this deserves credit, because it is a rigidity move and not a decorative one: take the opening of the first five books, from the beginning, so that nobody can hunt for a passage that suits them. That closes the single largest lever in the table below. Windowing a 600 KB work into 46 KB extracts is worth about 2^19 choices on its own, more than the whole of the black-hat paper's one-in-a-million target, and fixing the offset at "the beginning" removes all of it at a stroke. It is exactly the right instinct: close the levers you can close by construction, and do it in the published text rather than in a footnote afterwards.
+The convention that answers part of this deserves credit, because it is a rigidity move and not a decorative one: take the opening of the first five books, from the beginning, so that nobody can hunt for a passage that suits them. That closes the single largest lever in the table below. Cutting extracts the size of the one above out of a 600 KB work is worth about 2^19 choices on its own, more than the whole of the black-hat paper's one-in-a-million target, and fixing the offset at "the beginning" removes all of it at a stroke. It is exactly the right instinct: close the levers you can close by construction, and do it in the published text rather than in a footnote afterwards.
 
 Naming the King James Version along with it, as the convention usually does, closes most of what is left. Translation and versification are both settled by that one word, and those are the two largest pieces of the edition lever.
 
@@ -240,13 +242,15 @@ None of this is an argument against the convention, which closes more levers tha
 
 There is also a quieter problem with age. Pinning requires a physical object: these octets, this digest. A very old text is a logical object with thousands of physical instances and no canonical encoding at all, which is the opposite of what the first requirement asks for. A 2026 EPUB has one digest. "The Bible" has none, and the moment you fix one you are back to having chosen an edition. Predating the parameters buys authorship; it does not buy selection, and what a reader needs is not an old text but a short specification.
 
+### The levers that remain
+
 **Which edition, printing or impression.** A work is not a byte string. Editions differ in text, not only in typesetting, and a reprint can differ from the setting it was reprinted from.
 
 **Which translation**, and which revision of that translation.
 
 **Which digital artifact.** A scan, an OCR pass, a publisher's EPUB and a volunteer transcription of the same edition are four different files. Archive files also change: headers, licence boilerplate and corrections are regenerated, so "the Gutenberg text of X" names a moving object.
 
-**Which byte range.** This is the largest single lever and the one most easily missed. A 46 KB window of a 600 KB novel has 554,001 possible start offsets, which is 2^19.1 — from *one book*, before any other choice is made, and already enough for the one-in-a-million target the black-hat paper set itself. Front matter, chapter headings, footnotes and the licence header are all includable or excludable on a defensible argument.
+**Which byte range.** This is the largest single lever and the one most easily missed. A 50,637-octet window — the size of the extract above — has 563,764 possible start offsets in a 600 KB novel, which is 2^19.1, from *one book*, before any other choice is made, and already enough for the one-in-a-million target the black-hat paper set itself. Front matter, chapter headings, footnotes and the licence header are all includable or excludable on a defensible argument.
 
 **Encoding.** LF, CRLF or CR line endings; a byte-order mark or not; a trailing newline or not; UTF-8 or UTF-16.
 
@@ -277,7 +281,7 @@ Multiplying the enumerable ones out:
 | y-sign convention | 3 |
 | Publish H, 2H or [k]H | 3 |
 | **Subtotal, no windowing** | **2^31.5** |
-| 46 KB windows in a 600 KB text | 554,001 |
+| Window position in a 600 KB text | 563,764 |
 | **Total** | **2^50.6** |
 
 These counts are estimates of what could be argued for in public, not a measured distribution, and the options are not fully independent in practice. The order of magnitude is the point: an unpinned book pipeline offers more search than the black-hat paper needed, before anyone touches the choice of book.
@@ -287,7 +291,7 @@ These counts are estimates of what could be argued for in public, not a measured
 Each item below closes a named lever.
 
 1. **The artifact, not the work.** A SHA-256 of the exact octet stream, two or more retrieval paths, and the bytes themselves republished in a content-addressed store. This single move closes edition, printing, translation, source, encoding and normalisation together: once the bytes are fixed by digest, none of those is a separate question. A repository blob hash does something a book cannot — it makes the artifact content-addressed and dated — so if the input must be a book, point at a digest, never at a title.
-2. **The whole artifact.** No window, no offsets, no stripped headers, no truncation. This closes the 2^19 lever for free. It also means you cannot order up "roughly 372,000 bits": you take whatever the file is, and the projection does the compressing.
+2. **The whole artifact.** No window, no offsets, no stripped headers, no truncation. This closes the 2^19 lever for free. It also means you cannot order up "roughly 372,000 bits" and then go looking for something that size: you take whatever the file is, and the projection does the compressing.
 3. **An explicit reading.** Big-endian unsigned, leading zero bytes significant, no stripping, stated in the text.
 4. **An explicit reduction**, named per field, with the intermediate `x₀` published in hex.
 5. **A declared curve list, fixed before computation**, with `H` published for every curve on it, including the ones you will not use. This closes post-hoc curve selection, which is otherwise free.
@@ -340,7 +344,7 @@ Why *that* work. No specification makes the choice non-arbitrary, and there is n
 
 **An externally fixed choice.** Let someone with no stake pick: index a pre-existing public catalogue with a public beacon drawn after the catalogue was fixed and before any curve work began — the [NIST randomness beacon](https://csrc.nist.gov/projects/interoperable-randomness-beacons), a block hash, a lottery. This is the strongest available form, because the chooser could not have known what to choose. It does not close the lever; it moves it onto the catalogue's provenance and the beacon's operator. Section 7 of the black-hat paper is the generalisation: a designer who cannot manipulate the input can still argue for the criteria.
 
-**Degenerate simplicity**, which is the argument against the whole exercise. A derivation with no input at all — `hash_to_curve` of the ASCII string `H`, or of the curve's own name — has a lever space of a handful and beats every book. The book buys rhetoric, not rigidity, and 46 KB of nineteenth-century prose is 46 KB of surface for a sceptic to ask questions about.
+**Degenerate simplicity**, which is the argument against the whole exercise. A derivation with no input at all — `hash_to_curve` of the ASCII string `H`, or of the curve's own name — has a lever space of a handful and beats every book. The book buys rhetoric, not rigidity, and 50 KB of nineteenth-century prose is 50 KB of surface for a sceptic to ask questions about.
 
 What the book does buy is legibility. A reader who cannot evaluate `expand_message` or a domain separation tag can evaluate "the first edition of this work, this digest, these bytes, reduce, lift." That is a real property and, as far as I can tell, the only one it has. It is a reason to publish the projection next to a standard hash-to-curve derivation, and not a reason to publish it instead.
 
