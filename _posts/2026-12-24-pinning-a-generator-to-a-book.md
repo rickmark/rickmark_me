@@ -33,6 +33,20 @@ One answer people reach for is a book. Take a large natural text, something far 
 
 This note works the construction out and then asks what Bernstein, Chou, Chuengsatiansup, Hülsing, Lambooij, Lange, Niederhagen and van Vredendaal's black-hat paper does to it. The short answer is that the size of the input does no work at all, and that a reduction pipeline is *more* exposed to a manipulated input than a hash-based one, not less.
 
+## Terms used here
+
+- **Domain parameters.** The public constants that define a curve group: the field prime `p`, the coefficients `a` and `b` of `y² = x³ + ax + b`, the base point `G`, the order `n` of the subgroup `G` generates, and the cofactor `h = #E(F_p)/n`.
+- **Nothing-up-my-sleeve number.** A constant whose derivation from something uncontroversial — the digits of π, the ASCII of a word — is offered as evidence that the designer did not pick it to suit themselves.
+- **Rigidity.** The property that matters for such a claim: how little freedom the published procedure leaves. A rigid specification admits one parameter set. The term is Bernstein and Lange's, from [SafeCurves](https://safecurves.cr.yp.to/rigid.html).
+- **Pedersen commitment.** `C = vG + rH`: a commitment to a value `v` blinded by a random `r`, binding so long as nobody knows the discrete logarithm relating the two generators `G` and `H`. `H` is the *blinding base*, and the reason anyone needs a second generator with auditable provenance.
+- **Solinas prime.** A prime of a deliberately sparse binary shape — here `p = 2^w − 2³² − c` with `c` small — so that reduction modulo `p` is a few shifts and additions instead of a division. Named for Jerome Solinas, who introduced the family (also called generalised Mersenne primes); every SEC 2 `k1` prime and every NIST `r1` prime has this form. The sparseness is a speed decision, and it is also what makes the prime nearly forced: once the width and the shape are fixed, only the small `c` is left.
+- **Koblitz curve, `j = 0`, complex multiplication.** A curve with `a = 0` has `j`-invariant 0 and an extra endomorphism — multiplication by a cube root of unity — which is what the GLV method exploits for a constant-factor speedup. Formally the endomorphism ring contains `Q(√−3)`, which is why the curve's order satisfies `4p = L² + 27M²`.
+- **Sextic twist.** When `a = 0`, scaling `b` by a non-sixth-power gives a different curve over the same field. There are six such twist classes, and their orders are determined together by the same `L` and `M`, so counting points on one tells you the possible orders of all.
+- **Trace, and the Hasse interval.** `#E(F_p) = p + 1 − t`, where the trace `t` satisfies `|t| ≤ 2√p`. Deriving `t` is "point counting"; for `j = 0` it comes out of `4p = L² + 27M²` with no algorithm.
+- **Quadratic residue, and lifting.** A field element is a square (a residue) or not; about half are. Turning an `x` into a point means checking that `x³ + b` is a residue and taking a square root, which fails half the time — hence *try-and-increment*, stepping `x` until it succeeds.
+- **Cofactor, anomalous curve, embedding degree.** `h = 1` means the whole group is the prime-order subgroup. An *anomalous* curve has `n = p` and a polynomial-time discrete log. A small *embedding degree* — the smallest `k` with `p^k ≡ 1 (mod n)` — lets the MOV attack move the problem into a finite field; standard curves have none below any practical bound, and the derivation here checks for both.
+- **Hash-to-curve.** A standardised map from a byte string to a curve point, total (never fails, so no counter and no retry) and specified end to end: [RFC 9380](https://www.rfc-editor.org/rfc/rfc9380.html) names each suite, such as `P256_XMD:SHA-256_SSWU_RO_`. [Elligator](https://elligator.cr.yp.to/) is the best-known of the underlying maps.
+
 ## What H has to be
 
 In a Pedersen commitment `C = vG + rH`, the binding property rests on nobody knowing the discrete logarithm of `H` with respect to `G`. Anyone who does know it can open a commitment to any value they like.
@@ -51,7 +65,110 @@ The projection is the same shape as the master integer in the Koblitz paper: one
 
 One property of this is genuinely worth having. A single pinned text projects onto every curve in the list simultaneously, so there is no per-curve parameter left to tune. The per-curve edge terms the k1 reconstruction had to account for — the `A` framing digits, the low nibble `C`, the boundary shifts at 160 and 192 bits — have no analogue here, because nothing in the pipeline is allowed to vary with the curve.
 
-<!-- WORKED-EXAMPLE -->
+### The artifact
+
+For a worked example I needed a text I could pin, so I used Project Gutenberg's EPUB of Charlotte Perkins Gilman's *The Yellow Wallpaper*, [etext 1952](https://www.gutenberg.org/ebooks/1952). It is public domain, it is close to the size in question, and it illustrates the first problem immediately: the file carries a release date of 1 November 1999 and a line reading *most recently updated: September 16, 2026*. "The Gutenberg text of *The Yellow Wallpaper*" does not name a byte string. This file does:
+
+| Artifact | Octets | Bits | SHA-256 |
+| --- | ---: | ---: | --- |
+| EPUB container as distributed | 228,881 | 1,831,048 | `8583beb8b65f32a4d1147a2ef2dc189507e9e4360be6f90616f98518b2a18148` |
+| Extracted ASCII text | 50,637 | 405,096 | `d366ed8be912dddf3e942d2b3db6e8e1c9f42a22b6b230dadfd913d32a17db75` |
+
+Most of the container is a cover image. Extracting the text is itself a step with choices in it — which files, in what order, what to do with typographic characters — so it cannot be left to whatever a reader's text editor does. The rules I used are fixed in [`epub_text.py`](https://github.com/rickmark/curve-walk/blob/main/epub_text.py): take the spine documents in the order the package file gives, drop head, script, style and title, start a new line at each block boundary, collapse horizontal whitespace, map to ASCII through an explicit substitution table and then NFKD, and fail loudly rather than silently drop anything that is still not ASCII. Nothing is case-folded and no hyphenation is rewritten.
+
+The whole file goes in, Gutenberg's licence boilerplate and all. That is deliberate: trimming the front and back matter would mean choosing where to trim, which is the single largest lever in the next section.
+
+Read big-endian, the extracted octets are a 405,095-bit integer `N`, and `N mod 2³² = 0x6b732e0a`. The extracted file is [republished in the archive](https://github.com/rickmark/curve-walk/blob/main/samples/yellow-wallpaper-1952.txt), because a derivation that reduces exact octets should not point at a URL that regenerates.
+
+### H on curves that already exist
+
+Projecting that one integer onto the four published `k1` curves gives a blinding base for each, with nothing per-curve to adjust. Each `H` below sits in the prime-order group, which I checked by `[n]H = O`.
+
+| Curve | increments | x(H) |
+| --- | ---: | --- |
+| secp160k1 | 2 | `0x61b58996b3d6d22a3cd2946ab56bee7e7e6f0f06` |
+| secp192k1 | 0 | `0xd2918e6ec8152400220503f44fc92a07e98a2d43aebf3faa` |
+| secp224k1 | 1 | `0x10bb550cb37cb41b0dcb0ab783591fdcb97014b4fc7d175e1afc3f7e` |
+| secp256k1 | 0 | `0x7ff494824010bafbb50566efce42e4852e0f5a75b1fd03e07de9973b73be2e69` |
+
+Three increments across four curves, against an expected one per curve, which is what a density of about one half predicts.
+
+## Working it all the way: the whole curve from the text
+
+A generator is the interesting parameter because it is the one the standards leave undocumented, but there is no reason to stop there. The same text can produce an entire domain parameter set, and writing the rule out is the quickest way to see which parameters have any freedom in them at all.
+
+The rule, with every criterion declared before the text is read:
+
+1. **Width** `w` is declared, not derived.
+2. **Field prime.** Let `c₀ = N mod 2³²`. Take the first `c ≥ c₀` such that `p = 2^w − 2³² − c` is prime, `p ≡ 1 (mod 21)`, and at least one `b ≤ 30` gives the curve `y² = x³ + b` prime order. The Solinas shape and the congruence are the SEC 2 `k1` family's own, the first because the reduction is cheap and the second because complex multiplication needs `p ≡ 1 (mod 3)` while all four published curves satisfy the stronger `p ≡ 1 (mod 21)`.
+3. **Coefficient.** `a = 0`; `b` is the smallest positive integer `≤ 30` whose curve has prime order.
+4. **Generator.** `H` is the lift of `x₀ = N mod p` as above, with even `y`, and the published generator is `G = 2H`.
+5. **Order and cofactor** follow: `n = #E(F_p)`, prime by construction, so `h = 1`.
+
+Nothing here needs a point-counting algorithm. Because `a = 0` the curve has `j = 0` and complex multiplication by `Q(√−3)`, so solving `4p = L² + 27M²` by Cornacchia gives the six possible traces of the sextic twist family in closed form, and a few scalar multiplications identify which one belongs to a given `b`. The whole derivation runs in seconds on a laptop, which matters: a specification nobody can check on their own machine is not auditable.
+
+**The rule reproduces SEC 2.** Applied to the four published `k1` fields, the smallest prime-order coefficient is 7, 3, 2 and 7 against published values of 7, 3, 5 and 7. The one disagreement is the known one: on `secp224k1`, `5·2⁻¹` is a sixth power in the field, so `y² = x³ + 2` and `y² = x³ + 5` are isomorphic over `F_p` and share the identical prime order — both appear in my computed prime-order set, and no distinct curve was passed over.
+
+| Published curve | prime-order b ≤ 30 (computed) | smallest | published b |
+| --- | --- | ---: | ---: |
+| secp160k1 | 7, 12, 15, 19 | 7 | 7 |
+| secp192k1 | 3, 11, 14, 20, 24, 26 | 3 | 3 |
+| secp224k1 | 2, 5, 6, 15, 18 | 2 | 5 |
+| secp256k1 | 7, 12, 20, 23, 26 | 7 | 7 |
+
+That is worth stating plainly, because it sharpens the thesis rather than softening it. In this family the prime is nearly forced by its shape, the coefficient is forced by the smallest-prime-order rule, and the group order and cofactor follow. **The base point is the only parameter with real freedom in it, and it is the only one with no published derivation.** The earlier papers inferred that from the constants; the forward rule shows it directly.
+
+### The derived family
+
+Running the rule on the same text at the four `k1` widths gives four complete parameter sets. Every check in the module passes on all four: `p` prime and `≡ 1 (mod 21)`, the curve nonsingular, `H` on it with even `y`, `G = 2H`, `n` prime and annihilating `G`, `n` inside the Hasse interval, `n ≠ p`, and no embedding degree at or below 100.
+
+| | 160 | 192 | 224 | 256 |
+| --- | ---: | ---: | ---: | ---: |
+| `c` | 1,802,816,873 | 1,802,716,079 | 1,802,736,641 | 1,802,730,689 |
+| increments from `c₀` | 106,335 | 5,541 | 26,103 | 20,151 |
+| primes tested | 71 | 4 | 14 | 9 |
+| `b` | 3 | 17 | 19 | 3 |
+| prime-order `b ≤ 30` | 3, 13, 20, 24, 28 | 17, 29 | 19 | 3, 11, 14, 15, 17, 24 |
+| lift increments | 0 | 0 | 4 | 5 |
+
+```text
+w = 160   p = 2^160 - 2^32 - 1802816873
+          n    = 0xffffffffffffffffffffd7d1c67425566d8a70b3
+          x(H) = 0xbe027b84acc8677b5ce5a38395058f648dd8a4d
+          y(H) = 0x99352522169c802227b76c886296cb8a9e1807e8
+          x(G) = 0x493bda347b5cc5df7825660769580dd1d489e5ec
+          y(G) = 0x3a1ffaa95ab1d7ecc35dbd7582162b0a8b389955
+w = 192   p = 2^192 - 2^32 - 1802716079
+          n    = 0xffffffffffffffffffffffff525aabfbe3b9200cc23a9d2d
+          x(H) = 0xee1316b6d3d26eb1136f2d52d310841fe291c4812e397f27
+          y(H) = 0xb9397c471696656871091b0f6df268aaffa84f08ada61e38
+          x(G) = 0xa718f2e27bfc1c8955260894e020692061f6d5944b388ff2
+          y(G) = 0xfe740c323bdc1a7f9814d8a13c239e9cfd0a405d3b3d08c2
+w = 224   p = 2^224 - 2^32 - 1802736641
+          n    = 0xfffffffffffffffffffffffffffe4ddd5cd1ba2f3455606011b241f3
+          x(H) = 0x26a59ba4174c0b57d43150aeda0b27b3c15b2c38e14260a856c6402c
+          y(H) = 0xb818a3c3f266755a66c7efd9200b00d4bd1b844f629cf417d26eb342
+          x(G) = 0xf07a3e55861134fe8fcdd116cf58b3ae80de733ea7c28e0b4926151f
+          y(G) = 0x18ba8bbdc08eb4220b38aec9dc8ee718ad9afae81cc15593e4bdd09
+w = 256   p = 2^256 - 2^32 - 1802730689
+          n    = 0xfffffffffffffffffffffffffffffffea3f54cf71f9305cbcfc2fde2489a16eb
+          x(H) = 0x3ef9e430648e0abd22dc42b84dbea4f556c08b01183e857b337209ab6f4e3d7d
+          y(H) = 0x5d8ff02b966720f9b7cb5a78335c27e557e96d9b5af7931729aedce5eb9d1f7e
+          x(G) = 0x764b6af850b5b1abb6a11e0bf0a129afe4c6cedb21f3950c31057da57b227ff6
+          y(G) = 0x3acbc95c817b1d14f51a198ac01a96f54e1337db8ba92af97a587d09e57dab8
+```
+
+**These are illustrations, not curves to use.** They have no twist-security analysis, no independent review, and no reason to exist beyond showing that the rule closes. The derivation is in [`generate.py`](https://github.com/rickmark/curve-walk/blob/main/generate.py) and reruns in about a minute.
+
+Two honest observations about the counts. The prime search took 106,335 increments at 160 bits and 5,541 at 192, testing 71 and 4 primes respectively; those numbers are forced by the rule and reported rather than chosen, which is the only thing that makes them harmless. If the acceptance criteria had instead been settled after looking at the outputs, the same counts would describe a search — which is section 6 of the black-hat paper exactly, and the reason the rule has to be published before the text is read.
+
+And `b` comes out 3, 17, 19 and 3 rather than SEC 2's small primes, because `b` follows from whatever field the text lands in. On the published fields the same rule returns the published coefficients; on four fields picked by a novel it returns whatever those fields allow. At 224 bits only one coefficient at or below 30 works at all.
+
+## What a derived family does not have
+
+Run the rule at four widths from one text and the four results share nothing. Taking the same 152-bit window of each derived `x(H)` that the `k1` comparison uses gives four unrelated blocks, and no two of the four agree in their low 152 bits at all. The residues `N mod p_w` for four unrelated primes have no reason to agree in any digit, and they do not.
+
+That is the cleanest statement of what the `k1` observation actually is. The shared 152-bit block `B` across four fields cannot come from projecting a single integer into four fields; it can only come from an integer *chosen* so that the four residues agree, which is exactly what the 1,024-bit model reconstructs and why a million-plus candidate lifts exist for it. A book-derived family carries no shared block, and a family that carries one was fitted. The block is a signature of fitting, not of projection.
 
 ## What the reduction does not give you
 
@@ -145,3 +262,5 @@ What the book does buy is legibility. A reader who cannot evaluate `expand_messa
 The negative claim was that a verifiably-random coefficient beside a freely chosen generator conceals structure rather than securing against it. The constructive counterpart is the same failure with the parts relabelled: an input that *looks* pinned, beside free selection among inputs, conceals the selection rather than preventing it. In both cases the published artifact certifies one step of a process whose remaining steps are undocumented, and in both cases the thing a reader needs — a count of the choices the designer had — is exactly what is missing.
 
 An auditable derivation is one whose reader can enumerate every choice the designer made and find the list short. By that test a book-derived generator is auditable to the extent that its publication fixes the bytes and names the rules, and not at all because the input is large.
+
+The rule, the extraction and every number above are in the [curve-walk](https://github.com/rickmark/curve-walk) archive — `generate.py` for the derivation, `epub_text.py` for pinning the input, and the extracted text itself under `samples/` — alongside the backwards walks that produced the earlier papers.
