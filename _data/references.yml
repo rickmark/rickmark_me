@@ -938,3 +938,27 @@ ak-census-zenodo:
   year: 2026
   doi: 10.5281/zenodo.25439898
   url: https://zenodo.org/records/25439898
+
+# --- AI authorship and attribution (Nov 2026) -----------------------------------
+alpoge-grh-2026:
+  title: "Alpöge/Claude proof of the Riemann Hypothesis and the Generalized Riemann Hypothesis"
+  authors: [Michael Rubinstein]
+  publisher: University of Waterloo
+  year: 2026
+  url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/
+  type: article
+  note: "Collects the Lean developments and independent machine-checking of the proof Levent Alpoge announced on 20 November 2026, together with the shorter Lean version released by Luke Sernau and colleagues on 25 November 2026."
+anthropic-formal-math:
+  title: "formal-math: machine-checked Lean 4 formalizations published by Anthropic"
+  authors: [Anthropic]
+  year: 2026
+  url: https://github.com/anthropics/formal-math
+  type: software
+  note: "Projects are accepted by automated checks (lake build with no sorry outside trusted statement files, plus a comparator acceptance check); one project in the repository is credited to \"Claude\"."
+claude-vp-vnp-2026:
+  title: "VP \u2260 VNP: Anthropic publishes Claude's proof of Valiant's conjecture"
+  publisher: clauding.de
+  year: 2026
+  url: https://clauding.de/en/posts/vp-ungleich-vnp-claude-beweis-valiant/
+  type: article
+  note: "Secondary coverage, dated 24 November 2026, reporting a roughly 70-page paper in Anthropic's formal-math repository whose sole listed author is \"Claude (Anthropic)\", with a Lean 4 formalization and a README stating that no human mathematician has checked the proof."
