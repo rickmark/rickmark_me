@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="414" viewBox="0 0 360 414" role="img"><title>Days since first submission: Hack Different 46, Chip 16, Backstage for Mac 11</title><style>.s{fill:#f6f5f1}.i{fill:#1b1c1e}.u{fill:#5a5d63}.a{fill:#0072a3}.m{fill:#cfccc3}.d{fill:#c9660f}.g{stroke:#a9a69d;fill:none}text{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}@media(prefers-color-scheme:dark){.s{fill:#111214}.i{fill:#ecebe6}.u{fill:#9b9ea4}.a{fill:#2a9fac}.m{fill:#44484e}.d{fill:#d98a1f}.g{stroke:#5a5d63}}</style><rect class="s" width="100%" height="100%"/><path d="M6 384.8H354" class="g"/>
+<path d="M6.0 384.3v5" class="g"/>
+<path d="M108.6 384.3v5" class="g"/>
+<path d="M211.1 384.3v5" class="g"/>
+<path d="M313.7 384.3v5" class="g"/>
+<text x="6.0" y="24.0" class="i" text-anchor="start" font-size="17" font-weight="600">Days since I first submitted each app</text>
+<rect x="6" y="39" width="12" height="10" rx="2" class="a"/>
+<text x="23.0" y="48.0" class="u" text-anchor="start" font-size="13" font-weight="400">With Apple</text>
+<rect x="107.9" y="39" width="12" height="10" rx="2" class="m"/>
+<text x="124.9" y="48.0" class="u" text-anchor="start" font-size="13" font-weight="400">With me</text>
+<circle cx="194.13" cy="44" r="4" class="d"/>
+<text x="206.1" y="48.0" class="u" text-anchor="start" font-size="13" font-weight="400">A later version, now live</text>
+<text x="6.0" y="88.0" class="i" text-anchor="start" font-size="14" font-weight="600">Hack Different <tspan class="u" font-weight="400">iPhone and iPad, 1.0</tspan></text>
+<text x="354.0" y="88.0" class="i" text-anchor="end" font-size="14" font-weight="600">46 days</text>
+<rect x="10.7" y="98" width="2.0" height="16" class="a"/>
+<rect x="13.8" y="98" width="215.8" height="16" class="m"/>
+<path d="M231.6 98H346.7a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4H231.6z" class="a"/>
+<text x="6.0" y="144.0" class="i" text-anchor="start" font-size="14" font-weight="600">Chip <tspan class="u" font-weight="400">iPhone and iPad, 1.0</tspan></text>
+<text x="354.0" y="144.0" class="i" text-anchor="end" font-size="14" font-weight="600">16 days</text>
+<rect x="229.2" y="154" width="55.2" height="16" class="a"/>
+<path d="M289.3 154H346.7a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4H289.3z" class="a"/>
+<text x="6.0" y="200.0" class="i" text-anchor="start" font-size="14" font-weight="600">Backstage <tspan class="u" font-weight="400">Mac, 1.14</tspan></text>
+<text x="354.0" y="200.0" class="i" text-anchor="end" font-size="14" font-weight="600">11 days</text>
+<rect x="269.7" y="210" width="11.9" height="16" class="a"/>
+<path d="M283.9 210H346.7a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4H283.9z" class="a"/>
+<text x="6.0" y="256.0" class="i" text-anchor="start" font-size="14" font-weight="600">39 versions I submitted after December 7</text>
+<text x="6.0" y="274.0" class="u" text-anchor="start" font-size="13" font-weight="400">All 39 are approved and live.</text>
+<text x="6.0" y="291.0" class="u" text-anchor="start" font-size="13" font-weight="400">One dot each, on the day I submitted it.</text>
+<circle cx="236.8" cy="379.1" r="3.16" class="d"/>
+<circle cx="236.8" cy="371.2" r="3.16" class="d"/>
+<circle cx="244.1" cy="379.1" r="3.16" class="d"/>
+<circle cx="266.1" cy="379.1" r="3.16" class="d"/>
+<circle cx="266.1" cy="371.2" r="3.16" class="d"/>
+<circle cx="273.4" cy="379.1" r="3.16" class="d"/>
+<circle cx="273.4" cy="371.2" r="3.16" class="d"/>
+<circle cx="273.4" cy="363.2" r="3.16" class="d"/>
+<circle cx="273.4" cy="355.3" r="3.16" class="d"/>
+<circle cx="273.4" cy="347.4" r="3.16" class="d"/>
+<circle cx="273.4" cy="339.5" r="3.16" class="d"/>
+<circle cx="280.7" cy="379.1" r="3.16" class="d"/>
+<circle cx="280.7" cy="371.2" r="3.16" class="d"/>
+<circle cx="280.7" cy="363.2" r="3.16" class="d"/>
+<circle cx="280.7" cy="355.3" r="3.16" class="d"/>
+<circle cx="280.7" cy="347.4" r="3.16" class="d"/>
+<circle cx="288.1" cy="379.1" r="3.16" class="d"/>
+<circle cx="288.1" cy="371.2" r="3.16" class="d"/>
+<circle cx="288.1" cy="363.2" r="3.16" class="d"/>
+<circle cx="288.1" cy="355.3" r="3.16" class="d"/>
+<circle cx="288.1" cy="347.4" r="3.16" class="d"/>
+<circle cx="288.1" cy="339.5" r="3.16" class="d"/>
+<circle cx="288.1" cy="331.5" r="3.16" class="d"/>
+<circle cx="288.1" cy="323.6" r="3.16" class="d"/>
+<circle cx="288.1" cy="315.7" r="3.16" class="d"/>
+<circle cx="288.1" cy="307.8" r="3.16" class="d"/>
+<circle cx="295.4" cy="379.1" r="3.16" class="d"/>
+<circle cx="295.4" cy="371.2" r="3.16" class="d"/>
+<circle cx="295.4" cy="363.2" r="3.16" class="d"/>
+<circle cx="295.4" cy="355.3" r="3.16" class="d"/>
+<circle cx="332.0" cy="379.1" r="3.16" class="d"/>
+<circle cx="332.0" cy="371.2" r="3.16" class="d"/>
+<circle cx="332.0" cy="363.2" r="3.16" class="d"/>
+<circle cx="332.0" cy="355.3" r="3.16" class="d"/>
+<circle cx="332.0" cy="347.4" r="3.16" class="d"/>
+<circle cx="332.0" cy="339.5" r="3.16" class="d"/>
+<circle cx="332.0" cy="331.5" r="3.16" class="d"/>
+<circle cx="332.0" cy="323.6" r="3.16" class="d"/>
+<circle cx="339.3" cy="379.1" r="3.16" class="d"/>
+<text x="6.0" y="403.3" class="u" text-anchor="start" font-size="12" font-weight="400">Nov 7</text>
+<text x="108.6" y="403.3" class="u" text-anchor="middle" font-size="12" font-weight="400">Nov 21</text>
+<text x="211.1" y="403.3" class="u" text-anchor="middle" font-size="12" font-weight="400">Dec 5</text>
+<text x="313.7" y="403.3" class="u" text-anchor="middle" font-size="12" font-weight="400">Dec 19</text></svg>
