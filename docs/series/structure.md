@@ -14,8 +14,8 @@ Jito Labs is named in post one, by Rick's decision.
 | 2 | Plagiarism Without a Plagiarist | The mechanism | Drafted, PR #59 |
 | 3 | Who Do You Fund When Nobody Is the Author? | The economics | Drafted, PR #59 |
 | 4 | Harm Without a Villain | The emergent indictment | Drafted, PR #59 |
-| 5 | Rolling the Twenty | Can a machine make the leap? | Draft held — needs reading |
-| 6 | Cheaper to Check Than to Fake | Why it may go well | Draft held — needs its objection answered |
+| 5 | Rolling the Twenty | Can a machine make the leap? | Published as WIP — needs reading |
+| 6 | Cheaper to Check Than to Fake | Why it may go well | Published as WIP — needs its objection answered |
 
 ## The shape of the argument
 

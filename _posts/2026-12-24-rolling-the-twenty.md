@@ -1,10 +1,20 @@
-# DRAFT — Post five: "Rolling the Twenty"
-
-**Status: draft, not published.** Do not post until the three papers in
-`notes-post-five.md` have actually been read and the homogenization cluster is pinned to
-specific citations. The series' credibility rests on not citing from search results.
-
 ---
+title: "WIP: Rolling the Twenty"
+seo_title: "Can a Model Make the Out-of-Distribution Leap? | Rick Mark-Penwell"
+date: "2026-12-24 04:22:00 -0700"
+description: "A working draft on whether a model can make the out-of-distribution leap itself, or whether generating implausible candidates at scale and pruning hard is a working substitute for intuition."
+tags:
+  - working draft
+  - AI
+  - accountability
+render_with_liquid: false
+last_modified_at: 2026-12-24
+references:
+  - {"title": "Why I Was Looking", "url": "/blog/why-i-was-looking/", "type": "post"}
+  - {"title": "Harm Without a Villain", "url": "/blog/harm-without-a-villain/", "type": "post"}
+---
+
+*Working draft.* See [About 'WIP'](/blog/about-wip/). I have not yet read the research this argument needs to be tested against, so nothing is cited here and the thesis may change when I have.
 
 *Fifth of six. [Four](/blog/harm-without-a-villain/) ended on a condition: if the
 out-of-distribution leap remains something humans supply and models consolidate, the
@@ -78,4 +88,4 @@ The sobering one: they will keep outpacing us. A D20 beats a D6 at finding the r
 reliably, by arithmetic. That is not a tragedy, and I want to say so plainly after four
 posts of describing a cost. **It is not necessarily bad that they outpace us, so long as
 alignment keeps arriving.** The whole weight of the thing rests on that clause, which is
-why the last post is about what happens when verification gets cheap.
+why [the last post](/blog/cheaper-to-check-than-to-fake/) is about what happens when verification gets cheap.
