@@ -1,11 +1,20 @@
-# DRAFT — Post six: "Cheaper to Check Than to Fake"
-
-**Status: draft, not published.** The central empirical claim — that detection is getting
-cheaper faster than convincing deception — is contestable, and the strongest objection
-(the same models make fabrication cheap too) has to be answered properly, not gestured at.
-See the objections in `notes-post-six.md`.
-
 ---
+title: "WIP: Cheaper to Check Than to Fake"
+seo_title: "Cheap Verification, Corruption and AI | Rick Mark-Penwell"
+date: "2026-12-24 04:23:00 -0700"
+description: "A working draft on why the future may go well: if checking a claim becomes cheaper than faking one, corruption stops paying. Star Trek's Federation read as an enforcement artifact, not a moral one."
+tags:
+  - working draft
+  - AI
+  - accountability
+render_with_liquid: false
+last_modified_at: 2026-12-24
+references:
+  - {"title": "Harm Without a Villain", "url": "/blog/harm-without-a-villain/", "type": "post"}
+  - {"title": "Who Gets to Correct the Machine?", "url": "/blog/who-gets-to-correct-the-machine/", "type": "post"}
+---
+
+*Working draft.* See [About 'WIP'](/blog/about-wip/). The central claim, that checking is getting cheaper faster than convincing deception, is contestable, and my answer to the strongest objection still needs work.
 
 *Last of six, and the only hopeful one. [Posts one to four](/blog/why-i-was-looking/)
 describe a real cost. This one argues the same capability, pointed the other way, is the
@@ -81,7 +90,7 @@ is cheap enough to establish that nobody bothers to contest it. Perfect detectio
 the inventor's credit or it guarantees it. Same capability, opposite outcome.
 
 Which one we get is not a technical question. It is the alignment question from the
-previous post, wearing different clothes. And that is the honest end of six posts that
+[previous post](/blog/rolling-the-twenty/), wearing different clothes. And that is the honest end of six posts that
 started with one man wondering why nobody believed he had noticed something about four
 curves: I think it probably goes well. Not because the machines will be good, and not
 because we will be. Because cheating may simply stop being worth the trouble.
