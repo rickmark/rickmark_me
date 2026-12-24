@@ -49,6 +49,18 @@ A block of that width, appearing verbatim in curves defined over four *different
 
 That reframing, from "the same bits turn up in four places" to "the same bits are the residue of a polynomial," is what turned a coincidence into a hypothesis worth testing. It came out of the mathematics, not out of a model, and it is the reason the later work went looking for a master integer and a parent curve at all.
 
+## A guess that was wrong
+
+Not every idea I had about the block was a good one, and the bad ones belong in the record too.
+
+On 12 November, the day after the post, I lined the four half-points up so the shared block sat in one column, with each curve's leading digits to its left and one trailing digit to its right. It looked to me like a floating-point number: the shared block as the significand, the leading digits as an exponent, and the trailing digit growing with the length of the prefix. One value, stored at different scales.
+
+It isn't a float. The widths (159, 166, 166 and 187 bits) match no IEEE format, and read as doubles at every byte offset the values decode to noise. A later attempt to rescue the idea, by calling the first three hex digits an exponent, was circular: twelve bits is always three hex digits, so it would have passed on random data too. I put the float question to Claude, it said no and showed why, and it was right.
+
+Strip away the IEEE framing, though, and what I was describing was a prefix shifted up by a power of two, plus a shared block: `x = A·2^k + B`. That is a two-term polynomial in 2, and it is the shape the later work kept. The split alone proves nothing, since any number can be cut into high and low bits. What made it worth chasing is that B is identical over four different primes. Testing the float idea also turned up a reading of the trailing digit as a counter in an increment-until-on-curve search, which fits three of the four curves and fails cleanly on secp224k1.
+
+So the guess was wrong in its details and right in its shape. That is what the start of this work actually looked like, and [Rolling the Twenty](/blog/rolling-the-twenty/) is about that pattern.
+
 ## What is dated, and when
 
 The hypothesis is stated in [An Undisclosed Generation Procedure in the SEC 2 Prime Koblitz Curves](/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/), dated 11 November 2026, which treats the three regularities as residues of a single undisclosed generation procedure. That post predates my discovery of Zweng's answer, and the later paper now credits his prior observation plainly: he documented that the block is shared, and what the paper tries to establish is what produces it.
