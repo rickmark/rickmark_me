@@ -18,9 +18,10 @@ references:
   - {"title": "Independent Verification of the Unified 1,024-Bit Koblitz Construction", "url": "/blog/independent-verification-unified-koblitz-construction/", "type": "post"}
   - {"title": "Plagiarism Without a Plagiarist", "url": "/blog/plagiarism-without-a-plagiarist/", "type": "post"}
   - {"title": "Who Do You Fund When Nobody Is the Author?", "url": "/blog/who-do-you-fund/", "type": "post"}
+  - {"title": "Harm Without a Villain", "url": "/blog/harm-without-a-villain/", "type": "post"}
 ---
 
-*First of three. This one is the narrow case: one piece of work, how it came about, and how I can show it. [Plagiarism Without a Plagiarist](/blog/plagiarism-without-a-plagiarist/) is the structural question it raises, and [Who Do You Fund When Nobody Is the Author?](/blog/who-do-you-fund/) is what that question costs.*
+*First of four. This one is the narrow case: one piece of work, how it came about, and how I can show it. [Plagiarism Without a Plagiarist](/blog/plagiarism-without-a-plagiarist/) is the structural question it raises, [Who Do You Fund When Nobody Is the Author?](/blog/who-do-you-fund/) is what that question costs, and [Harm Without a Villain](/blog/harm-without-a-villain/) is how three reasonable systems combine to produce it.*
 
 A preprint that arrives cold in an academic's inbox answers every question except the first one: why was this person looking here at all?
 

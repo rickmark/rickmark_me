@@ -14,9 +14,10 @@ references:
   - claude-vp-vnp-2026
   - {"title": "Why I Was Looking", "url": "/blog/why-i-was-looking/", "type": "post"}
   - {"title": "Who Do You Fund When Nobody Is the Author?", "url": "/blog/who-do-you-fund/", "type": "post"}
+  - {"title": "Harm Without a Villain", "url": "/blog/harm-without-a-villain/", "type": "post"}
 ---
 
-*Second of three. The first, [Why I Was Looking](/blog/why-i-was-looking/), is the narrow case: how one piece of my own work came about, and how I can show it. This one is the structural question that case raises. The third, [Who Do You Fund When Nobody Is the Author?](/blog/who-do-you-fund/), is what it costs.*
+*Second of four. The first, [Why I Was Looking](/blog/why-i-was-looking/), is the narrow case: how one piece of my own work came about, and how I can show it. This one is the structural question that case raises. The third, [Who Do You Fund When Nobody Is the Author?](/blog/who-do-you-fund/), is what it costs, and the fourth, [Harm Without a Villain](/blog/harm-without-a-villain/), is how the pieces combine.*
 
 Two things happened in November 2026, within a week of each other.
 

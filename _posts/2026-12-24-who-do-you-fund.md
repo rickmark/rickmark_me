@@ -13,9 +13,10 @@ references:
   - claude-vp-vnp-2026
   - {"title": "Why I Was Looking", "url": "/blog/why-i-was-looking/", "type": "post"}
   - {"title": "Plagiarism Without a Plagiarist", "url": "/blog/plagiarism-without-a-plagiarist/", "type": "post"}
+  - {"title": "Harm Without a Villain", "url": "/blog/harm-without-a-villain/", "type": "post"}
 ---
 
-*Third of three. The first, [Why I Was Looking](/blog/why-i-was-looking/), is one documented case. The second, [Plagiarism Without a Plagiarist](/blog/plagiarism-without-a-plagiarist/), is the structural problem it illustrates: a review-and-improvement pipeline that is working as designed and keeps no record of whose insight went through it. This is the part I think gets least attention, which is what that does to money.*
+*Third of four. The first, [Why I Was Looking](/blog/why-i-was-looking/), is one documented case. The second, [Plagiarism Without a Plagiarist](/blog/plagiarism-without-a-plagiarist/), is the structural problem it illustrates: a review-and-improvement pipeline that is working as designed and keeps no record of whose insight went through it. This is the part I think gets least attention, which is what that does to money. The fourth, [Harm Without a Villain](/blog/harm-without-a-villain/), is how it all combines.*
 
 Strip the ethics out of the attribution argument for a moment and look at it as a capital allocation problem.
 
@@ -54,5 +55,7 @@ The honest version of what I would want is modest. Provenance records at the poi
 The counterarguments are good and I will put them fairly. The accounting may genuinely be impossible — one conversation among hundreds of millions, with no clean way to trace influence through training even in principle. Aggressive provenance claims over contributed ideas could do more damage than the erasure does, and the history of expansive intellectual-property claims is not encouraging. All research has always built on uncredited work. And a system that had to track the origin of every improvement might simply stop improving.
 
 I find the last of those the strongest, and I still think the question has to be asked, because the alternative is answering it by default. We are, right now, building the thing that decides it. Deciding by inaction is also deciding.
+
+[The fourth post](/blog/harm-without-a-villain/) traces one person through all three components at once.
 
 The narrow version of all this is one person's cryptanalysis paper and whether he can prove he thought of it himself. That part I can answer, and I have. The broader version is whether a society that funds discovery by name can keep funding it once the names stop surviving the pipeline. I do not know the answer. I would like the people building the pipeline to be asked the question while it is still being built.
