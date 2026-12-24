@@ -124,6 +124,10 @@ Nothing here needs a point-counting algorithm. Because `a = 0` the curve has `j 
 | secp224k1 | 2, 5, 6, 15, 18 | 2 | 5 |
 | secp256k1 | 7, 12, 20, 23, 26 | 7 | 7 |
 
+**And SEC 2 all but says so.** Section 2.1 describes how the two families were produced. The Koblitz parameters were chosen by repeatedly selecting parameters with an efficiently computable endomorphism *"until a prime order curve was found"*; the verifiably random ones by repeatedly selecting a seed and counting points *"until appropriate parameters were found"*. That is the loop above, named in the standard. What it is not is a procedure. It gives a stopping condition and nothing else: no starting value, no ordering, no increment rule, no count of candidates tried, and — the part that matters most here — **no mention of the base point at all.** The sentence governs `p`, `a` and `b`. SEC 2 says nothing whatsoever about how `G` was chosen, which is why reconstructing the loop, as above, reproduces the published coefficients and explains nothing about the shared block.
+
+The contrast with FIPS 186-4 A.1.1.2 is exact, because the two loops have the same shape. That one also repeats until a prime is found — and it publishes the seed, publishes the counter at which the loop stopped, and supplies a validation routine so a reader can replay it. SEC 2 kept the loop and none of the record.
+
 That is worth stating plainly, because it sharpens the thesis rather than softening it. In this family the prime is nearly forced by its shape, the coefficient is forced by the smallest-prime-order rule, and the group order and cofactor follow. **The base point is the only parameter with real freedom in it, and it is the only one with no published derivation.** The earlier papers inferred that from the constants; the forward rule shows it directly.
 
 ### The derived family
