@@ -35,17 +35,25 @@ This note works the construction out and then asks what Bernstein, Chou, Chuengs
 
 ## Terms used here
 
-- **Domain parameters.** The public constants that define a curve group: the field prime `p`, the coefficients `a` and `b` of `y² = x³ + ax + b`, the base point `G`, the order `n` of the subgroup `G` generates, and the cofactor `h = #E(F_p)/n`.
-- **Nothing-up-my-sleeve number.** A constant whose derivation from something uncontroversial — the digits of π, the ASCII of a word — is offered as evidence that the designer did not pick it to suit themselves.
-- **Rigidity.** The property that matters for such a claim: how little freedom the published procedure leaves. A rigid specification admits one parameter set. The term is Bernstein and Lange's, from [SafeCurves](https://safecurves.cr.yp.to/rigid.html).
-- **Pedersen commitment.** `C = vG + rH`: a commitment to a value `v` blinded by a random `r`, binding so long as nobody knows the discrete logarithm relating the two generators `G` and `H`. `H` is the *blinding base*, and the reason anyone needs a second generator with auditable provenance.
-- **Solinas prime.** A prime of a deliberately sparse binary shape — here `p = 2^w − 2³² − c` with `c` small — so that reduction modulo `p` is a few shifts and additions instead of a division. Named for Jerome Solinas, who introduced the family (also called generalised Mersenne primes); every SEC 2 `k1` prime and every NIST `r1` prime has this form. The sparseness is a speed decision, and it is also what makes the prime nearly forced: once the width and the shape are fixed, only the small `c` is left.
-- **Koblitz curve, `j = 0`, complex multiplication.** A curve with `a = 0` has `j`-invariant 0 and an extra endomorphism — multiplication by a cube root of unity — which is what the GLV method exploits for a constant-factor speedup. Formally the endomorphism ring contains `Q(√−3)`, which is why the curve's order satisfies `4p = L² + 27M²`.
-- **Sextic twist.** When `a = 0`, scaling `b` by a non-sixth-power gives a different curve over the same field. There are six such twist classes, and their orders are determined together by the same `L` and `M`, so counting points on one tells you the possible orders of all.
-- **Trace, and the Hasse interval.** `#E(F_p) = p + 1 − t`, where the trace `t` satisfies `|t| ≤ 2√p`. Deriving `t` is "point counting"; for `j = 0` it comes out of `4p = L² + 27M²` with no algorithm.
-- **Quadratic residue, and lifting.** A field element is a square (a residue) or not; about half are. Turning an `x` into a point means checking that `x³ + b` is a residue and taking a square root, which fails half the time — hence *try-and-increment*, stepping `x` until it succeeds.
-- **Cofactor, anomalous curve, embedding degree.** `h = 1` means the whole group is the prime-order subgroup. An *anomalous* curve has `n = p` and a polynomial-time discrete log. A small *embedding degree* — the smallest `k` with `p^k ≡ 1 (mod n)` — lets the MOV attack move the problem into a finite field; standard curves have none below any practical bound, and the derivation here checks for both.
-- **Hash-to-curve.** A standardised map from a byte string to a curve point, total (never fails, so no counter and no retry) and specified end to end: [RFC 9380](https://www.rfc-editor.org/rfc/rfc9380.html) names each suite, such as `P256_XMD:SHA-256_SSWU_RO_`. [Elligator](https://elligator.cr.yp.to/) is the best-known of the underlying maps.
+Written for a reader who knows modular arithmetic, hashing and complexity notation but has never had a reason to care about the inside of an elliptic curve. Nothing below is needed to follow the argument about rigidity; it is here so that the derivation can be read rather than taken on faith.
+
+- **Finite field `F_p`.** Arithmetic on the integers `0 … p−1`, every operation taken mod a prime `p`. It behaves like fixed-width unsigned arithmetic with wraparound, with one addition that matters: because `p` is prime every non-zero element has a multiplicative inverse, so division is defined. All arithmetic below happens here. For these curves `p` is 160 to 1,024 bits, so a "number" is a 5- to 16-word bignum, and an inversion costs roughly as much as a hundred multiplications — which is why implementations avoid it, and why the derived parameters in this note were computed in projective coordinates.
+- **Elliptic curve group.** The set of pairs `(x, y)` over `F_p` satisfying `y² = x³ + ax + b`, plus one extra element `O` that acts as zero. There is a rule for adding two points — draw the line through them, take the third place it meets the curve, reflect it over the x-axis — and that rule makes the set an abelian group. A library doing ECC is doing this group operation and nothing else.
+- **Scalar multiplication, and the discrete logarithm.** `[k]P` is `P` added to itself `k` times, computed in `O(log k)` group operations by double-and-add, the exact analogue of square-and-multiply. Recovering `k` from `P` and `[k]P` is the *discrete logarithm problem*; on a well-chosen curve the best known attack costs about `√n` group operations, which is why a 256-bit curve is sold as 128-bit security. Every key exchange and signature on a curve is a bet that this map cannot be inverted.
+- **Domain parameters.** The public constants that define the group a library is handed: the field prime `p`, the coefficients `a` and `b` of `y² = x³ + ax + b`, the base point `G`, the order `n` of the subgroup `G` generates, and the cofactor `h = #E(F_p)/n`. Six values, and this note is about where each of them comes from.
+- **Generator, order, and the two moduli.** `G` is a published point; `n`, its order, is the least positive integer with `[n]G = O`. Private keys are integers mod `n`, coordinates are integers mod `p`, and the two are close in size but unrelated — mixing them up is a classic implementation bug.
+- **Nothing-up-my-sleeve number.** A constant whose derivation from something uncontroversial — the digits of π, the ASCII of a word, a passage of scripture — is offered as evidence that the designer did not pick it to suit themselves. The software analogue is a magic constant with a comment explaining where it came from; the cryptographic question is whether the comment is checkable.
+- **Rigidity.** The property that actually matters for such a claim: how little freedom the published procedure leaves. The useful form of the question is a count — how many distinct outputs could a reader obtain by following the published text, making different but equally defensible choices at each underspecified point? A rigid specification admits one. The term is Bernstein and Lange's, from [SafeCurves](https://safecurves.cr.yp.to/rigid.html). It is a property of the specification, the way reproducibility is a property of a build, not of the binary.
+- **Pedersen commitment.** `C = vG + rH` commits to a value `v` blinded by a random `r`: publish `C`, later reveal `(v, r)`. It is binding only while nobody knows the `d` with `H = [d]G`. Anyone who does know `d` can rewrite `C = vG + rH = (v + dr)G` and open the same commitment to any `(v′, r′)` with `v′ + dr′ = v + dr`. `H` is the *blinding base*, and the reason anyone needs a second generator with auditable provenance.
+- **Solinas prime.** A prime of a deliberately sparse binary shape — here `p = 2^w − 2³² − c` with `c` small — so that reduction mod `p` is shifts and adds instead of a division. The mechanism is just `2^w ≡ 2³² + c (mod p)`: the high half of a product folds back onto the low half with a multiply by a 33-bit constant, where a general prime needs Barrett or Montgomery reduction and a full-width multiply. Named for Jerome Solinas, who introduced the family (also called generalised Mersenne primes); every SEC 2 `k1` prime and every NIST `r1` prime has this form. The sparseness is a speed decision, and it is also what makes the prime nearly forced: once the width and the shape are fixed, only the small `c` is left to choose.
+- **Koblitz curve, `j = 0`, complex multiplication, GLV.** A curve with `a = 0` has `j`-invariant 0 and an extra cheap endomorphism: `(x, y) → (βx, y)` where `β³ = 1 mod p`, one multiplication, which acts on the group as multiplication by a scalar `λ` with `λ³ = 1 mod n`. The GLV method uses it to split a 256-bit scalar into two 128-bit halves and share the doublings, worth a constant-factor speedup and the reason `secp256k1` is the curve Bitcoin uses. "Complex multiplication" means the endomorphism ring is larger than `ℤ` — here it contains the integers of `Q(√−3)` — and that is what forces the curve's order to satisfy `4p = L² + 27M²`.
+- **Sextic twist.** When `a = 0`, multiplying `b` by something that is not a sixth power in the field lands you on a different curve over the same field. There are six such classes, and the CM equation determines all six orders together, so counting points on one hands you the six candidates for every `b` at once.
+- **Trace, and the Hasse interval.** `#E(F_p) = p + 1 − t`: the group has about `p` elements, and the deviation `t` (the trace of Frobenius) satisfies `|t| ≤ 2√p`. Getting `t` for a general curve means running Schoof–Elkies–Atkin, which is the expensive part of generating a curve. For `j = 0` there is no algorithm to run: Cornacchia gives `L` and `M`, the six twist traces are `±L` and `±(L ± 9M)/2`, and a handful of scalar multiplications on random points rule out all but one.
+- **Cornacchia's algorithm.** Solves `L² + 27M² = 4p` in integers: one square root of `−27` mod `p`, then a Euclidean-style descent. Cohen's Algorithm 1.5.3. It is why the derivation in this note runs in seconds instead of needing a point-counting library. (Implementation note that cost an hour: the descent needs `math.isqrt`, because a float square root loses precision well below 1,024 bits.)
+- **Quadratic residue, and lifting.** Half the non-zero field elements are squares. Turning an `x` into a point means testing whether `x³ + b` is a square — a Legendre symbol, one exponentiation — and taking its square root with Tonelli–Shanks when it is. It fails about half the time, hence *try-and-increment*: step `x` by one until it succeeds, expected two tries. This is why `x(H)` below is not the text's residue exactly but the first value at or above it that lands on the curve.
+- **Cofactor, anomalous curve, embedding degree.** `h = 1` means the whole curve group is the prime-order subgroup, so there are no small subgroups for an attacker to push a point into. An *anomalous* curve has `n = p` and a polynomial-time discrete log by a p-adic lift. A small *embedding degree* — the least `k` with `p^k ≡ 1 (mod n)` — lets the MOV and Frey–Rück attacks move the problem into `F_{p^k}*`, where index calculus is subexponential. Standard curves have none below any practical bound, and the derivation here checks for all three.
+- **Chinese remainder theorem.** For pairwise coprime moduli, any combination of residues is realised by some integer below their product. It is why one large integer *can* be made to reduce to any chosen set of values in the four `k1` fields — and equally why such an integer can be fitted after the fact, which is the distinction the later section on the shared 152-bit block turns on.
+- **Hash-to-curve.** A standardised map from a byte string to a curve point, total — it never fails, so there is no counter, no retry and no timing variation — and specified end to end: [RFC 9380](https://www.rfc-editor.org/rfc/rfc9380.html) names each suite, such as `P256_XMD:SHA-256_SSWU_RO_`. [Elligator](https://elligator.cr.yp.to/) is the best known of the underlying maps. This is the thing the construction in this note is competing with, and mostly losing to.
 
 ## What H has to be
 
@@ -116,6 +124,10 @@ Nothing here needs a point-counting algorithm. Because `a = 0` the curve has `j 
 | secp224k1 | 2, 5, 6, 15, 18 | 2 | 5 |
 | secp256k1 | 7, 12, 20, 23, 26 | 7 | 7 |
 
+**And SEC 2 all but says so.** Section 2.1 describes how the two families were produced. The Koblitz parameters were chosen by repeatedly selecting parameters with an efficiently computable endomorphism *"until a prime order curve was found"*; the verifiably random ones by repeatedly selecting a seed and counting points *"until appropriate parameters were found"*. That is the loop above, named in the standard. What it is not is a procedure. It gives a stopping condition and nothing else: no starting value, no ordering, no increment rule, no count of candidates tried, and — the part that matters most here — **no mention of the base point at all.** The sentence governs `p`, `a` and `b`. SEC 2 says nothing whatsoever about how `G` was chosen, which is why reconstructing the loop, as above, reproduces the published coefficients and explains nothing about the shared block.
+
+The contrast with FIPS 186-4 A.1.1.2 is exact, because the two loops have the same shape. That one also repeats until a prime is found — and it publishes the seed, publishes the counter at which the loop stopped, and supplies a validation routine so a reader can replay it. SEC 2 kept the loop and none of the record.
+
 That is worth stating plainly, because it sharpens the thesis rather than softening it. In this family the prime is nearly forced by its shape, the coefficient is forced by the smallest-prime-order rule, and the group order and cofactor follow. **The base point is the only parameter with real freedom in it, and it is the only one with no published derivation.** The earlier papers inferred that from the constants; the forward rule shows it directly.
 
 ### The derived family
@@ -164,6 +176,34 @@ Two honest observations about the counts. The prime search took 106,335 incremen
 
 And `b` comes out 3, 17, 19 and 3 rather than SEC 2's small primes, because `b` follows from whatever field the text lands in. On the published fields the same rule returns the published coefficients; on four fields picked by a novel it returns whatever those fields allow. At 224 bits only one coefficient at or below 30 works at all.
 
+### Pushing it to 1,024 bits
+
+The same rule at `w = 1024`, so that the derived family can be compared against the [1,024-bit Koblitz model](/research/unified-1024-bit-koblitz-construction/) directly. It costs 75 seconds, which is worth one sentence of explanation: identifying which of the six sextic traces belongs to a given `b` means a full scalar multiplication per candidate per random point, and in affine coordinates each group operation pays a field inversion. Moving the annihilation test to Jacobian coordinates — the inversion-free ladder the module already had for the walk — cut the whole test suite from 50 seconds to 20 and brought a 1,024-bit width down from hours to a minute.
+
+| | 1024 |
+| --- | ---: |
+| `c` | 1,802,731,403 |
+| increments from `c₀` | 20,865 |
+| primes tested | 6 |
+| `b` | 5 |
+| prime-order `b ≤ 30` | 5, 6, 13, 14, 20, 24, 29 |
+| lift increments | 1 |
+
+```text
+w = 1024  p = 2^1024 - 2^32 - 1802731403
+          n    = 0x100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c565d039a51119eae8e39dfd10536e3ff6f924c85b716e8211fb40fd23369004551de1a5df0ede267a006e91104ce5b232c7c18656f6890ad09407beb71bf45b
+          x(H) = 0x3ba6aa37583082ea216dc7b69a0813a2b2b0b80b827811c37cd2efcd9082475364765dbfa2bac5a6529d080321d9692d3d10619f50df71e724ee1366656fb57280d61e1393c97cb8a5c537f1d7386761ec9255373c31330a28688e11f16751f094a4ff5617f01b974ef3b3661eaa4b810b95931bbab1643a8a6045cddf084e5a
+          y(H) = 0x2dd2614828727fe62e9a689885b3f44b51fad5fcae41d1de9124a8d0bd933529784da531c018442734a682c6d389df996d5fb6e44225c4d9f27214960daef519adf85ea0040e9d6186eacf028ed16e6cd76492c355171ea1b10d77170b1fc1c71bb580874a62209bd38e58bb70fa895c1dec5c0d98345fa9c83916ff3dfa95f0
+          x(G) = 0x71b43d181cd674142a6119101c7a06a9a0f14bc82706562716651a3f9164d4edb9b35be47723111a5ccd2731365fa67e18f5c8f9f5750d9d81d0b355fd94814653f3ef908728f17b2ca246effd941ed119d92b213ad94acdc64ffb0a6f4f2e634b45ed7005c19de2766808aa924ff10f2d39ddd72ae217ef73380e8859834a29
+          y(G) = 0x65132de5ad981ee919b2ff79346d48a2b9f1643b5730b3019b90de248420a799860f0b7a9ff4600449f5fb7f93e91be0f0381838476e9e8ea27d64bbcc13872e8c7261a51e1adf99a21eb9b340182efdc3def8a9313c25948a80309b4ba58180df4e81da577e9d43e9dd873c4fd9d045075dcd3413ec9f79c62b866c575f344c
+```
+
+Every check passes as at the smaller widths: `p` prime and `≡ 1 (mod 21)`, `n` prime at 1,025 bits, `[n]G = O`, `n` inside the Hasse interval, `n ≠ p`, and no embedding degree at or below 100.
+
+Two things are worth drawing out of this row. The first is that the rule and the paper's own `secp1024k1-B` land on different primes — `c = 1,802,731,403` here against `c = 729,761` there — and that is the point rather than a discrepancy. The paper's `c` is the one a *structural* search returns when the criterion is the shared 152-bit block's CRT lattice; this one is where a *text* happens to put you. Two defensible procedures, two different 1,024-bit Koblitz curves, and nothing in either parameter set that tells a reader which procedure produced it. That is the whole rigidity problem in one comparison.
+
+The second is a matter of scale. Even at 1,024 bits the field holds 0.25% of the text: `N` is 405,095 bits and `p` is 1,024, so the projection discards 99.7% of the input here exactly as it does at 160 bits. Widening the curve does not make the book matter more. The input is 395 times wider than the widest field anybody is proposing to use, and that ratio is the reason the next two sections are about what the reduction fails to give you.
+
 ## What a derived family does not have
 
 Run the rule at four widths from one text and the four results share nothing. Taking the same 152-bit window of each derived `x(H)` that the `k1` comparison uses gives four unrelated blocks, and no two of the four agree in their low 152 bits at all. The residues `N mod p_w` for four unrelated primes have no reason to agree in any digit, and they do not.
@@ -187,6 +227,18 @@ Section 5 of the black-hat paper, *Manipulating nothing-up-my-sleeve numbers*, i
 Note what the attack is not. It is not an attack on the input's size, and nothing about a bigger input blunts it. Every lever below is a choice made *around* the input.
 
 **Which work.** This is their §5.9 with four more orders of magnitude. Project Gutenberg alone is on the order of 75,000 texts, and "a famous book" is not a narrower category than "a famous constant".
+
+The usual choice in this genre is scripture, and the reasoning behind it is sound as far as it goes: the text is famous enough that nobody can pretend it was written for the occasion, and it predates elliptic-curve cryptography by millennia, so no verse was composed to make a curve come out a particular way. That is a real property and the strongest thing a natural text has going for it. But look at what it actually closes: **authorship of the content, and nothing else.** A designer who cannot write the text can still choose among texts, and in this case the choosing gets worse rather than better. Which translation — Vulgate, Masoretic, Septuagint, King James, one of hundreds since? Which edition of that translation, with or without the deuterocanonical books? Whose versification, which chapter headings, which marginal notes, and what becomes of the italics the King James translators used to mark supplied words?
+
+The convention that answers part of this deserves credit, because it is a rigidity move and not a decorative one: take the opening of the first five books, from the beginning, so that nobody can hunt for a passage that suits them. That closes the single largest lever in the table below. Windowing a 600 KB work into 46 KB extracts is worth about 2^19 choices on its own, more than the whole of the black-hat paper's one-in-a-million target, and fixing the offset at "the beginning" removes all of it at a stroke. It is exactly the right instinct: close the levers you can close by construction, and do it in the published text rather than in a footnote afterwards.
+
+Naming the King James Version along with it, as the convention usually does, closes most of what is left. Translation and versification are both settled by that one word, and those are the two largest pieces of the edition lever.
+
+What survives is narrower, but it is not nothing, and it is the part nobody writes down. The 1611 text and the 1769 Blayney standard that nearly every modern "KJV" actually reprints differ in spelling throughout, with four intervening revisions between them. The 1611 carried the Apocrypha; most later printings do not. And no printing has a canonical byte encoding, so the specification still has to say whether chapter numbers, verse numbers, headings and marginal notes are part of the input, and what becomes of the italics marking words the translators supplied — present in every printing, representable in no plain-text encoding. Project Gutenberg's KJV, a Bible Gateway page and an e-Sword module answer those three ways, and they are the three places a reader checking your work will go. Then there is *how much*: "the opening of the first five books" is a reference, not a length.
+
+None of this is an argument against the convention, which closes more levers than any other nothing-up-my-sleeve practice in common use. It is the argument that the last step is a specification and not a reference. The derivation has to name a file, a digest and a length — and at that point the age and fame of the text have stopped doing any work. What pins the input is the digest. The book is the reason nobody objects to the digest.
+
+There is also a quieter problem with age. Pinning requires a physical object: these octets, this digest. A very old text is a logical object with thousands of physical instances and no canonical encoding at all, which is the opposite of what the first requirement asks for. A 2026 EPUB has one digest. "The Bible" has none, and the moment you fix one you are back to having chosen an edition. Predating the parameters buys authorship; it does not buy selection, and what a reader needs is not an old text but a short specification.
 
 **Which edition, printing or impression.** A work is not a byte string. Editions differ in text, not only in typesetting, and a reprint can differ from the setting it was reprinted from.
 
@@ -244,6 +296,41 @@ Each item below closes a named lever.
 8. **The derivation as a script**, with a one-line check a reader can run against a bignum library.
 9. **The order of operations published before the output is known.**
 10. **A statement of how many candidates were tried.** Usually the honest answer is one. The claim is not verifiable, but it is falsifiable later by anyone who turns up a draft, a commit or a mail, which is more than an unstated count offers.
+
+## The one standard that did specify its pipeline
+
+It is worth running the experiment against the one place in the standards where this was done properly. FIPS 186 has specified a seeded, verifiable derivation for DSA domain parameters since 186-2 in 2000, and FIPS 186-4 Appendix A gives four routines that bear directly on everything above: A.1.1.2 generates the primes `p` and `q` from a `domain_parameter_seed`, **A.1.1.3 lets anybody holding that seed recompute and check them**, A.2.3 derives the generator `g` canonically from the same seed, and A.2.4 validates that too.
+
+The standard bounds `seedlen` only from below — at least `N` bits — so a 405,096-bit book is a permitted seed. Running the pinned extract through it at L = 1024, N = 160, both variants validate under the standard's own routines:
+
+| hash | seed increments | counter | `q` |
+| --- | ---: | ---: | --- |
+| SHA-1 | 39 | 401 | `0x918c9fc275f48ac734b2d8f9189d85be0151c45d` |
+| SHA-256 | 128 | 125 | `0x94e11dde8eaccb280a97b6a01d40090750c8aa17` |
+
+```text
+SHA-256, L = 1024, N = 160
+  p = 0x9ebd92be2ee28653d63e400ec736722ae294552a98bd5320de076c15316f71fa
+      1ed27355a45536d04664e9fc60d4c202c55213dcb161ed821d8c7d17dcfa913b
+      a92c6f69fea6e88d5b5ce3eb59f71f7d2b88c18d046beb06d3c21fd0c311d3d1
+      aab37ff63bce9e31141546c3f16604770cba7894409014e5ec1cd8d2d8610ffb
+  q = 0x94e11dde8eaccb280a97b6a01d40090750c8aa17
+  g = 0x1d21a804410826f3c736490f857771cc9c8a1e6d83fa52091af56428e0297213
+      63ec507f9f96d989fac4d593fcacefacc96456f296fee36a2362c56c3679861f
+      1e270f8be688c7e2dd001fc534860bfbe4533bcfd619a5dcd31cbd31f3f78838
+      63a1138601ff2374a263d4f5ba39317860148153eb59ca8750256d1564baa86
+  A.1.1.3 validates, A.2.4 validates, q | p−1, g has order q.
+```
+
+Three things come out of this, and they point in different directions.
+
+**The gap in SEC 2 was not a limitation of the era.** A.2.3 is exactly the missing piece — a published, checkable derivation of a generator from a published seed — and it was in the standards before any of the SEC 2 curves were deployed. Whatever the reason the `k1` base points have no derivation, "nobody knew how to specify one" is not it.
+
+**Verifiability is about the derivation, not the seed.** A.1.1.3 proves that `p` and `q` follow from the seed that was published. It says nothing whatsoever about where that seed came from, and it cannot. Every degree of freedom the designer has moves into choosing the seed, and the generation is cheap — under a second per attempt here — so a designer who wants `q` or `p` to have some property grinds seeds until one does and publishes the winner. The validation routine passes on the winner exactly as it passes on an honest seed. This is §5 of the black-hat paper again, in the one pipeline that got the machinery right, which is the clearest possible statement that rigid *machinery* and a rigid *input* are separate problems and only the first has ever been solved.
+
+**And the book does not even survive the procedure.** A.1.1.2 step 5 says that if `q` comes out composite you obtain a **new random seed** and start over — a designer-chosen act, outside the scope of anything the validator checks. A fixed published seed cannot do that, so I declared a deterministic substitute, incrementing the seed as an integer, and recorded the count. It took 39 increments under SHA-1 and 128 under SHA-256. **The seed that validates is therefore not the text.** It is the text plus 39, a 50,637-octet string that appears in no library and that nobody can recognise; a verifier who hashes the actual book gets nothing. Whatever rhetorical work the famous text was doing, the standard's own control flow strips it off and hands back an arbitrary string, which then has to be published as an arbitrary string.
+
+(1,024-bit finite-field DSA is deprecated and Logjam is why; these parameters are illustrations. The implementation is [`fips186.py`](https://github.com/rickmark/curve-walk/blob/main/fips186.py), with the validation routines and known answers under test.)
 
 ## The lever that cannot be closed
 
