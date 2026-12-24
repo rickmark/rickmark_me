@@ -76,4 +76,4 @@ I'll update this post as each one moves.
 
 If you perform, if you run a hackerspace or a meetup, or if you've ever sat up at 3 AM waiting on a card reader, I'd love to hear what you'd want from these.
 
-- Rick
+Rick
