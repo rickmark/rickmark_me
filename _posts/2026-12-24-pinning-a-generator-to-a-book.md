@@ -293,6 +293,41 @@ Each item below closes a named lever.
 9. **The order of operations published before the output is known.**
 10. **A statement of how many candidates were tried.** Usually the honest answer is one. The claim is not verifiable, but it is falsifiable later by anyone who turns up a draft, a commit or a mail, which is more than an unstated count offers.
 
+## The one standard that did specify its pipeline
+
+It is worth running the experiment against the one place in the standards where this was done properly. FIPS 186 has specified a seeded, verifiable derivation for DSA domain parameters since 186-2 in 2000, and FIPS 186-4 Appendix A gives four routines that bear directly on everything above: A.1.1.2 generates the primes `p` and `q` from a `domain_parameter_seed`, **A.1.1.3 lets anybody holding that seed recompute and check them**, A.2.3 derives the generator `g` canonically from the same seed, and A.2.4 validates that too.
+
+The standard bounds `seedlen` only from below — at least `N` bits — so a 405,096-bit book is a permitted seed. Running the pinned extract through it at L = 1024, N = 160, both variants validate under the standard's own routines:
+
+| hash | seed increments | counter | `q` |
+| --- | ---: | ---: | --- |
+| SHA-1 | 39 | 401 | `0x918c9fc275f48ac734b2d8f9189d85be0151c45d` |
+| SHA-256 | 128 | 125 | `0x94e11dde8eaccb280a97b6a01d40090750c8aa17` |
+
+```text
+SHA-256, L = 1024, N = 160
+  p = 0x9ebd92be2ee28653d63e400ec736722ae294552a98bd5320de076c15316f71fa
+      1ed27355a45536d04664e9fc60d4c202c55213dcb161ed821d8c7d17dcfa913b
+      a92c6f69fea6e88d5b5ce3eb59f71f7d2b88c18d046beb06d3c21fd0c311d3d1
+      aab37ff63bce9e31141546c3f16604770cba7894409014e5ec1cd8d2d8610ffb
+  q = 0x94e11dde8eaccb280a97b6a01d40090750c8aa17
+  g = 0x1d21a804410826f3c736490f857771cc9c8a1e6d83fa52091af56428e0297213
+      63ec507f9f96d989fac4d593fcacefacc96456f296fee36a2362c56c3679861f
+      1e270f8be688c7e2dd001fc534860bfbe4533bcfd619a5dcd31cbd31f3f78838
+      63a1138601ff2374a263d4f5ba39317860148153eb59ca8750256d1564baa86
+  A.1.1.3 validates, A.2.4 validates, q | p−1, g has order q.
+```
+
+Three things come out of this, and they point in different directions.
+
+**The gap in SEC 2 was not a limitation of the era.** A.2.3 is exactly the missing piece — a published, checkable derivation of a generator from a published seed — and it was in the standards before any of the SEC 2 curves were deployed. Whatever the reason the `k1` base points have no derivation, "nobody knew how to specify one" is not it.
+
+**Verifiability is about the derivation, not the seed.** A.1.1.3 proves that `p` and `q` follow from the seed that was published. It says nothing whatsoever about where that seed came from, and it cannot. Every degree of freedom the designer has moves into choosing the seed, and the generation is cheap — under a second per attempt here — so a designer who wants `q` or `p` to have some property grinds seeds until one does and publishes the winner. The validation routine passes on the winner exactly as it passes on an honest seed. This is §5 of the black-hat paper again, in the one pipeline that got the machinery right, which is the clearest possible statement that rigid *machinery* and a rigid *input* are separate problems and only the first has ever been solved.
+
+**And the book does not even survive the procedure.** A.1.1.2 step 5 says that if `q` comes out composite you obtain a **new random seed** and start over — a designer-chosen act, outside the scope of anything the validator checks. A fixed published seed cannot do that, so I declared a deterministic substitute, incrementing the seed as an integer, and recorded the count. It took 39 increments under SHA-1 and 128 under SHA-256. **The seed that validates is therefore not the text.** It is the text plus 39, a 50,637-octet string that appears in no library and that nobody can recognise; a verifier who hashes the actual book gets nothing. Whatever rhetorical work the famous text was doing, the standard's own control flow strips it off and hands back an arbitrary string, which then has to be published as an arbitrary string.
+
+(1,024-bit finite-field DSA is deprecated and Logjam is why; these parameters are illustrations. The implementation is [`fips186.py`](https://github.com/rickmark/curve-walk/blob/main/fips186.py), with the validation routines and known answers under test.)
+
 ## The lever that cannot be closed
 
 Why *that* work. No specification makes the choice non-arbitrary, and there is no procedure behind it to audit. Three partial remedies, and what each actually buys:
