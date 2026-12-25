@@ -526,6 +526,20 @@ rfc6455:
   year: 2011
   url: https://www.rfc-editor.org/rfc/rfc6455
   type: standard
+rfc2104:
+  title: "HMAC: Keyed-Hashing for Message Authentication"
+  authors: [Hugo Krawczyk, Mihir Bellare, Ran Canetti]
+  venue: RFC 2104
+  year: 1997
+  url: https://www.rfc-editor.org/rfc/rfc2104
+  type: standard
+rfc6238:
+  title: "TOTP: Time-Based One-Time Password Algorithm"
+  authors: [David M'Raihi, Salah Machani, Mingliang Pei, Johan Rydell]
+  venue: RFC 6238
+  year: 2011
+  url: https://www.rfc-editor.org/rfc/rfc6238
+  type: standard
 rfc7519:
   title: JSON Web Token (JWT)
   authors: [Michael B. Jones, John Bradley, Nat Sakimura]
