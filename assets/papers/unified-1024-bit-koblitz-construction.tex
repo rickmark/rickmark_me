@@ -16,6 +16,12 @@
 \usepackage{tikz}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 
+%% Long hexadecimal literals: typeset in \ttfamily but breakable across lines.
+\makeatletter
+\def\hx@scan#1{\ifx#1\@nil\else#1\penalty200 \expandafter\hx@scan\fi}
+\newcommand{\hx}[1]{\ifmmode\mbox{\ttfamily\hx@scan#1\@nil}\else{\ttfamily\hx@scan#1\@nil}\fi}
+\makeatother
+
 \newtheorem{proposition}{Proposition}
 
 \pagestyle{fancy}
@@ -51,7 +57,7 @@ We further prove---by an argument that fits no parameters---that $T_{166}$ was \
 
 Standardized elliptic curves span a clear spectrum of parameter rigidity. Deterministic specifications such as Brainpool~\cite{rfc5639} and curves meeting the SafeCurves criteria~\cite{safecurves} derive curve coefficients and generators verifiably from compact nothing-up-my-sleeve constants, leaving minimal room for undisclosed parameter tuning. The NIST prime-field \texttt{r1} curves in FIPS~186-5 and SP~800-186~\cite{fips186,sp800186} occupy an intermediate tier, publishing 160-bit seeds that certify each curve coefficient $b$ via SHA-1 while leaving seed selection and base-point provenance undocumented~\cite{bada55}. The four prime-field Koblitz (\texttt{k1}) curves in SEC~2~\cite{sec2}---\texttt{secp160k1}, \texttt{secp192k1}, \texttt{secp224k1}, and \texttt{secp256k1}, the last securing Bitcoin and related systems~\cite{eccpractice}---publish neither seeds nor base-point derivations.
 
-Independent public observations in the Bitcoin and cryptography community (including discussions by Greg Maxwell, Pieter Wuille, and Johannes Zweng) established that halving \texttt{secp256k1}'s generator $G$ in its prime-order group yields an anomalously compact 166-bit $x$-coordinate $T_{166} =$ \texttt{0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63} shared verbatim with \texttt{secp224k1}, and that all four SEC~2 \texttt{k1} half-points $H_w = G_w / 2$ share a 152-bit middle substring $B$.
+Independent public observations in the Bitcoin and cryptography community (including discussions by Greg Maxwell, Pieter Wuille, and Johannes Zweng) established that halving \texttt{secp256k1}'s generator $G$ in its prime-order group yields an anomalously compact 166-bit $x$-coordinate $T_{166} =$ \hx{0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63} shared verbatim with \texttt{secp224k1}, and that all four SEC~2 \texttt{k1} half-points $H_w = G_w / 2$ share a 152-bit middle substring $B$.
 
 \textbf{Prior observation.} Johannes Zweng was the first to document that the same 152-bit block appears in the half-points of all four \texttt{k1} curves, in \href{https://bitcoin.stackexchange.com/questions/113116/how-is-the-generator-point-g-chosen-in-the-secp256k1-curve-used-in-bitcoin}{an answer on Bitcoin Stack Exchange dated April 28, 2022}. This paper's contribution is an account of what produces that block: the CRT master integer $S^\star = P^\star(16)$ and the parent curve \texttt{secp1024k1-B}, from which all four \texttt{k1} generators follow by reduction modulo each curve's prime and one doubling. The hypothesis that the four half-point values are residues of one larger integer was set out in our companion draft of November 11, 2026~\cite{mark-k1}, cited here as a record of when it was stated, not as a claim of priority.
 
@@ -169,18 +175,18 @@ D_k = q_k \cdot (p_{224} \cdot p_{256}), \qquad q_k = q_0 + k \cdot (p_{160} \cd
 \begin{equation}
 \implies \quad P_k(z) = q_k \cdot (p_{224} \cdot p_{256}) \, z^{42} + A \, z^{39} + B \, z + 3, \tag{7}
 \end{equation}
-where $q_0$ is \textbf{351 bits} (\texttt{0x6f2abe8b6e28a8f56e0150eb0589775a3e79538dc9b7b539a65e689302becdbfa0558fc4dfb9202c5d23cda5}) and $q^\star = q_{11316}$ is \textbf{366 bits} (\texttt{0x2c346f2abe8b6e28a8f56e0150eb05894b26300bf2b5c6a58c65a65e689302becdbfa055bbf8f1387ea4f1610669}). Two security-relevant eliminations follow directly:
+where $q_0$ is \textbf{351 bits} (\hx{0x6f2abe8b6e28a8f56e0150eb0589775a3e79538dc9b7b539a65e689302becdbfa0558fc4dfb9202c5d23cda5}) and $q^\star = q_{11316}$ is \textbf{366 bits} (\hx{0x2c346f2abe8b6e28a8f56e0150eb05894b26300bf2b5c6a58c65a65e689302becdbfa055bbf8f1387ea4f1610669}). Two security-relevant eliminations follow directly:
 \begin{enumerate}[leftmargin=1.8em,itemsep=0.2em]
 \item \textbf{480-bit modulus elimination:} Modulo $p_{224}$ or $p_{256}$, $q_k (p_{224} p_{256}) z^{42}$ vanishes identically for \emph{every} integer $q_k$, leaving $P_k(16) \bmod p_{224} = P_k(16) \bmod p_{256} = T_{166}$ and reducing the non-public prefix from 846 bits ($D^\star$) to \textbf{366 bits ($q^\star < 2^{384}$)}.
 \item \textbf{Exact cancellation of $B$ from $D_0$:} Because $q_0$ depends only on $\Delta x_w = x(H_w) - T_{166}$ ($\Delta x_{256} = \Delta x_{224} = 0$, $\Delta x_{192} = \texttt{0x55412}\,z^{42} + 3$, $\Delta x_{160} = -947\,z^{39} - 1$), \textbf{all 152 bits of $B$ cancel identically}: $D_0$ and $q_0$ have zero functional dependence on $B$.
 \end{enumerate}
 
 \paragraph{Field-cone dilution and Solinas mod-reset seam mechanics.}
-Across expanding field planes $\mathbb{F}_{p_w}$ (interactive cone at \url{https://rickmark.me/research/interactives/field-cone/}), the invariant core $T_{166}$ occupies an exponentially shrinking field fraction $2^{-(w-166)}$ ($2^{-58}$ on \texttt{secp224k1}, $2^{-90}$ on \texttt{secp256k1}, $2^{-858}$ on \texttt{secp1024k1-B$_3$}), whereas doubling $G_w = [2] H_w$ disperses coordinates uniformly across $\mathbb{F}_{p_w}$. Writing $p_w = 2^w - \delta_w$ ($\delta_w = 2^{32} + c_w$), crossing $X = p_w$ resets $X \bmod p_w \to 0$ while crossing $2^w$ folds inward to $\delta_w$: on \texttt{secp160k1}, raw $T_{166}$ triggers $\lfloor T_{166}/p_{160} \rfloor = 59 = \texttt{0x3b}$ resets, injecting $59\delta_{160} = \texttt{0x3b0013417f}$ at bit $32$ and perturbing the low five bytes of $B$ ($T_{166} \bmod p_{160} = \texttt{0x78ce563f89a0ed9414f5aa28ad0d97117972dde2}$), which $D^\star z^{42}$ ($\approx 2^{853}$ resets) cancels modulo $p_{160}$ to restore $B$ verbatim. On \texttt{secp224k1} and \texttt{secp256k1}, $(p_{224} p_{256}) \mid D^\star$ drives exact full revolutions ($\approx 2^{789}, 2^{757}$ resets) onto $0 \bmod p_w$ before advancing unreset to $T_{166}$, while \texttt{secp1024k1-B} ($S^\star < p_{1024}$) triggers zero resets.
+Across expanding field planes $\mathbb{F}_{p_w}$ (interactive cone at \url{https://rickmark.me/research/interactives/field-cone/}), the invariant core $T_{166}$ occupies an exponentially shrinking field fraction $2^{-(w-166)}$ ($2^{-58}$ on \texttt{secp224k1}, $2^{-90}$ on \texttt{secp256k1}, $2^{-858}$ on \texttt{secp1024k1-B$_3$}), whereas doubling $G_w = [2] H_w$ disperses coordinates uniformly across $\mathbb{F}_{p_w}$. Writing $p_w = 2^w - \delta_w$ ($\delta_w = 2^{32} + c_w$), crossing $X = p_w$ resets $X \bmod p_w \to 0$ while crossing $2^w$ folds inward to $\delta_w$: on \texttt{secp160k1}, raw $T_{166}$ triggers $\lfloor T_{166}/p_{160} \rfloor = 59 = \texttt{0x3b}$ resets, injecting $59\delta_{160} = \texttt{0x3b0013417f}$ at bit $32$ and perturbing the low five bytes of $B$ ($T_{166} \bmod p_{160} = \hx{0x78ce563f89a0ed9414f5aa28ad0d97117972dde2}$), which $D^\star z^{42}$ ($\approx 2^{853}$ resets) cancels modulo $p_{160}$ to restore $B$ verbatim. On \texttt{secp224k1} and \texttt{secp256k1}, $(p_{224} p_{256}) \mid D^\star$ drives exact full revolutions ($\approx 2^{789}, 2^{757}$ resets) onto $0 \bmod p_w$ before advancing unreset to $T_{166}$, while \texttt{secp1024k1-B} ($S^\star < p_{1024}$) triggers zero resets.
 
 \subsection{Orthogonal CRT, Horner, and Symbolic Solinas Field Elimination}
 
-Decomposing $q_k$ across $(p_{160}, p_{192})$ eliminates every non-target \texttt{k1} prime under modular reduction. Let $M_w = M / p_w$ and $\alpha_w = (D_0 M_w^{-1}) \bmod p_w$, giving $\alpha_{160} =$ \texttt{0xbc7cf723c7c4667b4d71c127b46b2f162127d586} $\in \mathbb{F}_{p_{160}}$ and $\alpha_{192} =$ \texttt{0xb2adc767a664427a208f8fc3511e4843cfff2c32edf65930} $\in \mathbb{F}_{p_{192}}$:
+Decomposing $q_k$ across $(p_{160}, p_{192})$ eliminates every non-target \texttt{k1} prime under modular reduction. Let $M_w = M / p_w$ and $\alpha_w = (D_0 M_w^{-1}) \bmod p_w$, giving $\alpha_{160} =$ \hx{0xbc7cf723c7c4667b4d71c127b46b2f162127d586} $\in \mathbb{F}_{p_{160}}$ and $\alpha_{192} =$ \hx{0xb2adc767a664427a208f8fc3511e4843cfff2c32edf65930} $\in \mathbb{F}_{p_{192}}$:
 
 \begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
 \item \textbf{Orthogonal partial-fraction form:}
@@ -189,7 +195,7 @@ P_k(z) = \Bigl[ \alpha_{160} \, p_{192} + \alpha_{192} \, p_{160} + (k - 1) \, p
 \end{equation}
 Modulo $p_{224}$ or $p_{256}$, $(p_{224} p_{256}) \equiv 0$ eliminates the entire bracket; modulo $p_{192}$ (resp.\ $p_{160}$), all $p_{192}$ (resp.\ $p_{160}$) terms drop out, isolating $\alpha_{192} M_{192} z^{42}$ (resp.\ $\alpha_{160} M_{160} z^{42}$); and modulo any \texttt{r1} prime $p_r$ (or in $\mathbb{F}_{p_{1024}}$), none of $(p_{160}, p_{192}, p_{224}, p_{256})$ vanishes, so $k M z^{42}$ steers $P_k(16) \bmod p_r$ across $\mathbb{F}_{p_r}$ while remaining completely invisible on all four \texttt{k1} curves.
 
-\item \textbf{Newton--Horner mixed-radix form (and 5-field extension to $p_{1024}$):} With $r_{192} = q_0 \bmod p_{192} =$ \texttt{0x38e27b7e33bdef52a1e513ac1b472b04980e27bb78f2d623} $\in \mathbb{F}_{p_{192}}$ and $u_{160} = \lfloor q_0 / p_{192} \rfloor =$ \texttt{0x6f2abe8b6e28a8f56e0150eb0589775a3e79538e} $\in \mathbb{F}_{p_{160}}$:
+\item \textbf{Newton--Horner mixed-radix form (and 5-field extension to $p_{1024}$):} With $r_{192} = q_0 \bmod p_{192} =$ \hx{0x38e27b7e33bdef52a1e513ac1b472b04980e27bb78f2d623} $\in \mathbb{F}_{p_{192}}$ and $u_{160} = \lfloor q_0 / p_{192} \rfloor =$ \hx{0x6f2abe8b6e28a8f56e0150eb0589775a3e79538e} $\in \mathbb{F}_{p_{160}}$:
 \begin{equation}
 P_k(z) = \bigl((k \, p_{160} + u_{160}) \, p_{192} + r_{192}\bigr) (p_{224} \cdot p_{256}) \, z^{42} + A \, z^{39} + B \, z + 3. \tag{9}
 \end{equation}
@@ -275,7 +281,8 @@ Scanning $p = 2^{1024} - 2^{32} - c$ ($p \equiv 1 \pmod{3}$) via Cornacchia's al
 \centering
 \caption{1,024-bit prime-order Koblitz candidates ($p = 2^{1024} - 2^{32} - c$).}
 \label{tab:1024k1}
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrcccl@{}}
 \toprule
 Candidate ($w = 1024$) & $c$ & $p \bmod 7$ & $p \bmod 4$ & $b \in \{2,3,5,7\}$ & Unreduced coordinates hosted on curve \\
@@ -360,10 +367,10 @@ Neither $T_{166}$ (twist on \texttt{P-192}, \texttt{P-224}, \texttt{P-521}) nor 
 \toprule
 Curve & $T_{166}$ & $S_0$ & $S^\star$ & Verified prime-order anchor $x_r = S^\star \bmod p_r$ (even $y_r$, $n_r H_r^\star = \mathcal{O}$) \\
 \midrule
-\texttt{secp160r1} & yes & yes & \textbf{yes} & \texttt{0x8c1a0b720fe04ac3424871069f329d49a5bb9a60} \\
-\texttt{P-192}     & \emph{twist} & yes & \textbf{yes} & \texttt{0x9a44315c77dc4266f5c3f8ad1f833fa7792bab5df411a9dd} \\
-\texttt{P-224}     & \emph{twist} & \emph{twist} & \textbf{yes} & \texttt{0xbbe2ccc0b2f80ad565690f8d9c0aa96d41f29b8fc5f1fc1c4cced234} \\
-\texttt{P-256}     & yes & yes & \textbf{yes} & \texttt{0x48802ae2d43d102791e7334b5b3e05f2448d30e16abacaddabcc183b85ccba1b} \\
+\texttt{secp160r1} & yes & yes & \textbf{yes} & \hx{0x8c1a0b720fe04ac3424871069f329d49a5bb9a60} \\
+\texttt{P-192}     & \emph{twist} & yes & \textbf{yes} & \hx{0x9a44315c77dc4266f5c3f8ad1f833fa7792bab5df411a9dd} \\
+\texttt{P-224}     & \emph{twist} & \emph{twist} & \textbf{yes} & \hx{0xbbe2ccc0b2f80ad565690f8d9c0aa96d41f29b8fc5f1fc1c4cced234} \\
+\texttt{P-256}     & yes & yes & \textbf{yes} & \hx{0x48802ae2d43d102791e7334b5b3e05f2448d30e16abacaddabcc183b85ccba1b} \\
 \texttt{P-384}     & yes & \emph{twist} & \textbf{yes} & \texttt{0x9fc4858d4f4631c95adafbdb\dots 5567421019bc8886} (384b) \\
 \texttt{P-521}     & \emph{twist} & yes & \textbf{yes} & \texttt{0x00bfc7611927939e007a6886\dots 2946f4632a6be6a0d9fa} (520b) \\
 \bottomrule
@@ -383,7 +390,7 @@ Modeling $D = D_0 + k M$ as a secret key prefix sampled from a hardware TRNG and
 \small
 \noindent\rule{\linewidth}{0.7pt}\vspace{0.35em}
 \noindent\textbf{Algorithm 1: TRNG-Conditioned Master Polynomial Selection and Multi-Family Projection}\\[0.25em]
-\textbf{Input:} Low 166-bit framing term $T_{166} = A z^{39} + B z + 3 =$ \texttt{0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63} ($z = 16$, $\Phi_9(u) \mid T_{166}(u)$); reconstructed SEC~2 base quotient $q_0 =$ \texttt{0x6f2abe8b6e28a8f56e0150eb0589775a3e79538dc9b7b539a65e689302becdbfa0558fc4dfb9202c5d23cda5} (351b, $S_0 = P_0(16)$) and $q^\star = q_0 + 11316 \, p_{160} p_{192}$ (366b, $S^\star = P^\star(16)$, Section~3.1); suites $W_{k1} = \{160, 192, 224, 256\}$ (plus $w = 1024$) and $W_{r1} = \{\texttt{secp160r1}, \texttt{P-192}, \texttt{P-224}, \texttt{P-256}, \texttt{P-384}, \texttt{P-521}\}$.
+\textbf{Input:} Low 166-bit framing term $T_{166} = A z^{39} + B z + 3 =$ \hx{0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63} ($z = 16$, $\Phi_9(u) \mid T_{166}(u)$); reconstructed SEC~2 base quotient $q_0 =$ \hx{0x6f2abe8b6e28a8f56e0150eb0589775a3e79538dc9b7b539a65e689302becdbfa0558fc4dfb9202c5d23cda5} (351b, $S_0 = P_0(16)$) and $q^\star = q_0 + 11316 \, p_{160} p_{192}$ (366b, $S^\star = P^\star(16)$, Section~3.1); suites $W_{k1} = \{160, 192, 224, 256\}$ (plus $w = 1024$) and $W_{r1} = \{\texttt{secp160r1}, \texttt{P-192}, \texttt{P-224}, \texttt{P-256}, \texttt{P-384}, \texttt{P-521}\}$.
 \begin{enumerate}[leftmargin=1.6em,itemsep=0.2em,topsep=0.3em]
 \item \emph{Stage A (SEC 2 \texttt{k1} Moduli \& Twists):} For $w \in W_{k1} \cup \{1024\}$, select $p_w = 2^w - 2^{32} - c_w \equiv 1 \pmod{21}$ admitting prime-order $b_w \in \{3, 5, 7\}$ (minimal odd-prime coset label $b_w$ for $W_{k1}$; unified parent $c_{1024} = 729761, b_{1024} = 7$). Set $M = p_{160} p_{192} p_{224} p_{256}$.
 \item \emph{Stage B.1 (Orthogonal Base Quotient):} Sample (or in the SEC~2 fit, substitute) $B$-preserving boundary residues $(A_{160}, C_{160}) = (\texttt{0x004}, 2)$ and $(D_{192}, C_{192}) = (\texttt{0x55412}, 6)$ subject to $x_{160}^3 + 7 \in \mathrm{QR}(p_{160})$ and $x_{192}^3 + 3 \in \mathrm{QR}(p_{192})$, fix $x_{224} = x_{256} = T_{166}$, and compute unique $q_0 \in [0, p_{160} p_{192})$ so $D_0 = q_0 (p_{224} p_{256})$ satisfies $S_0 = D_0 z^{42} + T_{166} \equiv x_w \pmod{p_w}$ across all four \texttt{k1} fields.
