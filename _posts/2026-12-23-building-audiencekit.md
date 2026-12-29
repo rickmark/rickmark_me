@@ -1,7 +1,7 @@
 ---
 title: "Building AudienceKit: One Graph for Every Scene"
 seo_title: "AudienceKit Architecture: Multi-Tenant GraphQL for Community Apps | Rick Mark-Penwell"
-date: "2026-12-28 09:00:00 -0800"
+date: "2026-12-23 09:00:00 -0700"
 description: "How AudienceKit serves many branded community apps from one multi-tenant GraphQL API: audience-scoped graphs, a consumer and a staff view, realtime subscriptions, research workers and an MCP server."
 tags:
   - AudienceKit
